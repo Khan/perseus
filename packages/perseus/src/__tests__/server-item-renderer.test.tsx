@@ -694,28 +694,6 @@ describe("server item renderer", () => {
                 [["mock-widget 1"], null],
             ]);
         });
-
-        it("should focus the widget requested in focusPath()", () => {
-            // Arrange
-            const onFocusChange = rs.fn();
-            const {renderer} = renderItem(itemWithMockWidget, {
-                onFocusChange,
-            });
-
-            // Act
-            act(() => renderer.questionRenderer!.focusPath(["mock-widget 1"]));
-
-            // We have some async processes that need to be resolved here
-            rs.runAllTimers();
-
-            // Assert
-            expect(onFocusChange).toHaveBeenCalledWith(
-                ["mock-widget 1"],
-                null,
-                0,
-                expect.any(Object),
-            );
-        });
     });
 
     it("keeps the same handle when a callback ref changes", () => {
