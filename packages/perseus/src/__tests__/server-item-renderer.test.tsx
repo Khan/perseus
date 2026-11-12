@@ -1,3 +1,4 @@
+import type {Mock} from "@rstest/core";
 import {
     generateRadioChoice,
     generateSimpleRadioItem,
@@ -24,18 +25,15 @@ import {
 import {renderItem} from "../__testutils__/render-item";
 import {ENTRANCE_TRANSITION_DURATION_MS} from "../components/zoomable";
 import * as Dependencies from "../dependencies";
-import {ServerItemRenderer} from "../server-item-renderer";
+import LoadingContext from "../loading-context";
+import ServerItemRenderer from "../server-item-renderer";
 import {
     testDependencies,
     testDependenciesV2,
 } from "../testing/test-dependencies";
 import {registerWidget} from "../widgets";
-import MockAssetLoadingWidgetExport from "../widgets/mock-widgets/mock-asset-loading-widget.testutils";
 import MockWidget from "../widgets/mock-widgets/mock-widget";
 
-import {mockedAssetItem} from "./test-items/mock-asset-loading-item.testdata";
-
-import type {MockAssetLoadingWidgetHandle} from "../widgets/mock-widgets/mock-asset-loading-widget.testutils";
 import type {MockWidget as MockWidgetType} from "../widgets/mock-widgets/mock-widget-types";
 import type {KeypadAPI} from "@khanacademy/math-input";
 import type {Mock} from "@rstest/core";
@@ -155,6 +153,26 @@ describe("server item renderer", () => {
         expect(numHints).toBe(3);
     });
 
+    it("renders only the hints that hintsVisible allows", () => {
+        // Arrange, Act
+        renderItem(
+            generateTestPerseusItem({
+                hints: [
+                    generateTestPerseusRenderer({content: "First hint"}),
+                    generateTestPerseusRenderer({content: "Second hint"}),
+                    generateTestPerseusRenderer({content: "Third hint"}),
+                ],
+            }),
+            {},
+            {hintsVisible: 2},
+        );
+
+        // Assert
+        expect(screen.getByText("First hint")).toBeInTheDocument();
+        expect(screen.getByText("Second hint")).toBeInTheDocument();
+        expect(screen.queryByText("Third hint")).not.toBeInTheDocument();
+    });
+
     it("should return all widget ids", () => {
         // Arrange
         const {renderer} = renderItem(itemWithTwoMockWidgets);
@@ -192,62 +210,41 @@ describe("server item renderer", () => {
         expect(answerableCallback).toHaveBeenCalledWith(true);
     });
 
-    it("should call the onRendered callback when all assets loaded", () => {
-        // This is an involved test. We create a mock widget that gives us
-        // access to the setAssetStatus function that is passed down by the
-        // render tree created.
-        // Finally we re-render and poke the asset status to loaded. At that
-        // everything is loaded.
-
+    it("calls onRendered once every asset has settled", () => {
         // Arrange
-        registerWidget(
-            "mock-asset-loading-widget",
-            MockAssetLoadingWidgetExport,
-        );
-
+        // This TeX holds on to its onRender callback so the test decides when
+        // the math finishes rendering.
+        let settleMath: (() => void) | undefined;
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
+            ...testDependencies,
+            TeX: ({
+                children,
+                onRender,
+            }: {
+                children: React.ReactNode;
+                onRender?: () => void;
+            }) => {
+                settleMath = onRender;
+                return <span className="mock-TeX">{children}</span>;
+            },
+        });
         const onRendered = rs.fn();
-        let renderer: ServerItemRenderer | null | undefined;
-        const {rerender} = render(
+        render(
             <RenderStateRoot>
-                <ServerItemRenderer
-                    ref={(component) => (renderer = component)}
-                    item={mockedAssetItem}
-                    problemNum={0}
-                    reviewMode={false}
-                    onRendered={onRendered}
-                    dependencies={testDependenciesV2}
-                />
+                <LoadingContext.Provider value={{onRendered}}>
+                    <ServerItemRenderer
+                        item={itemWithMath}
+                        problemNum={0}
+                        reviewMode={false}
+                        dependencies={testDependenciesV2}
+                    />
+                </LoadingContext.Provider>
             </RenderStateRoot>,
         );
-        if (renderer == null) {
-            throw new Error("Renderer failed to render.");
-        }
-
-        const mockedWidget = renderer.questionRenderer.getWidgetInstance(
-            "mock-asset-loading-widget 1",
-        );
-        if (mockedWidget == null) {
-            throw new Error("Couldn't find mocked widget!");
-        }
-
-        rerender(
-            <RenderStateRoot>
-                <ServerItemRenderer
-                    item={mockedAssetItem}
-                    problemNum={1}
-                    reviewMode={false}
-                    onRendered={onRendered}
-                    dependencies={testDependenciesV2}
-                />
-            </RenderStateRoot>,
-        );
+        expect(onRendered).not.toHaveBeenCalled();
 
         // Act
-        // setAssetStatus() is not part of the Widget interface, it's specific
-        // this test.
-        // eslint-disable-next-line no-restricted-syntax
-        const widget = mockedWidget as MockAssetLoadingWidgetHandle;
-        act(() => widget.setAssetStatus("ABC", true));
+        act(() => settleMath?.());
 
         // Assert
         expect(onRendered).toHaveBeenCalledWith(true);
@@ -269,13 +266,14 @@ describe("server item renderer", () => {
         // Act
         render(
             <RenderStateRoot>
-                <ServerItemRenderer
-                    item={itemWithMath}
-                    problemNum={0}
-                    reviewMode={false}
-                    dependencies={testDependenciesV2}
-                    onRendered={onRendered}
-                />
+                <LoadingContext.Provider value={{onRendered}}>
+                    <ServerItemRenderer
+                        item={itemWithMath}
+                        problemNum={0}
+                        reviewMode={false}
+                        dependencies={testDependenciesV2}
+                    />
+                </LoadingContext.Provider>
             </RenderStateRoot>,
         );
 
@@ -309,13 +307,14 @@ describe("server item renderer", () => {
         // Act
         render(
             <RenderStateRoot>
-                <ServerItemRenderer
-                    item={itemWithMath}
-                    problemNum={0}
-                    reviewMode={false}
-                    dependencies={testDependenciesV2}
-                    onRendered={onRendered}
-                />
+                <LoadingContext.Provider value={{onRendered}}>
+                    <ServerItemRenderer
+                        item={itemWithMath}
+                        problemNum={0}
+                        reviewMode={false}
+                        dependencies={testDependenciesV2}
+                    />
+                </LoadingContext.Provider>
             </RenderStateRoot>,
         );
 
@@ -347,14 +346,15 @@ describe("server item renderer", () => {
         // Act
         render(
             <RenderStateRoot>
-                <ServerItemRenderer
-                    item={itemWithMath}
-                    problemNum={0}
-                    reviewMode={false}
-                    apiOptions={{isMobile: true}}
-                    dependencies={testDependenciesV2}
-                    onRendered={onRendered}
-                />
+                <LoadingContext.Provider value={{onRendered}}>
+                    <ServerItemRenderer
+                        item={itemWithMath}
+                        problemNum={0}
+                        reviewMode={false}
+                        apiOptions={{isMobile: true}}
+                        dependencies={testDependenciesV2}
+                    />
+                </LoadingContext.Provider>
             </RenderStateRoot>,
         );
 
@@ -377,14 +377,15 @@ describe("server item renderer", () => {
         // Act
         render(
             <RenderStateRoot>
-                <ServerItemRenderer
-                    item={itemWithTable}
-                    problemNum={0}
-                    reviewMode={false}
-                    apiOptions={{isMobile: true}}
-                    dependencies={testDependenciesV2}
-                    onRendered={onRendered}
-                />
+                <LoadingContext.Provider value={{onRendered}}>
+                    <ServerItemRenderer
+                        item={itemWithTable}
+                        problemNum={0}
+                        reviewMode={false}
+                        apiOptions={{isMobile: true}}
+                        dependencies={testDependenciesV2}
+                    />
+                </LoadingContext.Provider>
             </RenderStateRoot>,
         );
 
@@ -433,13 +434,14 @@ describe("server item renderer", () => {
         // Act
         render(
             <RenderStateRoot>
-                <ServerItemRenderer
-                    item={content}
-                    problemNum={0}
-                    reviewMode={false}
-                    dependencies={testDependenciesV2}
-                    onRendered={onRendered}
-                />
+                <LoadingContext.Provider value={{onRendered}}>
+                    <ServerItemRenderer
+                        item={content}
+                        problemNum={0}
+                        reviewMode={false}
+                        dependencies={testDependenciesV2}
+                    />
+                </LoadingContext.Provider>
             </RenderStateRoot>,
         );
 
