@@ -12,6 +12,7 @@ import {scoreQuestion} from "@khanacademy/perseus-score";
 import {isInaccessible, screen, within} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
+import {renderItem} from "../../../__testutils__/render-item";
 import {renderQuestion} from "../../../__testutils__/render-question";
 import {getFeatureFlags} from "../../../testing/feature-flags-util";
 
@@ -541,6 +542,30 @@ describe("new sorter widget", () => {
     });
 
     describe("user input", () => {
+        it("empties the blanks and resets the input when the problem number changes", async () => {
+            // Arrange
+            const item = generateTestPerseusItem({
+                question: generateSorterQuestion(["Apple", "Banana"]),
+            });
+            const {renderer, rerender} = renderItem(item, apiOptions, {
+                problemNum: 1,
+            });
+            await moveTileToBlank(userEvent, "Apple", 1);
+            await moveTileToBlank(userEvent, "Banana", 2);
+
+            // Act
+            rerender(item, apiOptions, {problemNum: 2});
+
+            // Assert
+            const blanks = within(getBlankList()).getAllByRole("listitem");
+            blanks.forEach((blank) =>
+                expect(
+                    within(blank).queryByRole("button"),
+                ).not.toBeInTheDocument(),
+            );
+            expect(renderer.getUserInput()["sorter 1"].changed).toBe(false);
+        });
+
         it("starts with the input marked unchanged", () => {
             // Arrange, Act
             const {renderer} = renderQuestion(

@@ -108,6 +108,14 @@ export default function UserInputManager(props: Props) {
         props.initialUserInput ||
             sharedInitializeUserInput(props.widgets, props.problemNum ?? 0),
     );
+    const [problemNum, setProblemNum] = useState(props.problemNum);
+    if (props.problemNum !== problemNum) {
+        setProblemNum(props.problemNum);
+        setUserInput(
+            props.initialUserInput ||
+                sharedInitializeUserInput(props.widgets, props.problemNum ?? 0),
+        );
+    }
 
     /**
      * Update userInput state by merging existing full UserInput

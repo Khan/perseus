@@ -475,7 +475,7 @@ class Renderer
             // worry about using this widget key and ref:
             return (
                 <WidgetContainer
-                    key={makeContainerId(id)}
+                    key={`${makeContainerId(id)}:${this.props.problemNum ?? 0}`}
                     id={id}
                     ref={(node) => {
                         const containerId = makeContainerId(id);
