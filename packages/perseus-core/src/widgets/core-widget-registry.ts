@@ -1,5 +1,3 @@
-import {UnreachableCaseError} from "@khanacademy/wonder-stuff-core";
-
 import {Errors} from "../error/errors";
 import {PerseusError} from "../error/perseus-error";
 import Registry from "../utils/registry";
@@ -180,7 +178,8 @@ export function getAlignmentClassName(alignment: Alignment): string {
         case "full-width":
             return " widget-full-width";
         default:
-            throw new UnreachableCaseError(alignment, "Invalid alignment");
+            alignment satisfies never;
+            throw new Error(`Invalid alignment: ${alignment}`);
     }
 }
 
