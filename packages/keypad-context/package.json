@@ -3,7 +3,7 @@
     "description": "Perseus keypad context",
     "author": "Khan Academy",
     "license": "MIT",
-    "version": "6.0.17",
+    "version": "6.0.18",
     "publishConfig": {
         "access": "public",
         "exports": {
