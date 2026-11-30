@@ -1,5 +1,13 @@
 # @khanacademy/perseus-linter
 
+## 8.3.1
+
+### Patch Changes
+
+-   Updated dependencies [[`e3599bd`](https://github.com/Khan/perseus/commit/e3599bd512385bcd677b82e3557f2baef189d292)]:
+    -   @khanacademy/perseus-core@43.0.0
+    -   @khanacademy/kmath@3.1.11
+
 ## 8.3.0
 
 ### Minor Changes
