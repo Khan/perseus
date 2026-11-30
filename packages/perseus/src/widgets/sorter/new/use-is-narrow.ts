@@ -17,7 +17,7 @@ export function useIsNarrow(
         // A width of 0 means the element hasn't been laid out (it's hidden,
         // or we're in jsdom), so it isn't actually narrow.
         function updateIsNarrow() {
-            const width = element.clientWidth;
+            const width = element!.clientWidth;
             setIsNarrow(width > 0 && width < maxWidth);
         }
 
