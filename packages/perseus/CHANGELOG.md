@@ -1,5 +1,19 @@
 # @khanacademy/perseus
 
+## 95.1.1
+
+### Patch Changes
+
+-   [#4610](https://github.com/Khan/perseus/pull/4610) [`e3599bd`](https://github.com/Khan/perseus/commit/e3599bd512385bcd677b82e3557f2baef189d292) Thanks [@benchristel](https://github.com/benchristel)! - Removed "default" as an option for a widget's `alignment`. To use the default alignment, callers should leave the `alignment` property unset, or set it to `undefined`.
+
+-   Updated dependencies [[`e3599bd`](https://github.com/Khan/perseus/commit/e3599bd512385bcd677b82e3557f2baef189d292)]:
+    -   @khanacademy/perseus-core@43.0.0
+    -   @khanacademy/keypad-context@6.0.18
+    -   @khanacademy/kmath@3.1.11
+    -   @khanacademy/math-input@30.2.8
+    -   @khanacademy/perseus-linter@8.3.1
+    -   @khanacademy/perseus-score@10.0.3
+
 ## 95.1.0
 
 ### Minor Changes

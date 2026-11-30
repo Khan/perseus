@@ -1,5 +1,13 @@
 # @khanacademy/math-input
 
+## 30.2.8
+
+### Patch Changes
+
+-   Updated dependencies [[`e3599bd`](https://github.com/Khan/perseus/commit/e3599bd512385bcd677b82e3557f2baef189d292)]:
+    -   @khanacademy/perseus-core@43.0.0
+    -   @khanacademy/keypad-context@6.0.18
+
 ## 30.2.7
 
 ### Patch Changes
