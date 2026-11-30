@@ -396,11 +396,7 @@ export type WidgetOptions<
      */
     graded?: boolean;
     /**
-     * The HTML alignment of the widget.
-     *
-     * If the alignment is "default", it gets the default alignment from the
-     * widget logic, which can be various other alignments (e.g.
-     * "inline-block", "inline", etc).
+     * Determines how the widget is laid out on the page.
      */
     alignment?: Alignment;
     /**
