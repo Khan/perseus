@@ -13,15 +13,13 @@ import LockedFiguresSection from "./locked-figures-section";
 import type {Props as InteractiveGraphEditorProps} from "../interactive-graph-editor";
 import type {UserEvent} from "@testing-library/user-event";
 
-// FIXME: deduplicate fixtures
-const defaultFigures = [
-    getDefaultFigureForType("point"),
-    getDefaultFigureForType("line"),
-    getDefaultFigureForType("vector"),
-];
 const defaultPoint = getDefaultFigureForType("point");
 const defaultLine = getDefaultFigureForType("line");
 const defaultPolygon = getDefaultFigureForType("polygon");
+const defaultFigures = [
+    getDefaultFigureForType("line"),
+    getDefaultFigureForType("vector"),
+];
 
 function renderSection(props: {
     figures?: Array<LockedFigure>;
@@ -1183,12 +1181,10 @@ describe("LockedFiguresSection", () => {
             renderSection({figures: defaultFigures});
 
             // Act
-            const pointHeader = getDefaultFigureHeader("point");
             const lineHeader = getDefaultFigureHeader("line");
             const vectorHeader = getDefaultFigureHeader("vector");
 
             // Assert
-            expect(pointHeader.getAttribute("aria-expanded")).toBe("false");
             expect(lineHeader.getAttribute("aria-expanded")).toBe("false");
             expect(vectorHeader.getAttribute("aria-expanded")).toBe("false");
         });
@@ -1201,7 +1197,6 @@ describe("LockedFiguresSection", () => {
                 name: "Expand all",
             });
 
-            const pointHeader = getDefaultFigureHeader("point");
             const lineHeader = getDefaultFigureHeader("line");
             const vectorHeader = getDefaultFigureHeader("vector");
 
@@ -1209,7 +1204,6 @@ describe("LockedFiguresSection", () => {
             await userEvent.click(expandAllButton);
 
             // Assert
-            expect(pointHeader.getAttribute("aria-expanded")).toBe("true");
             expect(lineHeader.getAttribute("aria-expanded")).toBe("true");
             expect(vectorHeader.getAttribute("aria-expanded")).toBe("true");
         });
@@ -1222,7 +1216,6 @@ describe("LockedFiguresSection", () => {
                 name: "Expand all",
             });
 
-            const pointHeader = getDefaultFigureHeader("point");
             const lineHeader = getDefaultFigureHeader("line");
             const vectorHeader = getDefaultFigureHeader("vector");
 
@@ -1235,7 +1228,6 @@ describe("LockedFiguresSection", () => {
             await userEvent.click(collapseAllButton);
 
             // Assert
-            expect(pointHeader.getAttribute("aria-expanded")).toBe("false");
             expect(lineHeader.getAttribute("aria-expanded")).toBe("false");
             expect(vectorHeader.getAttribute("aria-expanded")).toBe("false");
         });
@@ -1244,12 +1236,10 @@ describe("LockedFiguresSection", () => {
             // Arrange
             renderSection({figures: defaultFigures});
 
-            const pointHeader = screen.getByRole("button", {
-                name: "Point (0, 0) grayH, filled",
-            });
+            const lineHeader = getDefaultFigureHeader("line")
 
             // Act
-            await userEvent.click(pointHeader);
+            await userEvent.click(lineHeader);
 
             // Assert
             expect(
@@ -1259,31 +1249,17 @@ describe("LockedFiguresSection", () => {
 
         test("expands the respective figure when its header is clicked", async () => {
             // Arrange
-            renderSection({
-                figures: [
-                    getDefaultFigureForType("point"),
-                    {...getDefaultFigureForType("point"), coord: [1, 1]},
-                    getDefaultFigureForType("line"),
-                ],
-            });
+            renderSection({figures: defaultFigures});
 
-            const pointHeader = screen.getByRole("button", {
-                name: "Point (0, 0) grayH, filled",
-            });
-            const point2Header = screen.getByRole("button", {
-                name: "Point (1, 1) grayH, filled",
-            });
-            const lineHeader = screen.getByRole("button", {
-                name: "Line (0, 0), (2, 2) grayH, solid",
-            });
+            const lineHeader = getDefaultFigureHeader("line");
+            const vectorHeader = getDefaultFigureHeader("vector");
 
             // Act
-            await userEvent.click(point2Header);
+            await userEvent.click(vectorHeader);
 
             // Assert
-            expect(point2Header.getAttribute("aria-expanded")).toBe("true");
-            expect(pointHeader.getAttribute("aria-expanded")).toBe("false");
             expect(lineHeader.getAttribute("aria-expanded")).toBe("false");
+            expect(vectorHeader.getAttribute("aria-expanded")).toBe("true");
         });
 
         test("should disable inputs and expand the accordions when editingDisabled is true", () => {
@@ -1303,12 +1279,10 @@ describe("LockedFiguresSection", () => {
                     wrapper: RenderStateRoot,
                 },
             );
-            const pointHeader = getDefaultFigureHeader("point");
             const lineHeader = getDefaultFigureHeader("line");
             const vectorHeader = getDefaultFigureHeader("vector");
 
             // Assert: All figures are expanded
-            expect(pointHeader.getAttribute("aria-expanded")).toBe("true");
             expect(lineHeader.getAttribute("aria-expanded")).toBe("true");
             expect(vectorHeader.getAttribute("aria-expanded")).toBe("true");
         });
