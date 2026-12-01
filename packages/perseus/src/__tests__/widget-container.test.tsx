@@ -199,7 +199,7 @@ describe("widget-container", () => {
         it("resolves a 'default' alignment through the registry", () => {
             // Arrange, Act
             const containerElement = renderContainer("explanation", {
-                alignment: "default",
+                alignment: "inline",
                 options: {
                     showPrompt: "Explanation",
                     hidePrompt: "Hide explanation",
@@ -336,6 +336,7 @@ describe("widget-container", () => {
             testDependencies,
         );
         rs.spyOn(console, "error").mockImplementation(() => {});
+        rs.spyOn(process.stderr, "write").mockImplementation(() => false);
 
         const onAnalyticsEventSpy = rs.fn();
         const depsV2: PerseusDependenciesV2 = {
