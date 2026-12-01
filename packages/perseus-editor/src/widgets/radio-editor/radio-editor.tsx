@@ -7,6 +7,7 @@ import * as React from "react";
 
 import LabeledSwitch from "../../components/labeled-switch";
 
+import styles from "./radio-editor.module.css";
 import {RadioOptionSettings} from "./radio-option-settings";
 import {getMovedChoices} from "./utils";
 
@@ -286,7 +287,7 @@ class RadioEditor extends React.Component<RadioEditorProps> {
             this.props.apiOptions?.editingDisabled ?? false;
 
         return (
-            <div>
+            <div className={styles.container}>
                 <div className="perseus-widget-row">
                     <LabeledSwitch
                         label="Randomize order"
@@ -365,7 +366,7 @@ class RadioEditor extends React.Component<RadioEditorProps> {
                     />
                 ))}
 
-                <div className="add-choice-container">
+                <div>
                     <Button
                         size="small"
                         kind="tertiary"
