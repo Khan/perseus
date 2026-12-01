@@ -12,7 +12,7 @@ import type {PerseusItem} from "@khanacademy/perseus-core";
 import type {UserEvent} from "@testing-library/user-event";
 
 const expectedSerializedRadio = {
-    alignment: "default",
+    alignment: "block",
     numCorrect: 1,
     hasNoneOfTheAbove: false,
     choices: [
@@ -145,7 +145,7 @@ describe("Radio widget serialization", () => {
 
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
     });
 

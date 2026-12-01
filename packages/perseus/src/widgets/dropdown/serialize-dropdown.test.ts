@@ -61,7 +61,7 @@ describe("Dropdown serialization", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
     });
 
@@ -81,7 +81,7 @@ describe("Dropdown serialization", () => {
         expect(state).toEqual({
             question: {
                 "dropdown 1": {
-                    alignment: "default",
+                    alignment: "inline-block",
                     static: false,
                     choices: ["Correct", "Incorrect"],
                     placeholder: "Choose",

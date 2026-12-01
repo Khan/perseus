@@ -7,7 +7,7 @@ import {
     generateExplanationWidget,
 } from "./generators/explanation-widget-generator";
 import {
-    generateAnswerTile,
+    generateFillInTheBlankTile,
     generateFillInTheBlankOptions,
     generateFillInTheBlankWidget,
 } from "./generators/fill-in-the-blank-widget-generator";
@@ -155,7 +155,7 @@ describe("splitPerseusRenderer", () => {
                             },
                         ],
                     },
-                    alignment: "default",
+                    alignment: "inline-block",
                     static: false,
                     graded: true,
                 },
@@ -209,7 +209,7 @@ describe("splitPerseusRenderer", () => {
                         functions: [],
                         times: true,
                     },
-                    alignment: "default",
+                    alignment: "inline-block",
                     static: false,
                     graded: true,
                 },
@@ -223,7 +223,7 @@ describe("splitPerseusRenderer", () => {
         expect(rv).toEqual(expected);
     });
 
-    it("strips Drodown widgets", () => {
+    it("strips Dropdown widgets", () => {
         // Arrange
         const question: PerseusRenderer = {
             content: "[[☃ dropdown 1]]",
@@ -351,7 +351,7 @@ describe("splitPerseusRenderer", () => {
                         },
                         lockedFigures: [],
                     },
-                    alignment: "default",
+                    alignment: "block",
                     static: false,
                     graded: true,
                 },
@@ -383,10 +383,11 @@ describe("splitPerseusRenderer", () => {
                             }),
                         },
                         tiles: [
-                            generateAnswerTile({
+                            generateFillInTheBlankTile({
                                 id: "tile-1",
                                 content: "djembe",
                                 label: "djembe",
+                                maxUses: 1,
                             }),
                         ],
                     }),
@@ -402,7 +403,7 @@ describe("splitPerseusRenderer", () => {
             rv.widgets["fill-in-the-blank 1"].options.widgets["blank 1"];
         expect(blank.options).toEqual({displayType: "normal"});
         expect(rv.widgets["fill-in-the-blank 1"].options.tiles).toEqual([
-            {id: "tile-1", content: "djembe", label: "djembe"},
+            {id: "tile-1", content: "djembe", label: "djembe", maxUses: 1},
         ]);
     });
 

@@ -299,18 +299,7 @@ export type PerseusImageDetail = {
     height: number;
 };
 
-// TODO(benchristel): as of 2026, only some of these alignments appear in our
-//  content corpus. Counts (for all locales):
-//     5955449  "block"
-//     20442080 "default"
-//     12622    "full-width"
-//     52       "wrap-left"
-//     35       "wrap-right"
-//  It seems possible that "wrap-left" and "wrap-right" are vestigial. "inline"
-//  and "inline-block" are definitely unused. Consider removing them from this
-//  type.
 export type Alignment =
-    | "default"
     | "block"
     | "inline-block"
     | "inline"
@@ -407,11 +396,7 @@ export type WidgetOptions<
      */
     graded?: boolean;
     /**
-     * The HTML alignment of the widget. "default" or "block".
-     *
-     * If the alignment is "default", it gets the default alignment from the
-     * widget logic, which can be various other alignments (e.g.
-     * "inline-block", "inline", etc).
+     * Determines how the widget is laid out on the page.
      */
     alignment?: Alignment;
     /**
@@ -564,6 +549,18 @@ export type PerseusAnswerTile = {
 };
 
 /**
+ * An answer tile in a fill-in-the-blank widget's choice bank.
+ */
+export type PerseusFillInTheBlankTile = PerseusAnswerTile & {
+    /**
+     * How many blanks this tile may fill: a positive number, or "unlimited".
+     * 1 makes the tile single-use: placing it again moves it rather than
+     * copying it. Authors set this per tile, e.g. 10 pennies and 5 dimes.
+     */
+    maxUses: number | "unlimited";
+};
+
+/**
  * Options for the fill-in-the-blank widget. Presents content with inline
  * blanks above a choice bank of answer tiles.
  */
@@ -574,11 +571,7 @@ export type PerseusFillInTheBlankWidgetOptions = {
     /** The widgets embedded in `content`, keyed by widget id. */
     widgets: PerseusWidgetsMap;
     /** The choice bank the learner draws answer tiles from */
-    tiles: PerseusAnswerTile[];
-    /**
-     * How many times each tile may be placed, for the whole choice bank.
-     */
-    maxUsesPerTile: number | "unlimited";
+    tiles: PerseusFillInTheBlankTile[];
     /**
      * Randomize the order of the answer tiles or keep them as defined.
      */
