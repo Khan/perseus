@@ -5,6 +5,8 @@ import ColorPicker from "./color-picker";
 import MathquillInput from "./mathquill-input";
 
 import type {PerseusInteractionRectangleElementOptions} from "@khanacademy/perseus-core";
+import graphSettings from "../../components/graph-settings";
+import graphSettingsStyles from "../../components/graph-settings.module.css";
 
 interface Props extends PerseusInteractionRectangleElementOptions {
     onChange: (options: PerseusInteractionRectangleElementOptions) => void;
@@ -35,7 +37,7 @@ class RectangleEditor extends React.Component<Props> {
         const {TeX} = Dependencies.getDependencies();
 
         return (
-            <div className="graph-settings">
+            <div className={graphSettingsStyles.graphSettings}>
                 <div className="perseus-widget-row">
                     Bottom left: <TeX>\Large(</TeX>
                     <MathquillInput

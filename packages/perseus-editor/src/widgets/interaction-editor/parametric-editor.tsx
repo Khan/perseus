@@ -6,6 +6,7 @@ import DashPicker from "./dash-picker";
 import MathquillInput from "./mathquill-input";
 
 import type {PerseusInteractionParametricElementOptions} from "@khanacademy/perseus-core";
+import graphSettingsStyles from "../../components/graph-settings.module.css";
 
 const {NumberInput} = components;
 
@@ -42,7 +43,7 @@ class ParametricEditor extends React.Component<Props> {
         const {TeX} = Dependencies.getDependencies();
 
         return (
-            <div className="graph-settings">
+            <div className={graphSettingsStyles.graphSettings}>
                 <div className="perseus-widget-row">
                     <TeX>X(t) =</TeX>{" "}
                     <MathquillInput

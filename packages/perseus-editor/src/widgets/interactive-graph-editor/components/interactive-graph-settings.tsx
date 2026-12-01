@@ -16,6 +16,7 @@ import LabeledRow from "../locked-figures/labeled-row";
 import AxisArrowSwitches from "./axis-arrow-switches";
 import AxisTickSwitches from "./axis-tick-switches";
 import styles from "./interactive-graph-settings.module.css";
+import graphSettingsStyles from "../../../components/graph-settings.module.css"
 
 import type {APIOptionsWithDefaults} from "@khanacademy/perseus";
 import type {
@@ -556,7 +557,7 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
                 />
                 {this.state.isExpanded && (
                     <View>
-                        <div className="graph-settings">
+                        <div className={graphSettingsStyles.graphSettings}>
                             <div className="perseus-widget-row">
                                 <LabeledRow label="Label Location">
                                     <ButtonGroup
@@ -584,7 +585,7 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
                                     <LabeledRow label="x Label">
                                         <input
                                             type="text"
-                                            className="graph-settings-axis-label"
+                                            className={graphSettingsStyles.axisLabel}
                                             onChange={(e) =>
                                                 this.changeLabel(0, e)
                                             }
@@ -599,7 +600,7 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
                                     <LabeledRow label="y Label">
                                         <input
                                             type="text"
-                                            className="graph-settings-axis-label"
+                                            className={graphSettingsStyles.axisLabel}
                                             onChange={(e) =>
                                                 this.changeLabel(1, e)
                                             }

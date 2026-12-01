@@ -3,6 +3,8 @@ import * as React from "react";
 
 import MathquillInput from "./mathquill-input";
 
+import graphSettingsStyles from "../../components/graph-settings.module.css";
+
 const {ButtonGroup, NumberInput} = components;
 
 interface ConstraintOptions {
@@ -74,7 +76,7 @@ class ConstraintEditor extends React.Component<Props> {
                     </div>
                 )}
                 {this.props.constraint === "x" && (
-                    <div className="graph-settings">
+                    <div className={graphSettingsStyles.graphSettings}>
                         <div className="perseus-widget-row">
                             <TeX>x=</TeX>{" "}
                             <MathquillInput
@@ -87,7 +89,7 @@ class ConstraintEditor extends React.Component<Props> {
                     </div>
                 )}
                 {this.props.constraint === "y" && (
-                    <div className="graph-settings">
+                    <div className={graphSettingsStyles.graphSettings}>
                         <div className="perseus-widget-row">
                             <TeX>y=</TeX>{" "}
                             <MathquillInput

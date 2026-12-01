@@ -6,6 +6,8 @@ import MathquillInput from "./mathquill-input";
 
 import type {PerseusInteractionLabelElementOptions} from "@khanacademy/perseus-core";
 
+import graphSettingsStyles from "../../components/graph-settings.module.css";
+
 const {TextInput} = components;
 
 interface Props extends PerseusInteractionLabelElementOptions {
@@ -35,7 +37,7 @@ class LabelEditor extends React.Component<Props> {
         const {TeX} = Dependencies.getDependencies();
 
         return (
-            <div className="graph-settings">
+            <div className={graphSettingsStyles.graphSettings}>
                 <div className="perseus-widget-row">
                     <TextInput
                         value={this.props.label}

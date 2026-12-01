@@ -81,20 +81,6 @@
 .framework-perseus .number-input.normal {
     width: var(--wb-sizing-size_800);
 }
-.framework-perseus .graph-settings .graph-settings-axis-label {
-    border: var(--wb-border-width-thin) solid
-        var(--wb-semanticColor-core-border-neutral-subtle);
-    border-radius: var(--wb-border-radius-radius_040);
-    display: inline-block;
-    padding: var(--wb-sizing-size_040);
-    width: 70px;
-    float: right;
-    margin: 0 var(--wb-sizing-size_040);
-}
-.framework-perseus .graph-settings .graph-settings-background-url {
-    width: 250px;
-}
-.framework-perseus .graph-settings,
 .framework-perseus .image-settings,
 .framework-perseus .misc-settings {
     padding-bottom: var(--wb-sizing-size_040);

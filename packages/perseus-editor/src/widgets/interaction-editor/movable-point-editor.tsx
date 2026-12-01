@@ -5,6 +5,7 @@ import ConstraintEditor from "./constraint-editor";
 import MathquillInput from "./mathquill-input";
 
 import type {PerseusInteractionMovablePointElementOptions} from "@khanacademy/perseus-core";
+import graphSettingsStyles from "../../components/graph-settings.module.css";
 
 const {NumberInput} = components;
 
@@ -49,7 +50,7 @@ class MovablePointEditor extends React.Component<Props> {
         const {TeX} = Dependencies.getDependencies();
 
         return (
-            <div className="graph-settings">
+            <div className={graphSettingsStyles.graphSettings}>
                 <div className="perseus-widget-row">
                     Start: <TeX>\Large(</TeX>
                     <MathquillInput

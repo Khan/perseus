@@ -5539,7 +5539,7 @@ table: [[☃ table 1]]
                                 x Label
                               </label>
                               <input
-                                class="graph-settings-axis-label"
+                                class="axis-label"
                                 id="labels-x"
                                 type="text"
                                 value="x"
@@ -5554,7 +5554,7 @@ table: [[☃ table 1]]
                                 y Label
                               </label>
                               <input
-                                class="graph-settings-axis-label"
+                                class="axis-label"
                                 id="labels-y"
                                 type="text"
                                 value="y"
@@ -5794,7 +5794,7 @@ table: [[☃ table 1]]
                               Url:
                             </label>
                             <input
-                              class="graph-settings-background-url"
+                              class="background-url"
                               id="bg-url"
                               type="text"
                               value=""
@@ -9814,7 +9814,7 @@ table: [[☃ table 1]]
                                     x Label
                                   </label>
                                   <input
-                                    class="graph-settings-axis-label"
+                                    class="axis-label"
                                     id="labels-x"
                                     type="text"
                                     value="x"
@@ -9829,7 +9829,7 @@ table: [[☃ table 1]]
                                     y Label
                                   </label>
                                   <input
-                                    class="graph-settings-axis-label"
+                                    class="axis-label"
                                     id="labels-y"
                                     type="text"
                                     value="y"
@@ -12710,7 +12710,7 @@ table: [[☃ table 1]]
                                     x Label
                                   </span>
                                   <input
-                                    class="graph-settings-axis-label"
+                                    class="axis-label"
                                     type="text"
                                     value="$x$"
                                   />
@@ -12732,7 +12732,7 @@ table: [[☃ table 1]]
                                     y Label
                                   </span>
                                   <input
-                                    class="graph-settings-axis-label"
+                                    class="axis-label"
                                     type="text"
                                     value="$y$"
                                   />

@@ -21,6 +21,8 @@ import type {
     PerseusImageBackground,
 } from "@khanacademy/perseus-core";
 
+import styles from "./graph-settings.module.css";
+
 const {ButtonGroup, RangeInput} = components;
 
 const defaultBackgroundImage = {
@@ -463,7 +465,7 @@ class GraphSettings extends React.Component<Props, State> {
         return (
             <div>
                 {this.props.editableSettings.includes("canvas") && (
-                    <div className="graph-settings">
+                    <div className={styles.graphSettings}>
                         <div className="perseus-widget-row">
                             <label htmlFor="canvas-size">
                                 Canvas size (x,y pixels)
@@ -484,14 +486,14 @@ class GraphSettings extends React.Component<Props, State> {
                 )}
 
                 {this.props.editableSettings.includes("graph") && (
-                    <div className="graph-settings">
+                    <div className={styles.graphSettings}>
                         <div className="perseus-widget-row">
                             <div className="perseus-widget-left-col">
                                 <label htmlFor="labels-x">x Label</label>
                                 <input
                                     id="labels-x"
                                     type="text"
-                                    className="graph-settings-axis-label"
+                                    className={styles.axisLabel}
                                     ref="labels-0"
                                     onChange={(e) => this.changeLabel(0, e)}
                                     value={this.state.labelsTextbox[0] || ""}
@@ -502,7 +504,7 @@ class GraphSettings extends React.Component<Props, State> {
                                 <input
                                     id="labels-y"
                                     type="text"
-                                    className="graph-settings-axis-label"
+                                    className={styles.axisLabel}
                                     ref="labels-1"
                                     onChange={(e) => this.changeLabel(1, e)}
                                     value={this.state.labelsTextbox[1] || ""}
@@ -597,7 +599,7 @@ class GraphSettings extends React.Component<Props, State> {
                             <input
                                 id="bg-url"
                                 type="text"
-                                className="graph-settings-background-url"
+                                className={styles.backgroundUrl}
                                 ref="bg-url"
                                 value={this.state.backgroundImage.url || ""}
                                 onChange={(e) => {

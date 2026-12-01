@@ -1,0 +1,16 @@
+.graph-settings {
+    padding-bottom: var(--wb-sizing-size_040);
+}
+.axis-label {
+    border: var(--wb-border-width-thin) solid
+    var(--wb-semanticColor-core-border-neutral-subtle);
+    border-radius: var(--wb-border-radius-radius_040);
+    display: inline-block;
+    padding: var(--wb-sizing-size_040);
+    width: 70px;
+    float: right;
+    margin: 0 var(--wb-sizing-size_040);
+}
+.background-url {
+    width: 250px;
+}
