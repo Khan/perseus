@@ -1,25 +1,19 @@
 import {ApiOptions} from "@khanacademy/perseus";
-import {
-    getDefaultFigureForType,
-    type LockedFigure,
-} from "@khanacademy/perseus-core";
+import {getDefaultFigureForType, type LockedFigure,} from "@khanacademy/perseus-core";
 import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
-import {screen, render} from "@testing-library/react";
+import {render, screen} from "@testing-library/react";
+import type {UserEvent} from "@testing-library/user-event";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
 import LockedFiguresSection from "./locked-figures-section";
 
 import type {Props as InteractiveGraphEditorProps} from "../interactive-graph-editor";
-import type {UserEvent} from "@testing-library/user-event";
 
 const defaultPoint = getDefaultFigureForType("point");
 const defaultLine = getDefaultFigureForType("line");
 const defaultPolygon = getDefaultFigureForType("polygon");
-const defaultFigures = [
-    getDefaultFigureForType("line"),
-    getDefaultFigureForType("vector"),
-];
+const defaultVector = getDefaultFigureForType("vector");
 
 function renderSection(props: {
     figures?: Array<LockedFigure>;
@@ -1178,7 +1172,7 @@ describe("LockedFiguresSection", () => {
 
         test("renders all collapsed by default", () => {
             // Arrange
-            renderSection({figures: defaultFigures});
+            renderSection({figures: [defaultLine, defaultVector]});
 
             // Act
             const lineHeader = getDefaultFigureHeader("line");
@@ -1191,7 +1185,7 @@ describe("LockedFiguresSection", () => {
 
         test("renders all expanded when expand all button is clicked", async () => {
             // Arrange
-            renderSection({figures: defaultFigures});
+            renderSection({figures: [defaultLine, defaultVector]});
 
             const expandAllButton = screen.getByRole("button", {
                 name: "Expand all",
@@ -1210,7 +1204,7 @@ describe("LockedFiguresSection", () => {
 
         test("renders all collapsed when collapse all button is clicked", async () => {
             // Arrange
-            renderSection({figures: defaultFigures});
+            renderSection({figures: [defaultLine, defaultVector]});
 
             const expandAllButton = screen.getByRole("button", {
                 name: "Expand all",
@@ -1234,7 +1228,7 @@ describe("LockedFiguresSection", () => {
 
         test("render collapse button when some figures are expanded", async () => {
             // Arrange
-            renderSection({figures: defaultFigures});
+            renderSection({figures: [defaultLine, defaultVector]});
 
             const lineHeader = getDefaultFigureHeader("line")
 
@@ -1249,7 +1243,7 @@ describe("LockedFiguresSection", () => {
 
         test("expands the respective figure when its header is clicked", async () => {
             // Arrange
-            renderSection({figures: defaultFigures});
+            renderSection({figures: [defaultLine, defaultVector]});
 
             const lineHeader = getDefaultFigureHeader("line");
             const vectorHeader = getDefaultFigureHeader("vector");
@@ -1267,7 +1261,7 @@ describe("LockedFiguresSection", () => {
             render(
                 <fieldset disabled>
                     <LockedFiguresSection
-                        figures={defaultFigures}
+                        figures={[defaultLine, defaultVector]}
                         apiOptions={{
                             ...ApiOptions.defaults,
                             editingDisabled: true,
