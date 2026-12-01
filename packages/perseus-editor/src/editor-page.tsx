@@ -28,6 +28,7 @@ import type {
     PerseusItem,
     PerseusRenderer,
 } from "@khanacademy/perseus-core";
+import classNames from "classnames";
 
 const {HUD} = components;
 
@@ -222,7 +223,6 @@ class EditorPage extends React.Component<Props, State> {
     };
 
     render(): React.ReactNode {
-        let className = "framework-perseus";
         const editingDisabled = this.props.apiOptions?.editingDisabled ?? false;
 
         const touch =
@@ -233,9 +233,10 @@ class EditorPage extends React.Component<Props, State> {
             touch,
         });
 
-        if (deviceBasedApiOptions.isMobile) {
-            className += " " + ClassNames.MOBILE;
-        }
+        const className = classNames(
+            "framework-perseus",
+            deviceBasedApiOptions.isMobile && ClassNames.MOBILE,
+        );
 
         return (
             <Dependencies.DependenciesContext.Provider
