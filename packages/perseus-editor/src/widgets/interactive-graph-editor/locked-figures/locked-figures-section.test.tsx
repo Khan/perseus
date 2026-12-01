@@ -1167,15 +1167,7 @@ describe("LockedFiguresSection", () => {
     describe("accordion states", () => {
         test("renders no expand/collapse button when there are no figures", () => {
             // Arrange, Act
-            render(
-                <LockedFiguresSection
-                    onChange={rs.fn()}
-                    apiOptions={ApiOptions.defaults}
-                />,
-                {
-                    wrapper: RenderStateRoot,
-                },
-            );
+            renderSection({figures: []});
 
             // Assert
             expect(
@@ -1188,16 +1180,7 @@ describe("LockedFiguresSection", () => {
 
         test("renders all collapsed by default", () => {
             // Arrange
-            render(
-                <LockedFiguresSection
-                    figures={defaultFigures}
-                    onChange={rs.fn()}
-                    apiOptions={ApiOptions.defaults}
-                />,
-                {
-                    wrapper: RenderStateRoot,
-                },
-            );
+            renderSection({figures: defaultFigures});
 
             // Act
             const pointHeader = getDefaultFigureHeader("point");
@@ -1212,16 +1195,7 @@ describe("LockedFiguresSection", () => {
 
         test("renders all expanded when expand all button is clicked", async () => {
             // Arrange
-            render(
-                <LockedFiguresSection
-                    figures={defaultFigures}
-                    onChange={rs.fn()}
-                    apiOptions={ApiOptions.defaults}
-                />,
-                {
-                    wrapper: RenderStateRoot,
-                },
-            );
+            renderSection({figures: defaultFigures});
 
             const expandAllButton = screen.getByRole("button", {
                 name: "Expand all",
@@ -1242,16 +1216,7 @@ describe("LockedFiguresSection", () => {
 
         test("renders all collapsed when collapse all button is clicked", async () => {
             // Arrange
-            render(
-                <LockedFiguresSection
-                    figures={defaultFigures}
-                    onChange={rs.fn()}
-                    apiOptions={ApiOptions.defaults}
-                />,
-                {
-                    wrapper: RenderStateRoot,
-                },
-            );
+            renderSection({figures: defaultFigures});
 
             const expandAllButton = screen.getByRole("button", {
                 name: "Expand all",
@@ -1277,16 +1242,7 @@ describe("LockedFiguresSection", () => {
 
         test("render collapse button when some figures are expanded", async () => {
             // Arrange
-            render(
-                <LockedFiguresSection
-                    figures={defaultFigures}
-                    onChange={rs.fn()}
-                    apiOptions={ApiOptions.defaults}
-                />,
-                {
-                    wrapper: RenderStateRoot,
-                },
-            );
+            renderSection({figures: defaultFigures});
 
             const pointHeader = screen.getByRole("button", {
                 name: "Point (0, 0) grayH, filled",
@@ -1303,20 +1259,13 @@ describe("LockedFiguresSection", () => {
 
         test("expands the respective figure when its header is clicked", async () => {
             // Arrange
-            render(
-                <LockedFiguresSection
-                    figures={[
-                        getDefaultFigureForType("point"),
-                        {...getDefaultFigureForType("point"), coord: [1, 1]},
-                        getDefaultFigureForType("line"),
-                    ]}
-                    onChange={rs.fn()}
-                    apiOptions={ApiOptions.defaults}
-                />,
-                {
-                    wrapper: RenderStateRoot,
-                },
-            );
+            renderSection({
+                figures: [
+                    getDefaultFigureForType("point"),
+                    {...getDefaultFigureForType("point"), coord: [1, 1]},
+                    getDefaultFigureForType("line"),
+                ],
+            });
 
             const pointHeader = screen.getByRole("button", {
                 name: "Point (0, 0) grayH, filled",
