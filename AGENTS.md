@@ -77,7 +77,7 @@ utils/                   # Repo scripts (changed-files, lint, publishing)
 
 ## React
 
-Write idiomatic, declarative React: data flows down as props, changes flow up
+Write modern, idiomatic, declarative React: data flows down as props, changes flow up
 through callbacks.
 
 - Don't use imperative APIs (`useImperativeHandle`, calling methods on a
