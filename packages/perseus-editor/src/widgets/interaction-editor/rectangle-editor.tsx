@@ -37,7 +37,7 @@ class RectangleEditor extends React.Component<Props> {
         const {TeX} = Dependencies.getDependencies();
 
         return (
-            <div className={graphSettingsStyles.graphSettings}>
+            <div className={graphSettingsStyles.container}>
                 <div className="perseus-widget-row">
                     Bottom left: <TeX>\Large(</TeX>
                     <MathquillInput

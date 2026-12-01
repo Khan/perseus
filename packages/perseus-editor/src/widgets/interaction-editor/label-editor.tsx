@@ -37,7 +37,7 @@ class LabelEditor extends React.Component<Props> {
         const {TeX} = Dependencies.getDependencies();
 
         return (
-            <div className={graphSettingsStyles.graphSettings}>
+            <div className={graphSettingsStyles.container}>
                 <div className="perseus-widget-row">
                     <TextInput
                         value={this.props.label}

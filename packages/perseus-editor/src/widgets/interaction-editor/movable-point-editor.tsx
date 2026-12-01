@@ -50,7 +50,7 @@ class MovablePointEditor extends React.Component<Props> {
         const {TeX} = Dependencies.getDependencies();
 
         return (
-            <div className={graphSettingsStyles.graphSettings}>
+            <div className={graphSettingsStyles.container}>
                 <div className="perseus-widget-row">
                     Start: <TeX>\Large(</TeX>
                     <MathquillInput

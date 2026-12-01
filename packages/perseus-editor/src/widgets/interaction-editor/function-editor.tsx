@@ -44,7 +44,7 @@ class FunctionEditor extends React.Component<Props> {
         const {TeX} = Dependencies.getDependencies();
 
         return (
-            <div className={graphSettingsStyles.graphSettings}>
+            <div className={graphSettingsStyles.container}>
                 <div className="perseus-widget-row">
                     <TeX>{this.props.funcName + "(x)="}</TeX>{" "}
                     <MathquillInput

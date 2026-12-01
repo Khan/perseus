@@ -465,7 +465,7 @@ class GraphSettings extends React.Component<Props, State> {
         return (
             <div>
                 {this.props.editableSettings.includes("canvas") && (
-                    <div className={styles.graphSettings}>
+                    <div className={styles.container}>
                         <div className="perseus-widget-row">
                             <label htmlFor="canvas-size">
                                 Canvas size (x,y pixels)
@@ -486,7 +486,7 @@ class GraphSettings extends React.Component<Props, State> {
                 )}
 
                 {this.props.editableSettings.includes("graph") && (
-                    <div className={styles.graphSettings}>
+                    <div className={styles.container}>
                         <div className="perseus-widget-row">
                             <div className="perseus-widget-left-col">
                                 <label htmlFor="labels-x">x Label</label>

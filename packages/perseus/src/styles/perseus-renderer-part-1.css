@@ -11,6 +11,7 @@
 .blank-background {
     background-color: var(--wb-semanticColor-core-background-base-default);
 }
+/* TODO(benchristel): Delete #answercontent styles; they aren't used. */
 #answercontent input[type="text"].perseus-input-size-normal,
 #answercontent input[type="number"].perseus-input-size-normal,
 .framework-perseus input[type="text"].perseus-input-size-normal,

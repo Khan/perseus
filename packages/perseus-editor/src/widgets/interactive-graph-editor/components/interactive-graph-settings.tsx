@@ -557,7 +557,7 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
                 />
                 {this.state.isExpanded && (
                     <View>
-                        <div className={graphSettingsStyles.graphSettings}>
+                        <div className={graphSettingsStyles.container}>
                             <div className="perseus-widget-row">
                                 <LabeledRow label="Label Location">
                                     <ButtonGroup

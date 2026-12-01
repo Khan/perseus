@@ -76,7 +76,7 @@ class ConstraintEditor extends React.Component<Props> {
                     </div>
                 )}
                 {this.props.constraint === "x" && (
-                    <div className={graphSettingsStyles.graphSettings}>
+                    <div className={graphSettingsStyles.container}>
                         <div className="perseus-widget-row">
                             <TeX>x=</TeX>{" "}
                             <MathquillInput
@@ -89,7 +89,7 @@ class ConstraintEditor extends React.Component<Props> {
                     </div>
                 )}
                 {this.props.constraint === "y" && (
-                    <div className={graphSettingsStyles.graphSettings}>
+                    <div className={graphSettingsStyles.container}>
                         <div className="perseus-widget-row">
                             <TeX>y=</TeX>{" "}
                             <MathquillInput
