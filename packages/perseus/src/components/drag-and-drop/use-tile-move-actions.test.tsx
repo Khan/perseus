@@ -1,4 +1,5 @@
 import {announceMessage} from "@khanacademy/wonder-blocks-announcer";
+import {rs} from "@rstest/core";
 import {act, renderHook} from "@testing-library/react";
 
 import {CHOICE_BANK_DROP_ID} from "./choice-bank";
@@ -7,8 +8,8 @@ import {useTileMoveActions} from "./use-tile-move-actions";
 import type {MaxUses, TilePlacements} from "./tile-placements";
 import type {DragEndEvent} from "@dnd-kit/react";
 
-jest.mock("@khanacademy/wonder-blocks-announcer", () => ({
-    announceMessage: jest.fn(),
+rs.mock("@khanacademy/wonder-blocks-announcer", () => ({
+    announceMessage: rs.fn(),
 }));
 
 const BLANK_IDS = ["blank 1", "blank 2"];
@@ -22,7 +23,7 @@ function setupHook(
     maxUses: number | "unlimited" | ((tileId: string) => MaxUses) = 1,
 ) {
     let placements = initialPlacements;
-    const onPlacementsChange = jest.fn((next: TilePlacements) => {
+    const onPlacementsChange = rs.fn((next: TilePlacements) => {
         placements = next;
     });
     const getMaxUses =
@@ -47,12 +48,10 @@ function generateDragEnd(
     source: {tileId: string; fromBlankId?: string} | null,
     targetId: string,
     canceled = false,
-    pointerType?: string,
 ): DragEndEvent {
     // eslint-disable-next-line no-restricted-syntax -- The hook reads only these fields; a full dnd-kit event needs a live drag manager.
     return {
         canceled,
-        nativeEvent: pointerType == null ? undefined : {pointerType},
         operation: {
             source: {id: "drag-id", data: source ?? undefined},
             target: {id: targetId},
@@ -62,7 +61,7 @@ function generateDragEnd(
 
 describe("useTileMoveActions", () => {
     beforeEach(() => {
-        jest.mocked(announceMessage).mockClear();
+        rs.mocked(announceMessage).mockClear();
     });
 
     describe("handleDragEnd", () => {
@@ -179,57 +178,6 @@ describe("useTileMoveActions", () => {
 
             expect(onPlacementsChange).not.toHaveBeenCalled();
         });
-
-        it("reports the blank a mouse drop placed a tile in", () => {
-            // Arrange
-            const {result} = setupHook();
-
-            // Act
-            act(() => {
-                result.current.handleDragEnd(
-                    generateDragEnd({tileId: "x"}, "blank 1", false, "mouse"),
-                );
-            });
-
-            // Assert
-            expect(result.current.pointerDropBlankId).toBe("blank 1");
-        });
-
-        it("reports no blank for a touch drop", () => {
-            // Arrange
-            const {result} = setupHook();
-
-            // Act
-            act(() => {
-                result.current.handleDragEnd(
-                    generateDragEnd({tileId: "x"}, "blank 1", false, "touch"),
-                );
-            });
-
-            // Assert
-            expect(result.current.pointerDropBlankId).toBeNull();
-        });
-
-        it("reports no blank once a menu moves a tile", () => {
-            // Arrange
-            const {result} = setupHook();
-            act(() => {
-                result.current.handleDragEnd(
-                    generateDragEnd({tileId: "x"}, "blank 1", false, "mouse"),
-                );
-            });
-
-            // Act
-            act(() => {
-                result.current.handleMove(
-                    {tileId: "x", fromBlankId: "blank 1"},
-                    "blank 2",
-                );
-            });
-
-            // Assert
-            expect(result.current.pointerDropBlankId).toBeNull();
-        });
     });
 
     describe("handleMove", () => {
@@ -315,7 +263,7 @@ describe("useTileMoveActions", () => {
         it("focuses the first bank menu after a menu clear", () => {
             const {result, rerender} = setupHook({"blank 1": "x"});
             const bankButton = document.createElement("button");
-            const focus = jest.spyOn(bankButton, "focus");
+            const focus = rs.spyOn(bankButton, "focus");
             result.current.firstBankMenuRef(bankButton);
 
             act(() => {
@@ -329,7 +277,7 @@ describe("useTileMoveActions", () => {
         it("focuses the first bank menu after a menu move", () => {
             const {result, rerender} = setupHook();
             const bankButton = document.createElement("button");
-            const focus = jest.spyOn(bankButton, "focus");
+            const focus = rs.spyOn(bankButton, "focus");
             result.current.firstBankMenuRef(bankButton);
 
             act(() => {
@@ -343,7 +291,7 @@ describe("useTileMoveActions", () => {
         it("falls back to the placed tile's menu when the bank is empty", () => {
             const {result, rerender} = setupHook();
             const placedButton = document.createElement("button");
-            const focus = jest.spyOn(placedButton, "focus");
+            const focus = rs.spyOn(placedButton, "focus");
             result.current.placedMenuRef("blank 1")(placedButton);
 
             act(() => {
@@ -374,7 +322,7 @@ describe("useTileMoveActions", () => {
                 }),
             );
             const bankButton = document.createElement("button");
-            const focus = jest.spyOn(bankButton, "focus");
+            const focus = rs.spyOn(bankButton, "focus");
             result.current.firstBankMenuRef(bankButton);
             act(() => {
                 result.current.handleMove({tileId: "x"}, "blank 1");

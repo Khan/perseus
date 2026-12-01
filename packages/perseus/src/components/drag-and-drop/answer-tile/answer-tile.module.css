@@ -12,6 +12,8 @@
     min-block-size: var(--wb-sizing-size_480);
     min-inline-size: var(--wb-sizing-size_640);
 
+    margin-inline: 0;
+
     padding-block: var(--wb-sizing-size_080);
     padding-inline: var(--wb-sizing-size_100);
 
@@ -98,11 +100,8 @@
 
 /* A tile in a sub/superscript blank rests as a small value chip.
  * Hover or focus restores the full size, which makes room for the
- * menu, as does dragging (see .hides-menu-at-rest). These rules must come
- * after the .hides-menu-at-rest rules. */
-.compact:not(:hover):not(:focus-within):not([data-dnd-dragging]):not(
-        [data-dnd-placeholder]
-    ):not(.heldExpanded) {
+ * menu. These rules must come after the .hidesMenuAtRest rules. */
+.compact:not(:hover):not(:focus-within) {
     min-block-size: 28px;
     min-inline-size: 26px;
     padding-block: var(--wb-sizing-size_020);
@@ -111,10 +110,7 @@
     line-height: var(--wb-sizing-size_160);
 }
 
-.compact:not(:hover):not(:focus-within):not([data-dnd-dragging]):not(
-        [data-dnd-placeholder]
-    ):not(.heldExpanded)
-    .content {
+.compact:not(:hover):not(:focus-within) .content {
     padding-inline-end: var(--wb-sizing-size_020);
 }
 .hides-menu-at-rest {
