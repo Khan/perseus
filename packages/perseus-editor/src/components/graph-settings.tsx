@@ -592,7 +592,7 @@ class GraphSettings extends React.Component<Props, State> {
                 )}
 
                 {this.props.editableSettings.includes("image") && (
-                    <div className="image-settings">
+                    <div className={styles.container}>
                         <div>Background image:</div>
                         <div>
                             <label htmlFor="bg-url">Url:</label>
