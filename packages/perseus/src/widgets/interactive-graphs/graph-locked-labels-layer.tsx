@@ -113,7 +113,7 @@ export default function GraphLockedLabelsLayer(props: Props) {
     // One memo rather than three: a line label refers to its own segment by
     // reference, so the label and the segment have to come from the same
     // object. Building them separately would break that match.
-    const {items, segments, points} = React.useMemo(() => {
+    const {labels, segments, points} = React.useMemo(() => {
         const labelItems: LabelPlacementItem[] = [];
         const segmentObstacles: SegmentObstacle[] = [];
         const pointObstacles: PointObstacleInput[] = [];
@@ -121,13 +121,13 @@ export default function GraphLockedLabelsLayer(props: Props) {
 
         lockedFigures.forEach((figure, figureIndex) => {
             if (figure.type === "point") {
-                const keys = figure.labels.map((label, j) =>
-                    pointLabelKey(figureIndex, j),
+                const keys = figure.labels.map((label, labelIndex) =>
+                    pointLabelKey(figureIndex, labelIndex),
                 );
                 pointObstacles.push({coord: figure.coord, ownerKeys: keys});
 
-                figure.labels.forEach((label, j) => {
-                    const key = pointLabelKey(figureIndex, j);
+                figure.labels.forEach((label, labelIndex) => {
+                    const key = pointLabelKey(figureIndex, labelIndex);
                     labelItems.push({
                         key,
                         anchorCoord: figure.coord,
@@ -169,8 +169,8 @@ export default function GraphLockedLabelsLayer(props: Props) {
                         pointIndex === 0
                             ? figure.showPoint1
                             : figure.showPoint2;
-                    const keys = point.labels.map((label, k) =>
-                        endpointLabelKey(figureIndex, pointIndex, k),
+                    const keys = point.labels.map((label, labelIndex) =>
+                        endpointLabelKey(figureIndex, pointIndex, labelIndex),
                     );
 
                     // Nothing is drawn at a hidden endpoint, so it reserves no
@@ -182,11 +182,11 @@ export default function GraphLockedLabelsLayer(props: Props) {
                         });
                     }
 
-                    point.labels.forEach((label, k) => {
+                    point.labels.forEach((label, labelIndex) => {
                         const key = endpointLabelKey(
                             figureIndex,
                             pointIndex,
-                            k,
+                            labelIndex,
                         );
                         labelItems.push({
                             key,
@@ -200,8 +200,8 @@ export default function GraphLockedLabelsLayer(props: Props) {
                 // A line's own labels sit beside the line, anchored at its
                 // midpoint. Nothing is drawn there, so no need to add the point
                 // to pointObstacles.
-                figure.labels.forEach((label, j) => {
-                    const key = lineLabelKey(figureIndex, j);
+                figure.labels.forEach((label, labelIndex) => {
+                    const key = lineLabelKey(figureIndex, labelIndex);
                     labelItems.push({
                         key,
                         anchorCoord: [
@@ -234,8 +234,8 @@ export default function GraphLockedLabelsLayer(props: Props) {
                     radiusPx: getArrowheadRadiusPx(strokeWidth),
                 });
 
-                figure.labels.forEach((label, j) => {
-                    const key = vectorLabelKey(figureIndex, j);
+                figure.labels.forEach((label, labelIndex) => {
+                    const key = vectorLabelKey(figureIndex, labelIndex);
                     labelItems.push({
                         key,
                         anchorCoord: [
@@ -251,7 +251,7 @@ export default function GraphLockedLabelsLayer(props: Props) {
         });
 
         return {
-            items: labelItems,
+            labels: labelItems,
             segments: segmentObstacles,
             points: pointObstacles,
         };
@@ -260,13 +260,13 @@ export default function GraphLockedLabelsLayer(props: Props) {
     const placements = React.useMemo(
         () =>
             getAutoLabelPlacements(
-                items,
+                labels,
                 {range, width, height, markings, showAxisTicks, tickStep},
                 segments,
                 points,
             ),
         [
-            items,
+            labels,
             segments,
             points,
             range,
@@ -278,36 +278,37 @@ export default function GraphLockedLabelsLayer(props: Props) {
         ],
     );
 
-    // Hold the labels back until they've all been measured, so none is seen
-    // at the position it had under an assumed size. Identifies the current set
-    // of labels so the gate re-arms when the figures are edited.
-    const itemSignature = items.map((item) => item.key).join("|");
-    const [revealedSignature, setRevealedSignature] = React.useState<
+    const [revealedLabelKeys, setRevealedLabelKeys] = React.useState<
         string | null
     >(null);
-    const [fadeSignature, setFadeSignature] = React.useState<string | null>(
+    const [fadedLabelKeys, setFadedLabelKeys] = React.useState<string | null>(
         null,
     );
-    const revealed = revealedSignature === itemSignature;
+    const labelKeys = labels.map((label) => label.key).join("|");
+
+    // Labels stay hidden until all of them are measured, so none is seen at
+    // the position it had under an assumed size. Editing the figures changes
+    // the keys, which hides them again until the new set is measured.
+    const revealed = revealedLabelKeys === labelKeys;
 
     React.useEffect(() => {
         const startedAt = performance.now();
         const reveal = () => {
-            setRevealedSignature(itemSignature);
+            setRevealedLabelKeys(labelKeys);
             if (performance.now() - startedAt > fadeThresholdMs) {
-                setFadeSignature(itemSignature);
+                setFadedLabelKeys(labelKeys);
             }
         };
 
         // However the measuring turns out, don't leave the labels hidden.
         const timeout = setTimeout(reveal, measureTimeoutMs);
 
-        if (items.every((item) => labelSizes.has(item.key))) {
+        if (labels.every((label) => labelSizes.has(label.key))) {
             reveal();
         }
 
         return () => clearTimeout(timeout);
-    }, [itemSignature, items, labelSizes]);
+    }, [labelKeys, labels, labelSizes]);
 
     const renderLabel = (label: LockedLabelType, key: string) => {
         const placement = placements.get(key);
@@ -317,7 +318,7 @@ export default function GraphLockedLabelsLayer(props: Props) {
                 {...label}
                 placement={placement}
                 hidden={!!placement && !revealed}
-                fading={fadeSignature === itemSignature}
+                fading={fadedLabelKeys === labelKeys}
                 onMeasure={placement ? getMeasureHandler(key) : undefined}
             />
         );
@@ -330,13 +331,13 @@ export default function GraphLockedLabelsLayer(props: Props) {
 
         return (
             <React.Fragment key={figureIndex}>
-                {figure.labels.map((label, j) => {
+                {figure.labels.map((label, labelIndex) => {
                     const key =
                         figure.type === "line"
-                            ? lineLabelKey(figureIndex, j)
+                            ? lineLabelKey(figureIndex, labelIndex)
                             : figure.type === "vector"
-                              ? vectorLabelKey(figureIndex, j)
-                              : pointLabelKey(figureIndex, j);
+                              ? vectorLabelKey(figureIndex, labelIndex)
+                              : pointLabelKey(figureIndex, labelIndex);
                     return renderLabel(label, key);
                 })}
 
@@ -344,10 +345,14 @@ export default function GraphLockedLabelsLayer(props: Props) {
                     labels are placed like any other point's. */}
                 {figure.type === "line" &&
                     figure.points.map((point, pointIndex) =>
-                        point.labels.map((label, k) =>
+                        point.labels.map((label, labelIndex) =>
                             renderLabel(
                                 label,
-                                endpointLabelKey(figureIndex, pointIndex, k),
+                                endpointLabelKey(
+                                    figureIndex,
+                                    pointIndex,
+                                    labelIndex,
+                                ),
                             ),
                         ),
                     )}
