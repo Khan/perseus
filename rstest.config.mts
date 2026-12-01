@@ -28,7 +28,7 @@ export default defineConfig({
     // roughly halves the suite's CPU time. A worker that has grown past 1GB is
     // replaced after its file, so a worker that runs many files, as on a CI
     // runner with few cores, stays under Node's heap limit.
-    pool: {type: "vmForks", memoryLimit: "1GB"},
+    pool: {type: "vmForks", memoryLimit: "1GB", maxWorkers: 12},
     // Used only with `--coverage` (see utils/test-with-coverage.sh).
     coverage: {
         provider: "v8",
