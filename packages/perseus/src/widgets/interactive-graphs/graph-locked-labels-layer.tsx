@@ -248,6 +248,32 @@ export default function GraphLockedLabelsLayer(props: Props) {
                     });
                 });
             }
+
+            if (figure.type === "polygon") {
+                // A "none" stroke draws no border, so there is nothing for a
+                // label to avoid. The fill is not accounted for either way.
+                if (figure.strokeStyle !== "none") {
+                    const strokeWidth = strokeWeights[figure.weight];
+                    figure.points.forEach((point, pointIndex) => {
+                        segmentObstacles.push({
+                            from: point,
+                            // Wraps so the closing edge is included.
+                            to: figure.points[
+                                (pointIndex + 1) % figure.points.length
+                            ],
+                            strokeWidth,
+                        });
+                    });
+                }
+
+                // Vertices are only drawn when `showVertices` is set, so
+                // otherwise there is no mark to reserve space for.
+                if (figure.showVertices) {
+                    figure.points.forEach((point) => {
+                        pointObstacles.push({coord: point});
+                    });
+                }
+            }
         });
 
         return {
