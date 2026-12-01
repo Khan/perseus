@@ -1138,7 +1138,7 @@ table: [[☃ table 1]]
                     class="perseus-widget-editor-content enter"
                   >
                     <div
-                      class="perseus-widget-dropdown"
+                      class="container"
                     >
                       <div
                         class="dropdown-info"
@@ -1333,9 +1333,7 @@ table: [[☃ table 1]]
                           </div>
                         </li>
                       </ul>
-                      <div
-                        class="add-choice-container"
-                      >
+                      <div>
                         <button
                           aria-disabled="true"
                           class="wb-add-style-button-16c4ff50 wb-button-unstyled-reset-5fbe9227 wb-button-button-7a2e6e6f wb-button-secondary-7a2e6e6f wb-button-progressive-7a2e6e6f"
@@ -16133,7 +16131,9 @@ table: [[☃ table 1]]
                   <div
                     class="perseus-widget-editor-content enter"
                   >
-                    <div>
+                    <div
+                      class="container"
+                    >
                       <div
                         class="perseus-widget-row"
                       >
@@ -16615,9 +16615,7 @@ table: [[☃ table 1]]
                           </button>
                         </div>
                       </div>
-                      <div
-                        class="add-choice-container"
-                      >
+                      <div>
                         <button
                           aria-disabled="true"
                           class="wb-add-style-button-16c4ff50 wb-button-unstyled-reset-5fbe9227 wb-button-button-7a2e6e6f wb-button-tertiary-7a2e6e6f wb-button-progressive-7a2e6e6f wb-button-small-7a2e6e6f"
