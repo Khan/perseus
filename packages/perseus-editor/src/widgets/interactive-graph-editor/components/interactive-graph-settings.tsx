@@ -9,6 +9,7 @@ import {Checkbox} from "@khanacademy/wonder-blocks-form";
 import * as React from "react";
 import _ from "underscore";
 
+import graphSettingsStyles from "../../../components/graph-settings.module.css";
 import Heading from "../../../components/heading";
 import InfoTip from "../../../components/info-tip";
 import LabeledRow from "../locked-figures/labeled-row";
@@ -16,7 +17,6 @@ import LabeledRow from "../locked-figures/labeled-row";
 import AxisArrowSwitches from "./axis-arrow-switches";
 import AxisTickSwitches from "./axis-tick-switches";
 import styles from "./interactive-graph-settings.module.css";
-import graphSettingsStyles from "../../../components/graph-settings.module.css"
 
 import type {APIOptionsWithDefaults} from "@khanacademy/perseus";
 import type {
@@ -585,7 +585,9 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
                                     <LabeledRow label="x Label">
                                         <input
                                             type="text"
-                                            className={graphSettingsStyles.axisLabel}
+                                            className={
+                                                graphSettingsStyles.axisLabel
+                                            }
                                             onChange={(e) =>
                                                 this.changeLabel(0, e)
                                             }
@@ -600,7 +602,9 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
                                     <LabeledRow label="y Label">
                                         <input
                                             type="text"
-                                            className={graphSettingsStyles.axisLabel}
+                                            className={
+                                                graphSettingsStyles.axisLabel
+                                            }
                                             onChange={(e) =>
                                                 this.changeLabel(1, e)
                                             }

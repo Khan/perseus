@@ -1,12 +1,12 @@
 import {Dependencies, KhanColors} from "@khanacademy/perseus";
 import * as React from "react";
 
+import graphSettingsStyles from "../../components/graph-settings.module.css";
+
 import ColorPicker from "./color-picker";
 import MathquillInput from "./mathquill-input";
 
 import type {PerseusInteractionRectangleElementOptions} from "@khanacademy/perseus-core";
-import graphSettings from "../../components/graph-settings";
-import graphSettingsStyles from "../../components/graph-settings.module.css";
 
 interface Props extends PerseusInteractionRectangleElementOptions {
     onChange: (options: PerseusInteractionRectangleElementOptions) => void;

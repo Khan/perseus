@@ -115,12 +115,7 @@ describe("GraphSettings", () => {
         // Act
         render(
             <GraphSettings
-                editableSettings={[
-                    "canvas",
-                    "graph",
-                    "snap",
-                    "image",
-                ]}
+                editableSettings={["canvas", "graph", "snap", "image"]}
                 onChange={() => {}}
             />,
         );

@@ -13,6 +13,7 @@ import * as React from "react";
 import ReactDOM from "react-dom";
 import _ from "underscore";
 
+import styles from "./graph-settings.module.css";
 import InfoTip from "./info-tip";
 
 import type {
@@ -20,8 +21,6 @@ import type {
     MarkingsType,
     PerseusImageBackground,
 } from "@khanacademy/perseus-core";
-
-import styles from "./graph-settings.module.css";
 
 const {ButtonGroup, RangeInput} = components;
 

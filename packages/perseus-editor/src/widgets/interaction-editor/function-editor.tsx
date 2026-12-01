@@ -1,13 +1,13 @@
 import {components, Dependencies, KhanColors} from "@khanacademy/perseus";
 import * as React from "react";
 
+import graphSettingsStyles from "../../components/graph-settings.module.css";
+
 import ColorPicker from "./color-picker";
 import DashPicker from "./dash-picker";
 import MathquillInput from "./mathquill-input";
 
 import type {PerseusInteractionFunctionElementOptions} from "@khanacademy/perseus-core";
-
-import graphSettingsStyles from "../../components/graph-settings.module.css";
 
 const {NumberInput} = components;
 

@@ -3,7 +3,7 @@
 }
 .axis-label {
     border: var(--wb-border-width-thin) solid
-    var(--wb-semanticColor-core-border-neutral-subtle);
+        var(--wb-semanticColor-core-border-neutral-subtle);
     border-radius: var(--wb-border-radius-radius_040);
     display: inline-block;
     padding: var(--wb-sizing-size_040);

@@ -1,11 +1,12 @@
 import {components, Dependencies} from "@khanacademy/perseus";
 import * as React from "react";
 
+import graphSettingsStyles from "../../components/graph-settings.module.css";
+
 import ConstraintEditor from "./constraint-editor";
 import MathquillInput from "./mathquill-input";
 
 import type {PerseusInteractionMovableLineElementOptions} from "@khanacademy/perseus-core";
-import graphSettingsStyles from "../../components/graph-settings.module.css";
 
 const {NumberInput} = components;
 
