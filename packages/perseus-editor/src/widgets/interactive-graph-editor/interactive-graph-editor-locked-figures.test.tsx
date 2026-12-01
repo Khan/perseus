@@ -38,6 +38,10 @@ const segmentProps = {
 // Breaking this out into its own function, because the RenderStateRoot
 // wrapper was making it take up a lot of space.
 const renderEditor = (props) => {
+    // TODO-NEXT: Rewrite these tests to invoke LockedFiguresSection instead of
+    //  the entire InteractiveGraphEditor. The goal is to make these tests
+    //  faster by rendering less. Measure perf and coverage before and after;
+    //  coverage should not regress.
     render(<InteractiveGraphEditor {...segmentProps} {...props} />, {
         wrapper: RenderStateRoot,
     });
