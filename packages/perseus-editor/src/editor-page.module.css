@@ -1,0 +1,14 @@
+.editor-page {
+    margin: 20px;
+    /* TODO(benchristel): The position and z-index might not be needed here. */
+    position: relative;
+    z-index: 10;
+}
+/* TODO: .add-choice-container is specific to the Radio editor and does not
+    belong here. */
+.editor-page :global(.add-choice-container) {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20px;
+    text-align: left;
+}

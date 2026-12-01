@@ -236,16 +236,6 @@ code {
     margin-top: 2px;
     text-align: right;
 }
-#perseus {
-    margin: 20px;
-    z-index: 10;
-}
-#perseus .add-choice-container {
-    display: flex;
-    flex-direction: row;
-    margin-bottom: 20px;
-    text-align: left;
-}
 #problemarea {
     font-size: 14px;
     position: relative;
