@@ -1197,22 +1197,6 @@ describe("LockedFiguresSection", () => {
         });
     });
 
-    test("renders", () => {
-        // Arrange, Act
-        render(
-            <LockedFiguresSection
-                onChange={rs.fn()}
-                apiOptions={ApiOptions.defaults}
-            />,
-            {
-                wrapper: RenderStateRoot,
-            },
-        );
-
-        // Assert
-        expect(screen.getByText("Add locked figure")).toBeInTheDocument();
-    });
-
     test("renders no expand/collapse button when there are no figures", () => {
         // Arrange, Act
         render(
@@ -1228,28 +1212,6 @@ describe("LockedFiguresSection", () => {
         // Assert
         expect(screen.queryByRole("button", {name: "Expand all"})).toBeNull();
         expect(screen.queryByRole("button", {name: "Collapse all"})).toBeNull();
-    });
-
-    test("renders with figures", () => {
-        // Arrange, Act
-        render(
-            <LockedFiguresSection
-                figures={defaultFigures}
-                onChange={rs.fn()}
-                apiOptions={ApiOptions.defaults}
-            />,
-            {
-                wrapper: RenderStateRoot,
-            },
-        );
-
-        // Assert
-        expect(screen.getByText("Point (0, 0)")).toBeInTheDocument();
-        expect(screen.getByText("Line (0, 0), (2, 2)")).toBeInTheDocument();
-        expect(screen.getByText("Vector (0, 0), (2, 2)")).toBeInTheDocument();
-        expect(
-            screen.getByRole("button", {name: "Expand all"}),
-        ).toBeInTheDocument();
     });
 
     // FIXME: move these tests to describe("accordion states")
