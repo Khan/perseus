@@ -5525,7 +5525,7 @@ table: [[☃ table 1]]
                       </div>
                       <div>
                         <div
-                          class="graph-settings"
+                          class="container"
                         >
                           <div
                             class="perseus-widget-row"
@@ -5782,7 +5782,7 @@ table: [[☃ table 1]]
                           </div>
                         </div>
                         <div
-                          class="image-settings"
+                          class="container"
                         >
                           <div>
                             Background image:
@@ -9760,7 +9760,7 @@ table: [[☃ table 1]]
                         >
                           <div>
                             <div
-                              class="graph-settings"
+                              class="container"
                             >
                               <div
                                 class="perseus-widget-row"
@@ -9800,7 +9800,7 @@ table: [[☃ table 1]]
                               </div>
                             </div>
                             <div
-                              class="graph-settings"
+                              class="container"
                             >
                               <div
                                 class="perseus-widget-row"
@@ -10064,7 +10064,7 @@ table: [[☃ table 1]]
                           class="perseus-interaction-element-content leave"
                         >
                           <div
-                            class="graph-settings"
+                            class="container"
                           >
                             <div
                               class="perseus-widget-row"
@@ -12647,7 +12647,7 @@ table: [[☃ table 1]]
                         style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
                       >
                         <div
-                          class="graph-settings"
+                          class="container"
                         >
                           <div
                             class="perseus-widget-row"
