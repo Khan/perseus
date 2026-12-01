@@ -1,8 +1,5 @@
 import {ApiOptions, Dependencies} from "@khanacademy/perseus";
-import {
-    generateInteractiveGraphOptions,
-    getDefaultFigureForType,
-} from "@khanacademy/perseus-core";
+import {getDefaultFigureForType} from "@khanacademy/perseus-core";
 import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
@@ -10,44 +7,31 @@ import * as React from "react";
 
 import {testDependencies} from "../../testing/test-dependencies";
 
-import InteractiveGraphEditor from "./interactive-graph-editor";
+import LockedFiguresSection from "./locked-figures/locked-figures-section";
 
-import type {PerseusGraphType} from "@khanacademy/perseus-core";
+import type {Props as InteractiveGraphEditorProps} from "./interactive-graph-editor";
+import type {LockedFigure} from "@khanacademy/perseus-core";
 import type {UserEvent} from "@testing-library/user-event";
 
 const defaultPoint = getDefaultFigureForType("point");
 const defaultLine = getDefaultFigureForType("line");
 const defaultPolygon = getDefaultFigureForType("polygon");
 
-const baseProps = {
-    ...generateInteractiveGraphOptions({
-        gridStep: [1, 1],
-        snapStep: [1, 1],
-        lockedFigures: [],
-    }),
-    apiOptions: ApiOptions.defaults,
-    onChange: () => {},
-};
+function renderSection(props: {
+    figures?: Array<LockedFigure>;
+    onChange?: (props: Partial<InteractiveGraphEditorProps>) => void;
+}) {
+    render(
+        <LockedFiguresSection
+            figures={props.figures ?? []}
+            onChange={props.onChange ?? (() => {})}
+            apiOptions={ApiOptions.defaults}
+        />,
+        {wrapper: RenderStateRoot},
+    );
+}
 
-const segmentProps = {
-    ...baseProps,
-    // eslint-disable-next-line no-restricted-syntax
-    graph: {type: "segment"} as PerseusGraphType,
-};
-
-// Breaking this out into its own function, because the RenderStateRoot
-// wrapper was making it take up a lot of space.
-const renderEditor = (props) => {
-    // TODO-NEXT: Rewrite these tests to invoke LockedFiguresSection instead of
-    //  the entire InteractiveGraphEditor. The goal is to make these tests
-    //  faster by rendering less. Measure perf and coverage before and after;
-    //  coverage should not regress.
-    render(<InteractiveGraphEditor {...segmentProps} {...props} />, {
-        wrapper: RenderStateRoot,
-    });
-};
-
-describe("InteractiveGraphEditor locked figures", () => {
+describe("LockedFiguresSection", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
@@ -58,22 +42,6 @@ describe("InteractiveGraphEditor locked figures", () => {
             testDependencies,
         );
     });
-
-    const assertAndCloseStartCoordsSection = async () => {
-        // Confirm the "Start coordinates" section is open.
-        const resetCoordsButton = screen.getByRole("button", {
-            name: "Use default start coordinates",
-        });
-        expect(resetCoordsButton).toBeInTheDocument();
-
-        // Close the "Start coordinates" section first to remove
-        // other inputs from the DOM.
-        const startCoordinatesHeading = screen.getByRole("button", {
-            name: "Start coordinates",
-        });
-
-        await userEvent.click(startCoordinatesHeading);
-    };
 
     // Basic functionality
     describe.each<any>`
@@ -89,7 +57,7 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({onChange: onChangeMock});
+            renderSection({onChange: onChangeMock});
 
             // Act
             const addLockedFigureButton = screen.getByRole("button", {
@@ -109,11 +77,9 @@ describe("InteractiveGraphEditor locked figures", () => {
 
         test(`Shows settings accordion when a locked ${figureType} is passed in`, async () => {
             // Arrange
-            renderEditor({
-                lockedFigures: [getDefaultFigureForType(figureType)],
+            renderSection({
+                figures: [getDefaultFigureForType(figureType)],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             // There may be accordions within the settings, such as the
@@ -131,9 +97,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [getDefaultFigureForType(figureType)],
+                figures: [getDefaultFigureForType(figureType)],
             });
 
             // Act
@@ -161,15 +127,15 @@ describe("InteractiveGraphEditor locked figures", () => {
         // locked figures.
         const figureType = "point";
 
-        const first = {
+        const first: LockedFigure = {
             ...getDefaultFigureForType(figureType),
             color: "blue",
         };
-        const second = {
+        const second: LockedFigure = {
             ...getDefaultFigureForType(figureType),
             color: "green",
         };
-        const third = {
+        const third: LockedFigure = {
             ...getDefaultFigureForType(figureType),
             color: "red",
         };
@@ -178,9 +144,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [first, second, third],
+                figures: [first, second, third],
             });
 
             // Act
@@ -201,9 +167,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [first, second, third],
+                figures: [first, second, third],
             });
 
             // Act
@@ -224,9 +190,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [first, second, third],
+                figures: [first, second, third],
             });
 
             // Act
@@ -247,9 +213,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [first, second, third],
+                figures: [first, second, third],
             });
 
             // Act
@@ -270,9 +236,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [first, second, third],
+                figures: [first, second, third],
             });
 
             // Act
@@ -289,9 +255,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [first, second, third],
+                figures: [first, second, third],
             });
 
             // Act
@@ -308,9 +274,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [first, second, third],
+                figures: [first, second, third],
             });
 
             // Act
@@ -327,9 +293,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [first, second, third],
+                figures: [first, second, third],
             });
 
             // Act
@@ -356,9 +322,9 @@ describe("InteractiveGraphEditor locked figures", () => {
                 () => true,
             );
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [getDefaultFigureForType(figureType)],
+                figures: [getDefaultFigureForType(figureType)],
             });
 
             // Act
@@ -384,9 +350,9 @@ describe("InteractiveGraphEditor locked figures", () => {
                 () => false,
             );
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [getDefaultFigureForType(figureType)],
+                figures: [getDefaultFigureForType(figureType)],
             });
 
             // Act
@@ -406,12 +372,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultPoint],
+                figures: [defaultPoint],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const xCoordInput = screen.getByLabelText("x coord");
@@ -435,12 +399,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultPoint],
+                figures: [defaultPoint],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const xCoordInput = screen.getByLabelText("y coord");
@@ -464,12 +426,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultPoint],
+                figures: [defaultPoint],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const fillInput = screen.getByRole("switch", {
@@ -493,12 +453,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultPoint],
+                figures: [defaultPoint],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const xCoordInput = screen.getByLabelText("x coord");
@@ -513,12 +471,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultPoint],
+                figures: [defaultPoint],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const yCoordInput = screen.getByLabelText("y coord");
@@ -541,12 +497,10 @@ describe("InteractiveGraphEditor locked figures", () => {
                 // Arrange
                 const onChangeMock = rs.fn();
 
-                renderEditor({
+                renderSection({
                     onChange: onChangeMock,
-                    lockedFigures: [defaultPoint],
+                    figures: [defaultPoint],
                 });
-
-                await assertAndCloseStartCoordsSection();
 
                 // Act
                 const coordInput = screen.getByLabelText(`${coord} coord`);
@@ -565,12 +519,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultLine],
+                figures: [defaultLine],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const styleInput = await screen.findByLabelText("stroke");
@@ -595,12 +547,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultLine],
+                figures: [defaultLine],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const point1Input = screen.getAllByLabelText("x coord")[0];
@@ -629,12 +579,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultLine],
+                figures: [defaultLine],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const point2Input = screen.getAllByLabelText("y coord")[0];
@@ -663,12 +611,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultLine],
+                figures: [defaultLine],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const point1Input = screen.getAllByLabelText("x coord")[1];
@@ -697,12 +643,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultLine],
+                figures: [defaultLine],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const point1Input = screen.getAllByLabelText("y coord")[1];
@@ -731,9 +675,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultLine],
+                figures: [defaultLine],
             });
 
             // Act
@@ -759,9 +703,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultLine],
+                figures: [defaultLine],
             });
 
             // Act
@@ -785,9 +729,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultLine],
+                figures: [defaultLine],
             });
 
             // Act
@@ -813,12 +757,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [getDefaultFigureForType("ellipse")],
+                figures: [getDefaultFigureForType("ellipse")],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const xCoordInput = screen.getByLabelText("x coord");
@@ -843,12 +785,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [getDefaultFigureForType("ellipse")],
+                figures: [getDefaultFigureForType("ellipse")],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const yCoordInput = screen.getByLabelText("y coord");
@@ -880,9 +820,9 @@ describe("InteractiveGraphEditor locked figures", () => {
                 // Arrange
                 const onChangeMock = rs.fn();
 
-                renderEditor({
+                renderSection({
                     onChange: onChangeMock,
-                    lockedFigures: [getDefaultFigureForType("ellipse")],
+                    figures: [getDefaultFigureForType("ellipse")],
                 });
 
                 // Act
@@ -909,9 +849,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [getDefaultFigureForType("ellipse")],
+                figures: [getDefaultFigureForType("ellipse")],
             });
 
             // Act
@@ -939,9 +879,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [getDefaultFigureForType("ellipse")],
+                figures: [getDefaultFigureForType("ellipse")],
             });
 
             // Act
@@ -967,9 +907,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [getDefaultFigureForType("ellipse")],
+                figures: [getDefaultFigureForType("ellipse")],
             });
 
             // Act
@@ -997,9 +937,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultPolygon],
+                figures: [defaultPolygon],
             });
 
             // Act
@@ -1025,9 +965,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultPolygon],
+                figures: [defaultPolygon],
             });
 
             // Act
@@ -1053,9 +993,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultPolygon],
+                figures: [defaultPolygon],
             });
 
             // Act
@@ -1079,9 +1019,9 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultPolygon],
+                figures: [defaultPolygon],
             });
 
             // Act
@@ -1107,16 +1047,16 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            const squarePolygonPoints = [
+            const squarePolygonPoints: Array<[number, number]> = [
                 [-9, 4],
                 [-6, 4],
                 [-6, 1],
                 [-9, 1],
             ];
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [
+                figures: [
                     {
                         ...defaultPolygon,
                         points: squarePolygonPoints,
@@ -1147,14 +1087,12 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultPolygon],
+                figures: [defaultPolygon],
             });
 
             // Act
-            await assertAndCloseStartCoordsSection();
-
             const xCoordInput = screen.getAllByLabelText("x")[0];
             await userEvent.clear(xCoordInput);
             await userEvent.type(xCoordInput, "7");
@@ -1180,12 +1118,10 @@ describe("InteractiveGraphEditor locked figures", () => {
             // Arrange
             const onChangeMock = rs.fn();
 
-            renderEditor({
+            renderSection({
                 onChange: onChangeMock,
-                lockedFigures: [defaultPolygon],
+                figures: [defaultPolygon],
             });
-
-            await assertAndCloseStartCoordsSection();
 
             // Act
             const yCoordInput = screen.getAllByLabelText("y")[0];
@@ -1218,9 +1154,9 @@ describe("InteractiveGraphEditor locked figures", () => {
                 () => true,
             );
 
-            renderEditor({
+            renderSection({
                 onChange: () => {},
-                lockedFigures: [defaultPoint, defaultLine],
+                figures: [defaultPoint, defaultLine],
             });
 
             // Act
