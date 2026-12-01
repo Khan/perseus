@@ -31,6 +31,8 @@ function renderSection(props: {
     );
 }
 
+// TODO-NEXT: Move these tests into locked-figures-section.test.tsx.
+//  De-duplicate any tests that cover essentially the same behavior.
 describe("LockedFiguresSection", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
