@@ -1,14 +1,17 @@
 import {ApiOptions} from "@khanacademy/perseus";
-import {getDefaultFigureForType, type LockedFigure,} from "@khanacademy/perseus-core";
+import {
+    getDefaultFigureForType,
+    type LockedFigure,
+} from "@khanacademy/perseus-core";
 import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
 import {render, screen} from "@testing-library/react";
-import type {UserEvent} from "@testing-library/user-event";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
 import LockedFiguresSection from "./locked-figures-section";
 
 import type {Props as InteractiveGraphEditorProps} from "../interactive-graph-editor";
+import type {UserEvent} from "@testing-library/user-event";
 
 const defaultPoint = getDefaultFigureForType("point");
 const defaultLine = getDefaultFigureForType("line");
@@ -1230,7 +1233,7 @@ describe("LockedFiguresSection", () => {
             // Arrange
             renderSection({figures: [defaultLine, defaultVector]});
 
-            const lineHeader = getDefaultFigureHeader("line")
+            const lineHeader = getDefaultFigureHeader("line");
 
             // Act
             await userEvent.click(lineHeader);
