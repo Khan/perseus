@@ -35,9 +35,7 @@ function numSteps(range: [number, number], step: number) {
     return Math.floor((range[1] - range[0]) / step);
 }
 type Props = {
-    editableSettings: ReadonlyArray<
-        "canvas" | "graph" | "snap" | "image" | "measure"
-    >;
+    editableSettings: ReadonlyArray<"canvas" | "graph" | "snap" | "image">;
     box: [number, number];
     labels: readonly string[];
     range: Coords;
@@ -86,7 +84,7 @@ class GraphSettings extends React.Component<Props, State> {
     static displayName: "GraphSettings";
 
     static defaultProps: DefaultProps = {
-        editableSettings: ["graph", "snap", "image", "measure"],
+        editableSettings: ["graph", "snap", "image"],
         box: [
             interactiveSizes.defaultBoxSizeSmall,
             interactiveSizes.defaultBoxSizeSmall,
@@ -620,88 +618,6 @@ class GraphSettings extends React.Component<Props, State> {
                                 </p>
                             </InfoTip>
                         </div>
-                    </div>
-                )}
-
-                {this.props.editableSettings.includes("measure") && (
-                    <div className="misc-settings">
-                        <div className="perseus-widget-row">
-                            <div className="perseus-widget-left-col">
-                                <Checkbox
-                                    label="Show ruler"
-                                    checked={this.props.showRuler}
-                                    onChange={(value) => {
-                                        this.props.onChange({showRuler: value});
-                                    }}
-                                />
-                            </div>
-                            <div className="perseus-widget-right-col">
-                                <Checkbox
-                                    label="Show protractor"
-                                    checked={this.props.showProtractor}
-                                    onChange={(value) => {
-                                        this.props.onChange({
-                                            showProtractor: value,
-                                        });
-                                    }}
-                                />
-                            </div>
-                        </div>
-                        {this.props.showRuler && (
-                            <div>
-                                <div>
-                                    <label>
-                                        {" "}
-                                        Ruler label:{" "}
-                                        <select
-                                            onChange={this.changeRulerLabel}
-                                            value={this.props.rulerLabel}
-                                        >
-                                            <option value="">None</option>
-                                            <optgroup label="Metric">
-                                                {this.renderLabelChoices([
-                                                    ["milimeters", "mm"],
-                                                    ["centimeters", "cm"],
-                                                    ["meters", "m"],
-                                                    ["kilometers", "km"],
-                                                ])}
-                                            </optgroup>
-                                            <optgroup label="Imperial">
-                                                {this.renderLabelChoices([
-                                                    ["inches", "in"],
-                                                    ["feet", "ft"],
-                                                    ["yards", "yd"],
-                                                    ["miles", "mi"],
-                                                ])}
-                                            </optgroup>
-                                        </select>
-                                    </label>
-                                </div>
-                                <div>
-                                    <label>
-                                        {" "}
-                                        Ruler ticks:{" "}
-                                        <select
-                                            onChange={this.changeRulerTicks}
-                                            value={this.props.rulerTicks}
-                                        >
-                                            {[1, 2, 4, 8, 10, 16].map(
-                                                function (n) {
-                                                    return (
-                                                        <option
-                                                            key={n}
-                                                            value={n}
-                                                        >
-                                                            {n}
-                                                        </option>
-                                                    );
-                                                },
-                                            )}
-                                        </select>
-                                    </label>
-                                </div>
-                            </div>
-                        )}
                     </div>
                 )}
             </div>

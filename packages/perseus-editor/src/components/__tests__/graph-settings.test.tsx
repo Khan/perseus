@@ -109,22 +109,6 @@ describe("GraphSettings", () => {
         expect(screen.getByText("Background image:")).toBeInTheDocument();
     });
 
-    test("displays measure settings", () => {
-        // Arrange
-
-        // Act
-        render(
-            <GraphSettings
-                editableSettings={["measure"]}
-                onChange={() => {}}
-            />,
-        );
-
-        // Assert
-        expect(screen.getByText("Show ruler")).toBeInTheDocument();
-        expect(screen.getByText("Show protractor")).toBeInTheDocument();
-    });
-
     test("displays all settings", () => {
         // Arrange
 
@@ -136,7 +120,6 @@ describe("GraphSettings", () => {
                     "graph",
                     "snap",
                     "image",
-                    "measure",
                 ]}
                 onChange={() => {}}
             />,
@@ -151,8 +134,6 @@ describe("GraphSettings", () => {
         expect(screen.getByText("Markings:")).toBeInTheDocument();
         expect(screen.getByText("Snap Step")).toBeInTheDocument();
         expect(screen.getByText("Background image:")).toBeInTheDocument();
-        expect(screen.getByText("Show ruler")).toBeInTheDocument();
-        expect(screen.getByText("Show protractor")).toBeInTheDocument();
     });
 
     test("calls onChange when markings are changed", async () => {
@@ -169,49 +150,6 @@ describe("GraphSettings", () => {
         // Assert
         expect(onChange).toHaveBeenCalledWith(
             expect.objectContaining({markings: "grid"}),
-        );
-    });
-
-    test("calls onChange when ruler label is changed", async () => {
-        // Arrange
-        const onChange = rs.fn();
-
-        render(
-            <GraphSettings
-                editableSettings={["measure"]}
-                showRuler={true}
-                onChange={onChange}
-            />,
-        );
-
-        // Act
-        const select = screen.getByRole("combobox", {name: "Ruler label:"});
-        await userEvent.selectOptions(select, ["cm"]);
-
-        // Assert
-        expect(onChange).toHaveBeenCalledWith(
-            expect.objectContaining({rulerLabel: "cm"}),
-        );
-    });
-
-    test("calls onChange when rulerTicks is changed", async () => {
-        // Arrange
-        const onChange = rs.fn();
-        render(
-            <GraphSettings
-                editableSettings={["measure"]}
-                showRuler={true}
-                onChange={onChange}
-            />,
-        );
-
-        // Act
-        const select = screen.getByRole("combobox", {name: "Ruler ticks:"});
-        await userEvent.selectOptions(select, ["4"]);
-
-        // Assert
-        expect(onChange).toHaveBeenCalledWith(
-            expect.objectContaining({rulerTicks: 4}),
         );
     });
 
@@ -326,29 +264,6 @@ describe("GraphSettings", () => {
 
         // Assert
         expect(onChange).not.toHaveBeenCalled();
-    });
-
-    test("calls onChange when protractor label is changed", async () => {
-        // Arrange
-        const onChange = rs.fn();
-        render(
-            <GraphSettings
-                editableSettings={["measure"]}
-                showProtractor={true}
-                onChange={onChange}
-            />,
-        );
-
-        // Act
-        const checkbox = screen.getByRole("checkbox", {
-            name: "Show protractor",
-        });
-        await userEvent.click(checkbox);
-
-        // Assert
-        expect(onChange).toHaveBeenCalledWith(
-            expect.objectContaining({showProtractor: false}),
-        );
     });
 
     test("Calls onChange when x range is changed and valid", async () => {
