@@ -1,3 +1,9 @@
+import {
+    generateExplanationOptions,
+    generateExplanationWidget,
+    generateTestPerseusRenderer,
+} from "@khanacademy/perseus-core";
+import {linterContextDefault} from "@khanacademy/perseus-linter";
 import {act, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
@@ -263,5 +269,37 @@ describe("Explanation", function () {
         expect(screen.getByTestId("content-container").className).not.toContain(
             "transitionCollapsed",
         );
+    });
+
+    it("stays expanded when lint appears in its content", async () => {
+        // Arrange
+        function questionWithExplanation(explanation: string) {
+            return generateTestPerseusRenderer({
+                content: "[[☃ explanation 1]]",
+                widgets: {
+                    "explanation 1": generateExplanationWidget({
+                        options: generateExplanationOptions({
+                            showPrompt: "Show",
+                            hidePrompt: "Hide",
+                            explanation,
+                        }),
+                    }),
+                },
+            });
+        }
+        const linterContext = {...linterContextDefault, highlightLint: true};
+        const {rerender} = renderQuestion(
+            questionWithExplanation("No lint here"),
+            {extraProps: {linterContext}},
+        );
+        await userEvent.click(screen.getByRole("button", {name: "Show"}));
+
+        // Act
+        rerender(questionWithExplanation("Unpaired $ dollar"), {
+            linterContext,
+        });
+
+        // Assert
+        verifyExpandCollapseState("Hide", true);
     });
 });

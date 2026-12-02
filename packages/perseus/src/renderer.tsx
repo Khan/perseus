@@ -43,6 +43,7 @@ import * as Widgets from "./widgets";
 
 import type {DependenciesContext} from "./dependencies";
 import type {PerseusStrings} from "./strings";
+import type {WidgetLint} from "./widget-container";
 import type {
     APIOptions,
     APIOptionsWithDefaults,
@@ -456,6 +457,7 @@ class Renderer
         impliedType: string,
         id: string,
         state: WidgetState,
+        lint?: WidgetLint,
     ): React.ReactNode => {
         const widgetInfo: PerseusWidget | undefined = this.state.widgetInfo[id];
 
@@ -473,6 +475,7 @@ class Renderer
                 <WidgetContainer
                     key={makeContainerId(id)}
                     id={id}
+                    lint={lint}
                     ref={(node) => {
                         const containerId = makeContainerId(id);
                         if (node != null) {
@@ -924,6 +927,45 @@ class Renderer
         return this.outputNode(ast, this.outputNested, state);
     };
 
+    outputWidget = (
+        node: SingleASTNode,
+        state: WidgetState,
+        lint?: WidgetLint,
+    ): React.ReactNode => {
+        const widgetPlaceholder = this.getApiOptions().widgetPlaceholder;
+
+        // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
+        if (widgetPlaceholder) {
+            return widgetPlaceholder;
+        }
+        // Widgets can contain text nodes, so we don't center them with
+        // markdown magic here.
+        // Instead, we center them with css magic in styles.css
+        // /cry(aria)
+        this._foundTextNodes = true;
+
+        if (this.widgetIds.includes(node.id)) {
+            // We don't want to render a duplicate widget key/ref,
+            // as this causes problems with react (for obvious
+            // reasons). Instead we just notify the
+            // hopefully-content-creator that they need to change the
+            // widget id.
+            return (
+                <span key={state.key} className="renderer-widget-error">
+                    {[
+                        "Widget [[",
+                        "☃",
+                        " ",
+                        node.id,
+                        "]] already exists.",
+                    ].join("")}
+                </span>
+            );
+        }
+        this.widgetIds.push(node.id);
+        return this.renderWidget(node.widgetType, node.id, state, lint);
+    };
+
     // output individual AST nodes [not arrays]
     outputNode = (
         node: SingleASTNode,
@@ -960,39 +1002,16 @@ class Renderer
                 </div>
             );
         }
+        if (node.type === "lint" && node.content.type === "widget") {
+            return this.outputWidget(node.content, state, {
+                message: node.message,
+                ruleName: node.ruleName,
+                severity: node.severity,
+                insideTable: node.insideTable,
+            });
+        }
         if (node.type === "widget") {
-            const widgetPlaceholder = apiOptions.widgetPlaceholder;
-
-            // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-            if (widgetPlaceholder) {
-                return widgetPlaceholder;
-            }
-            // Widgets can contain text nodes, so we don't center them with
-            // markdown magic here.
-            // Instead, we center them with css magic in styles.css
-            // /cry(aria)
-            this._foundTextNodes = true;
-
-            if (this.widgetIds.includes(node.id)) {
-                // We don't want to render a duplicate widget key/ref,
-                // as this causes problems with react (for obvious
-                // reasons). Instead we just notify the
-                // hopefully-content-creator that they need to change the
-                // widget id.
-                return (
-                    <span key={state.key} className="renderer-widget-error">
-                        {[
-                            "Widget [[",
-                            "☃",
-                            " ",
-                            node.id,
-                            "]] already exists.",
-                        ].join("")}
-                    </span>
-                );
-            }
-            this.widgetIds.push(node.id);
-            return this.renderWidget(node.widgetType, node.id, state);
+            return this.outputWidget(node, state);
         }
         if (node.type === "blockMath") {
             // We render math here instead of in perseus-markdown.jsx
