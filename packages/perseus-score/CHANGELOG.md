@@ -1,5 +1,13 @@
 # @khanacademy/perseus-score
 
+## 10.0.4
+
+### Patch Changes
+
+-   Updated dependencies [[`7f5842f`](https://github.com/Khan/perseus/commit/7f5842f16c8505474f169a6f590c56f5b1a6eaaa)]:
+    -   @khanacademy/perseus-core@43.0.1
+    -   @khanacademy/kmath@3.1.12
+
 ## 10.0.3
 
 ### Patch Changes
