@@ -1,5 +1,15 @@
 # @khanacademy/math-input
 
+## 30.2.9
+
+### Patch Changes
+
+-   [#4629](https://github.com/Khan/perseus/pull/4629) [`e5b9391`](https://github.com/Khan/perseus/commit/e5b9391a22377b595259ca6efcf9bc00cafeed78) Thanks [@jandrade](https://github.com/jandrade)! - Update Wonder Blocks peer/dev dependencies to the CSS Modules releases (e.g. `@khanacademy/wonder-blocks-core` 13.0.0), and adapt KeypadButton and Explanation to WB rendering plain style objects as inline styles
+
+-   Updated dependencies [[`7f5842f`](https://github.com/Khan/perseus/commit/7f5842f16c8505474f169a6f590c56f5b1a6eaaa)]:
+    -   @khanacademy/perseus-core@43.0.1
+    -   @khanacademy/keypad-context@6.0.19
+
 ## 30.2.8
 
 ### Patch Changes

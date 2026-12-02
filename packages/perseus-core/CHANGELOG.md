@@ -1,5 +1,11 @@
 # @khanacademy/perseus-core
 
+## 43.0.1
+
+### Patch Changes
+
+-   [#4630](https://github.com/Khan/perseus/pull/4630) [`7f5842f`](https://github.com/Khan/perseus/commit/7f5842f16c8505474f169a6f590c56f5b1a6eaaa) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - Updates interaction parser to default tickStep
+
 ## 43.0.0
 
 ### Major Changes

@@ -1,5 +1,21 @@
 # @khanacademy/perseus
 
+## 95.1.2
+
+### Patch Changes
+
+-   [#4619](https://github.com/Khan/perseus/pull/4619) [`8dab55a`](https://github.com/Khan/perseus/commit/8dab55af07eb90ef1a0696b5dd54efafbd17dc7a) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - Sorter: switch to the vertical layout, legend included, when the widget is narrower than 504px
+
+-   [#4629](https://github.com/Khan/perseus/pull/4629) [`e5b9391`](https://github.com/Khan/perseus/commit/e5b9391a22377b595259ca6efcf9bc00cafeed78) Thanks [@jandrade](https://github.com/jandrade)! - Update Wonder Blocks peer/dev dependencies to the CSS Modules releases (e.g. `@khanacademy/wonder-blocks-core` 13.0.0), and adapt KeypadButton and Explanation to WB rendering plain style objects as inline styles
+
+-   Updated dependencies [[`7f5842f`](https://github.com/Khan/perseus/commit/7f5842f16c8505474f169a6f590c56f5b1a6eaaa), [`e5b9391`](https://github.com/Khan/perseus/commit/e5b9391a22377b595259ca6efcf9bc00cafeed78)]:
+    -   @khanacademy/perseus-core@43.0.1
+    -   @khanacademy/math-input@30.2.9
+    -   @khanacademy/keypad-context@6.0.19
+    -   @khanacademy/kmath@3.1.12
+    -   @khanacademy/perseus-linter@8.3.2
+    -   @khanacademy/perseus-score@10.0.4
+
 ## 95.1.1
 
 ### Patch Changes
