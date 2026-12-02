@@ -153,7 +153,9 @@ export const parseInteractionWidget = parseWidget(
             showRuler: optional(boolean),
             rulerLabel: optional(string),
             rulerTicks: optional(number),
-            tickStep: pairOfNumbers,
+            // Older content omits tickStep. Graphie draws those graphs with
+            // [2, 2], so default to that to keep them looking the same.
+            tickStep: defaulted(pairOfNumbers, (): [number, number] => [2, 2]),
         }),
         elements: array(
             discriminatedUnionOn("type")
