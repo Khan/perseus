@@ -6,6 +6,36 @@ import type {Interval, vec} from "mafs";
 
 export type Box = [x: Interval, y: Interval];
 
+// Returns true if the point lies within the box, inclusive of its edges.
+export function boxContainsPoint(box: Box, point: vec.Vector2): boolean {
+    return (
+        point[X] >= box[X][MIN] &&
+        point[X] <= box[X][MAX] &&
+        point[Y] >= box[Y][MIN] &&
+        point[Y] <= box[Y][MAX]
+    );
+}
+
+// The gap between a box and a circle: positive when they are clear of each
+// other, negative when they overlap (the depth of the overlap).
+export function boxToCircleGap(
+    box: Box,
+    center: vec.Vector2,
+    radius: number,
+): number {
+    return boxToPointDistance(box, center) - radius;
+}
+
+// The distance from a box to a point; zero when the point is inside the box.
+export function boxToPointDistance(box: Box, point: vec.Vector2): number {
+    // Distance along each axis to the nearest edge, zero on an axis where the
+    // point lies within the box's span.
+    const dx = Math.max(box[X][MIN] - point[X], 0, point[X] - box[X][MAX]);
+    const dy = Math.max(box[Y][MIN] - point[Y], 0, point[Y] - box[Y][MAX]);
+
+    return Math.hypot(dx, dy);
+}
+
 // Restricts the `point` to be within `box`, by clamping each coordinate to the
 // corresponding interval.
 export function clampToBox(box: Box, point: vec.Vector2): vec.Vector2 {
@@ -30,34 +60,4 @@ export function overlapArea(a: Box, b: Box): number {
         return 0;
     }
     return width * height;
-}
-
-// The distance from a box to a point; zero when the point is inside the box.
-export function boxToPointDistance(box: Box, point: vec.Vector2): number {
-    // Distance along each axis to the nearest edge, zero on an axis where the
-    // point lies within the box's span.
-    const dx = Math.max(box[X][MIN] - point[X], 0, point[X] - box[X][MAX]);
-    const dy = Math.max(box[Y][MIN] - point[Y], 0, point[Y] - box[Y][MAX]);
-
-    return Math.hypot(dx, dy);
-}
-
-// The gap between a box and a circle: positive when they are clear of each
-// other, negative when they overlap (the depth of the overlap).
-export function boxToCircleGap(
-    box: Box,
-    center: vec.Vector2,
-    radius: number,
-): number {
-    return boxToPointDistance(box, center) - radius;
-}
-
-// Returns true if the point lies within the box, inclusive of its edges.
-export function boxContainsPoint(box: Box, point: vec.Vector2): boolean {
-    return (
-        point[X] >= box[X][MIN] &&
-        point[X] <= box[X][MAX] &&
-        point[Y] >= box[Y][MIN] &&
-        point[Y] <= box[Y][MAX]
-    );
 }
