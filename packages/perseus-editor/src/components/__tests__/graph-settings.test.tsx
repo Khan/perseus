@@ -10,26 +10,6 @@ import type {UserEvent} from "@testing-library/user-event";
 
 // Imports custom matchers
 
-/**
- * userEvent vs. userEventLib - which to use?
- *
- * This file contains tests that use real timers (by default, the Perseus tests
- * are set to use fake timers).
- *
- * By default, the @testing-library/user-event library only knows how to
- * advance real timers. It does, however, contain a setup() function that we
- * can use to tell it how to advance the fake timers (see the beforeEach()
- * in this file).
- *
- * So, if your test calls `rs.useRealTimers()` you should use the
- * `userEventLib` import. If it does not, you should use the configured
- * `userEvent` variable.
- *
- * The failure mode for running tests with fake timers is that they'll fail by
- * timing out. If you get that error, you most likely need to switch to using
- * the configured `userEvent` instance.
- */
-
 describe("GraphSettings", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
@@ -217,8 +197,6 @@ describe("GraphSettings", () => {
 
     test("calls onChange when background image is changed", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         const mockGetImageSize = (url, cb: (width, height) => void) => {
             cb(100, 100);
@@ -231,8 +209,8 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox");
-        await userEventLib.type(input, "https://example.com/image.png");
-        await userEventLib.tab();
+        await userEvent.type(input, "https://example.com/image.png");
+        await userEvent.tab();
 
         // Assert
         await waitFor(() =>
@@ -248,8 +226,6 @@ describe("GraphSettings", () => {
 
     test("validates background image size", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         const mockGetImageSize = (url, cb: (width, height) => void) => {
             // Large image should be invalid
@@ -263,8 +239,8 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox");
-        await userEventLib.type(input, "https://example.com/image.png");
-        await userEventLib.tab();
+        await userEvent.type(input, "https://example.com/image.png");
+        await userEvent.tab();
 
         // Assert
         await waitFor(() =>
@@ -278,8 +254,6 @@ describe("GraphSettings", () => {
 
     test("calls onChange with null background image if background image input is empty", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         const mockGetImageSize = (url, cb: (width, height) => void) => {};
         rs.spyOn(Util, "getImageSize").mockImplementation(mockGetImageSize);
@@ -291,8 +265,8 @@ describe("GraphSettings", () => {
         // Act
         // eslint-disable-next-line no-restricted-syntax
         const input = screen.getByRole("textbox") as HTMLInputElement;
-        await userEventLib.clear(input);
-        await userEventLib.tab();
+        await userEvent.clear(input);
+        await userEvent.tab();
 
         // Assert
         await waitFor(() =>
@@ -308,8 +282,6 @@ describe("GraphSettings", () => {
 
     test("does not update background image until input is blurred", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
 
         render(
@@ -353,8 +325,6 @@ describe("GraphSettings", () => {
 
     test("Calls onChange when x range is changed and valid", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings editableSettings={["graph"]} onChange={onChange} />,
@@ -362,8 +332,8 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "x Range"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "0");
+        await userEvent.clear(input);
+        await userEvent.type(input, "0");
 
         // Assert
         await waitFor(() =>
@@ -381,8 +351,6 @@ describe("GraphSettings", () => {
 
     test("Calls onChange when y range is changed and valid", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings editableSettings={["graph"]} onChange={onChange} />,
@@ -390,8 +358,8 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "y Range"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "0");
+        await userEvent.clear(input);
+        await userEvent.type(input, "0");
 
         // Assert
         await waitFor(() =>
@@ -409,8 +377,6 @@ describe("GraphSettings", () => {
 
     test("validates range input when left is bigger than right", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings editableSettings={["graph"]} onChange={onChange} />,
@@ -418,8 +384,8 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "x Range"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "20");
+        await userEvent.clear(input);
+        await userEvent.type(input, "20");
 
         // Assert
         await waitFor(() =>
@@ -433,8 +399,6 @@ describe("GraphSettings", () => {
 
     test("Calls onChange when step value is changed and valid", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings editableSettings={["graph"]} onChange={onChange} />,
@@ -442,8 +406,8 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "Tick Step"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "2");
+        await userEvent.clear(input);
+        await userEvent.type(input, "2");
 
         // Assert
         await waitFor(() =>
@@ -458,8 +422,6 @@ describe("GraphSettings", () => {
 
     test("validates step value when tick step is too large", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings editableSettings={["graph"]} onChange={onChange} />,
@@ -467,8 +429,8 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "Tick Step"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "20");
+        await userEvent.clear(input);
+        await userEvent.type(input, "20");
 
         // Assert
         await waitFor(() =>
@@ -482,8 +444,6 @@ describe("GraphSettings", () => {
 
     test("validates step value when tick step is too small", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings
@@ -498,8 +458,8 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "Tick Step"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "2");
+        await userEvent.clear(input);
+        await userEvent.type(input, "2");
 
         // Assert
         await waitFor(() =>
@@ -513,8 +473,6 @@ describe("GraphSettings", () => {
 
     test("Calls onChange when snap step is changed and valid", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings
@@ -525,9 +483,9 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "Snap Step"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "2");
-        await userEventLib.tab();
+        await userEvent.clear(input);
+        await userEvent.type(input, "2");
+        await userEvent.tab();
 
         // Assert
         await waitFor(() =>
@@ -542,8 +500,6 @@ describe("GraphSettings", () => {
 
     test("validates when the snap step is too large", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings
@@ -554,9 +510,9 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "Snap Step"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "100");
-        await userEventLib.tab();
+        await userEvent.clear(input);
+        await userEvent.type(input, "100");
+        await userEvent.tab();
 
         // Assert
         await waitFor(() =>
@@ -570,8 +526,6 @@ describe("GraphSettings", () => {
 
     test("Calls onChange when grid step is changed and valid", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings editableSettings={["graph"]} onChange={onChange} />,
@@ -579,9 +533,9 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "Grid Step"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "2");
-        await userEventLib.tab();
+        await userEvent.clear(input);
+        await userEvent.type(input, "2");
+        await userEvent.tab();
 
         // Assert
         await waitFor(() =>
@@ -596,8 +550,6 @@ describe("GraphSettings", () => {
 
     test("validates when the grid step is too large", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings editableSettings={["graph"]} onChange={onChange} />,
@@ -605,9 +557,9 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "Grid Step"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "100");
-        await userEventLib.tab();
+        await userEvent.clear(input);
+        await userEvent.type(input, "100");
+        await userEvent.tab();
 
         // Assert
         await waitFor(() =>
@@ -621,8 +573,6 @@ describe("GraphSettings", () => {
 
     test("Calls onChange when the x label is changed", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings editableSettings={["graph"]} onChange={onChange} />,
@@ -630,9 +580,9 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "x Label"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "time");
-        await userEventLib.tab();
+        await userEvent.clear(input);
+        await userEvent.type(input, "time");
+        await userEvent.tab();
 
         // Assert
         await waitFor(() =>
@@ -646,8 +596,6 @@ describe("GraphSettings", () => {
 
     test("Calls onChange when the y label is changed", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings editableSettings={["graph"]} onChange={onChange} />,
@@ -655,9 +603,9 @@ describe("GraphSettings", () => {
 
         // Act
         const input = screen.getByRole("textbox", {name: "y Label"});
-        await userEventLib.clear(input);
-        await userEventLib.type(input, "count");
-        await userEventLib.tab();
+        await userEvent.clear(input);
+        await userEvent.type(input, "count");
+        await userEvent.tab();
 
         // Assert
         await waitFor(() =>
@@ -671,8 +619,6 @@ describe("GraphSettings", () => {
 
     test("Calls onChange when the canvas size is changed and valid", async () => {
         // Arrange
-        // TODO(nisha): Figure out how to use fake timers for this.
-        rs.useRealTimers();
         const onChange = rs.fn();
         render(
             <GraphSettings editableSettings={["canvas"]} onChange={onChange} />,
@@ -683,9 +629,9 @@ describe("GraphSettings", () => {
             name: "Canvas size (x,y pixels)",
         });
 
-        await userEventLib.clear(input);
-        await userEventLib.paste("300");
-        await userEventLib.tab();
+        await userEvent.clear(input);
+        await userEvent.paste("300");
+        await userEvent.tab();
 
         // Assert
         await waitFor(() =>

@@ -75,6 +75,10 @@ utils/                   # Repo scripts (changed-files, lint, publishing)
   them for the browsers in `config/build/browser-targets.ts`.
 - Run `pnpm fixc` to format and lint changed files.
 
+## React
+
+For any React work, apply the `react` skill (`.agents/skills/react/`).
+
 ## Testing Guidelines
 
 ### Test Structure

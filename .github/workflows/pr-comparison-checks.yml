@@ -40,7 +40,7 @@ jobs:
         concurrency:
             group: ${{ github.workflow }}-schema-change-${{ github.event.pull_request.number || github.ref }}
             cancel-in-progress: true
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         # No matrix here, on purpose: a matrix appends its values to the check
         # name (e.g. "Schema Change (ubuntu-latest, 24.x)"), so bumping Node
         # would rename the required check and cause the Ruleset that protects
@@ -111,7 +111,7 @@ jobs:
         concurrency:
             group: ${{ github.workflow }}-item-splitting-${{ github.event.pull_request.number || github.ref }}
             cancel-in-progress: true
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         # No matrix here, on purpose: a matrix appends its values to the check
         # name (e.g. "Item Splitting (ubuntu-latest, 24.x)"), so bumping Node
         # would rename the required check and cause the Ruleset that protects
