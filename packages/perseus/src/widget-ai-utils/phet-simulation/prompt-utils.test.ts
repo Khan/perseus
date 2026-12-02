@@ -5,6 +5,7 @@ import {renderQuestion} from "../../__testutils__/render-question";
 import {getPromptJSON} from "./phet-simulation-ai-utils";
 
 import type {PerseusRenderer} from "@khanacademy/perseus-core";
+import type {Mock} from "@rstest/core";
 
 const question1: PerseusRenderer = {
     content:
@@ -20,7 +21,7 @@ const question1: PerseusRenderer = {
                 url: "https://phet.colorado.edu/sims/html/projectile-data-lab/latest/projectile-data-lab_all.html",
                 description: "Projectile Data Lab",
             },
-            alignment: "default",
+            alignment: "block",
         },
     },
 };
@@ -28,7 +29,7 @@ const question1: PerseusRenderer = {
 describe("PhET Simulation AI utils", () => {
     beforeEach(() => {
         // eslint-disable-next-line no-restricted-syntax
-        global.fetch = jest.fn(() =>
+        global.fetch = rs.fn(() =>
             Promise.resolve({
                 json: () =>
                     Promise.resolve({
@@ -36,7 +37,7 @@ describe("PhET Simulation AI utils", () => {
                     }),
                 ok: true,
             }),
-        ) as jest.Mock;
+        ) as Mock;
     });
 
     it("it returns JSON with the expected format and fields", () => {

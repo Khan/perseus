@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Rstest Snapshot v1
 
-exports[`sorter widget layout keeps a horizontal sorter horizontal at exactly the maximum number of cards 1`] = `
+exports[`sorter widget > layout > keeps a horizontal sorter horizontal at exactly the maximum number of cards 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -125,7 +125,7 @@ exports[`sorter widget layout keeps a horizontal sorter horizontal at exactly th
 </div>
 `;
 
-exports[`sorter widget layout lays out a horizontal sorter vertically when it has more cards than the maximum 1`] = `
+exports[`sorter widget > layout > lays out a horizontal sorter vertically when it has more cards than the maximum 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -269,7 +269,7 @@ exports[`sorter widget layout lays out a horizontal sorter vertically when it ha
 </div>
 `;
 
-exports[`sorter widget layout lays out the cards horizontally when the layout is horizontal 1`] = `
+exports[`sorter widget > layout > lays out the cards horizontally when the layout is horizontal 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -375,7 +375,7 @@ exports[`sorter widget layout lays out the cards horizontally when the layout is
 </div>
 `;
 
-exports[`sorter widget layout lays out the cards vertically when the layout is vertical 1`] = `
+exports[`sorter widget > layout > lays out the cards vertically when the layout is vertical 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -481,7 +481,7 @@ exports[`sorter widget layout lays out the cards vertically when the layout is v
 </div>
 `;
 
-exports[`sorter widget snapshot should snapshot on mobile: first mobile render 1`] = `
+exports[`sorter widget > snapshot > should snapshot > first render 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -499,20 +499,20 @@ exports[`sorter widget snapshot should snapshot on mobile: first mobile render 1
             class="perseus-clearfix"
           >
             <div
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; justify-content: center;"
+              class="wb-view-default-002e642c wb-circular-spinner-spinnerContainer-909ed0bf"
             >
               <svg
+                class="wb-circular-spinner-large-909ed0bf"
                 height="96"
-                style="width: var(--wb-c-progress-spinner-root-sizing-large); height: var(--wb-c-progress-spinner-root-sizing-large);"
                 viewBox="0 0 96 96"
                 width="96"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path
+                  class="wb-circular-spinner-loadingSpinner-909ed0bf"
                   d="M88.38 46.91a3.818 3.818 0 1 1 7.602 0h.006c.008.362.012.725.012 1.09 0 26.51-21.49 48-48 48S0 74.51 0 48 21.49 0 48 0c.365 0 .728.004 1.09.012v.005a3.818 3.818 0 1 1 0 7.602v.032c-.362-.01-.725-.015-1.09-.015C25.708 7.636 7.636 25.708 7.636 48c0 22.292 18.072 40.364 40.364 40.364 22.292 0 40.364-18.072 40.364-40.364 0-.365-.005-.728-.015-1.09h.032z"
-                  data-keyframes-animation-name="0% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } 100% { transform: rotate(360deg); }"
                   fill-rule="nonzero"
-                  style="transform-origin: 50% 50%; animation-duration: 1.1s; animation-iteration-count: infinite; animation-timing-function: linear; fill: var(--wb-semanticColor-core-foreground-neutral-subtle);"
+                  style="fill: var(--wb-semanticColor-core-foreground-neutral-subtle);"
                 />
               </svg>
             </div>
@@ -533,7 +533,7 @@ exports[`sorter widget snapshot should snapshot on mobile: first mobile render 1
 </div>
 `;
 
-exports[`sorter widget snapshot should snapshot: first render 1`] = `
+exports[`sorter widget > snapshot > should snapshot on mobile > first mobile render 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -551,20 +551,20 @@ exports[`sorter widget snapshot should snapshot: first render 1`] = `
             class="perseus-clearfix"
           >
             <div
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; justify-content: center;"
+              class="wb-view-default-002e642c wb-circular-spinner-spinnerContainer-909ed0bf"
             >
               <svg
+                class="wb-circular-spinner-large-909ed0bf"
                 height="96"
-                style="width: var(--wb-c-progress-spinner-root-sizing-large); height: var(--wb-c-progress-spinner-root-sizing-large);"
                 viewBox="0 0 96 96"
                 width="96"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path
+                  class="wb-circular-spinner-loadingSpinner-909ed0bf"
                   d="M88.38 46.91a3.818 3.818 0 1 1 7.602 0h.006c.008.362.012.725.012 1.09 0 26.51-21.49 48-48 48S0 74.51 0 48 21.49 0 48 0c.365 0 .728.004 1.09.012v.005a3.818 3.818 0 1 1 0 7.602v.032c-.362-.01-.725-.015-1.09-.015C25.708 7.636 7.636 25.708 7.636 48c0 22.292 18.072 40.364 40.364 40.364 22.292 0 40.364-18.072 40.364-40.364 0-.365-.005-.728-.015-1.09h.032z"
-                  data-keyframes-animation-name="0% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } 100% { transform: rotate(360deg); }"
                   fill-rule="nonzero"
-                  style="transform-origin: 50% 50%; animation-duration: 1.1s; animation-iteration-count: infinite; animation-timing-function: linear; fill: var(--wb-semanticColor-core-foreground-neutral-subtle);"
+                  style="fill: var(--wb-semanticColor-core-foreground-neutral-subtle);"
                 />
               </svg>
             </div>

@@ -51,7 +51,7 @@ export const imageWidget: ImageWidget = {
 export const mockWidget: MockWidget = {
     type: "mock-widget",
     graded: true,
-    alignment: "default",
+    alignment: "block",
     options: {
         value: "0.3333333333333333",
     },
@@ -152,7 +152,7 @@ export const mockedRandomItem: PerseusRenderer = {
                     },
                 ],
             },
-            alignment: "default",
+            alignment: "block",
         },
         "radio 2": {
             graded: true,
@@ -195,7 +195,7 @@ export const mockedRandomItem: PerseusRenderer = {
                     },
                 ],
             },
-            alignment: "default",
+            alignment: "block",
         },
     },
 } as PerseusRenderer;
@@ -277,6 +277,24 @@ A bold first column also makes the first column row headers:
 | ------------ | -------- | -------- |
 | **turtles**  | 42       | $\\text{\\red{red}}$ |
 | **bats**     | 96       | $\\text{\\blue{blue}}$ |
+`;
+
+export const layoutTableContent = `# Article with Markdown layout tables
+
+All empty column headers make a layout table:
+
+|          |          |          |
+| -------- | -------- | -------- |
+| turtles  | 42       | $\\text{\\red{red}}$ |
+| bats     | 96       | $\\text{\\blue{blue}}$ |
+
+A layout table's title is rendered as a paragraph rather than a caption:
+
+|| Magical Creatures ||
+|          |          |          |
+| -------- | -------- | -------- |
+| turtles  | 42       | $\\text{\\red{red}}$ |
+| bats     | 96       | $\\text{\\blue{blue}}$ |
 `;
 
 export const codeContent = `# Article with code

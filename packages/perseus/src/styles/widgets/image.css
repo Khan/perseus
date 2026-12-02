@@ -20,13 +20,3 @@
     height: auto;
     display: block;
 }
-
-/******************* Perseus hint renderer styles *******************/
-/* Note: all alignment styling are defined in widget-container.css */
-
-.perseus-hint-renderer .perseus-image-widget {
-    margin-inline-start: 0;
-}
-.perseus-hint-renderer .svg-image {
-    margin-inline-start: 0;
-}
