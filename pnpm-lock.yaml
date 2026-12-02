@@ -721,7 +721,7 @@ importers:
         version: 1.2.5
       mathquill:
         specifier: github:Khan/mathquill#v1.0.3
-        version: git+https://github.com/Khan/mathquill.git#c9e4329b0bc5d9b4c21d765b5768e4e7693515b3
+        version: https://codeload.github.com/Khan/mathquill/tar.gz/c9e4329b0bc5d9b4c21d765b5768e4e7693515b3
       prop-types:
         specifier: catalog:devDeps
         version: 15.8.1
@@ -6022,8 +6022,8 @@ packages:
     resolution: {integrity: sha512-+LfG9Fik+OuI8SLwsiR02IVdjcnRCy5MufYLi0C3TdMT56L/pjB0alMVGgoWJF8pN9Rc7FESycZB9BMNWIid5w==}
     deprecated: Version 4 replaces this package with the scoped package @mathjax/src
 
-  mathquill@git+https://github.com/Khan/mathquill.git#c9e4329b0bc5d9b4c21d765b5768e4e7693515b3:
-    resolution: {commit: c9e4329b0bc5d9b4c21d765b5768e4e7693515b3, repo: https://github.com/Khan/mathquill.git, type: git}
+  mathquill@https://codeload.github.com/Khan/mathquill/tar.gz/c9e4329b0bc5d9b4c21d765b5768e4e7693515b3:
+    resolution: {gitHosted: true, integrity: sha512-19Q4dCj/A+tiw2HbEAUZvbaGNXcyhaoHCRVfwSVS87e4p3JXFtliWC+6a7dhlR2Td8hDrMQ44NjiHqloOJu3eA==, tarball: https://codeload.github.com/Khan/mathquill/tar.gz/c9e4329b0bc5d9b4c21d765b5768e4e7693515b3}
     version: 1.0.3
 
   mdurl@2.0.0:
@@ -13288,7 +13288,7 @@ snapshots:
       mj-context-menu: 0.6.1
       speech-rule-engine: 4.0.7
 
-  mathquill@git+https://github.com/Khan/mathquill.git#c9e4329b0bc5d9b4c21d765b5768e4e7693515b3: {}
+  mathquill@https://codeload.github.com/Khan/mathquill/tar.gz/c9e4329b0bc5d9b4c21d765b5768e4e7693515b3: {}
 
   mdurl@2.0.0: {}
 
