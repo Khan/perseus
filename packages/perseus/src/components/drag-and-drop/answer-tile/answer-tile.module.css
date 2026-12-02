@@ -78,10 +78,12 @@
 }
 
 /* At rest, no dragging or focus or hover */
-.tile.hides-menu-at-rest:not(
+.hides-menu-at-rest:not(
         .draggable:hover,
         .draggable:focus-within,
-        .dragging
+        .dragging,
+        [data-dnd-dragging],
+        [data-dnd-placeholder]
     ) {
     margin-inline: calc(var(--answer-tile-menu-space) * 3 / 16);
     min-inline-size: calc(
