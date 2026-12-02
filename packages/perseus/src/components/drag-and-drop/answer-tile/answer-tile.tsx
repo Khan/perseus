@@ -128,11 +128,43 @@ export function AnswerTile(props: AnswerTileProps): React.ReactElement {
     // Overview spec).
     const isDraggable = scoring == null;
     const dragData = {tileId, fromBlankId};
-    const {ref: dragRef, isDragging} = useDraggable({
+    const {
+        ref: dragRef,
+        isDragging,
+        isDropping,
+    } = useDraggable({
         id: tileDragId(dragData),
         data: dragData,
         disabled: !isDraggable,
     });
+    // dnd-kit ends a drag in two steps. On release, isDragging turns
+    // false and a drop animation (250ms) slides the tile back into
+    // place. When that finishes, isDropping turns false and dnd-kit
+    // returns the tile to the page.
+    const isMoving = isDragging || isDropping;
+
+    // A tile appears under the pointer when it mounts after a drop, or
+    // when the drop animation ends and it settles back in its blank.
+    // The browser updates :hover a moment later, so the menu is held
+    // open briefly instead of collapsing and animating open again.
+    const [isSettling, setIsSettling] = React.useState(true);
+    // Adjusted during render, not in an effect, so the frame where the
+    // move ends already holds the menu open.
+    const [wasMoving, setWasMoving] = React.useState(isMoving);
+    if (wasMoving !== isMoving) {
+        setWasMoving(isMoving);
+        if (!isMoving) {
+            setIsSettling(true);
+        }
+    }
+
+    React.useEffect(() => {
+        if (!isSettling) {
+            return;
+        }
+        const timeoutId = setTimeout(() => setIsSettling(false), 50);
+        return () => clearTimeout(timeoutId);
+    }, [isSettling]);
 
     // Whitespace-only content would render an invisible, unlabeled tile.
     const isEmpty = content.trim() === "";
@@ -142,7 +174,10 @@ export function AnswerTile(props: AnswerTileProps): React.ReactElement {
         scoring != null && styles[scoring],
         isDraggable && styles.draggable,
         isDragging && styles.dragging,
-        hidesMenuAtRest && styles.hidesMenuAtRest,
+        // dnd-kit removes its dragging attribute before React re-renders,
+        // so a moving tile skips this class rather than relying on that
+        // attribute to keep its menu open.
+        hidesMenuAtRest && !isMoving && !isSettling && styles.hidesMenuAtRest,
         fillsBlank && styles.fillsBlank,
         compact && styles.compact,
     );
