@@ -185,16 +185,14 @@ class DropdownEditor extends React.Component<Props> {
                     }, this)}
                 </ul>
 
-                <div>
-                    <Button
-                        kind="secondary"
-                        disabled={editingDisabled}
-                        onClick={this.addChoice}
-                        startIcon={plusIcon}
-                    >
-                        Add a choice
-                    </Button>
-                </div>
+                <Button
+                    kind="secondary"
+                    disabled={editingDisabled}
+                    onClick={this.addChoice}
+                    startIcon={plusIcon}
+                >
+                    Add a choice
+                </Button>
             </div>
         );
     }

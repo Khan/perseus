@@ -366,29 +366,27 @@ class RadioEditor extends React.Component<RadioEditorProps> {
                     />
                 ))}
 
-                <div>
+                <Button
+                    size="small"
+                    kind="tertiary"
+                    startIcon={plusIcon}
+                    onClick={this.addChoice.bind(this, false)}
+                    style={{marginInlineEnd: "2.4rem"}}
+                    disabled={isEditingDisabled}
+                >
+                    Add a choice
+                </Button>
+                {!this.props.hasNoneOfTheAbove && (
                     <Button
                         size="small"
                         kind="tertiary"
                         startIcon={plusIcon}
-                        onClick={this.addChoice.bind(this, false)}
-                        style={{marginInlineEnd: "2.4rem"}}
+                        onClick={this.addChoice.bind(this, true)}
                         disabled={isEditingDisabled}
                     >
-                        Add a choice
+                        None of the above
                     </Button>
-                    {!this.props.hasNoneOfTheAbove && (
-                        <Button
-                            size="small"
-                            kind="tertiary"
-                            startIcon={plusIcon}
-                            onClick={this.addChoice.bind(this, true)}
-                            disabled={isEditingDisabled}
-                        >
-                            None of the above
-                        </Button>
-                    )}
-                </div>
+                )}
             </div>
         );
     }
