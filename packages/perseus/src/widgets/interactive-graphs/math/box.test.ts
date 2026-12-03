@@ -382,7 +382,7 @@ describe("boxToCircleGap", () => {
     });
 
     it("measures the gap diagonally when the circle is past a corner", () => {
-        // Arrange, Act: centre is 3 left and 4 below the corner, so 5 away
+        // Arrange, Act: center is 3 left and 4 below the corner, so 5 away
         const result = boxToCircleGap(box, [-3, -4], 2);
 
         // Assert
