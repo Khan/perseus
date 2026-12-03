@@ -373,7 +373,7 @@ describe("boxToCircleGap", () => {
         expect(result).toBe(-2);
     });
 
-    it("returns the negated radius when the centre is inside the box", () => {
+    it("returns the negated radius when the center is inside the box", () => {
         // Arrange, Act
         const result = boxToCircleGap(box, [5, 5], 3);
 
