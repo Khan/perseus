@@ -5141,7 +5141,7 @@ table: [[☃ table 1]]
                       </div>
                       <div>
                         <div
-                          class="graph-settings"
+                          class="container"
                         >
                           <div
                             class="perseus-widget-row"
@@ -5155,7 +5155,7 @@ table: [[☃ table 1]]
                                 x Label
                               </label>
                               <input
-                                class="graph-settings-axis-label"
+                                class="axis-label"
                                 id="labels-x"
                                 type="text"
                                 value="x"
@@ -5170,7 +5170,7 @@ table: [[☃ table 1]]
                                 y Label
                               </label>
                               <input
-                                class="graph-settings-axis-label"
+                                class="axis-label"
                                 id="labels-y"
                                 type="text"
                                 value="y"
@@ -5395,7 +5395,7 @@ table: [[☃ table 1]]
                           </div>
                         </div>
                         <div
-                          class="image-settings"
+                          class="container"
                         >
                           <div>
                             Background image:
@@ -5407,7 +5407,7 @@ table: [[☃ table 1]]
                               Url:
                             </label>
                             <input
-                              class="graph-settings-background-url"
+                              class="background-url"
                               id="bg-url"
                               type="text"
                               value=""
@@ -9227,7 +9227,7 @@ table: [[☃ table 1]]
                         >
                           <div>
                             <div
-                              class="graph-settings"
+                              class="container"
                             >
                               <div
                                 class="perseus-widget-row"
@@ -9267,7 +9267,7 @@ table: [[☃ table 1]]
                               </div>
                             </div>
                             <div
-                              class="graph-settings"
+                              class="container"
                             >
                               <div
                                 class="perseus-widget-row"
@@ -9281,7 +9281,7 @@ table: [[☃ table 1]]
                                     x Label
                                   </label>
                                   <input
-                                    class="graph-settings-axis-label"
+                                    class="axis-label"
                                     id="labels-x"
                                     type="text"
                                     value="x"
@@ -9296,7 +9296,7 @@ table: [[☃ table 1]]
                                     y Label
                                   </label>
                                   <input
-                                    class="graph-settings-axis-label"
+                                    class="axis-label"
                                     id="labels-y"
                                     type="text"
                                     value="y"
@@ -9528,7 +9528,7 @@ table: [[☃ table 1]]
                           class="perseus-interaction-element-content leave"
                         >
                           <div
-                            class="graph-settings"
+                            class="container"
                           >
                             <div
                               class="perseus-widget-row"
@@ -12072,7 +12072,7 @@ table: [[☃ table 1]]
                         class="wb-view-default-002e642c"
                       >
                         <div
-                          class="graph-settings"
+                          class="container"
                         >
                           <div
                             class="perseus-widget-row"
@@ -12139,7 +12139,7 @@ table: [[☃ table 1]]
                                     x Label
                                   </span>
                                   <input
-                                    class="graph-settings-axis-label"
+                                    class="axis-label"
                                     type="text"
                                     value="$x$"
                                   />
@@ -12163,7 +12163,7 @@ table: [[☃ table 1]]
                                     y Label
                                   </span>
                                   <input
-                                    class="graph-settings-axis-label"
+                                    class="axis-label"
                                     type="text"
                                     value="$y$"
                                   />
