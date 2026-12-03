@@ -70,26 +70,6 @@ export function BlankComponent(props: BlankComponentProps): React.ReactElement {
         [ref],
     );
 
-    // The CSS animates min-width so that filling and clearing a blank
-    // look smooth. A new minWidth prop is different: it corrects the
-    // layout after the widget measures its tiles (on load, or when TeX
-    // finishes rendering), so the blank should jump straight to it.
-    const previousMinWidth = React.useRef(minWidth);
-    React.useLayoutEffect(() => {
-        const element = elementRef.current;
-        if (element == null || previousMinWidth.current === minWidth) {
-            return;
-        }
-        previousMinWidth.current = minWidth;
-        // Turn off the animation while the browser computes the new width.
-        element.style.transition = "none";
-        // Force the browser to apply the new width now.
-        element.getBoundingClientRect();
-        // The width has settled, so restore the stylesheet's
-        // transition animation.
-        element.style.transition = "";
-    }, [minWidth]);
-
     // A filled blank disappears visually: the design shows only the placed
     // tile (the Answer Blank has no filled variant in Figma). The element
     // stays in the DOM as the drop target so a swap can still land here.
