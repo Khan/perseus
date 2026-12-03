@@ -7,6 +7,7 @@ import * as React from "react";
 
 import LabeledSwitch from "../../components/labeled-switch";
 
+import styles from "./radio-editor.module.css";
 import {RadioOptionSettings} from "./radio-option-settings";
 import {getMovedChoices} from "./utils";
 
@@ -286,7 +287,7 @@ class RadioEditor extends React.Component<RadioEditorProps> {
             this.props.apiOptions?.editingDisabled ?? false;
 
         return (
-            <div>
+            <div className={styles.container}>
                 <div className="perseus-widget-row">
                     <LabeledSwitch
                         label="Randomize order"
@@ -365,29 +366,27 @@ class RadioEditor extends React.Component<RadioEditorProps> {
                     />
                 ))}
 
-                <div className="add-choice-container">
+                <Button
+                    size="small"
+                    kind="tertiary"
+                    startIcon={plusIcon}
+                    onClick={this.addChoice.bind(this, false)}
+                    style={{marginInlineEnd: "2.4rem"}}
+                    disabled={isEditingDisabled}
+                >
+                    Add a choice
+                </Button>
+                {!this.props.hasNoneOfTheAbove && (
                     <Button
                         size="small"
                         kind="tertiary"
                         startIcon={plusIcon}
-                        onClick={this.addChoice.bind(this, false)}
-                        style={{marginInlineEnd: "2.4rem"}}
+                        onClick={this.addChoice.bind(this, true)}
                         disabled={isEditingDisabled}
                     >
-                        Add a choice
+                        None of the above
                     </Button>
-                    {!this.props.hasNoneOfTheAbove && (
-                        <Button
-                            size="small"
-                            kind="tertiary"
-                            startIcon={plusIcon}
-                            onClick={this.addChoice.bind(this, true)}
-                            disabled={isEditingDisabled}
-                        >
-                            None of the above
-                        </Button>
-                    )}
-                </div>
+                )}
             </div>
         );
     }
