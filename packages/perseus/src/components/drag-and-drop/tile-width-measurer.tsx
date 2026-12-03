@@ -8,7 +8,6 @@ import styles from "./tile-width-measurer.module.css";
 import type {PerseusAnswerTile} from "@khanacademy/perseus-core";
 
 type Props = {
-    /** The tiles to measure. */
     tiles: Array<PerseusAnswerTile>;
     /**
      * Called with the widest tile's width in whole pixels (rounded up), and
@@ -51,9 +50,6 @@ function TileWidthMeasurer(props: Props): React.ReactElement {
         if (element == null) {
             return;
         }
-        // `inert` keeps the copies' menu buttons out of the tab order.
-        // React 18 does not support `inert` as a prop, so it is set here.
-        element.setAttribute("inert", "");
         // The observer also fires once when observation starts.
         observerRef.current = new ResizeObserver((entries) => {
             // Only the column is observed. The last entry is its latest
@@ -101,10 +97,6 @@ function TileWidthMeasurer(props: Props): React.ReactElement {
 /**
  * Whether two tile lists would produce identical hidden copies, and so the same
  * measured width.
- *
- * Use this to skip re-rendering the measurer when the widget re-renders but its
- * tiles haven't changed, as happens on every drag or placement. Re-rendering is
- * costly, since each copy renders its content through a full Renderer.
  */
 function tilesRenderSame(
     a: Array<PerseusAnswerTile>,
@@ -122,9 +114,11 @@ function tilesRenderSame(
     );
 }
 
-// Each copy renders its content through a full Renderer. Memoizing keeps
-// the copies from re-rendering on every drag or placement change, which
-// re-renders the widget but leaves the tiles unchanged.
+// Each copy renders its content through a full Renderer, so re-rendering
+// them is expensive. The default shallow comparison is not enough: a host
+// that rebuilds the widget options, such as the editor preview on each edit,
+// passes a new tiles array with the same contents. Comparing the tiles by
+// what they render skips those re-renders too.
 const MemoizedTileWidthMeasurer = React.memo(
     TileWidthMeasurer,
     (prev, next) =>
