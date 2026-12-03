@@ -5,9 +5,9 @@ import {
 } from "@khanacademy/perseus-core";
 import * as React from "react";
 
-import {themeModes} from "../../../../../../.storybook/modes";
-import QuestionRendererForStories from "../../__testutils__/question-renderer-for-stories";
-import {rtlDecorator} from "../../__testutils__/story-decorators";
+import {themeModes} from "../../../../../.storybook/modes";
+import QuestionRendererForStories from "../__testutils__/question-renderer-for-stories";
+import {rtlDecorator} from "../__testutils__/story-decorators";
 
 import type {
     PerseusSorterWidgetOptions,
