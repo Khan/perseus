@@ -8,7 +8,6 @@ import styles from "./tile-width-measurer.module.css";
 import type {PerseusAnswerTile} from "@khanacademy/perseus-core";
 
 type Props = {
-    /** The tiles to measure. */
     tiles: Array<PerseusAnswerTile>;
     /**
      * Called with the widest tile's width in whole pixels (rounded up), and
@@ -101,10 +100,6 @@ function TileWidthMeasurer(props: Props): React.ReactElement {
 /**
  * Whether two tile lists would produce identical hidden copies, and so the same
  * measured width.
- *
- * Use this to skip re-rendering the measurer when the widget re-renders but its
- * tiles haven't changed, as happens on every drag or placement. Re-rendering is
- * costly, since each copy renders its content through a full Renderer.
  */
 function tilesRenderSame(
     a: Array<PerseusAnswerTile>,
