@@ -12,10 +12,10 @@ import InfoTip from "../../components/info-tip";
 
 import styles from "./dropdown-editor.module.css";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusDropdownWidgetOptions} from "@khanacademy/perseus-core";
 
-type Props = WidgetEditorProps<PerseusDropdownWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusDropdownWidgetOptions>;
 
 /**
  * An editor for adding a dropdown widget that allows users to select an option from a predefined list.

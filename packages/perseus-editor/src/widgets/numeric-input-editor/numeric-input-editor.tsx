@@ -20,7 +20,7 @@ import Editor from "../../editor";
 
 import styles from "./numeric-input-editor.module.css";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 
 const {NumberInput, TextInput} = components;
 
@@ -49,7 +49,7 @@ const initAnswer = (status: string) => {
     };
 };
 
-type Props = WidgetEditorProps<PerseusNumericInputWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusNumericInputWidgetOptions>;
 
 interface State {
     lastStatus: string;

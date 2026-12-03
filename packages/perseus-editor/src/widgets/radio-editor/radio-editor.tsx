@@ -13,14 +13,15 @@ import {getMovedChoices} from "./utils";
 
 import type {RadioOptionSettingsHandle} from "./radio-option-settings";
 import type {ChoiceMovementType} from "./radio-option-settings-actions";
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {
     PerseusRadioWidgetOptions,
     PerseusRadioChoice,
 } from "@khanacademy/perseus-core";
 
 // Exported for testing
-export type RadioEditorProps = WidgetEditorProps<PerseusRadioWidgetOptions>;
+export type RadioEditorProps =
+    DeprecatedWidgetEditorProps<PerseusRadioWidgetOptions>;
 
 /**
  * An editor for adding a radio widget that allows users to select a single option from multiple choices.

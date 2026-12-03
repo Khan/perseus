@@ -11,7 +11,7 @@ import BlurInput from "../../components/blur-input";
 import InfoTip from "../../components/info-tip";
 import {PairsEditor} from "../../components/pairs-editor";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusCSProgramWidgetOptions} from "@khanacademy/perseus-core";
 
 const DEFAULT_HEIGHT = 400;
@@ -32,7 +32,7 @@ function isolateProgramID(programUrl: string) {
     return programUrl;
 }
 
-type Props = WidgetEditorProps<PerseusCSProgramWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusCSProgramWidgetOptions>;
 
 /**
  * This is the main editor for this widget, to specify all the options.
