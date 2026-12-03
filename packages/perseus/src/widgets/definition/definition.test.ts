@@ -4,7 +4,7 @@ import {
     generateTestPerseusRenderer,
 } from "@khanacademy/perseus-core";
 import {scoreQuestion} from "@khanacademy/perseus-score";
-import {screen, waitFor} from "@testing-library/react";
+import {act, screen, waitFor} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
 import {renderQuestion} from "../../__testutils__/render-question";
@@ -70,6 +70,8 @@ describe("Definition widget", () => {
         // Act
         const definitionAnchor = screen.getByText("the Pequots");
         await userEvent.click(definitionAnchor);
+        // Let the Popover's async floating-ui positioning settle inside act().
+        await act(() => Promise.resolve());
 
         // Assert
         const tooltip = screen.getByRole("dialog");

@@ -431,6 +431,201 @@ The modified article is licensed under a [CC BY-NC-SA 4.0](https://creativecommo
 ]
 `;
 
+exports[`parseAndMigratePerseusArticle > given interaction-missing-tick-step.ts > returns the same result as before 1`] = `
+[
+  {
+    "content": "A position vs. time graph represents the position of an object as a function of time.
+
+For example, if you read the $y$-value of the graph below at a particular time (in seconds), you will get the position of the object (in meters) at that instant.
+
+**Try sliding the dot horizontally on the graph below to see the position at different times.**
+
+[[☃ interaction 1]]
+
+**Concept check:** According to the graph above, what is the object's position at time $t=5\\text{ s}?$
+
+ [[☃ explanation 1]]",
+    "images": {},
+    "widgets": {
+      "explanation 1": {
+        "alignment": undefined,
+        "graded": true,
+        "options": {
+          "explanation": "At $t=5\\text{ s}$ the position is $\\boxed{2\\text{ m}}.$ We can verify this by sliding the dot horizontally and seeing that the value on the vertical axis at time $t=5\\text{ s}$ is $2\\text{ m}.$",
+          "hidePrompt": "Hide answer",
+          "showPrompt": "Show me the answer",
+          "widgets": {},
+        },
+        "static": undefined,
+        "type": "explanation",
+        "version": {
+          "major": 0,
+          "minor": 0,
+        },
+      },
+      "interaction 1": {
+        "alignment": undefined,
+        "graded": true,
+        "options": {
+          "elements": [
+            {
+              "key": "movable-point-cac97f",
+              "options": {
+                "constraint": "none",
+                "constraintFn": "0",
+                "constraintXMax": "10",
+                "constraintXMin": "0",
+                "constraintYMax": "0",
+                "constraintYMin": "0",
+                "snap": 0.5,
+                "startX": "0",
+                "startY": "0",
+                "varSubscript": 0,
+              },
+              "type": "movable-point",
+            },
+            {
+              "key": "function-d1211c",
+              "options": {
+                "color": "black",
+                "funcName": "f",
+                "rangeMax": "10",
+                "rangeMin": "0",
+                "strokeDasharray": "",
+                "strokeWidth": 2,
+                "value": "4\\sin\\left(\\frac{\\pi}{6}x\\right)",
+              },
+              "type": "function",
+            },
+            {
+              "key": "point-173428",
+              "options": {
+                "color": "gray",
+                "coordX": "x_0",
+                "coordY": "4\\sin\\left(\\frac{\\pi}{6}x_0\\right)",
+              },
+              "type": "point",
+            },
+            {
+              "key": "line-1f2e2",
+              "options": {
+                "arrows": "",
+                "color": "#DF0030",
+                "endX": "x_0",
+                "endY": "4\\sin\\left(\\frac{\\pi}{6}x_0\\right)",
+                "startX": "0",
+                "startY": "4\\sin\\left(\\frac{\\pi}{6}x_0\\right)",
+                "strokeDasharray": ". ",
+                "strokeWidth": 3,
+              },
+              "type": "line",
+            },
+            {
+              "key": "label-ccc69d",
+              "options": {
+                "color": "black",
+                "coordX": "-1.9+\\frac{0.4}{1-e^{-\\left(\\frac{x_0}{2}+0.2\\right)}}",
+                "coordY": "4\\sin\\left(\\frac{\\pi}{6}x_0\\right)+\\frac{1.4}{1-e^{-\\left(\\frac{x_0}{1.3}+0.2\\right)}}-1.35",
+                "label": "\\text{position~(m)}",
+              },
+              "type": "label",
+            },
+            {
+              "key": "label-20b8fd",
+              "options": {
+                "color": "#DF0030",
+                "coordX": "-1000",
+                "coordY": "-1",
+                "label": "time",
+              },
+              "type": "label",
+            },
+            {
+              "key": "line-508032",
+              "options": {
+                "arrows": "",
+                "color": "black",
+                "endX": "x_0",
+                "endY": "4\\sin\\left(\\frac{\\pi}{6}x_0\\right)",
+                "startX": "x_0",
+                "startY": "0",
+                "strokeDasharray": ". ",
+                "strokeWidth": 2,
+              },
+              "type": "line",
+            },
+            {
+              "key": "rectangle-7d1fe0",
+              "options": {
+                "color": "#fff",
+                "coordX": "-1000",
+                "coordY": "3",
+                "height": "1",
+                "width": "1",
+              },
+              "type": "rectangle",
+            },
+          ],
+          "graph": {
+            "backgroundImage": {
+              "height": 0,
+              "url": null,
+              "width": 0,
+            },
+            "box": [
+              400,
+              400,
+            ],
+            "editableSettings": [
+              "canvas",
+              "graph",
+            ],
+            "gridStep": [
+              1,
+              1,
+            ],
+            "labels": [
+              "\\text{time (s)}",
+              "",
+            ],
+            "markings": "graph",
+            "range": [
+              [
+                -2,
+                10,
+              ],
+              [
+                -6,
+                6,
+              ],
+            ],
+            "rulerLabel": "",
+            "rulerTicks": 10,
+            "showProtractor": false,
+            "showRuler": false,
+            "snapStep": [
+              1,
+              1,
+            ],
+            "tickStep": [
+              2,
+              2,
+            ],
+            "valid": true,
+          },
+        },
+        "static": undefined,
+        "type": "interaction",
+        "version": {
+          "major": 0,
+          "minor": 0,
+        },
+      },
+    },
+  },
+]
+`;
+
 exports[`parseAndMigratePerseusItem > given categorizer-missing-randomizeItems.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
