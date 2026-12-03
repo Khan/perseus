@@ -114,9 +114,11 @@ function tilesRenderSame(
     );
 }
 
-// Each copy renders its content through a full Renderer. Memoizing keeps
-// the copies from re-rendering on every drag or placement change, which
-// re-renders the widget but leaves the tiles unchanged.
+// Each copy renders its content through a full Renderer, so re-rendering
+// them is expensive. The default shallow comparison is not enough: a host
+// that rebuilds the widget options, such as the editor preview on each edit,
+// passes a new tiles array with the same contents. Comparing the tiles by
+// what they render skips those re-renders too.
 const MemoizedTileWidthMeasurer = React.memo(
     TileWidthMeasurer,
     (prev, next) =>
