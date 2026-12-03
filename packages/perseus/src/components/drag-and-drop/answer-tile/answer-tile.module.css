@@ -180,6 +180,18 @@
     }
 }
 
+/* dnd-kit also measures the tile's width the moment the drag starts.
+ * Mid-animation, that width is too narrow for the open menu, and the
+ * first frame can paint before dnd-kit measures again. Sizing the tile
+ * to its content removes that frame. The rule needs !important to beat
+ * dnd-kit's width rule. It skips the drop, where dnd-kit animates the
+ * width (an !important declaration would override that animation), and
+ * .fills-blank tiles, which keep the width of the blank they left. */
+.tile:not(.fills-blank)[data-dnd-dragging]:not([data-dnd-dropping]) {
+    inline-size: max-content !important;
+    max-inline-size: none !important;
+}
+
 /* Images keep their set height. They must not overflow the tile. */
 .content img {
     block-size: var(--answer-tile-image-height, auto);
