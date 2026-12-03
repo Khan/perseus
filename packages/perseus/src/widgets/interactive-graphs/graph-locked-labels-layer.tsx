@@ -12,7 +12,11 @@ import type {
     PointObstacleInput,
     SegmentObstacle,
 } from "./locked-figures/auto-label-placement-types";
-import type {LockedFigure, LockedLabelType} from "@khanacademy/perseus-core";
+import type {
+    Coord,
+    LockedFigure,
+    LockedLabelType,
+} from "@khanacademy/perseus-core";
 
 /**
  * Size assumed for a label that hasn't been measured yet. Placement runs
@@ -20,6 +24,15 @@ import type {LockedFigure, LockedLabelType} from "@khanacademy/perseus-core";
  * recomputed once a real measurement arrives.
  */
 const assumedLabelSize: LabelSize = {width: 24, height: 19};
+
+/**
+ * Not using vec.midpoint - simpler math and doesn't produce NaN when points are
+ * the same.
+ */
+const midpoint = (a: Coord, b: Coord): Coord => [
+    (a[0] + b[0]) / 2,
+    (a[1] + b[1]) / 2,
+];
 
 /** Keys joining a label to its measurement and its computed placement. */
 const pointLabelKey = (figureIndex: number, labelIndex: number) =>
@@ -45,9 +58,7 @@ const fadeThresholdMs = 75;
 /**
  * Longest the labels stay hidden waiting to be measured. If a measurement
  * never arrives — a TeX implementation that doesn't settle, say — they are
- * revealed at their estimated positions rather than staying invisible. One
- * timer covers the whole batch, so a single slow label delays everything by at
- * most this long rather than by this long each.
+ * revealed at their estimated positions rather than staying invisible.
  */
 const measureTimeoutMs = 1000;
 
@@ -58,15 +69,12 @@ type Props = {
 export default function GraphLockedLabelsLayer(props: Props) {
     const {lockedFigures} = props;
 
-    // Labels are placed against the graph's range and pixel size, and this
-    // layer renders inside the graph config provider, so read them from
-    // context rather than threading them down from MafsGraph.
     const graphInfo = useGraphConfig();
     const {range, width, height, markings, showAxisTicks, tickStep} = graphInfo;
 
     // Labels report their rendered size once their text has been typeset.
     // Placement needs every size at once — a label's position depends on where
-    // its neighbours ended up — so they're collected here rather than in each
+    // its neighbors ended up — so they're collected here rather than in each
     // label.
     const [labelSizes, setLabelSizes] = React.useState<
         ReadonlyMap<string, LabelSize>
@@ -74,8 +82,8 @@ export default function GraphLockedLabelsLayer(props: Props) {
 
     const handleMeasure = React.useCallback((key: string, size: LabelSize) => {
         setLabelSizes((currentSizes) => {
-            // A label that can't be measured yet reports zero; treating that
-            // as a real size would leave it demanding no clearance at all.
+            // A label that can't be measured yet reports zero, so don't update
+            // the map of sizes.
             if (size.width <= 0 || size.height <= 0) {
                 return currentSizes;
             }
@@ -119,6 +127,24 @@ export default function GraphLockedLabelsLayer(props: Props) {
         const pointObstacles: PointObstacleInput[] = [];
         const sized = (key: string) => labelSizes.get(key) ?? assumedLabelSize;
 
+        const addLineLabels = (
+            figureLabels: ReadonlyArray<LockedLabelType>,
+            anchorCoord: Coord,
+            segment: SegmentObstacle,
+            keyFor: (labelIndex: number) => string,
+        ) => {
+            figureLabels.forEach((label, labelIndex) => {
+                const key = keyFor(labelIndex);
+                labelItems.push({
+                    key,
+                    anchorCoord,
+                    size: sized(key),
+                    ownerSegment: segment,
+                    labelsTheLine: true,
+                });
+            });
+        };
+
         lockedFigures.forEach((figure, figureIndex) => {
             if (figure.type === "point") {
                 const keys = figure.labels.map((label, labelIndex) =>
@@ -126,8 +152,7 @@ export default function GraphLockedLabelsLayer(props: Props) {
                 );
                 pointObstacles.push({coord: figure.coord, ownerKeys: keys});
 
-                figure.labels.forEach((label, labelIndex) => {
-                    const key = pointLabelKey(figureIndex, labelIndex);
+                keys.forEach((key) => {
                     labelItems.push({
                         key,
                         anchorCoord: figure.coord,
@@ -138,6 +163,8 @@ export default function GraphLockedLabelsLayer(props: Props) {
 
             if (figure.type === "line") {
                 const [point1, point2] = figure.points;
+                // The full drawn stroke, not just the span between the two
+                // points. A ray and a line carry on past their points.
                 const extendsForward =
                     figure.kind === "ray" || figure.kind === "line";
                 const drawnFrom =
@@ -155,8 +182,6 @@ export default function GraphLockedLabelsLayer(props: Props) {
                           range,
                       )
                     : point2.coord;
-                // The full drawn stroke, not just the span between the two
-                // points: a ray and an infinite line carry on past them.
                 const segment: SegmentObstacle = {
                     from: drawnFrom,
                     to: drawnTo,
@@ -182,12 +207,7 @@ export default function GraphLockedLabelsLayer(props: Props) {
                         });
                     }
 
-                    point.labels.forEach((label, labelIndex) => {
-                        const key = endpointLabelKey(
-                            figureIndex,
-                            pointIndex,
-                            labelIndex,
-                        );
+                    keys.forEach((key) => {
                         labelItems.push({
                             key,
                             anchorCoord: point.coord,
@@ -197,22 +217,12 @@ export default function GraphLockedLabelsLayer(props: Props) {
                     });
                 });
 
-                // A line's own labels sit beside the line, anchored at its
-                // midpoint. Nothing is drawn there, so no need to add the point
-                // to pointObstacles.
-                figure.labels.forEach((label, labelIndex) => {
-                    const key = lineLabelKey(figureIndex, labelIndex);
-                    labelItems.push({
-                        key,
-                        anchorCoord: [
-                            (point1.coord[0] + point2.coord[0]) / 2,
-                            (point1.coord[1] + point2.coord[1]) / 2,
-                        ],
-                        size: sized(key),
-                        ownerSegment: segment,
-                        labelsTheLine: true,
-                    });
-                });
+                addLineLabels(
+                    figure.labels,
+                    midpoint(point1.coord, point2.coord),
+                    segment,
+                    (labelIndex) => lineLabelKey(figureIndex, labelIndex),
+                );
             }
 
             if (figure.type === "vector") {
@@ -234,19 +244,12 @@ export default function GraphLockedLabelsLayer(props: Props) {
                     radiusPx: getArrowheadRadiusPx(strokeWidth),
                 });
 
-                figure.labels.forEach((label, labelIndex) => {
-                    const key = vectorLabelKey(figureIndex, labelIndex);
-                    labelItems.push({
-                        key,
-                        anchorCoord: [
-                            (tail[0] + tip[0]) / 2,
-                            (tail[1] + tip[1]) / 2,
-                        ],
-                        size: sized(key),
-                        ownerSegment: segment,
-                        labelsTheLine: true,
-                    });
-                });
+                addLineLabels(
+                    figure.labels,
+                    midpoint(tail, tip),
+                    segment,
+                    (labelIndex) => vectorLabelKey(figureIndex, labelIndex),
+                );
             }
 
             if (figure.type === "polygon") {
