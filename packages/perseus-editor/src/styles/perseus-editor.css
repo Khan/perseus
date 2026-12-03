@@ -131,7 +131,7 @@ code {
 .perseus-widget-editor .perseus-widget-editor-title.closed {
     border-radius: 3px;
 }
-.perseus-widget-editor .perseus-widget-editor-title :first-child {
+.perseus-widget-editor .perseus-widget-editor-title > :first-child {
     flex-grow: 1;
 }
 .perseus-widget-editor .perseus-widget-editor-title > a {
