@@ -50,9 +50,6 @@ function TileWidthMeasurer(props: Props): React.ReactElement {
         if (element == null) {
             return;
         }
-        // `inert` keeps the copies' menu buttons out of the tab order.
-        // React 18 does not support `inert` as a prop, so it is set here.
-        element.setAttribute("inert", "");
         // The observer also fires once when observation starts.
         observerRef.current = new ResizeObserver((entries) => {
             // Only the column is observed. The last entry is its latest
