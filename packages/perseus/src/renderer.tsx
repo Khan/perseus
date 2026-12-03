@@ -43,7 +43,6 @@ import * as Widgets from "./widgets";
 
 import type {DependenciesContext} from "./dependencies";
 import type {PerseusStrings} from "./strings";
-import type {WidgetLint} from "./widget-container";
 import type {
     APIOptions,
     APIOptionsWithDefaults,
@@ -61,6 +60,7 @@ import type {
     GetPromptJSONInterface,
     RendererPromptJSON,
 } from "./widget-ai-utils/prompt-types";
+import type {WidgetLint} from "./widget-container";
 import type {KeypadAPI} from "@khanacademy/math-input";
 import type {
     PerseusItem,
