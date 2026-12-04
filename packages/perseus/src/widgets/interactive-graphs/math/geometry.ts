@@ -4,6 +4,7 @@ import {boxContainsPoint} from "./box";
 import {clamp} from "./clamp";
 
 import type {Box} from "./box";
+import type {Ellipse} from "../locked-figures/auto-label-placement-types";
 
 export type Segment = [vec.Vector2, vec.Vector2];
 
@@ -122,4 +123,79 @@ export function segmentToBoxDistance(segment: Segment, box: Box): number {
         );
 
     return Math.min(...edges.map(distanceToEdge));
+}
+
+// How far a point lies from an ellipse's center, measured in radii along the
+// direction it sits in: below 1 inside, 1 on the outline, above 1 outside.
+// Zero when the ellipse has no area.
+//
+// Dividing by the axis lengths maps the ellipse onto the unit circle, so one
+// distance from its center answers for every direction at once.
+function normalizedPointToCenterDistance(
+    point: vec.Vector2,
+    {centerPx, xAxisPx, yAxisPx}: Ellipse,
+): number {
+    const xLength = vec.mag(xAxisPx);
+    const yLength = vec.mag(yAxisPx);
+
+    // An ellipse with no width or no height encloses nothing.
+    if (xLength === 0 || yLength === 0) {
+        return 0;
+    }
+
+    // Components of the offset along each axis, found by projecting onto the
+    // axis directions. The axes are at right angles, so the projections are
+    // independent.
+    const offset = vec.sub(point, centerPx);
+    const alongX = vec.dot(offset, xAxisPx) / xLength;
+    const alongY = vec.dot(offset, yAxisPx) / yLength;
+
+    return Math.hypot(alongX / xLength, alongY / yLength);
+}
+
+// The signed distance from a point to an ellipse outline: negative inside,
+// positive outside, zero on the outline and for an ellipse with no area.
+//
+// Scaled by the shorter radius, which under-reports the gap near the longer
+// axis. That errs toward holding a label further away than it strictly needs
+// to be, rather than letting it sit on the stroke.
+export function pointToEllipseDistance(
+    point: vec.Vector2,
+    ellipse: Ellipse,
+): number {
+    const shortestRadius = Math.min(
+        vec.mag(ellipse.xAxisPx),
+        vec.mag(ellipse.yAxisPx),
+    );
+    if (shortestRadius === 0) {
+        return 0;
+    }
+
+    return (
+        (normalizedPointToCenterDistance(point, ellipse) - 1) * shortestRadius
+    );
+}
+
+// The signed distance from a box to an ellipse outline: negative when the
+// whole box lies inside the ellipse, positive when it lies outside, near zero
+// when the outline crosses it.
+//
+// Measured at the box's corners and center, taking whichever is closest to
+// the outline. A box the outline passes through has corners on both sides, so
+// the closest of them is the one the outline runs nearest to.
+export function boxToEllipseDistance(box: Box, ellipse: Ellipse): number {
+    const [[xMin, xMax], [yMin, yMax]] = box;
+    const boxPoints: vec.Vector2[] = [
+        [xMin, yMin],
+        [xMax, yMin],
+        [xMax, yMax],
+        [xMin, yMax],
+        [(xMin + xMax) / 2, (yMin + yMax) / 2],
+    ];
+
+    return boxPoints
+        .map((point) => pointToEllipseDistance(point, ellipse))
+        .reduce((closest, distance) =>
+            Math.abs(distance) < Math.abs(closest) ? distance : closest,
+        );
 }

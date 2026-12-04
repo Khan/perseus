@@ -7,6 +7,7 @@ import {getArrowheadRadiusPx, strokeWeights} from "./locked-figures/utils";
 import useGraphConfig from "./reducer/use-graph-config";
 
 import type {
+    EllipseObstacle,
     LabelPlacementItem,
     LabelSize,
     PointObstacleInput,
@@ -121,10 +122,11 @@ export default function GraphLockedLabelsLayer(props: Props) {
     // One memo rather than three: a line label refers to its own segment by
     // reference, so the label and the segment have to come from the same
     // object. Building them separately would break that match.
-    const {labels, segments, points} = React.useMemo(() => {
+    const {labels, segments, points, ellipses} = React.useMemo(() => {
         const labelItems: LabelPlacementItem[] = [];
         const segmentObstacles: SegmentObstacle[] = [];
         const pointObstacles: PointObstacleInput[] = [];
+        const ellipseObstacles: EllipseObstacle[] = [];
         const sized = (key: string) => labelSizes.get(key) ?? assumedLabelSize;
 
         const addLineLabels = (
@@ -277,12 +279,26 @@ export default function GraphLockedLabelsLayer(props: Props) {
                     });
                 }
             }
+
+            if (figure.type === "ellipse") {
+                // A "none" stroke draws no border, so there is nothing for a
+                // label to avoid. The fill is not accounted for either way.
+                if (figure.strokeStyle !== "none") {
+                    ellipseObstacles.push({
+                        center: figure.center,
+                        radius: figure.radius,
+                        angle: figure.angle,
+                        strokeWidth: strokeWeights[figure.weight],
+                    });
+                }
+            }
         });
 
         return {
             labels: labelItems,
             segments: segmentObstacles,
             points: pointObstacles,
+            ellipses: ellipseObstacles,
         };
     }, [lockedFigures, labelSizes, range]);
 
@@ -293,11 +309,13 @@ export default function GraphLockedLabelsLayer(props: Props) {
                 {range, width, height, markings, showAxisTicks, tickStep},
                 segments,
                 points,
+                ellipses,
             ),
         [
             labels,
             segments,
             points,
+            ellipses,
             range,
             width,
             height,

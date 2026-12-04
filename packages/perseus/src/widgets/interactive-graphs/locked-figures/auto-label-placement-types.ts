@@ -86,6 +86,18 @@ export type SegmentObstacle = {
     strokeWidth: number;
 };
 
+/** A drawn ellipse outline that labels have to stay clear of. */
+export type EllipseObstacle = {
+    /** Center, in graph units. */
+    center: Coord;
+    /** Radii along the ellipse's own axes, in graph units. */
+    radius: [x: number, y: number];
+    /** Rotation of the x-radius from horizontal, in radians. */
+    angle: number;
+    /** Stroke width in pixels; the stroke straddles the outline. */
+    strokeWidth: number;
+};
+
 /** Where to draw a label: the top-left corner of its box, in pixels. */
 export type LabelPlacement = {
     cornerPx: [number, number];
@@ -103,6 +115,27 @@ export type PixelSegment = {
     strokeWidth: number;
     /** The obstacle this came from, so a label can recognise its own line. */
     owner?: SegmentObstacle;
+};
+
+/**
+ * An ellipse in pixel space.
+ *
+ * The axes are stored as vectors rather than as a radius and an angle: pixel
+ * space scales x and y independently, so an authored angle is not the angle
+ * on screen. Converting the two radius endpoints and subtracting the center
+ * captures both the scaling and the rotation.
+ */
+export type Ellipse = {
+    centerPx: [number, number];
+    /** Center to the end of the x-radius, in pixels. */
+    xAxisPx: [number, number];
+    /** Center to the end of the y-radius, in pixels. */
+    yAxisPx: [number, number];
+};
+
+/** An ellipse whose outline is drawn, so labels have to clear it. */
+export type StrokedEllipse = Ellipse & {
+    strokeWidth: number;
 };
 
 /** The label being scored, reduced to what scoring reads. */
@@ -135,4 +168,5 @@ export type Obstacles = {
     points: ReadonlyArray<PointObstacle>;
     tickZones: ReadonlyArray<Rect>;
     segments: ReadonlyArray<PixelSegment>;
+    ellipses: ReadonlyArray<StrokedEllipse>;
 };

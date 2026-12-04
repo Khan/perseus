@@ -3,9 +3,11 @@ import {vec} from "mafs";
 import {pointToPixel} from "../graphs/use-transform";
 import {
     boxToCircleGap,
+    boxToEllipseDistance,
     boxToPointDistance,
     inset,
     overlapArea,
+    pointToEllipseDistance,
     segmentToBoxDistance,
     X,
     Y,
@@ -14,6 +16,7 @@ import {
 import type {
     AutoLabelGraphInfo,
     Candidate,
+    EllipseObstacle,
     LabelInfo,
     LabelPlacement,
     LabelPlacementItem,
@@ -24,6 +27,7 @@ import type {
     PointObstacleInput,
     Rect,
     SegmentObstacle,
+    StrokedEllipse,
 } from "./auto-label-placement-types";
 import type {Box, Segment} from "../math";
 import type {GraphDimensions} from "../types";
@@ -456,15 +460,16 @@ function scoreCandidate(
     //
     // Within the collisions: running off the graph is worst, since the label
     // is then partly unreadable. Covering a point destroys the figure's
-    // meaning, while clipping a tick number is merely untidy. A line is as
-    // much a part of a figure as a point is, so the two count the same.
+    // meaning, while clipping a tick number is merely untidy. A drawn stroke
+    // — a line, a polygon edge, an ellipse outline — is as much a part of a
+    // figure as a point is, so the two count the same.
     //
     // These are the knob for tuning how tightly labels pack.
     const weightDeviation = 1;
     const weightLabelOverlap = 60;
     const weightPointOverlap = 40;
     const weightTickOverlap = 25;
-    const weightSegmentOverlap = 40;
+    const weightStrokeOverlap = 40;
     const weightOutOfBounds = 100;
 
     const {anchorPx} = label;
@@ -482,6 +487,30 @@ function scoreCandidate(
     const candidateBox = rectToBox(candidateRect);
     // `inset` shrinks a box; a negative amount grows it instead.
     const inflate = (by: number) => inset([-by, -by], candidateBox);
+
+    const ellipsePenalty = obstacles.ellipses.reduce((penalty, ellipse) => {
+        const distance = boxToEllipseDistance(candidateBox, ellipse);
+
+        // When the ellipse encloses the label's own point, the label stays
+        // inside with it; pushing it out would strand it far from what it
+        // names. It still has to clear the outline, just from the inside.
+        const anchorIsEnclosed = pointToEllipseDistance(anchorPx, ellipse) < 0;
+
+        // Otherwise a label inside the ellipse reads as naming the ellipse,
+        // so keep it out. Penalize by depth rather than a flat amount, so the
+        // scorer is pushed toward the nearest edge instead of seeing every
+        // inside position as equal.
+        if (distance < 0 && !anchorIsEnclosed) {
+            return penalty + -distance / labelOffsetPx;
+        }
+
+        const gap = Math.abs(distance);
+        const required = ownClearance + ellipse.strokeWidth / 2;
+        if (gap >= required) {
+            return penalty;
+        }
+        return penalty + (required - gap) / labelOffsetPx;
+    }, 0);
 
     const labelPenalty = obstacles.placedLabels.reduce(
         (penalty, otherLabel) => {
@@ -576,7 +605,7 @@ function scoreCandidate(
         weightLabelOverlap * labelPenalty +
         weightPointOverlap * pointPenalty +
         weightTickOverlap * tickPenalty +
-        weightSegmentOverlap * segmentPenalty +
+        weightStrokeOverlap * (segmentPenalty + ellipsePenalty) +
         weightOutOfBounds * outOfBounds
     );
 }
@@ -640,6 +669,7 @@ export function getAutoLabelPlacements(
     graphInfo: AutoLabelGraphInfo,
     segments: ReadonlyArray<SegmentObstacle> = [],
     points: ReadonlyArray<PointObstacleInput> = [],
+    ellipses: ReadonlyArray<EllipseObstacle> = [],
 ): ReadonlyMap<string, LabelPlacement> {
     // A graph with no range has no pixel geometry to reason about — every
     // coordinate maps to the same place. Leave each label on its point.
@@ -662,6 +692,35 @@ export function getAutoLabelPlacements(
         strokeWidth: segment.strokeWidth,
         owner: segment,
     }));
+
+    // Converting the radius endpoints rather than the radii themselves keeps
+    // the authored rotation correct: pixel space scales x and y by different
+    // amounts, so an angle in graph units is not the angle on screen.
+    const ellipsesPx: StrokedEllipse[] = ellipses.map((ellipse) => {
+        const {center, radius, angle} = ellipse;
+        const centerPx = pointToPixel(center, graphInfo);
+        const xEndPx = pointToPixel(
+            [
+                center[X] + radius[X] * Math.cos(angle),
+                center[Y] + radius[X] * Math.sin(angle),
+            ],
+            graphInfo,
+        );
+        const yEndPx = pointToPixel(
+            [
+                center[X] - radius[Y] * Math.sin(angle),
+                center[Y] + radius[Y] * Math.cos(angle),
+            ],
+            graphInfo,
+        );
+
+        return {
+            centerPx,
+            xAxisPx: vec.sub(xEndPx, centerPx),
+            yAxisPx: vec.sub(yEndPx, centerPx),
+            strokeWidth: ellipse.strokeWidth,
+        };
+    });
 
     // Radius of a rendered locked point: mafs draws the circle at 6px and
     // Perseus strokes it at 2px, half of which falls outside.
@@ -729,6 +788,7 @@ export function getAutoLabelPlacements(
             points: pointObstacles,
             tickZones,
             segments: segmentsPx,
+            ellipses: ellipsesPx,
         };
 
         const scored = candidates.map((candidate) => ({
