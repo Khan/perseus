@@ -8,39 +8,33 @@ import _ from "underscore";
 
 import TextListEditor from "../../components/text-list-editor";
 
-import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
+import type {WidgetEditorProps} from "../widget-editor-props";
 import type {PerseusCategorizerWidgetOptions} from "@khanacademy/perseus-core";
 import type {PropsFor} from "@khanacademy/wonder-blocks-core";
 
 const Categorizer = CategorizerWidget.widget;
 
-type Props = DeprecatedWidgetEditorProps<PerseusCategorizerWidgetOptions>;
+type Props = WidgetEditorProps<PerseusCategorizerWidgetOptions>;
 
 /**
  * An editor for adding a categorizer widget that allows users to sort items into categories.
  */
 class CategorizerEditor extends React.Component<Props> {
     handleChange(changed: Partial<PerseusCategorizerWidgetOptions>) {
-        this.props.onChange({
-            items: this.props.items,
-            categories: this.props.categories,
-            randomizeItems: this.props.randomizeItems,
-            values: this.props.values,
-            ...changed,
-        });
+        this.props.onChange({...this.props.options, ...changed});
     }
 
     render(): React.ReactNode {
         const categorizerProps: Partial<PropsFor<typeof Categorizer>> = {
             options: {
-                items: this.props.items,
-                categories: this.props.categories,
+                items: this.props.options.items,
+                categories: this.props.options.categories,
                 // The preview keeps the authored item order so the editor's
                 // item list lines up with the rows of the preview table.
                 randomizeItems: false,
                 values: [],
             },
-            userInput: {values: this.props.values},
+            userInput: {values: this.props.options.values},
             handleUserInput: (userInput) => {
                 this.handleChange({
                     values: userInput.values.map((value) => value ?? 0),
@@ -57,7 +51,7 @@ class CategorizerEditor extends React.Component<Props> {
                 <div className="perseus-widget-row">
                     <Checkbox
                         label="Randomize item order"
-                        checked={this.props.randomizeItems}
+                        checked={this.props.options.randomizeItems}
                         onChange={(value) => {
                             this.handleChange({randomizeItems: value});
                         }}
@@ -65,13 +59,13 @@ class CategorizerEditor extends React.Component<Props> {
                 </div>
                 Categories:
                 <TextListEditor
-                    options={this.props.categories}
+                    options={this.props.options.categories}
                     onChange={(cat) => this.handleChange({categories: cat})}
                     layout="horizontal"
                 />
                 Items:
                 <TextListEditor
-                    options={this.props.items}
+                    options={this.props.options.items}
                     onChange={(items) => {
                         this.handleChange({
                             items: items,
@@ -83,7 +77,10 @@ class CategorizerEditor extends React.Component<Props> {
                             // is deleted from the middle. Inconvenient, but
                             // it's at least possible for content creators to
                             // catch and fix.
-                            values: _.first(this.props.values, items.length),
+                            values: _.first(
+                                this.props.options.values,
+                                items.length,
+                            ),
                         });
                     }}
                     layout="vertical"

@@ -27,7 +27,7 @@ describe("categorizer-editor", () => {
             <CategorizerEditor
                 onChange={() => undefined}
                 apiOptions={ApiOptions.defaults}
-                {...generateCategorizerOptions()}
+                options={generateCategorizerOptions()}
             />,
         );
 
@@ -43,7 +43,7 @@ describe("categorizer-editor", () => {
             <CategorizerEditor
                 onChange={onChangeMock}
                 apiOptions={ApiOptions.defaults}
-                {...generateCategorizerOptions({randomizeItems: false})}
+                options={generateCategorizerOptions({randomizeItems: false})}
             />,
         );
 
