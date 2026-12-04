@@ -1,6 +1,5 @@
 import {components} from "@khanacademy/perseus";
 import * as React from "react";
-import _ from "underscore";
 
 import Editor from "../../editor";
 
@@ -59,15 +58,8 @@ class DefinitionEditor extends React.Component<Props> {
                         content={this.props.options.definition}
                         widgetEnabled={false}
                         placeholder="definition goes here"
-                        onChange={(props) => {
-                            const newProps: Record<string, any> = {};
-                            // TODO(LEMS-4610): remove this _.has check once
-                            // the editor passes the entire Renderer to
-                            // onChange.
-                            if (_.has(props, "content")) {
-                                newProps.definition = props.content;
-                            }
-                            this.handleChange(newProps);
+                        onChange={({content}) => {
+                            this.handleChange({definition: content});
                         }}
                     />
                 </div>
