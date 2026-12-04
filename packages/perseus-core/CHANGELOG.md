@@ -1,5 +1,11 @@
 # @khanacademy/perseus-core
 
+## 43.0.2
+
+### Patch Changes
+
+-   [#4637](https://github.com/Khan/perseus/pull/4637) [`3af6d9d`](https://github.com/Khan/perseus/commit/3af6d9d0013f308a995b56bacc652b7dac96e95c) Thanks [@benchristel](https://github.com/benchristel)! - Fixed a bug where graded group widgets that lacked an `images` option failed to parse. The Renderer parser already defaulted `images` to an empty object if it was missing. Now we do the same for graded groups.
+
 ## 43.0.1
 
 ### Patch Changes

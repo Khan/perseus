@@ -1,5 +1,12 @@
 # @khanacademy/keypad-context
 
+## 6.0.20
+
+### Patch Changes
+
+-   Updated dependencies [[`3af6d9d`](https://github.com/Khan/perseus/commit/3af6d9d0013f308a995b56bacc652b7dac96e95c)]:
+    -   @khanacademy/perseus-core@43.0.2
+
 ## 6.0.19
 
 ### Patch Changes
