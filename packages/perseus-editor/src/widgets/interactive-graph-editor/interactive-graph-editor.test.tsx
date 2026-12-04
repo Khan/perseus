@@ -1,5 +1,8 @@
 import {ApiOptions, Dependencies} from "@khanacademy/perseus";
-import {generateInteractiveGraphOptions} from "@khanacademy/perseus-core";
+import {
+    generateInteractiveGraphOptions,
+    getDefaultFigureForType,
+} from "@khanacademy/perseus-core";
 import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
 import {render, screen, waitFor, within} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
@@ -38,10 +41,10 @@ describe("InteractiveGraphEditor", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
 
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
             testDependencies,
         );
     });
@@ -62,9 +65,51 @@ describe("InteractiveGraphEditor", () => {
         ).toBeInTheDocument();
     });
 
+    it("renders the given locked figures", async () => {
+        // Arrange, Act
+        render(
+            <InteractiveGraphEditor
+                {...segmentProps}
+                lockedFigures={[getDefaultFigureForType("point")]}
+            />,
+            {wrapper: RenderStateRoot},
+        );
+
+        // Assert
+        expect(
+            await screen.findByRole("button", {name: /^Point/}),
+        ).toBeInTheDocument();
+    });
+
+    it("calls onChange when a locked figure is added", async () => {
+        // Arrange
+        const onChangeMock = rs.fn();
+        render(
+            <InteractiveGraphEditor
+                {...segmentProps}
+                lockedFigures={[]}
+                onChange={onChangeMock}
+            />,
+            {wrapper: RenderStateRoot},
+        );
+
+        // Act
+        await userEvent.click(
+            screen.getByRole("button", {name: "Add locked figure"}),
+        );
+        await userEvent.click(await screen.findByText("point"));
+
+        // Assert
+        expect(onChangeMock).toHaveBeenCalledWith(
+            expect.objectContaining({
+                lockedFigures: [getDefaultFigureForType("point")],
+            }),
+        );
+    });
+
     it("changing the graph should call onChange", async () => {
         // Arrange
-        const onChangeMock = jest.fn();
+        const onChangeMock = rs.fn();
 
         render(
             <InteractiveGraphEditor {...baseProps} onChange={onChangeMock} />,
@@ -241,7 +286,7 @@ describe("InteractiveGraphEditor", () => {
 
     it("Calls onChange when the number of points is changed", async () => {
         // Arrange
-        const onChangeMock = jest.fn();
+        const onChangeMock = rs.fn();
 
         render(
             <InteractiveGraphEditor
@@ -272,7 +317,7 @@ describe("InteractiveGraphEditor", () => {
 
     it("Calls onChange when the number of sides is changed", async () => {
         // Arrange
-        const onChangeMock = jest.fn();
+        const onChangeMock = rs.fn();
 
         render(
             <InteractiveGraphEditor
@@ -313,7 +358,7 @@ describe("InteractiveGraphEditor", () => {
 
     it("Calls onChange when 'Snap to' is changed", async () => {
         // Arrange
-        const onChangeMock = jest.fn();
+        const onChangeMock = rs.fn();
 
         render(
             <InteractiveGraphEditor
@@ -349,7 +394,7 @@ describe("InteractiveGraphEditor", () => {
 
     it("Calls onChange when 'Show angle measures' is changed", async () => {
         // Arrange
-        const onChangeMock = jest.fn();
+        const onChangeMock = rs.fn();
 
         render(
             <InteractiveGraphEditor
@@ -388,7 +433,7 @@ describe("InteractiveGraphEditor", () => {
 
     it("Calls onChange when 'Show side measures' is changed", async () => {
         // Arrange
-        const onChangeMock = jest.fn();
+        const onChangeMock = rs.fn();
 
         render(
             <InteractiveGraphEditor
@@ -427,7 +472,7 @@ describe("InteractiveGraphEditor", () => {
 
     it("Calls onChange when 'Number of segments' is changed", async () => {
         // Arrange
-        const onChangeMock = jest.fn();
+        const onChangeMock = rs.fn();
 
         render(
             <InteractiveGraphEditor
@@ -467,7 +512,7 @@ describe("InteractiveGraphEditor", () => {
 
     it("Calls onChange when 'Student answer must' for polygon is changed", async () => {
         // Arrange
-        const onChangeMock = jest.fn();
+        const onChangeMock = rs.fn();
 
         render(
             <InteractiveGraphEditor
@@ -502,7 +547,7 @@ describe("InteractiveGraphEditor", () => {
 
     it("Calls onChange when 'Student answer must' for angle is changed", async () => {
         // Arrange
-        const onChangeMock = jest.fn();
+        const onChangeMock = rs.fn();
 
         render(
             <InteractiveGraphEditor
@@ -564,7 +609,7 @@ describe("InteractiveGraphEditor", () => {
 
     it("calls changeStartCoords when the startCoords are changed", async () => {
         // Arrange
-        const onChangeMock = jest.fn();
+        const onChangeMock = rs.fn();
 
         render(
             <InteractiveGraphEditor
@@ -782,7 +827,7 @@ describe("InteractiveGraphEditor", () => {
         expect(screen.queryByLabelText(/point/i)).not.toBeInTheDocument();
     });
 
-    test.each`
+    test.each<any>`
         graphType          | expectedNumber | correctAnswer
         ${"linear"}        | ${1}           | ${"y = 5.000"}
         ${"quadratic"}     | ${2}           | ${"y = 0.400x^2 + 0.000x + -5.000"}

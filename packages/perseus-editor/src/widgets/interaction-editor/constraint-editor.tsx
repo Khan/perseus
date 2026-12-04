@@ -1,6 +1,8 @@
 import {components, Dependencies} from "@khanacademy/perseus";
 import * as React from "react";
 
+import graphSettingsStyles from "../../components/graph-settings.module.css";
+
 import MathquillInput from "./mathquill-input";
 
 const {ButtonGroup, NumberInput} = components;
@@ -74,7 +76,7 @@ class ConstraintEditor extends React.Component<Props> {
                     </div>
                 )}
                 {this.props.constraint === "x" && (
-                    <div className="graph-settings">
+                    <div className={graphSettingsStyles.container}>
                         <div className="perseus-widget-row">
                             <TeX>x=</TeX>{" "}
                             <MathquillInput
@@ -87,7 +89,7 @@ class ConstraintEditor extends React.Component<Props> {
                     </div>
                 )}
                 {this.props.constraint === "y" && (
-                    <div className="graph-settings">
+                    <div className={graphSettingsStyles.container}>
                         <div className="perseus-widget-row">
                             <TeX>y=</TeX>{" "}
                             <MathquillInput

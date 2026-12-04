@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Rstest Snapshot v1
 
-exports[`Numeric input widget styles differently on mobile: mobile render 1`] = `
+exports[`Numeric input widget > styles differently on mobile > mobile render 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -34,8 +34,9 @@ exports[`Numeric input widget styles differently on mobile: mobile render 1`] = 
               <div
                 aria-label="Math input box Tap with one or two fingers to open keyboard"
                 aria-required="false"
+                class="wb-view-default-002e642c"
                 role="textbox"
-                style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: inline-block; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; vertical-align: middle; max-inline-size: 128px;"
+                style="position: relative; display: inline-block; vertical-align: middle; max-inline-size: 128px;"
               >
                 <div
                   class="keypad-input"
@@ -70,7 +71,7 @@ exports[`Numeric input widget styles differently on mobile: mobile render 1`] = 
 </div>
 `;
 
-exports[`numeric-input widget Should render predictably: after interaction 1`] = `
+exports[`numeric-input widget > Should render predictably > after interaction 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -108,14 +109,10 @@ exports[`numeric-input widget Should render predictably: after interaction 1`] =
               autocapitalize="off"
               autocomplete="off"
               autocorrect="off"
-              class="perseus-input perseus-focused input-with-examples is-focused"
-              data-style-active-not-aria-disabled-true-not-readonly="box-shadow: 0 0 0 var(--wb-c-form-field-border-width-press) var(--wb-semanticColor-input-default-border);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-focus-visible-active-not-aria-disabled-true-not-readonly="box-shadow: 0 0 0 var(--wb-c-form-field-border-width-press) var(--wb-semanticColor-input-default-border), 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner);"
-              data-style-placeholder="color: var(--wb-semanticColor-input-default-placeholder);"
+              class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9 perseus-input perseus-focused input-with-examples is-focused"
               data-testid="input-with-examples"
               id=":r6:"
-              style="width: 8rem; height: 3.2rem; border-radius: 0.3rem; box-sizing: border-box; padding-inline: var(--wb-c-form-field-layout-paddingInline); padding-block: var(--wb-c-form-field-layout-paddingBlock); margin: 0px; display: inline-block; font-family: Symbola, 'Times New Roman', serif; font-size: 1.8rem; font-weight: var(--wb-font-weight-medium); line-height: 1.8rem; background: var(--wb-semanticColor-input-default-background); border: var(--wb-border-width-thin) solid var(--wb-semanticColor-input-default-border); color: var(--wb-semanticColor-input-default-foreground); border-width: var(--wb-border-width-medium); direction: ltr; padding: 0.4rem; text-align: left;"
+              style="border-radius: 0.3rem; direction: ltr; display: inline-block; font-family: Symbola, "Times New Roman", serif; font-size: 1.8rem; height: 3.2rem; line-height: 1.8rem; padding: 0.4rem; text-align: left; width: 8rem;"
               tabindex="0"
               type="text"
               value="1252"
@@ -133,7 +130,7 @@ exports[`numeric-input widget Should render predictably: after interaction 1`] =
 </div>
 `;
 
-exports[`numeric-input widget Should render predictably: first render 1`] = `
+exports[`numeric-input widget > Should render predictably > first render 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -171,14 +168,10 @@ exports[`numeric-input widget Should render predictably: first render 1`] = `
               autocapitalize="off"
               autocomplete="off"
               autocorrect="off"
-              class="perseus-input input-with-examples"
-              data-style-active-not-aria-disabled-true-not-readonly="box-shadow: 0 0 0 var(--wb-c-form-field-border-width-press) var(--wb-semanticColor-input-default-border);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-focus-visible-active-not-aria-disabled-true-not-readonly="box-shadow: 0 0 0 var(--wb-c-form-field-border-width-press) var(--wb-semanticColor-input-default-border), 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner);"
-              data-style-placeholder="color: var(--wb-semanticColor-input-default-placeholder);"
+              class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9 perseus-input input-with-examples"
               data-testid="input-with-examples"
               id=":r6:"
-              style="width: 8rem; height: 3.2rem; border-radius: 0.3rem; box-sizing: border-box; padding-inline: var(--wb-c-form-field-layout-paddingInline); padding-block: var(--wb-c-form-field-layout-paddingBlock); margin: 0px; display: inline-block; font-family: Symbola, 'Times New Roman', serif; font-size: 1.8rem; font-weight: var(--wb-font-weight-medium); line-height: 1.8rem; background: var(--wb-semanticColor-input-default-background); border: var(--wb-border-width-thin) solid var(--wb-semanticColor-input-default-border); color: var(--wb-semanticColor-input-default-foreground); border-width: var(--wb-border-width-thin); direction: ltr; padding: 0.4rem 0.5rem; text-align: left;"
+              style="border-radius: 0.3rem; direction: ltr; display: inline-block; font-family: Symbola, "Times New Roman", serif; font-size: 1.8rem; height: 3.2rem; line-height: 1.8rem; padding: 0.4rem 0.5rem; text-align: left; width: 8rem;"
               tabindex="0"
               type="text"
               value=""
@@ -196,7 +189,7 @@ exports[`numeric-input widget Should render predictably: first render 1`] = `
 </div>
 `;
 
-exports[`numeric-input widget Should render tooltip as list when multiple format options are given: render with format list tooltip 1`] = `
+exports[`numeric-input widget > Should render tooltip as list when multiple format options are given > render with format list tooltip 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -235,14 +228,10 @@ exports[`numeric-input widget Should render tooltip as list when multiple format
               autocapitalize="off"
               autocomplete="off"
               autocorrect="off"
-              class="perseus-input input-with-examples"
-              data-style-active-not-aria-disabled-true-not-readonly="box-shadow: 0 0 0 var(--wb-c-form-field-border-width-press) var(--wb-semanticColor-input-default-border);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-focus-visible-active-not-aria-disabled-true-not-readonly="box-shadow: 0 0 0 var(--wb-c-form-field-border-width-press) var(--wb-semanticColor-input-default-border), 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner);"
-              data-style-placeholder="color: var(--wb-semanticColor-input-default-placeholder);"
+              class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9 perseus-input input-with-examples"
               data-testid="input-with-examples"
               id=":ri:"
-              style="width: 8rem; height: 3.2rem; border-radius: 0.3rem; box-sizing: border-box; padding-inline: var(--wb-c-form-field-layout-paddingInline); padding-block: var(--wb-c-form-field-layout-paddingBlock); margin: 0px; display: inline-block; font-family: Symbola, 'Times New Roman', serif; font-size: 1.8rem; font-weight: var(--wb-font-weight-medium); line-height: 1.8rem; background: var(--wb-semanticColor-input-default-background); border: var(--wb-border-width-thin) solid var(--wb-semanticColor-input-default-border); color: var(--wb-semanticColor-input-default-foreground); border-width: var(--wb-border-width-thin); direction: ltr; padding: 0.4rem 0.5rem; text-align: left;"
+              style="border-radius: 0.3rem; direction: ltr; display: inline-block; font-family: Symbola, "Times New Roman", serif; font-size: 1.8rem; height: 3.2rem; line-height: 1.8rem; padding: 0.4rem 0.5rem; text-align: left; width: 8rem;"
               tabindex="0"
               type="text"
               value=""
@@ -265,7 +254,7 @@ a mixed number (like 1 and 3/4 or 2 and 5/6)
 </div>
 `;
 
-exports[`numeric-input widget Should render tooltip using only correct answer formats: render tooltip only with correct answers 1`] = `
+exports[`numeric-input widget > Should render tooltip using only correct answer formats > render tooltip only with correct answers 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -304,14 +293,10 @@ exports[`numeric-input widget Should render tooltip using only correct answer fo
               autocapitalize="off"
               autocomplete="off"
               autocorrect="off"
-              class="perseus-input input-with-examples"
-              data-style-active-not-aria-disabled-true-not-readonly="box-shadow: 0 0 0 var(--wb-c-form-field-border-width-press) var(--wb-semanticColor-input-default-border);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-focus-visible-active-not-aria-disabled-true-not-readonly="box-shadow: 0 0 0 var(--wb-c-form-field-border-width-press) var(--wb-semanticColor-input-default-border), 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner);"
-              data-style-placeholder="color: var(--wb-semanticColor-input-default-placeholder);"
+              class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9 perseus-input input-with-examples"
               data-testid="input-with-examples"
               id=":rl:"
-              style="width: 8rem; height: 3.2rem; border-radius: 0.3rem; box-sizing: border-box; padding-inline: var(--wb-c-form-field-layout-paddingInline); padding-block: var(--wb-c-form-field-layout-paddingBlock); margin: 0px; display: inline-block; font-family: Symbola, 'Times New Roman', serif; font-size: 1.8rem; font-weight: var(--wb-font-weight-medium); line-height: 1.8rem; background: var(--wb-semanticColor-input-default-background); border: var(--wb-border-width-thin) solid var(--wb-semanticColor-input-default-border); color: var(--wb-semanticColor-input-default-foreground); border-width: var(--wb-border-width-thin); direction: ltr; padding: 0.4rem 0.5rem; text-align: left;"
+              style="border-radius: 0.3rem; direction: ltr; display: inline-block; font-family: Symbola, "Times New Roman", serif; font-size: 1.8rem; height: 3.2rem; line-height: 1.8rem; padding: 0.4rem 0.5rem; text-align: left; width: 8rem;"
               tabindex="0"
               type="text"
               value=""
@@ -332,7 +317,7 @@ exports[`numeric-input widget Should render tooltip using only correct answer fo
 </div>
 `;
 
-exports[`numeric-input widget Should render tooltip when format option is given: render with format tooltip 1`] = `
+exports[`numeric-input widget > Should render tooltip when format option is given > render with format tooltip 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -371,14 +356,10 @@ exports[`numeric-input widget Should render tooltip when format option is given:
               autocapitalize="off"
               autocomplete="off"
               autocorrect="off"
-              class="perseus-input input-with-examples"
-              data-style-active-not-aria-disabled-true-not-readonly="box-shadow: 0 0 0 var(--wb-c-form-field-border-width-press) var(--wb-semanticColor-input-default-border);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-focus-visible-active-not-aria-disabled-true-not-readonly="box-shadow: 0 0 0 var(--wb-c-form-field-border-width-press) var(--wb-semanticColor-input-default-border), 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner);"
-              data-style-placeholder="color: var(--wb-semanticColor-input-default-placeholder);"
+              class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9 perseus-input input-with-examples"
               data-testid="input-with-examples"
               id=":rc:"
-              style="width: 8rem; height: 3.2rem; border-radius: 0.3rem; box-sizing: border-box; padding-inline: var(--wb-c-form-field-layout-paddingInline); padding-block: var(--wb-c-form-field-layout-paddingBlock); margin: 0px; display: inline-block; font-family: Symbola, 'Times New Roman', serif; font-size: 1.8rem; font-weight: var(--wb-font-weight-medium); line-height: 1.8rem; background: var(--wb-semanticColor-input-default-background); border: var(--wb-border-width-thin) solid var(--wb-semanticColor-input-default-border); color: var(--wb-semanticColor-input-default-foreground); border-width: var(--wb-border-width-thin); direction: ltr; padding: 0.4rem 0.5rem; text-align: left;"
+              style="border-radius: 0.3rem; direction: ltr; display: inline-block; font-family: Symbola, "Times New Roman", serif; font-size: 1.8rem; height: 3.2rem; line-height: 1.8rem; padding: 0.4rem 0.5rem; text-align: left; width: 8rem;"
               tabindex="0"
               type="text"
               value=""

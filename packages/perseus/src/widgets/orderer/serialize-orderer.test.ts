@@ -63,7 +63,7 @@ describe("Orderer serialization", () => {
         // If we don't spin the timers here, then the timer fires in the test
         // _after_ and breaks it because we do setState() in the callback,
         // and by that point the component has been unmounted.
-        act(() => jest.runOnlyPendingTimers());
+        act(() => rs.runOnlyPendingTimers());
     });
 
     it("should serialize the current state", async () => {
@@ -80,7 +80,7 @@ describe("Orderer serialization", () => {
         expect(state).toEqual({
             question: {
                 "orderer 1": {
-                    alignment: "default",
+                    alignment: "block",
                     static: false,
                     // ???
                     otherOptions: [],

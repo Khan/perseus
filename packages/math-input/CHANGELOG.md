@@ -1,5 +1,33 @@
 # @khanacademy/math-input
 
+## 30.2.9
+
+### Patch Changes
+
+-   [#4629](https://github.com/Khan/perseus/pull/4629) [`e5b9391`](https://github.com/Khan/perseus/commit/e5b9391a22377b595259ca6efcf9bc00cafeed78) Thanks [@jandrade](https://github.com/jandrade)! - Update Wonder Blocks peer/dev dependencies to the CSS Modules releases (e.g. `@khanacademy/wonder-blocks-core` 13.0.0), and adapt KeypadButton and Explanation to WB rendering plain style objects as inline styles
+
+-   Updated dependencies [[`7f5842f`](https://github.com/Khan/perseus/commit/7f5842f16c8505474f169a6f590c56f5b1a6eaaa)]:
+    -   @khanacademy/perseus-core@43.0.1
+    -   @khanacademy/keypad-context@6.0.19
+
+## 30.2.8
+
+### Patch Changes
+
+-   Updated dependencies [[`e3599bd`](https://github.com/Khan/perseus/commit/e3599bd512385bcd677b82e3557f2baef189d292)]:
+    -   @khanacademy/perseus-core@43.0.0
+    -   @khanacademy/keypad-context@6.0.18
+
+## 30.2.7
+
+### Patch Changes
+
+-   [#4571](https://github.com/Khan/perseus/pull/4571) [`5cf4078`](https://github.com/Khan/perseus/commit/5cf407825804a813e4b7de7891e413f52db18a0d) Thanks [@jeremywiebe](https://github.com/jeremywiebe)! - Skip speech rule setup when Vitest or Rstest runs the tests, as well as Jest
+
+-   Updated dependencies [[`dacdf56`](https://github.com/Khan/perseus/commit/dacdf564b46060ff15132f27fd88cf98a144e754)]:
+    -   @khanacademy/perseus-core@42.6.0
+    -   @khanacademy/keypad-context@6.0.17
+
 ## 30.2.6
 
 ### Patch Changes

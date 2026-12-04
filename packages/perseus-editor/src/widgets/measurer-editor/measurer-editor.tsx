@@ -5,7 +5,7 @@ import _ from "underscore";
 
 import InfoTip from "../../components/info-tip";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusMeasurerWidgetOptions} from "@khanacademy/perseus-core";
 
 const {NumberInput, RangeInput} = components;
@@ -16,7 +16,7 @@ const defaultImage = {
     left: 0,
 } as const;
 
-type Props = WidgetEditorProps<PerseusMeasurerWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusMeasurerWidgetOptions>;
 
 class MeasurerEditor extends React.Component<Props> {
     className = "perseus-widget-measurer";

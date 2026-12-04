@@ -57,7 +57,7 @@ describe("Table serialization", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
     });
 
@@ -66,7 +66,7 @@ describe("Table serialization", () => {
         // If we don't spin the timers here, then the timer fires in the test
         // _after_ and breaks it because we do setState() in the callback,
         // and by that point the component has been unmounted.
-        act(() => jest.runOnlyPendingTimers());
+        act(() => rs.runOnlyPendingTimers());
     });
 
     it("should serialize the current state", async () => {
@@ -93,7 +93,7 @@ describe("Table serialization", () => {
         expect(postAnswerState).toEqual({
             question: {
                 "table 1": {
-                    alignment: "default",
+                    alignment: "block",
                     static: false,
                     headers: ["Column 1", "Column 2"],
                     rows: 2,

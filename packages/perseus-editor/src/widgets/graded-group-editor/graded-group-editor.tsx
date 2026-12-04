@@ -10,7 +10,7 @@ import ExtrasEditor from "../../extras-editor";
 
 import styles from "./graded-group-editor.module.css";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {
     PerseusGradedGroupWidgetOptions,
     PerseusRenderer,
@@ -18,7 +18,7 @@ import type {
 
 const {TextInput} = components;
 
-type Props = WidgetEditorProps<PerseusGradedGroupWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusGradedGroupWidgetOptions>;
 
 class GradedGroupEditor extends React.Component<Props> {
     handleChange(changes: Partial<PerseusGradedGroupWidgetOptions>) {

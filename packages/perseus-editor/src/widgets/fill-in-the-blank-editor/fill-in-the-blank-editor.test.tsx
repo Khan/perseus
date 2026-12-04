@@ -16,6 +16,7 @@ import * as WidgetEditorRegistry from "../../widget-editor-registry";
 import FillInTheBlankEditor from "./fill-in-the-blank-editor";
 
 import type {PerseusFillInTheBlankWidgetOptions} from "@khanacademy/perseus-core";
+import type {Mock} from "@rstest/core";
 import type {UserEvent} from "@testing-library/user-event";
 
 const apiOptions = {
@@ -53,7 +54,7 @@ function optionsWithOneBlank(
 
 function renderEditor(
     options: PerseusFillInTheBlankWidgetOptions,
-    onChange: jest.Mock = jest.fn(),
+    onChange: Mock = rs.fn(),
 ) {
     return render(
         <FillInTheBlankEditor
@@ -73,9 +74,9 @@ describe("fill-in-the-blank-editor", () => {
 
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
             testDependencies,
         );
     });
@@ -129,7 +130,7 @@ describe("fill-in-the-blank-editor", () => {
     describe("content", () => {
         it("inserts a blank with default options at the cursor", async () => {
             // Arrange
-            const onChange = jest.fn();
+            const onChange = rs.fn();
             renderEditor(
                 generateFillInTheBlankOptions({
                     content: "AB",
@@ -168,7 +169,7 @@ describe("fill-in-the-blank-editor", () => {
         // what onChange receives, so dropping a field here would erase it.
         it("keeps the tiles and randomize setting when inserting a blank", async () => {
             // Arrange
-            const onChange = jest.fn();
+            const onChange = rs.fn();
             const options = optionsWithOneBlank({randomize: true});
             renderEditor(options, onChange);
 
@@ -188,7 +189,7 @@ describe("fill-in-the-blank-editor", () => {
 
         it("keeps the tiles and randomize setting when typing", async () => {
             // Arrange
-            const onChange = jest.fn();
+            const onChange = rs.fn();
             const options = optionsWithOneBlank({randomize: true});
             renderEditor(options, onChange);
 
@@ -209,7 +210,7 @@ describe("fill-in-the-blank-editor", () => {
 
         it("numbers a new blank after the existing ones", async () => {
             // Arrange
-            const onChange = jest.fn();
+            const onChange = rs.fn();
             renderEditor(optionsWithOneBlank(), onChange);
 
             // Act
