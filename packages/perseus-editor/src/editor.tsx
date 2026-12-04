@@ -689,10 +689,6 @@ class Editor extends React.Component<Props, State> {
         this.handleChange({content: newContent, widgets: newWidgets});
     };
 
-    /**
-     * Inserts a new widget of the given type at the cursor, replacing any
-     * selected text, then returns focus to the content.
-     */
     _addWidget: (widgetType: string) => void = (widgetType: string) => {
         const textarea = this.textarea.current;
         if (!textarea) {

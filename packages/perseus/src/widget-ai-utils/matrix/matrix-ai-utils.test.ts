@@ -32,7 +32,7 @@ const question: PerseusRenderer = {
                 ],
                 matrixBoardSize: [3, 4],
             },
-            alignment: "default",
+            alignment: "block",
         },
     },
 };
@@ -41,7 +41,7 @@ describe("Matrix AI utils", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
     });
 

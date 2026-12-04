@@ -1,6 +1,9 @@
 import type {APIOptions} from "@khanacademy/perseus";
 
-export type WidgetEditorProps<TOptions> = TOptions & {
+export type WidgetEditorProps<TOptions> = {
+    options: TOptions;
+    static?: boolean;
+    onChange: (options: TOptions) => void;
     // TODO(LEMS-4681): Rethink how APIOptions work in the editors:
     //  - This prop type should be APIOptionsWithDefaults, and should be
     //    required.
@@ -12,6 +15,12 @@ export type WidgetEditorProps<TOptions> = TOptions & {
     //  - There should be no unnecessary defaults or `apiOptions?.` property
     //    access in editors.
     apiOptions?: APIOptions;
-    static?: boolean;
-    onChange: (options: TOptions) => void;
 };
+
+/**
+ * @deprecated - DeprecatedWidgetEditorProps will be replaced by
+ * WidgetEditorProps. See widget-editors-with-options-spread.ts for the
+ * migration status.
+ */
+export type DeprecatedWidgetEditorProps<TOptions> = TOptions &
+    Omit<WidgetEditorProps<TOptions>, "options">;

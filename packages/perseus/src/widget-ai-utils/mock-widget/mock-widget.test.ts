@@ -25,7 +25,7 @@ const question: PerseusRenderer = {
             options: {
                 value: "42",
             },
-            alignment: "default",
+            alignment: "block",
         } satisfies MockWidget,
     },
 };
@@ -36,7 +36,7 @@ describe("mock-widget", () => {
         registerWidget("mock-widget", MockWidgetExport);
 
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
     });
 
