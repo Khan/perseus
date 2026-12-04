@@ -5,9 +5,11 @@ import {
     boxToCircleGap,
     boxToEllipseDistance,
     boxToPointDistance,
+    boxToPolygonDepth,
     inset,
     overlapArea,
     pointToEllipseDistance,
+    polygonContainsPoint,
     segmentToBoxDistance,
     X,
     Y,
@@ -22,9 +24,11 @@ import type {
     LabelPlacementItem,
     LabelSize,
     Obstacles,
+    PixelPolygon,
     PixelSegment,
     PointObstacle,
     PointObstacleInput,
+    PolygonObstacle,
     Rect,
     SegmentObstacle,
     StrokedEllipse,
@@ -470,6 +474,9 @@ function scoreCandidate(
     const weightPointOverlap = 40;
     const weightTickOverlap = 25;
     const weightStrokeOverlap = 40;
+    // Sitting inside a figure is as misleading as covering a point: the label
+    // reads as naming the figure rather than whatever it belongs to.
+    const weightPolygonInterior = 40;
     const weightOutOfBounds = 100;
 
     const {anchorPx} = label;
@@ -510,6 +517,25 @@ function scoreCandidate(
             return penalty;
         }
         return penalty + (required - gap) / labelOffsetPx;
+    }, 0);
+
+    // Only the interior: a polygon's edges are already obstacles in their own
+    // right, supplied as segments.
+    const polygonPenalty = obstacles.polygons.reduce((penalty, polygon) => {
+        const {pointsPx} = polygon;
+
+        // When the polygon encloses the label's own point, the label stays
+        // inside with it; pushing it out would strand it far from what it
+        // names.
+        if (polygonContainsPoint(pointsPx, anchorPx)) {
+            return penalty;
+        }
+
+        // Depth rather than a flat amount, so the scorer is pushed toward the
+        // nearest edge instead of seeing every inside position as equal.
+        return (
+            penalty + boxToPolygonDepth(pointsPx, candidateBox) / labelOffsetPx
+        );
     }, 0);
 
     const labelPenalty = obstacles.placedLabels.reduce(
@@ -606,6 +632,7 @@ function scoreCandidate(
         weightPointOverlap * pointPenalty +
         weightTickOverlap * tickPenalty +
         weightStrokeOverlap * (segmentPenalty + ellipsePenalty) +
+        weightPolygonInterior * polygonPenalty +
         weightOutOfBounds * outOfBounds
     );
 }
@@ -670,6 +697,7 @@ export function getAutoLabelPlacements(
     segments: ReadonlyArray<SegmentObstacle> = [],
     points: ReadonlyArray<PointObstacleInput> = [],
     ellipses: ReadonlyArray<EllipseObstacle> = [],
+    polygons: ReadonlyArray<PolygonObstacle> = [],
 ): ReadonlyMap<string, LabelPlacement> {
     // A graph with no range has no pixel geometry to reason about — every
     // coordinate maps to the same place. Leave each label on its point.
@@ -721,6 +749,10 @@ export function getAutoLabelPlacements(
             strokeWidth: ellipse.strokeWidth,
         };
     });
+
+    const polygonsPx: PixelPolygon[] = polygons.map((polygon) => ({
+        pointsPx: polygon.points.map((point) => pointToPixel(point, graphInfo)),
+    }));
 
     // Radius of a rendered locked point: mafs draws the circle at 6px and
     // Perseus strokes it at 2px, half of which falls outside.
@@ -789,6 +821,7 @@ export function getAutoLabelPlacements(
             tickZones,
             segments: segmentsPx,
             ellipses: ellipsesPx,
+            polygons: polygonsPx,
         };
 
         const scored = candidates.map((candidate) => ({

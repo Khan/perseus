@@ -17,6 +17,9 @@ export {
     segmentToBoxDistance,
     pointToEllipseDistance,
     boxToEllipseDistance,
+    polygonContainsPoint,
+    pointToPolygonDistance,
+    boxToPolygonDepth,
 } from "./geometry";
 export type {Segment} from "./geometry";
 export type {Box} from "./box";

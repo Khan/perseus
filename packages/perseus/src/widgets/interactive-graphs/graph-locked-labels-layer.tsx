@@ -11,6 +11,7 @@ import type {
     LabelPlacementItem,
     LabelSize,
     PointObstacleInput,
+    PolygonObstacle,
     SegmentObstacle,
 } from "./locked-figures/auto-label-placement-types";
 import type {
@@ -122,11 +123,12 @@ export default function GraphLockedLabelsLayer(props: Props) {
     // One memo rather than three: a line label refers to its own segment by
     // reference, so the label and the segment have to come from the same
     // object. Building them separately would break that match.
-    const {labels, segments, points, ellipses} = React.useMemo(() => {
+    const {labels, segments, points, ellipses, polygons} = React.useMemo(() => {
         const labelItems: LabelPlacementItem[] = [];
         const segmentObstacles: SegmentObstacle[] = [];
         const pointObstacles: PointObstacleInput[] = [];
         const ellipseObstacles: EllipseObstacle[] = [];
+        const polygonObstacles: PolygonObstacle[] = [];
         const sized = (key: string) => labelSizes.get(key) ?? assumedLabelSize;
 
         const addLineLabels = (
@@ -269,6 +271,8 @@ export default function GraphLockedLabelsLayer(props: Props) {
                             strokeWidth,
                         });
                     });
+
+                    polygonObstacles.push({points: figure.points});
                 }
 
                 // Vertices are only drawn when `showVertices` is set, so
@@ -299,6 +303,7 @@ export default function GraphLockedLabelsLayer(props: Props) {
             segments: segmentObstacles,
             points: pointObstacles,
             ellipses: ellipseObstacles,
+            polygons: polygonObstacles,
         };
     }, [lockedFigures, labelSizes, range]);
 
@@ -310,12 +315,14 @@ export default function GraphLockedLabelsLayer(props: Props) {
                 segments,
                 points,
                 ellipses,
+                polygons,
             ),
         [
             labels,
             segments,
             points,
             ellipses,
+            polygons,
             range,
             width,
             height,

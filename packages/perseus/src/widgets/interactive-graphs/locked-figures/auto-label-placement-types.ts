@@ -98,6 +98,12 @@ export type EllipseObstacle = {
     strokeWidth: number;
 };
 
+/** A drawn polygon whose interior labels have to stay out of. */
+export type PolygonObstacle = {
+    /** The polygon's vertices, in graph units. */
+    points: ReadonlyArray<Coord>;
+};
+
 /** Where to draw a label: the top-left corner of its box, in pixels. */
 export type LabelPlacement = {
     cornerPx: [number, number];
@@ -138,6 +144,11 @@ export type StrokedEllipse = Ellipse & {
     strokeWidth: number;
 };
 
+/** A drawn polygon in pixel space, ready to measure against. */
+export type PixelPolygon = {
+    pointsPx: ReadonlyArray<[number, number]>;
+};
+
 /** The label being scored, reduced to what scoring reads. */
 export type LabelInfo = {
     /** Identifies this label, so it can skip the point it names. */
@@ -169,4 +180,5 @@ export type Obstacles = {
     tickZones: ReadonlyArray<Rect>;
     segments: ReadonlyArray<PixelSegment>;
     ellipses: ReadonlyArray<StrokedEllipse>;
+    polygons: ReadonlyArray<PixelPolygon>;
 };

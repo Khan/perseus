@@ -2,6 +2,7 @@ import {vec} from "mafs";
 
 import {boxContainsPoint} from "./box";
 import {clamp} from "./clamp";
+import {X, Y} from "./coordinates";
 
 import type {Box} from "./box";
 import type {Ellipse} from "../locked-figures/auto-label-placement-types";
@@ -176,26 +177,111 @@ export function pointToEllipseDistance(
     );
 }
 
-// The signed distance from a box to an ellipse outline: negative when the
-// whole box lies inside the ellipse, positive when it lies outside, near zero
-// when the outline crosses it.
-//
-// Measured at the box's corners and center, taking whichever is closest to
-// the outline. A box the outline passes through has corners on both sides, so
-// the closest of them is the one the outline runs nearest to.
-export function boxToEllipseDistance(box: Box, ellipse: Ellipse): number {
+// The positions a box is measured at: its four corners and its center. Enough
+// to tell which side of a curve the box is on, and to notice when the curve
+// cuts through it rather than passing it by.
+function boxPoints(box: Box): vec.Vector2[] {
     const [[xMin, xMax], [yMin, yMax]] = box;
-    const boxPoints: vec.Vector2[] = [
+    return [
         [xMin, yMin],
         [xMax, yMin],
         [xMax, yMax],
         [xMin, yMax],
         [(xMin + xMax) / 2, (yMin + yMax) / 2],
     ];
+}
 
-    return boxPoints
+// The signed distance from a box to an ellipse outline: negative when the
+// whole box lies inside the ellipse, positive when it lies outside, near zero
+// when the outline crosses it.
+//
+// Takes whichever measured position is closest to the outline. A box the
+// outline passes through has positions on both sides, so the closest of them
+// is the one the outline runs nearest to.
+export function boxToEllipseDistance(box: Box, ellipse: Ellipse): number {
+    return boxPoints(box)
         .map((point) => pointToEllipseDistance(point, ellipse))
         .reduce((closest, distance) =>
             Math.abs(distance) < Math.abs(closest) ? distance : closest,
         );
+}
+
+export function polygonContainsPoint(
+    polygon: ReadonlyArray<vec.Vector2>,
+    point: vec.Vector2,
+): boolean {
+    // Look rightward from the point and tally the edges in the way: +1 for
+    // each running upward across that sightline, -1 for each running downward.
+    // Every edge crossed on the way out is matched by one crossing back only
+    // when the point is outside, so a nonzero tally means it is enclosed.
+    //
+    // Where a polygon's outline crosses itself there is more than one
+    // defensible answer, so this follows the one SVG uses to decide what to
+    // paint: the middle of a bowtie counts as inside.
+    let windingNumber = 0;
+
+    for (let i = 0; i < polygon.length; i++) {
+        const a = polygon[i];
+        const b = polygon[(i + 1) % polygon.length];
+
+        // Does this edge span the point's height, and in which direction? An
+        // edge owns its lower end but not its upper one, so two edges meeting
+        // at a vertex level with the point contribute once between them rather
+        // than twice or not at all. A horizontal edge spans no height, so both
+        // tests fail and it drops out on its own.
+        const crossesUpward = a[Y] <= point[Y] && b[Y] > point[Y];
+        const crossesDownward = a[Y] > point[Y] && b[Y] <= point[Y];
+        if (!crossesUpward && !crossesDownward) {
+            continue;
+        }
+
+        // The x-coordinate where this edge is level with the point,
+        // interpolated between its two ends. The tests above put one end
+        // above and one below, so the denominator here is nonzero.
+        const crossingX =
+            a[X] + ((point[Y] - a[Y]) / (b[Y] - a[Y])) * (b[X] - a[X]);
+
+        // Count the edge only if it reaches that height to the right of the
+        // point. The tally looks in one direction, so an edge crossing away
+        // to the left is not in the way of anything.
+        if (point[X] < crossingX) {
+            windingNumber += crossesUpward ? 1 : -1;
+        }
+    }
+
+    return windingNumber !== 0;
+}
+
+// The shortest distance from a point to a polygon's outline, ignoring which
+// side of it the point is on.
+export function pointToPolygonDistance(
+    polygon: ReadonlyArray<vec.Vector2>,
+    point: vec.Vector2,
+): number {
+    return Math.min(
+        ...polygon.map((vertex, i) =>
+            pointToSegmentDistance(point, [
+                vertex,
+                polygon[(i + 1) % polygon.length],
+            ]),
+        ),
+    );
+}
+
+// How far inside a polygon a box reaches, as the depth of whichever of its
+// corners or center is furthest in. Zero when none of them is inside.
+//
+// Depth rather than a yes/no answer, so a scorer has a gradient to follow:
+// the further in a box sits, the worse it scores, and moving toward an edge
+// improves it.
+export function boxToPolygonDepth(
+    polygon: ReadonlyArray<vec.Vector2>,
+    box: Box,
+): number {
+    return boxPoints(box).reduce((deepest, point) => {
+        if (!polygonContainsPoint(polygon, point)) {
+            return deepest;
+        }
+        return Math.max(deepest, pointToPolygonDistance(polygon, point));
+    }, 0);
 }
