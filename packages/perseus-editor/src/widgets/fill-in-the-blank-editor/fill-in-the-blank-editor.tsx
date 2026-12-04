@@ -35,8 +35,6 @@ export default function FillInTheBlankEditor({
     apiOptions,
     onChange,
 }: Props) {
-    const editorRef = React.useRef<Editor>(null);
-
     // TODO(LEMS-4396): clean up feature flag
     if (!isFeatureOn({apiOptions}, "dnd-widget-fitb")) {
         return null;
@@ -47,13 +45,24 @@ export default function FillInTheBlankEditor({
     return (
         <div className={styles.container}>
             <Editor
-                ref={editorRef}
                 content={content}
                 widgets={widgets}
                 apiOptions={apiOptions ?? ApiOptions.defaults}
                 placeholder="Type the passage, then insert blanks into it."
                 widgetEnabled={true}
-                hideWidgetControls={true}
+                renderWidgetControls={(addWidget) => (
+                    <div className={styles.contentToolbar}>
+                        <Button
+                            kind="tertiary"
+                            size="small"
+                            startIcon={plusIcon}
+                            onClick={() => addWidget("blank")}
+                            disabled={editingDisabled}
+                        >
+                            Insert blank
+                        </Button>
+                    </div>
+                )}
                 onChange={(renderer) =>
                     onChange({
                         content: renderer.content,
@@ -63,17 +72,6 @@ export default function FillInTheBlankEditor({
                     })
                 }
             />
-            <div className={styles.contentToolbar}>
-                <Button
-                    kind="tertiary"
-                    size="small"
-                    startIcon={plusIcon}
-                    onClick={() => editorRef.current?.addWidget("blank")}
-                    disabled={editingDisabled}
-                >
-                    Insert blank
-                </Button>
-            </div>
         </div>
     );
 }
