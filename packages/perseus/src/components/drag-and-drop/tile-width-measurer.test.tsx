@@ -1,3 +1,4 @@
+import {rs} from "@rstest/core";
 import {act, render, screen} from "@testing-library/react";
 import * as React from "react";
 
@@ -43,13 +44,15 @@ const OriginalResizeObserver = window.ResizeObserver;
 
 /**
  * The measurer's live observers. dnd-kit also creates ResizeObservers, so
- * this keeps only those watching the measurer's inert column.
+ * this keeps only those watching the measurer's aria-hidden column.
  */
 function measurerObservers(): FakeResizeObserver[] {
     return observers.filter(
         (observer) =>
             !observer.disconnected &&
-            observer.observed.some((el) => el.hasAttribute("inert")),
+            observer.observed.some(
+                (el) => el.getAttribute("aria-hidden") === "true",
+            ),
     );
 }
 
@@ -69,10 +72,10 @@ describe("TileWidthMeasurer", () => {
     beforeEach(() => {
         observers = [];
         window.ResizeObserver = FakeResizeObserver;
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
             testDependencies,
         );
-        jest.spyOn(Dependencies, "useDependencies").mockReturnValue(
+        rs.spyOn(Dependencies, "useDependencies").mockReturnValue(
             testDependenciesV2,
         );
     });
@@ -83,7 +86,7 @@ describe("TileWidthMeasurer", () => {
 
     it("reports the column's width, rounded up", () => {
         // Arrange
-        const onWidthChange = jest.fn();
+        const onWidthChange = rs.fn();
         render(
             <TileWidthMeasurer tiles={tiles} onWidthChange={onWidthChange} />,
         );
@@ -97,7 +100,7 @@ describe("TileWidthMeasurer", () => {
 
     it("reports no width while the column has zero width", () => {
         // Arrange
-        const onWidthChange = jest.fn();
+        const onWidthChange = rs.fn();
         render(
             <TileWidthMeasurer tiles={tiles} onWidthChange={onWidthChange} />,
         );
@@ -111,7 +114,7 @@ describe("TileWidthMeasurer", () => {
 
     it("reports the new width when the column resizes", () => {
         // Arrange
-        const onWidthChange = jest.fn();
+        const onWidthChange = rs.fn();
         render(
             <TileWidthMeasurer tiles={tiles} onWidthChange={onWidthChange} />,
         );
@@ -126,8 +129,8 @@ describe("TileWidthMeasurer", () => {
 
     it("reports to the latest callback after a re-render", () => {
         // Arrange
-        const firstCallback = jest.fn();
-        const latestCallback = jest.fn();
+        const firstCallback = rs.fn();
+        const latestCallback = rs.fn();
         const {rerender} = render(
             <TileWidthMeasurer tiles={tiles} onWidthChange={firstCallback} />,
         );
@@ -146,7 +149,7 @@ describe("TileWidthMeasurer", () => {
     it("stops observing when it unmounts", () => {
         // Arrange
         const {unmount} = render(
-            <TileWidthMeasurer tiles={tiles} onWidthChange={jest.fn()} />,
+            <TileWidthMeasurer tiles={tiles} onWidthChange={rs.fn()} />,
         );
 
         // Act
@@ -158,7 +161,7 @@ describe("TileWidthMeasurer", () => {
 
     it("hides the tile copies' menu buttons from assistive tech", () => {
         // Arrange, Act
-        render(<TileWidthMeasurer tiles={tiles} onWidthChange={jest.fn()} />);
+        render(<TileWidthMeasurer tiles={tiles} onWidthChange={rs.fn()} />);
 
         // Assert
         expect(screen.queryByRole("button")).not.toBeInTheDocument();

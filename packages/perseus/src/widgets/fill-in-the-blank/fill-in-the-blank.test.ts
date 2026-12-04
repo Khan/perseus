@@ -5,6 +5,7 @@ import {
     generateFillInTheBlankWidget,
     generateTestPerseusRenderer,
 } from "@khanacademy/perseus-core";
+import {rs} from "@rstest/core";
 import {act, screen, within} from "@testing-library/react";
 import {userEvent} from "@testing-library/user-event";
 
@@ -44,8 +45,8 @@ const drumTiles = generateDrumTiles(1);
 /**
  * Replaces ResizeObserver so a test can report the tile measurer's width.
  * jsdom has no layout, so it never fires ResizeObserver callbacks. Only
- * observers watching the measurer's column (the widget's one inert
- * element) are kept; dnd-kit's own observers stay inert.
+ * observers watching the measurer's column (the widget's one
+ * aria-hidden element) are kept; dnd-kit's own observers never fire.
  *
  * Returns a function that reports the column at the given width.
  */
@@ -53,10 +54,12 @@ function stubTileMeasurement(): (inlineSize: number) => void {
     const columnCallbacks: Array<() => void> = [];
     let reportedWidth = 0;
 
-    jest.spyOn(window, "ResizeObserver").mockImplementation((callback) => {
+    rs.spyOn(window, "ResizeObserver").mockImplementation(function (
+        callback: ResizeObserverCallback,
+    ) {
         const observer: ResizeObserver = {
             observe(target) {
-                if (!target.hasAttribute("inert")) {
+                if (target.getAttribute("aria-hidden") !== "true") {
                     return;
                 }
                 columnCallbacks.push(() => {
