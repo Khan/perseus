@@ -1,10 +1,6 @@
 .framework-perseus.perseus-mobile {
     margin-top: var(--wb-sizing-size_480);
 }
-.no-select {
-    -webkit-user-select: none;
-    user-select: none;
-}
 .blank-background {
     background-color: var(--wb-semanticColor-core-background-base-default);
 }
