@@ -161,4 +161,9 @@ jobs:
                         --outfile=${{ runner.temp }}/item-splitting.bundle.js
                   path-to-artifact: ${{ runner.temp }}/item-splitting.bundle.js
                   label-name: item-splitting-change
-                  ack-label-name: item-splitting-change-ack
+                  # CTL is running a content backfill for answerless data, so
+                  # we should not change item splitting until they are done.
+                  # TODO(PER-4776): re-enable item splitting acks by changing
+                  # the line below back to:
+                  # ack-label-name: item-splitting-change-ack
+                  ack-label-name: item-splitting-change-ack-DO-NOT-CHANGE-ITEM-SPLITTING-UNTIL-DEC-18
