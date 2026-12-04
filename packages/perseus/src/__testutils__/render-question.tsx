@@ -29,6 +29,7 @@ type RenderQuestionOptions = {
     apiOptions?: APIOptions;
     extraProps?: ExtraProps;
     initialUserInput?: UserInputMap;
+    problemNum?: number;
     dependencies?: Partial<PerseusDependenciesV2>;
     locale?: string;
     /** Wraps the rendered question, e.g. in a context provider. */
@@ -48,6 +49,7 @@ export const renderQuestion = (
         apiOptions = Object.freeze({}),
         extraProps,
         initialUserInput,
+        problemNum = 0,
         dependencies = testDependenciesV2,
         locale = "en",
         wrapper,
@@ -72,6 +74,7 @@ export const renderQuestion = (
                         question={question}
                         apiOptions={apiOptions}
                         initialUserInput={initialUserInput}
+                        problemNum={problemNum}
                         extraProps={{
                             ...extraProps,
                             strings: mockStrings,
@@ -92,18 +95,24 @@ export const renderQuestion = (
     ) => {
         rerender(
             <RenderStateRoot>
-                <DependenciesContext.Provider value={depsV2}>
-                    <RendererWrapper
-                        ref={(node) => (renderer = node)}
-                        question={question}
-                        apiOptions={apiOptions}
-                        initialUserInput={initialUserInput}
-                        extraProps={{
-                            ...extraProps,
-                            strings: mockStrings,
-                        }}
-                    />
-                </DependenciesContext.Provider>
+                <PerseusI18nContextProvider
+                    strings={mockStrings}
+                    locale={locale}
+                >
+                    <DependenciesContext.Provider value={depsV2}>
+                        <RendererWrapper
+                            ref={(node) => (renderer = node)}
+                            question={question}
+                            apiOptions={apiOptions}
+                            initialUserInput={initialUserInput}
+                            problemNum={extraProps?.problemNum ?? problemNum}
+                            extraProps={{
+                                ...extraProps,
+                                strings: mockStrings,
+                            }}
+                        />
+                    </DependenciesContext.Provider>
+                </PerseusI18nContextProvider>
             </RenderStateRoot>,
         );
         if (!renderer) {
@@ -121,6 +130,7 @@ const RendererWrapper = React.forwardRef<
         apiOptions: APIOptions;
         extraProps?: PropsFor<typeof Perseus.Renderer>;
         initialUserInput?: UserInputMap;
+        problemNum: number;
     }
 >(function RendererWithDependencies(props, ref) {
     const dependencies = useDependencies();
@@ -130,7 +140,7 @@ const RendererWrapper = React.forwardRef<
     return (
         <UserInputManager
             widgets={props.question.widgets}
-            problemNum={0}
+            problemNum={props.problemNum}
             initialUserInput={props.initialUserInput}
         >
             {({userInput, handleUserInput, initializeUserInput}) => {
@@ -143,7 +153,7 @@ const RendererWrapper = React.forwardRef<
                         content={props.question.content}
                         images={props.question.images}
                         widgets={props.question.widgets}
-                        problemNum={0}
+                        problemNum={props.problemNum}
                         apiOptions={props.apiOptions}
                         strings={mockStrings}
                         {...props.extraProps}

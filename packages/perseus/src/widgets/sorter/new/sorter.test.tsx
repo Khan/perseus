@@ -541,6 +541,29 @@ describe("new sorter widget", () => {
     });
 
     describe("user input", () => {
+        it("empties the blanks and resets the input when the problem number changes", async () => {
+            // Arrange
+            const question = generateSorterQuestion(["Apple", "Banana"]);
+            const {renderer, rerender} = renderQuestion(question, {
+                apiOptions,
+                problemNum: 1,
+            });
+            await moveTileToBlank(userEvent, "Apple", 1);
+            await moveTileToBlank(userEvent, "Banana", 2);
+
+            // Act
+            rerender(question, {apiOptions, problemNum: 2});
+
+            // Assert
+            const blanks = within(getBlankList()).getAllByRole("listitem");
+            blanks.forEach((blank) =>
+                expect(
+                    within(blank).queryByRole("button"),
+                ).not.toBeInTheDocument(),
+            );
+            expect(renderer.getUserInputMap()["sorter 1"].changed).toBe(false);
+        });
+
         it("starts with the input marked unchanged", () => {
             // Arrange, Act
             const {renderer} = renderQuestion(
