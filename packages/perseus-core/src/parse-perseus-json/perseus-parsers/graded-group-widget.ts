@@ -1,16 +1,15 @@
 import {
     constant,
-    number,
     object,
     optional,
     pipeParsers,
-    record,
     string,
     union,
 } from "../general-purpose-parsers";
 import {convert} from "../general-purpose-parsers/convert";
 import {defaulted} from "../general-purpose-parsers/defaulted";
 
+import {parseImages} from "./images-map";
 import {parsePerseusAnswerArea} from "./perseus-answer-area";
 import {parsePerseusRenderer} from "./perseus-renderer";
 import {parseWidget} from "./widget";
@@ -33,13 +32,7 @@ export const parseGradedGroupWidgetOptions = object({
     // The anonymous function below ensures that we don't try to access
     // parseWidgetsMap before it's defined.
     widgets: (rawVal, ctx) => parseWidgetsMap(rawVal, ctx),
-    images: record(
-        string,
-        object({
-            width: number,
-            height: number,
-        }),
-    ),
+    images: parseImages,
     answerArea: optional(parsePerseusAnswerArea),
 });
 

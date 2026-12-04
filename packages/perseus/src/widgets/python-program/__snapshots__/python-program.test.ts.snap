@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Rstest Snapshot v1
 
-exports[`python-program widget should snapshot on mobile: first mobile render 1`] = `
+exports[`python-program widget > should snapshot > first render 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -15,7 +15,8 @@ exports[`python-program widget should snapshot on mobile: first mobile render 1`
           class="perseus-widget-container widget-block"
         >
           <div
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: auto; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 100%;"
+            class="wb-view-default-002e642c"
+            style="margin: auto; width: 100%;"
           >
             <iframe
               allowfullscreen=""
@@ -32,7 +33,7 @@ exports[`python-program widget should snapshot on mobile: first mobile render 1`
 </div>
 `;
 
-exports[`python-program widget should snapshot: first render 1`] = `
+exports[`python-program widget > should snapshot on mobile > first mobile render 1`] = `
 <div>
   <div
     class="perseus-renderer perseus-renderer-responsive"
@@ -47,7 +48,8 @@ exports[`python-program widget should snapshot: first render 1`] = `
           class="perseus-widget-container widget-block"
         >
           <div
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: auto; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 100%;"
+            class="wb-view-default-002e642c"
+            style="margin: auto; width: 100%;"
           >
             <iframe
               allowfullscreen=""

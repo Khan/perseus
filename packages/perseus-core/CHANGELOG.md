@@ -1,5 +1,23 @@
 # @khanacademy/perseus-core
 
+## 43.0.1
+
+### Patch Changes
+
+-   [#4630](https://github.com/Khan/perseus/pull/4630) [`7f5842f`](https://github.com/Khan/perseus/commit/7f5842f16c8505474f169a6f590c56f5b1a6eaaa) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - Updates interaction parser to default tickStep
+
+## 43.0.0
+
+### Major Changes
+
+-   [#4610](https://github.com/Khan/perseus/pull/4610) [`e3599bd`](https://github.com/Khan/perseus/commit/e3599bd512385bcd677b82e3557f2baef189d292) Thanks [@benchristel](https://github.com/benchristel)! - Removed "default" as an option for a widget's `alignment`. To use the default alignment, callers should leave the `alignment` property unset, or set it to `undefined`.
+
+## 42.6.0
+
+### Minor Changes
+
+-   [#4562](https://github.com/Khan/perseus/pull/4562) [`dacdf56`](https://github.com/Khan/perseus/commit/dacdf564b46060ff15132f27fd88cf98a144e754) Thanks [@catandthemachines](https://github.com/catandthemachines)! - Add a `table-empty-column-header` lint warning for markdown tables with an empty column header, skipping row header and layout tables. Move `tableHasRowHeaders` to perseus-core so the renderer and linter share it.
+
 ## 42.5.1
 
 ### Patch Changes
