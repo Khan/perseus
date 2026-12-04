@@ -1,5 +1,11 @@
 # @khanacademy/perseus-editor
 
+## 46.1.7
+
+### Patch Changes
+
+-   [#4643](https://github.com/Khan/perseus/pull/4643) [`03e08cb`](https://github.com/Khan/perseus/commit/03e08cbc5159f5e640f24e94267b62ba974857e0) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved widget options to an `options` prop in the Dropdown editor.
+
 ## 46.1.6
 
 ### Patch Changes
