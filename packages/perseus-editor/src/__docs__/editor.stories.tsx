@@ -1,4 +1,5 @@
 import {ApiOptions} from "@khanacademy/perseus";
+import Button from "@khanacademy/wonder-blocks-button";
 import * as React from "react";
 
 import {Editor} from "..";
@@ -32,25 +33,43 @@ export const Demo = (): React.ReactElement => {
 };
 
 /**
- * With `hideWidgetControls` set to true, we still have the content editor
- * that highlights widget references, but this hides the widget and template
- * selects and the editors for embedded widgets (i.e. text area only).
+ * `renderWidgetControls` replaces the widget and template selects and the
+ * editors for embedded widgets. The content editor still highlights widget
+ * references. The render function gets `addWidget`, which inserts a widget at
+ * the cursor; here a button inserts a numeric input.
  */
-export const HideWidgetControls = (): React.ReactElement => {
+export const CustomWidgetControls = (): React.ReactElement => {
+    const [content, setContent] = React.useState(question1.content);
+    const [widgets, setWidgets] = React.useState(question1.widgets);
     return (
         <Editor
             apiOptions={ApiOptions.defaults}
-            content={question1.content}
+            content={content}
             placeholder=""
-            widgets={question1.widgets}
+            widgets={widgets}
             images={question1.images}
             disabled={false}
             widgetEnabled={true}
-            hideWidgetControls={true}
+            renderWidgetControls={(addWidget) => (
+                <Button
+                    kind="tertiary"
+                    size="small"
+                    onClick={() => addWidget("numeric-input")}
+                >
+                    Insert numeric input
+                </Button>
+            )}
             showWordCount={true}
             warnNoPrompt={true}
             warnNoWidgets={true}
-            onChange={(props) => {}}
+            onChange={(props) => {
+                if (props.content !== undefined) {
+                    setContent(props.content);
+                }
+                if (props.widgets !== undefined) {
+                    setWidgets(props.widgets);
+                }
+            }}
         />
     );
 };

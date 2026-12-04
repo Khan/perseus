@@ -121,12 +121,16 @@ type Props = Readonly<{
     disabled: boolean;
     widgetEnabled: boolean;
     /**
-     * Hides the widget and template selects and the editors for embedded
+     * Replaces the widget and template selects and the editors for embedded
      * widgets, while still highlighting widget references in the content.
      * For a parent editor that inserts and edits its own widgets, e.g. the
-     * Fill in the Blank editor and its blanks.
+     * Fill in the Blank editor and its blanks. Rendered only when
+     * `widgetEnabled` is true. Receives `addWidget`, which inserts a widget
+     * of the given type at the cursor.
      */
-    hideWidgetControls?: boolean;
+    renderWidgetControls?: (
+        addWidget: (widgetType: string) => void,
+    ) => React.ReactNode;
     showWordCount: boolean;
     warnNoPrompt: boolean;
     warnNoWidgets: boolean;
@@ -689,7 +693,7 @@ class Editor extends React.Component<Props, State> {
      * Inserts a new widget of the given type at the cursor, replacing any
      * selected text, then returns focus to the content.
      */
-    addWidget: (widgetType: string) => void = (widgetType: string) => {
+    _addWidget: (widgetType: string) => void = (widgetType: string) => {
         const textarea = this.textarea.current;
         if (!textarea) {
             return;
@@ -886,7 +890,7 @@ class Editor extends React.Component<Props, State> {
                             goes away with the last flag-gated widget. */}
                         <WidgetSelect
                             flags={this.props.apiOptions.flags}
-                            onChange={this.addWidget}
+                            onChange={this._addWidget}
                         />
                         {templatesDropDown}
                         {wordCountDisplay}
@@ -974,7 +978,9 @@ class Editor extends React.Component<Props, State> {
                         Graded Groups should contain at least one widget
                     </div>
                 )}
-                {!this.props.hideWidgetControls && widgetsAndTemplates}
+                {this.props.widgetEnabled && this.props.renderWidgetControls
+                    ? this.props.renderWidgetControls(this._addWidget)
+                    : widgetsAndTemplates}
             </div>
         );
     }
