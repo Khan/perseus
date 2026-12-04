@@ -373,6 +373,67 @@ describe("Editor", () => {
         );
     });
 
+    it("renders renderWidgetControls in place of the widget select, template select and widget editors", () => {
+        // Arrange, Act
+        render(
+            <Harnessed
+                renderWidgetControls={() => <button>Custom control</button>}
+            />,
+        );
+
+        // Assert
+        expect(
+            screen.getByRole("button", {name: "Custom control"}),
+        ).toBeInTheDocument();
+        expect(
+            screen.queryByTestId("editor__widget-select"),
+        ).not.toBeInTheDocument();
+        expect(
+            screen.queryByTestId("editor__template-select"),
+        ).not.toBeInTheDocument();
+        expect(
+            screen.queryByRole("button", {name: "Remove image widget"}),
+        ).not.toBeInTheDocument();
+    });
+
+    it("inserts a widget at the cursor when renderWidgetControls calls addWidget", async () => {
+        // Arrange
+        const onChange = rs.fn();
+        render(
+            <Harnessed
+                content="AB"
+                widgets={{}}
+                onChange={onChange}
+                renderWidgetControls={(addWidget) => (
+                    <button onClick={() => addWidget("expression")}>
+                        Insert expression
+                    </button>
+                )}
+            />,
+        );
+        const textarea = screen.getByRole("textbox", {
+            name: "Markdown content",
+        }) satisfies HTMLTextAreaElement;
+        textarea.setSelectionRange(1, 1);
+
+        // Act
+        await userEvent.click(
+            screen.getByRole("button", {name: "Insert expression"}),
+        );
+
+        // Assert
+        expect(onChange).toHaveBeenCalledWith(
+            expect.objectContaining({
+                content: "A[[☃ expression 1]]B",
+                widgets: {
+                    "expression 1": expect.objectContaining({
+                        type: "expression",
+                    }),
+                },
+            }),
+        );
+    });
+
     test("default templates work", async () => {
         // PerseusRenderer but TS is being dumb
         let cbData: any;
