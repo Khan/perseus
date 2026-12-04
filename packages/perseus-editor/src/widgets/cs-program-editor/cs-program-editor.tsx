@@ -11,7 +11,7 @@ import BlurInput from "../../components/blur-input";
 import InfoTip from "../../components/info-tip";
 import {PairsEditor} from "../../components/pairs-editor";
 
-import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
+import type {WidgetEditorProps} from "../widget-editor-props";
 import type {PerseusCSProgramWidgetOptions} from "@khanacademy/perseus-core";
 
 const DEFAULT_HEIGHT = 400;
@@ -32,22 +32,14 @@ function isolateProgramID(programUrl: string) {
     return programUrl;
 }
 
-type Props = DeprecatedWidgetEditorProps<PerseusCSProgramWidgetOptions>;
+type Props = WidgetEditorProps<PerseusCSProgramWidgetOptions>;
 
 /**
  * This is the main editor for this widget, to specify all the options.
  */
 class CSProgramEditor extends React.Component<Props> {
     handleChange(changed: Partial<PerseusCSProgramWidgetOptions>) {
-        this.props.onChange({
-            programID: this.props.programID,
-            programType: this.props.programType,
-            settings: this.props.settings,
-            showEditor: this.props.showEditor,
-            showButtons: this.props.showButtons,
-            height: this.props.height,
-            ...changed,
-        });
+        this.props.onChange({...this.props.options, ...changed});
     }
 
     _handleProgramIDChange: (arg1: string) => void = (programID) => {
@@ -107,14 +99,14 @@ class CSProgramEditor extends React.Component<Props> {
                 <label>
                     Url or Program ID:{" "}
                     <BlurInput
-                        value={this.props.programID}
+                        value={this.props.options.programID}
                         onChange={this._handleProgramIDChange}
                     />
                 </label>
                 <br />
                 <Checkbox
                     label="Show Editor"
-                    checked={this.props.showEditor}
+                    checked={this.props.options.showEditor}
                     onChange={(value) => {
                         this.handleChange({showEditor: value});
                     }}
@@ -129,7 +121,7 @@ class CSProgramEditor extends React.Component<Props> {
                 <br />
                 <Checkbox
                     label="Show Buttons"
-                    checked={this.props.showButtons}
+                    checked={this.props.options.showButtons}
                     onChange={(value) => {
                         this.handleChange({showButtons: value});
                     }}
@@ -138,7 +130,7 @@ class CSProgramEditor extends React.Component<Props> {
                 <label>
                     Settings:
                     <PairsEditor
-                        pairs={this.props.settings}
+                        pairs={this.props.options.settings}
                         onChange={(settings) => this.handleChange({settings})}
                     />
                     <InfoTip>
