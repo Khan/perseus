@@ -8,23 +8,6 @@
 .blank-background {
     background-color: var(--wb-semanticColor-core-background-base-default);
 }
-/* TODO(benchristel): Delete #answercontent styles; they aren't used. */
-#answercontent input[type="text"].perseus-input-size-normal,
-#answercontent input[type="number"].perseus-input-size-normal,
-.framework-perseus input[type="text"].perseus-input-size-normal,
-.framework-perseus input[type="number"].perseus-input-size-normal {
-    border: 1px solid var(--wb-semanticColor-core-border-neutral-subtle);
-    width: var(--wb-sizing-size_800);
-}
-#answercontent input[type="text"].perseus-input-size-small,
-#answercontent input[type="number"].perseus-input-size-small,
-.framework-perseus input[type="text"].perseus-input-size-small,
-.framework-perseus input[type="number"].perseus-input-size-small {
-    border: 1px solid var(--wb-semanticColor-core-border-neutral-subtle);
-    width: var(--wb-sizing-size_400);
-}
-#answercontent input[type="text"].perseus-input-right-align,
-#answercontent input[type="number"].perseus-input-right-align,
 .framework-perseus input[type="text"].perseus-input-right-align,
 .framework-perseus input[type="number"].perseus-input-right-align {
     text-align: right;
@@ -32,8 +15,6 @@
 .framework-perseus.perseus-mobile .perseus-input-right-align .keypad-input {
     text-align: right;
 }
-#answercontent input[type="text"].perseus-input-center-align,
-#answercontent input[type="number"].perseus-input-center-align,
 .framework-perseus input[type="text"].perseus-input-center-align,
 .framework-perseus input[type="number"].perseus-input-center-align {
     text-align: center;
