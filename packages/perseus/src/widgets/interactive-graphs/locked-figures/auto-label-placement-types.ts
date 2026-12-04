@@ -24,8 +24,8 @@ export type LabelSize = {
 };
 
 /**
- * The graph information label placement needs: its range and pixel size, plus
- * enough of the markings config to know whether axis tick labels are on
+ * The graph information that label placement needs: its range and pixel size,
+ * plus enough of the markings config to know whether axis tick labels are on
  * screen. The marking fields are optional so callers that only have a
  * `GraphDimensions` can still place labels.
  */
@@ -35,22 +35,19 @@ export type AutoLabelGraphInfo = GraphDimensions & {
     tickStep?: vec.Vector2;
 };
 
-/** A label to place, and the point it belongs to. */
+/** A label to place, and the point to which it belongs. */
 export type LabelPlacementItem = {
-    /** Identifies this label in the returned map. */
+    /** Identifies this label amongst all labels to be placed. */
     key: string;
     /** The owning point, in graph units. */
     anchorCoord: Coord;
     /** The rendered size, or an assumed one before measurement. */
     size: LabelSize;
     /**
-     * The line this label belongs to — either because it labels the line
+     * The line to which this label belongs — either because it labels the line
      * itself, or because it labels one of its endpoints. Such a label is
      * exempt from that one segment's clearance near its own anchor; it is
      * meant to sit beside the line, not be pushed away from it.
-     *
-     * Matched by reference, so this has to be the same object the caller puts
-     * in the obstacle list — two different lines can share endpoints.
      */
     ownerSegment?: SegmentObstacle;
     /**
@@ -66,8 +63,9 @@ export type PointObstacleInput = {
     /** Where the point sits, in graph units. */
     coord: Coord;
     /**
-     * Keys of the labels belonging to this point, if any. A label doesn't have
-     * to clear the point it labels.
+     * Keys of the labels belonging to this point, if any. A label should sit
+     * close to its own point, not be pushed away from it. This property helps
+     * the placement algorithm know when to push and when not to push.
      */
     ownerKeys?: ReadonlyArray<string>;
     /**
@@ -77,12 +75,12 @@ export type PointObstacleInput = {
     radiusPx?: number;
 };
 
-/** A drawn line that labels have to stay clear of. */
+/** A drawn line from which labels should stay clear. */
 export type SegmentObstacle = {
     /** The segment's ends, in graph units. */
     from: Coord;
     to: Coord;
-    /** Stroke width in pixels; the stroke straddles the segment. */
+    /** Stroke width in pixels. */
     strokeWidth: number;
 };
 
@@ -101,7 +99,7 @@ export type PixelSegment = {
     a: [number, number];
     b: [number, number];
     strokeWidth: number;
-    /** The obstacle this came from, so a label can recognise its own line. */
+    /** The obstacle this came from, so a label can recognize its own line. */
     owner?: SegmentObstacle;
 };
 
