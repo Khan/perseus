@@ -1002,6 +1002,8 @@ class Renderer
                 </div>
             );
         }
+        // TODO(PER-4774): Move all lint rendering into the
+        // Renderer so lint nodes are handled in one place.
         if (node.type === "lint" && node.content.type === "widget") {
             return this.outputWidget(node.content, state, {
                 message: node.message,
