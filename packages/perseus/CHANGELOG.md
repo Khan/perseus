@@ -1,5 +1,25 @@
 # @khanacademy/perseus
 
+## 95.1.3
+
+### Patch Changes
+
+-   [#4644](https://github.com/Khan/perseus/pull/4644) [`629e220`](https://github.com/Khan/perseus/commit/629e2205f1a8bd718d7145cd3ae2a1b4cdef4dd6) Thanks [@benchristel](https://github.com/benchristel)! - Deleted unused `#answercontent`, `.no-select`, `.perseus-input-size-normal`, and `.perseus-input-size-small` selectors.
+
+-   [#4634](https://github.com/Khan/perseus/pull/4634) [`b0f7c27`](https://github.com/Khan/perseus/commit/b0f7c27448e42dce9f4399da3739c17d1bb7214b) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - Separates out linter warnings so that they're not causing a re-build of widgets in the preview
+
+-   [#4624](https://github.com/Khan/perseus/pull/4624) [`60b75a6`](https://github.com/Khan/perseus/commit/60b75a6f191f5af1dcf4e8b34b839615886f852d) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved editor-specific CSS from `perseus` to `perseus-editor`.
+
+-   [#4628](https://github.com/Khan/perseus/pull/4628) [`1acf0bd`](https://github.com/Khan/perseus/commit/1acf0bd46126519a555c04dc365929f6117d5777) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved editor-only styles to CSS modules in the perseus-editor package.
+
+-   Updated dependencies [[`3af6d9d`](https://github.com/Khan/perseus/commit/3af6d9d0013f308a995b56bacc652b7dac96e95c)]:
+    -   @khanacademy/perseus-core@43.0.2
+    -   @khanacademy/keypad-context@6.0.20
+    -   @khanacademy/kmath@3.1.13
+    -   @khanacademy/math-input@30.2.10
+    -   @khanacademy/perseus-linter@8.3.3
+    -   @khanacademy/perseus-score@10.0.5
+
 ## 95.1.2
 
 ### Patch Changes
