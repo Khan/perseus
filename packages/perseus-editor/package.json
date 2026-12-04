@@ -3,7 +3,7 @@
     "description": "Perseus editors",
     "author": "Khan Academy",
     "license": "MIT",
-    "version": "46.1.2",
+    "version": "46.1.5",
     "publishConfig": {
         "access": "public",
         "exports": {
@@ -106,6 +106,6 @@
     },
     "keywords": [],
     "khan": {
-        "catalogHash": "dae959363759e429"
+        "catalogHash": "26fc056f64ac3e13"
     }
 }

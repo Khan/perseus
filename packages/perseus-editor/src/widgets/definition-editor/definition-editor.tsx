@@ -5,12 +5,12 @@ import _ from "underscore";
 import Editor from "../../editor";
 
 import type {InitializeWidgetOptionsParams} from "../../editor";
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusDefinitionWidgetOptions} from "@khanacademy/perseus-core";
 
 const {TextInput} = components;
 
-type Props = WidgetEditorProps<PerseusDefinitionWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusDefinitionWidgetOptions>;
 
 /**
  * An editor for adding an interactive definition widget that allows content

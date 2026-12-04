@@ -10,10 +10,12 @@ import _ from "underscore";
 
 import InfoTip from "../../components/info-tip";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import styles from "./dropdown-editor.module.css";
+
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusDropdownWidgetOptions} from "@khanacademy/perseus-core";
 
-type Props = WidgetEditorProps<PerseusDropdownWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusDropdownWidgetOptions>;
 
 /**
  * An editor for adding a dropdown widget that allows users to select an option from a predefined list.
@@ -62,7 +64,7 @@ class DropdownEditor extends React.Component<Props> {
         const dropdownGroupName = _.uniqueId("perseus_dropdown_");
         const editingDisabled = this.props.apiOptions?.editingDisabled ?? false;
         return (
-            <div className="perseus-widget-dropdown">
+            <div className={styles.container}>
                 <div className="dropdown-info">
                     <BodyText size="medium" weight="bold" tag="span">
                         Dropdown
@@ -183,16 +185,14 @@ class DropdownEditor extends React.Component<Props> {
                     }, this)}
                 </ul>
 
-                <div className="add-choice-container">
-                    <Button
-                        kind="secondary"
-                        disabled={editingDisabled}
-                        onClick={this.addChoice}
-                        startIcon={plusIcon}
-                    >
-                        Add a choice
-                    </Button>
-                </div>
+                <Button
+                    kind="secondary"
+                    disabled={editingDisabled}
+                    onClick={this.addChoice}
+                    startIcon={plusIcon}
+                >
+                    Add a choice
+                </Button>
             </div>
         );
     }

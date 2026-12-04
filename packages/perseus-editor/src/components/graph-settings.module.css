@@ -1,0 +1,14 @@
+.container {
+    padding-bottom: var(--wb-sizing-size_040);
+}
+.axis-label {
+    border: var(--wb-border-width-thin) solid
+        var(--wb-semanticColor-core-border-neutral-subtle);
+    border-radius: var(--wb-border-radius-radius_040);
+    padding: var(--wb-sizing-size_040);
+    width: var(--wb-sizing-size_720);
+    margin: 0 var(--wb-sizing-size_040);
+}
+.background-url {
+    width: 25rem;
+}

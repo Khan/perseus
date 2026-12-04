@@ -1,6 +1,267 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Rstest Snapshot v1
 
-exports[`parseAndMigratePerseusArticle given image-with-id-0.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusArticle > given graded-group-missing-images.ts > returns the same result as before 1`] = `
+[
+  {
+    "content": "## Understanding length
+
+Length describes how long something is from one end to the other. We use length to describe height, width, distance, and the size of everyday objects. Different measurement systems use different units, even though the idea of length remains simple.
+
+The metric system measures length in millimeters, centimeters, meters, and kilometers. These units scale by factors of $10$, so you can convert them easily. For example, a door that measures about $2\\text{ m}$ tall, which equals $200\\text{ cm}$ or $0.002\\text{ km}$.
+
+The customary system measures length in inches, feet, yards, and miles. Because these units don’t scale by tens, you convert them by multiplying or dividing by numbers like $12$ or $3$. For example, a door that measures about $7\\text{ ft}$ tall, which equals $84\\text{ in}$ or a little more than $2\\text{ yd}$.",
+    "images": {},
+    "widgets": {},
+  },
+  {
+    "content": "### Comparing the units
+
+These examples show what different length units look like in real life.
+
+| Unit | Example |
+|:-|:-|
+| $1$ millimeter ($\\text{mm}$) | thickness of a credit card, thickness of a grain of rice |
+| $1$ centimeter ($\\text{cm}$) | width of a thumb, length of a staple |
+| $1$ meter ($\\text{m}$) | guitar, baseball bat |
+| $1$ kilometer ($\\text{km}$) | distance of a long walk or run |
+| $1$ inch ($\\text{in}$) | paperclip, bottle cap diameter |
+| $1$ foot ($\\text{ft}$) | ruler, height of a small toddler’s step |
+| $1$ yard ($\\text{yd}$) | baseball bat, length of a large stride |
+| $1$ mile ($\\text{mi}$) | neighborhood distance, car travel distance |",
+    "images": {},
+    "widgets": {},
+  },
+  {
+    "content": "### Let's Practice!
+
+[[☃ graded-group-set 1]]",
+    "images": {},
+    "widgets": {
+      "graded-group-set 1": {
+        "alignment": undefined,
+        "graded": true,
+        "options": {
+          "gradedGroups": [
+            {
+              "content": "**About how long is a pencil?**
+
+[[☃ radio 1]]",
+              "images": {},
+              "title": "Measuring length",
+              "widgets": {
+                "radio 1": {
+                  "alignment": undefined,
+                  "graded": true,
+                  "options": {
+                    "choices": [
+                      {
+                        "content": "$8\\text{ mm}$",
+                        "correct": false,
+                        "id": "choice-0",
+                      },
+                      {
+                        "content": "$8\\text{ in}$",
+                        "correct": true,
+                        "id": "choice-1",
+                      },
+                      {
+                        "content": "$80\\text{ m}$",
+                        "correct": false,
+                        "id": "choice-2",
+                      },
+                      {
+                        "content": "$8\\text{ km}$",
+                        "correct": false,
+                        "id": "choice-3",
+                      },
+                    ],
+                    "countChoices": false,
+                    "deselectEnabled": false,
+                    "hasNoneOfTheAbove": false,
+                    "multipleSelect": false,
+                    "numCorrect": 1,
+                    "randomize": false,
+                  },
+                  "static": false,
+                  "type": "radio",
+                  "version": {
+                    "major": 3,
+                    "minor": 0,
+                  },
+                },
+              },
+            },
+            {
+              "content": "**About how tall is a classroom door?**
+
+[[☃ radio 1]]",
+              "images": {},
+              "title": "Measuring length",
+              "widgets": {
+                "radio 1": {
+                  "alignment": undefined,
+                  "graded": true,
+                  "options": {
+                    "choices": [
+                      {
+                        "content": "$2\\text{ m}$",
+                        "correct": true,
+                        "id": "choice-1",
+                      },
+                      {
+                        "content": "$2\\text{ cm}$",
+                        "correct": false,
+                        "id": "choice-0",
+                      },
+                      {
+                        "content": "$20\\text{ m}$",
+                        "correct": false,
+                        "id": "choice-2",
+                      },
+                      {
+                        "content": "$2\\text{ km}$",
+                        "correct": false,
+                        "id": "choice-3",
+                      },
+                    ],
+                    "countChoices": false,
+                    "deselectEnabled": false,
+                    "hasNoneOfTheAbove": false,
+                    "multipleSelect": false,
+                    "numCorrect": 1,
+                    "randomize": false,
+                  },
+                  "static": false,
+                  "type": "radio",
+                  "version": {
+                    "major": 3,
+                    "minor": 0,
+                  },
+                },
+              },
+            },
+            {
+              "content": "**About how tall is a water bottle?**
+
+[[☃ radio 1]]",
+              "images": {},
+              "title": "Measuring length",
+              "widgets": {
+                "radio 1": {
+                  "alignment": undefined,
+                  "graded": true,
+                  "options": {
+                    "choices": [
+                      {
+                        "content": "$1\\text{ mm}$",
+                        "correct": false,
+                        "id": "choice-1",
+                      },
+                      {
+                        "content": "$3\\text{ m}$",
+                        "correct": false,
+                        "id": "choice-2",
+                      },
+                      {
+                        "content": "$25\\text{ cm}$",
+                        "correct": true,
+                        "id": "choice-0",
+                      },
+                      {
+                        "content": "$3\\text{ km}$",
+                        "correct": false,
+                        "id": "choice-3",
+                      },
+                    ],
+                    "countChoices": false,
+                    "deselectEnabled": false,
+                    "hasNoneOfTheAbove": false,
+                    "multipleSelect": false,
+                    "numCorrect": 1,
+                    "randomize": false,
+                  },
+                  "static": false,
+                  "type": "radio",
+                  "version": {
+                    "major": 3,
+                    "minor": 0,
+                  },
+                },
+              },
+            },
+            {
+              "content": "**About how long is a football field?**
+
+[[☃ radio 1]]",
+              "images": {},
+              "title": "Measuring length",
+              "widgets": {
+                "radio 1": {
+                  "alignment": undefined,
+                  "graded": true,
+                  "options": {
+                    "choices": [
+                      {
+                        "content": "$100\\text{ in}$",
+                        "correct": false,
+                        "id": "choice-1",
+                      },
+                      {
+                        "content": "$1\\text{ m}$",
+                        "correct": false,
+                        "id": "choice-2",
+                      },
+                      {
+                        "content": "$100\\text{ yd}$",
+                        "correct": true,
+                        "id": "choice-0",
+                      },
+                      {
+                        "content": "$10\\text{ km}$",
+                        "correct": false,
+                        "id": "choice-3",
+                      },
+                    ],
+                    "countChoices": false,
+                    "deselectEnabled": false,
+                    "hasNoneOfTheAbove": false,
+                    "multipleSelect": false,
+                    "numCorrect": 1,
+                    "randomize": false,
+                  },
+                  "static": false,
+                  "type": "radio",
+                  "version": {
+                    "major": 3,
+                    "minor": 0,
+                  },
+                },
+              },
+            },
+          ],
+        },
+        "static": undefined,
+        "type": "graded-group-set",
+        "version": {
+          "major": 0,
+          "minor": 0,
+        },
+      },
+    },
+  },
+  {
+    "content": "### Summing it up
+
+- Length measures how long something is from end to end.
+- Millimeters, centimeters, inches, and feet are useful for very small lengths.
+- Meters, yards, kilometers, and miles are useful for larger distances.",
+    "images": {},
+    "widgets": {},
+  },
+]
+`;
+
+exports[`parseAndMigratePerseusArticle > given image-with-id-0.ts > returns the same result as before 1`] = `
 [
   {
     "content": "## Key Points
@@ -35,7 +296,7 @@ Most important, the production possibilities frontier clearly shows the tradeoff
     "images": {},
     "widgets": {
       "explanation 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "explanation": "There are two major differences between a budget constraint and a production possibilities frontier. The first is the fact that the budget constraint is a straight line. This is because its slope is given by the relative prices of the two goods. In contrast, the PPF has a curved shape because of the law of the diminishing returns. The second is the absence of specific numbers on the axes of the PPF. There are no specific numbers because we do not know the exact amount of resources this imaginary economy has, nor do we know how many resources it takes to produce healthcare and how many resources it takes to produce education. If this were a real-world example, that data would be available. An additional reason for the lack of numbers is that there is no single way to measure levels of education and healthcare. However, when you think of improvements in education, you can think of accomplishments like more years of school completed, fewer high-school dropouts, and higher scores on standardized tests. When you think of improvements in healthcare, you can think of longer life expectancies, lower levels of infant mortality, and fewer outbreaks of disease.
@@ -266,7 +527,7 @@ What are the similarities between a consumer’s budget constraint and society�
     "images": {},
     "widgets": {
       "explanation 0": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": false,
         "options": {
           "explanation": "
@@ -284,7 +545,7 @@ Because of the improvement in technology, the vertical intercept of the PPF woul
         },
       },
       "explanation 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": false,
         "options": {
           "explanation": "
@@ -302,7 +563,7 @@ No. Allocative efficiency requires productive efficiency, because it pertains to
         },
       },
       "explanation 2": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": false,
         "options": {
           "explanation": "
@@ -407,7 +668,7 @@ It is clear that productive inefficiency is a waste since resources are being us
     "images": {},
     "widgets": {
       "explanation 0": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": false,
         "options": {
           "explanation": "## Attribution
@@ -431,7 +692,202 @@ The modified article is licensed under a [CC BY-NC-SA 4.0](https://creativecommo
 ]
 `;
 
-exports[`parseAndMigratePerseusItem given categorizer-missing-randomizeItems.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusArticle > given interaction-missing-tick-step.ts > returns the same result as before 1`] = `
+[
+  {
+    "content": "A position vs. time graph represents the position of an object as a function of time.
+
+For example, if you read the $y$-value of the graph below at a particular time (in seconds), you will get the position of the object (in meters) at that instant.
+
+**Try sliding the dot horizontally on the graph below to see the position at different times.**
+
+[[☃ interaction 1]]
+
+**Concept check:** According to the graph above, what is the object's position at time $t=5\\text{ s}?$
+
+ [[☃ explanation 1]]",
+    "images": {},
+    "widgets": {
+      "explanation 1": {
+        "alignment": undefined,
+        "graded": true,
+        "options": {
+          "explanation": "At $t=5\\text{ s}$ the position is $\\boxed{2\\text{ m}}.$ We can verify this by sliding the dot horizontally and seeing that the value on the vertical axis at time $t=5\\text{ s}$ is $2\\text{ m}.$",
+          "hidePrompt": "Hide answer",
+          "showPrompt": "Show me the answer",
+          "widgets": {},
+        },
+        "static": undefined,
+        "type": "explanation",
+        "version": {
+          "major": 0,
+          "minor": 0,
+        },
+      },
+      "interaction 1": {
+        "alignment": undefined,
+        "graded": true,
+        "options": {
+          "elements": [
+            {
+              "key": "movable-point-cac97f",
+              "options": {
+                "constraint": "none",
+                "constraintFn": "0",
+                "constraintXMax": "10",
+                "constraintXMin": "0",
+                "constraintYMax": "0",
+                "constraintYMin": "0",
+                "snap": 0.5,
+                "startX": "0",
+                "startY": "0",
+                "varSubscript": 0,
+              },
+              "type": "movable-point",
+            },
+            {
+              "key": "function-d1211c",
+              "options": {
+                "color": "black",
+                "funcName": "f",
+                "rangeMax": "10",
+                "rangeMin": "0",
+                "strokeDasharray": "",
+                "strokeWidth": 2,
+                "value": "4\\sin\\left(\\frac{\\pi}{6}x\\right)",
+              },
+              "type": "function",
+            },
+            {
+              "key": "point-173428",
+              "options": {
+                "color": "gray",
+                "coordX": "x_0",
+                "coordY": "4\\sin\\left(\\frac{\\pi}{6}x_0\\right)",
+              },
+              "type": "point",
+            },
+            {
+              "key": "line-1f2e2",
+              "options": {
+                "arrows": "",
+                "color": "#DF0030",
+                "endX": "x_0",
+                "endY": "4\\sin\\left(\\frac{\\pi}{6}x_0\\right)",
+                "startX": "0",
+                "startY": "4\\sin\\left(\\frac{\\pi}{6}x_0\\right)",
+                "strokeDasharray": ". ",
+                "strokeWidth": 3,
+              },
+              "type": "line",
+            },
+            {
+              "key": "label-ccc69d",
+              "options": {
+                "color": "black",
+                "coordX": "-1.9+\\frac{0.4}{1-e^{-\\left(\\frac{x_0}{2}+0.2\\right)}}",
+                "coordY": "4\\sin\\left(\\frac{\\pi}{6}x_0\\right)+\\frac{1.4}{1-e^{-\\left(\\frac{x_0}{1.3}+0.2\\right)}}-1.35",
+                "label": "\\text{position~(m)}",
+              },
+              "type": "label",
+            },
+            {
+              "key": "label-20b8fd",
+              "options": {
+                "color": "#DF0030",
+                "coordX": "-1000",
+                "coordY": "-1",
+                "label": "time",
+              },
+              "type": "label",
+            },
+            {
+              "key": "line-508032",
+              "options": {
+                "arrows": "",
+                "color": "black",
+                "endX": "x_0",
+                "endY": "4\\sin\\left(\\frac{\\pi}{6}x_0\\right)",
+                "startX": "x_0",
+                "startY": "0",
+                "strokeDasharray": ". ",
+                "strokeWidth": 2,
+              },
+              "type": "line",
+            },
+            {
+              "key": "rectangle-7d1fe0",
+              "options": {
+                "color": "#fff",
+                "coordX": "-1000",
+                "coordY": "3",
+                "height": "1",
+                "width": "1",
+              },
+              "type": "rectangle",
+            },
+          ],
+          "graph": {
+            "backgroundImage": {
+              "height": 0,
+              "url": null,
+              "width": 0,
+            },
+            "box": [
+              400,
+              400,
+            ],
+            "editableSettings": [
+              "canvas",
+              "graph",
+            ],
+            "gridStep": [
+              1,
+              1,
+            ],
+            "labels": [
+              "\\text{time (s)}",
+              "",
+            ],
+            "markings": "graph",
+            "range": [
+              [
+                -2,
+                10,
+              ],
+              [
+                -6,
+                6,
+              ],
+            ],
+            "rulerLabel": "",
+            "rulerTicks": 10,
+            "showProtractor": false,
+            "showRuler": false,
+            "snapStep": [
+              1,
+              1,
+            ],
+            "tickStep": [
+              2,
+              2,
+            ],
+            "valid": true,
+          },
+        },
+        "static": undefined,
+        "type": "interaction",
+        "version": {
+          "major": 0,
+          "minor": 0,
+        },
+      },
+    },
+  },
+]
+`;
+
+exports[`parseAndMigratePerseusItem > given categorizer-missing-randomizeItems.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -486,7 +942,7 @@ exports[`parseAndMigratePerseusItem given categorizer-missing-randomizeItems.ts 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given categorizer-missing-randomizeItems.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given categorizer-missing-randomizeItems.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -504,7 +960,7 @@ exports[`parseAndMigratePerseusItem given categorizer-missing-randomizeItems.ts 
     "images": {},
     "widgets": {
       "categorizer 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "categories": [
@@ -535,7 +991,7 @@ exports[`parseAndMigratePerseusItem given categorizer-missing-randomizeItems.ts 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given categorizer-missing-static.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given categorizer-missing-static.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -579,7 +1035,7 @@ exports[`parseAndMigratePerseusItem given categorizer-missing-static.ts returns 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given categorizer-missing-static.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given categorizer-missing-static.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -597,7 +1053,7 @@ exports[`parseAndMigratePerseusItem given categorizer-missing-static.ts returns 
     "images": {},
     "widgets": {
       "categorizer 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "categories": [
@@ -625,7 +1081,7 @@ exports[`parseAndMigratePerseusItem given categorizer-missing-static.ts returns 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given categorizer-with-null-value.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given categorizer-with-null-value.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -643,7 +1099,7 @@ exports[`parseAndMigratePerseusItem given categorizer-with-null-value.ts returns
     "images": {},
     "widgets": {
       "categorizer 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "categories": [
@@ -681,7 +1137,7 @@ exports[`parseAndMigratePerseusItem given categorizer-with-null-value.ts returns
 }
 `;
 
-exports[`parseAndMigratePerseusItem given categorizer-with-null-value.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given categorizer-with-null-value.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -699,7 +1155,7 @@ exports[`parseAndMigratePerseusItem given categorizer-with-null-value.ts returns
     "images": {},
     "widgets": {
       "categorizer 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "categories": [
@@ -730,7 +1186,7 @@ exports[`parseAndMigratePerseusItem given categorizer-with-null-value.ts returns
 }
 `;
 
-exports[`parseAndMigratePerseusItem given cs-program-missing-static.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given cs-program-missing-static.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -778,7 +1234,7 @@ exports[`parseAndMigratePerseusItem given cs-program-missing-static.ts returns t
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -807,7 +1263,7 @@ exports[`parseAndMigratePerseusItem given cs-program-missing-static.ts returns t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given cs-program-missing-static.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given cs-program-missing-static.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -857,7 +1313,7 @@ exports[`parseAndMigratePerseusItem given cs-program-missing-static.ts returns t
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -887,7 +1343,7 @@ exports[`parseAndMigratePerseusItem given cs-program-missing-static.ts returns t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given cs-program-with-null-width.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given cs-program-with-null-width.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -918,7 +1374,7 @@ exports[`parseAndMigratePerseusItem given cs-program-with-null-width.ts returns 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given cs-program-with-null-width.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given cs-program-with-null-width.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -956,7 +1412,7 @@ exports[`parseAndMigratePerseusItem given cs-program-with-null-width.ts returns 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given definition-missing-static.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given definition-missing-static.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -978,7 +1434,7 @@ exports[`parseAndMigratePerseusItem given definition-missing-static.ts returns t
     "images": {},
     "widgets": {
       "categorizer 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "categories": [
@@ -1019,7 +1475,7 @@ exports[`parseAndMigratePerseusItem given definition-missing-static.ts returns t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given definition-missing-static.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given definition-missing-static.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1041,7 +1497,7 @@ exports[`parseAndMigratePerseusItem given definition-missing-static.ts returns t
     "images": {},
     "widgets": {
       "categorizer 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "categories": [
@@ -1064,7 +1520,7 @@ exports[`parseAndMigratePerseusItem given definition-missing-static.ts returns t
         },
       },
       "definition 1": {
-        "alignment": "default",
+        "alignment": "inline",
         "graded": true,
         "options": {
           "definition": "",
@@ -1082,7 +1538,7 @@ exports[`parseAndMigratePerseusItem given definition-missing-static.ts returns t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given dropdown-missing-placeholder.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given dropdown-missing-placeholder.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1145,7 +1601,7 @@ $\\qquad(x-x)$ [[☃ dropdown 1]] $0$
 }
 `;
 
-exports[`parseAndMigratePerseusItem given dropdown-missing-placeholder.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given dropdown-missing-placeholder.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1183,7 +1639,7 @@ $\\qquad(x-x)$ [[☃ dropdown 1]] $0$
     },
     "widgets": {
       "dropdown 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "ariaLabel": undefined,
@@ -1216,7 +1672,7 @@ $\\qquad(x-x)$ [[☃ dropdown 1]] $0$
 }
 `;
 
-exports[`parseAndMigratePerseusItem given dropdown-missing-version.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given dropdown-missing-version.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1263,7 +1719,7 @@ exports[`parseAndMigratePerseusItem given dropdown-missing-version.ts returns th
 }
 `;
 
-exports[`parseAndMigratePerseusItem given dropdown-missing-version.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given dropdown-missing-version.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1286,7 +1742,7 @@ exports[`parseAndMigratePerseusItem given dropdown-missing-version.ts returns th
     "images": {},
     "widgets": {
       "dropdown 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "ariaLabel": undefined,
@@ -1319,7 +1775,7 @@ exports[`parseAndMigratePerseusItem given dropdown-missing-version.ts returns th
 }
 `;
 
-exports[`parseAndMigratePerseusItem given explanation-missing-widgets-map.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given explanation-missing-widgets-map.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1406,7 +1862,7 @@ $r =  $ [[☃ numeric-input 1]] ",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given explanation-missing-widgets-map.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given explanation-missing-widgets-map.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1451,7 +1907,7 @@ $r =  $ [[☃ numeric-input 1]] ",
     "images": {},
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -1481,7 +1937,7 @@ $r =  $ [[☃ numeric-input 1]] ",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given expression-answerForm-missing-form.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given expression-answerForm-missing-form.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1501,7 +1957,7 @@ exports[`parseAndMigratePerseusItem given expression-answerForm-missing-form.ts 
     "images": {},
     "widgets": {
       "expression 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answerForms": [
@@ -1542,7 +1998,7 @@ exports[`parseAndMigratePerseusItem given expression-answerForm-missing-form.ts 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given expression-answerForm-missing-form.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given expression-answerForm-missing-form.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1562,7 +2018,7 @@ exports[`parseAndMigratePerseusItem given expression-answerForm-missing-form.ts 
     "images": {},
     "widgets": {
       "expression 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answerForms": [],
@@ -1595,7 +2051,7 @@ exports[`parseAndMigratePerseusItem given expression-answerForm-missing-form.ts 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given expression-missing-buttonSets.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given expression-missing-buttonSets.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1663,7 +2119,7 @@ $y=$ [[☃ expression 1]]",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given expression-missing-buttonSets.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given expression-missing-buttonSets.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1688,7 +2144,7 @@ $y=$ [[☃ expression 1]]",
     },
     "widgets": {
       "expression 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answerForms": [],
@@ -1726,7 +2182,7 @@ $y=$ [[☃ expression 1]]",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given expression-option-missing-value.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given expression-option-missing-value.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1746,7 +2202,7 @@ exports[`parseAndMigratePerseusItem given expression-option-missing-value.ts ret
     "images": {},
     "widgets": {
       "expression 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answerForms": [],
@@ -1777,7 +2233,7 @@ exports[`parseAndMigratePerseusItem given expression-option-missing-value.ts ret
 }
 `;
 
-exports[`parseAndMigratePerseusItem given expression-option-missing-value.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given expression-option-missing-value.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -1797,7 +2253,7 @@ exports[`parseAndMigratePerseusItem given expression-option-missing-value.ts ret
     "images": {},
     "widgets": {
       "expression 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answerForms": [],
@@ -1829,7 +2285,7 @@ exports[`parseAndMigratePerseusItem given expression-option-missing-value.ts ret
 }
 `;
 
-exports[`parseAndMigratePerseusItem given expression-with-null-answer-key.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given expression-with-null-answer-key.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -2088,7 +2544,7 @@ $\\qquad$![](https://ka-perseus-graphie.s3.amazonaws.com/bee05e004428ab4fb0d8af9
 }
 `;
 
-exports[`parseAndMigratePerseusItem given expression-with-null-answer-key.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given expression-with-null-answer-key.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -2166,7 +2622,7 @@ $\\qquad$![](https://ka-perseus-graphie.s3.amazonaws.com/bee05e004428ab4fb0d8af9
     },
     "widgets": {
       "expression 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answerForms": [],
@@ -2195,7 +2651,7 @@ $\\qquad$![](https://ka-perseus-graphie.s3.amazonaws.com/bee05e004428ab4fb0d8af9
         },
       },
       "expression 2": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answerForms": [],
@@ -2224,7 +2680,7 @@ $\\qquad$![](https://ka-perseus-graphie.s3.amazonaws.com/bee05e004428ab4fb0d8af9
         },
       },
       "expression 3": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answerForms": [],
@@ -2253,7 +2709,7 @@ $\\qquad$![](https://ka-perseus-graphie.s3.amazonaws.com/bee05e004428ab4fb0d8af9
         },
       },
       "expression 4": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answerForms": [],
@@ -2286,7 +2742,7 @@ $\\qquad$![](https://ka-perseus-graphie.s3.amazonaws.com/bee05e004428ab4fb0d8af9
 }
 `;
 
-exports[`parseAndMigratePerseusItem given expression-with-scientific-notation.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given expression-with-scientific-notation.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": true,
@@ -2369,7 +2825,7 @@ A certain tungsten filament has a mass of $0.0176\\text{ g}$.
     },
     "widgets": {
       "explanation 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "explanation": "explanation goes here
@@ -2387,7 +2843,7 @@ more explanation",
         },
       },
       "explanation 2": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "explanation": "Avogadro's number $= 6.022\\times 10^{23}$",
@@ -2403,7 +2859,7 @@ more explanation",
         },
       },
       "expression 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answerForms": [
@@ -2497,7 +2953,7 @@ more explanation",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given expression-with-scientific-notation.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given expression-with-scientific-notation.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": true,
@@ -2561,7 +3017,7 @@ A certain tungsten filament has a mass of $0.0176\\text{ g}$.
     },
     "widgets": {
       "explanation 1": {
-        "alignment": "default",
+        "alignment": "inline",
         "graded": true,
         "options": {
           "explanation": "explanation goes here
@@ -2579,7 +3035,7 @@ more explanation",
         },
       },
       "explanation 2": {
-        "alignment": "default",
+        "alignment": "inline",
         "graded": true,
         "options": {
           "explanation": "Avogadro's number $= 6.022\\times 10^{23}$",
@@ -2595,7 +3051,7 @@ more explanation",
         },
       },
       "expression 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answerForms": [],
@@ -2667,7 +3123,7 @@ more explanation",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given graded-group-with-false-hint.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given graded-group-with-false-hint.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -2690,7 +3146,7 @@ To find entry $(i,j)$ of the resulting product matrix, we calculate the vector *
       "replace": false,
       "widgets": {
         "explanation 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "In general, vector dot product is an operation that takes two vectors of equal dimensions and returns a single real number.
@@ -2744,7 +3200,7 @@ The other entries of $\\text{H}$ can be found similarly.
       "replace": false,
       "widgets": {
         "graded-group 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "content": "**What is the appropriate calculation of $\\textbf{H}_{2,1}$?**
@@ -2757,7 +3213,7 @@ The other entries of $\\text{H}$ can be found similarly.
             "title": "",
             "widgets": {
               "radio 1": {
-                "alignment": "default",
+                "alignment": undefined,
                 "graded": true,
                 "options": {
                   "choices": [
@@ -2829,7 +3285,7 @@ $ \\text{H}=\\left[\\begin{array}{rr}4 & -1 \\\\ 4 & 0\\end{array}\\right]$ ",
     "images": {},
     "widgets": {
       "matrix 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -2861,7 +3317,7 @@ $ \\text{H}=\\left[\\begin{array}{rr}4 & -1 \\\\ 4 & 0\\end{array}\\right]$ ",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given graded-group-with-false-hint.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given graded-group-with-false-hint.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -2901,7 +3357,7 @@ exports[`parseAndMigratePerseusItem given graded-group-with-false-hint.ts return
     "images": {},
     "widgets": {
       "matrix 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "answers": [],
@@ -2924,7 +3380,7 @@ exports[`parseAndMigratePerseusItem given graded-group-with-false-hint.ts return
 }
 `;
 
-exports[`parseAndMigratePerseusItem given grapher-with-empty-coords.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given grapher-with-empty-coords.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": true,
@@ -2991,7 +3447,7 @@ So the $x$-intercept is $(5,0)$.",
       "replace": false,
       "widgets": {
         "grapher 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "availableTypes": [
@@ -3071,7 +3527,7 @@ So the $x$-intercept is $(5,0)$.",
     "images": {},
     "widgets": {
       "grapher 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "availableTypes": [
@@ -3137,7 +3593,7 @@ So the $x$-intercept is $(5,0)$.",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given grapher-with-empty-coords.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given grapher-with-empty-coords.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": true,
@@ -3181,7 +3637,7 @@ exports[`parseAndMigratePerseusItem given grapher-with-empty-coords.ts returns t
     "images": {},
     "widgets": {
       "grapher 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "availableTypes": [
@@ -3243,7 +3699,7 @@ exports[`parseAndMigratePerseusItem given grapher-with-empty-coords.ts returns t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given grapher-with-null-coords.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given grapher-with-null-coords.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -3336,7 +3792,7 @@ exports[`parseAndMigratePerseusItem given grapher-with-null-coords.ts returns th
 }
 `;
 
-exports[`parseAndMigratePerseusItem given grapher-with-null-coords.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given grapher-with-null-coords.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -3354,7 +3810,7 @@ exports[`parseAndMigratePerseusItem given grapher-with-null-coords.ts returns th
     "images": {},
     "widgets": {
       "grapher 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "availableTypes": [
@@ -3427,7 +3883,7 @@ exports[`parseAndMigratePerseusItem given grapher-with-null-coords.ts returns th
 }
 `;
 
-exports[`parseAndMigratePerseusItem given hint-missing-images.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given hint-missing-images.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -3458,7 +3914,7 @@ For more practice, go to [Systems of equations with elimination challenge](/e/sy
       "replace": false,
       "widgets": {
         "graded-group-set 2": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "gradedGroups": [
@@ -3513,7 +3969,7 @@ $\\begin{align}
                 "title": "Problem 1.1",
                 "widgets": {
                   "numeric-input 1": {
-                    "alignment": "default",
+                    "alignment": undefined,
                     "graded": true,
                     "options": {
                       "answers": [
@@ -3539,7 +3995,7 @@ $\\begin{align}
                     },
                   },
                   "numeric-input 2": {
-                    "alignment": "default",
+                    "alignment": undefined,
                     "graded": true,
                     "options": {
                       "answers": [
@@ -3618,7 +4074,7 @@ When we solve the resulting equation we obtain that $x = -5$. Then, we can subst
                 "title": "Problem 1.2",
                 "widgets": {
                   "numeric-input 1": {
-                    "alignment": "default",
+                    "alignment": undefined,
                     "graded": true,
                     "options": {
                       "answers": [
@@ -3644,7 +4100,7 @@ When we solve the resulting equation we obtain that $x = -5$. Then, we can subst
                     },
                   },
                   "numeric-input 2": {
-                    "alignment": "default",
+                    "alignment": undefined,
                     "graded": true,
                     "options": {
                       "answers": [
@@ -3703,7 +4159,7 @@ In case you would like a fuller experience, here is a taste of a skill you can l
 }
 `;
 
-exports[`parseAndMigratePerseusItem given hint-missing-images.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given hint-missing-images.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -3739,7 +4195,7 @@ In case you would like a fuller experience, here is a taste of a skill you can l
 }
 `;
 
-exports[`parseAndMigratePerseusItem given hint-with-null-replace.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given hint-with-null-replace.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -3778,7 +4234,7 @@ exports[`parseAndMigratePerseusItem given hint-with-null-replace.ts returns the 
     "metadata": null,
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -3817,7 +4273,7 @@ exports[`parseAndMigratePerseusItem given hint-with-null-replace.ts returns the 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given hint-with-null-replace.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given hint-with-null-replace.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -3853,7 +4309,7 @@ exports[`parseAndMigratePerseusItem given hint-with-null-replace.ts returns the 
     "metadata": null,
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "key": null,
         "options": {
@@ -3888,7 +4344,7 @@ exports[`parseAndMigratePerseusItem given hint-with-null-replace.ts returns the 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given iframe-missing-allowFullScreen.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given iframe-missing-allowFullScreen.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -3987,7 +4443,7 @@ exports[`parseAndMigratePerseusItem given iframe-missing-allowFullScreen.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given iframe-missing-allowFullScreen.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given iframe-missing-allowFullScreen.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -4012,7 +4468,7 @@ exports[`parseAndMigratePerseusItem given iframe-missing-allowFullScreen.ts retu
     "images": {},
     "widgets": {
       "iframe 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "allowFullScreen": false,
@@ -4051,7 +4507,7 @@ exports[`parseAndMigratePerseusItem given iframe-missing-allowFullScreen.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given iframe-missing-settings.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given iframe-missing-settings.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -4081,7 +4537,7 @@ exports[`parseAndMigratePerseusItem given iframe-missing-settings.ts returns the
 }
 `;
 
-exports[`parseAndMigratePerseusItem given iframe-missing-settings.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given iframe-missing-settings.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -4124,7 +4580,7 @@ exports[`parseAndMigratePerseusItem given iframe-missing-settings.ts returns the
 }
 `;
 
-exports[`parseAndMigratePerseusItem given iframe-missing-static.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given iframe-missing-static.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -4172,7 +4628,7 @@ exports[`parseAndMigratePerseusItem given iframe-missing-static.ts returns the s
 }
 `;
 
-exports[`parseAndMigratePerseusItem given iframe-missing-static.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given iframe-missing-static.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -4198,7 +4654,7 @@ exports[`parseAndMigratePerseusItem given iframe-missing-static.ts returns the s
 }
 `;
 
-exports[`parseAndMigratePerseusItem given image-missing-defaulted-fields.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given image-missing-defaulted-fields.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -4255,7 +4711,7 @@ exports[`parseAndMigratePerseusItem given image-missing-defaulted-fields.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given image-missing-defaulted-fields.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given image-missing-defaulted-fields.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -4312,7 +4768,7 @@ exports[`parseAndMigratePerseusItem given image-missing-defaulted-fields.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given image-with-null-dimensions.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given image-with-null-dimensions.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -4540,7 +4996,7 @@ exports[`parseAndMigratePerseusItem given image-with-null-dimensions.ts returns 
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -4593,7 +5049,7 @@ exports[`parseAndMigratePerseusItem given image-with-null-dimensions.ts returns 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given image-with-null-dimensions.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given image-with-null-dimensions.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -4681,7 +5137,7 @@ exports[`parseAndMigratePerseusItem given image-with-null-dimensions.ts returns 
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "key": null,
         "options": {
@@ -4726,7 +5182,7 @@ exports[`parseAndMigratePerseusItem given image-with-null-dimensions.ts returns 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given input-number-with-boolean-value.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given input-number-with-boolean-value.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -4875,7 +5331,7 @@ exports[`parseAndMigratePerseusItem given input-number-with-boolean-value.ts ret
 }
 `;
 
-exports[`parseAndMigratePerseusItem given input-number-with-boolean-value.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given input-number-with-boolean-value.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -4920,7 +5376,7 @@ exports[`parseAndMigratePerseusItem given input-number-with-boolean-value.ts ret
     "images": {},
     "widgets": {
       "input-number 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -4945,7 +5401,7 @@ exports[`parseAndMigratePerseusItem given input-number-with-boolean-value.ts ret
         },
       },
       "input-number 2": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -4970,7 +5426,7 @@ exports[`parseAndMigratePerseusItem given input-number-with-boolean-value.ts ret
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -5014,7 +5470,7 @@ exports[`parseAndMigratePerseusItem given input-number-with-boolean-value.ts ret
 }
 `;
 
-exports[`parseAndMigratePerseusItem given input-number-with-null-version.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given input-number-with-null-version.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -5060,7 +5516,7 @@ exports[`parseAndMigratePerseusItem given input-number-with-null-version.ts retu
     "metadata": null,
     "widgets": {
       "input-number 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -5091,7 +5547,7 @@ exports[`parseAndMigratePerseusItem given input-number-with-null-version.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given input-number-with-null-version.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given input-number-with-null-version.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -5133,7 +5589,7 @@ exports[`parseAndMigratePerseusItem given input-number-with-null-version.ts retu
     "metadata": null,
     "widgets": {
       "input-number 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "key": null,
         "options": {
@@ -5163,7 +5619,7 @@ exports[`parseAndMigratePerseusItem given input-number-with-null-version.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interaction-element-missing-constraints.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interaction-element-missing-constraints.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -5360,7 +5816,7 @@ exports[`parseAndMigratePerseusItem given interaction-element-missing-constraint
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interaction-element-missing-constraints.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interaction-element-missing-constraints.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -5376,7 +5832,7 @@ exports[`parseAndMigratePerseusItem given interaction-element-missing-constraint
     "images": {},
     "widgets": {
       "interaction 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "elements": [
@@ -5559,7 +6015,7 @@ exports[`parseAndMigratePerseusItem given interaction-element-missing-constraint
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interaction-element-missing-key.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interaction-element-missing-key.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -6037,7 +6493,7 @@ Next, we'll look at some other representations of functions!",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interaction-element-missing-key.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interaction-element-missing-key.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -6086,7 +6542,7 @@ Next, we'll look at some other representations of functions!",
     },
     "widgets": {
       "interaction 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "elements": [
@@ -6173,7 +6629,7 @@ Next, we'll look at some other representations of functions!",
         },
       },
       "interaction 2": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "elements": [
@@ -6260,7 +6716,7 @@ Next, we'll look at some other representations of functions!",
         },
       },
       "interaction 3": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "elements": [
@@ -6347,7 +6803,7 @@ Next, we'll look at some other representations of functions!",
         },
       },
       "interaction 4": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "elements": [
@@ -6434,7 +6890,7 @@ Next, we'll look at some other representations of functions!",
         },
       },
       "interaction 5": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "elements": [
@@ -6525,7 +6981,7 @@ Next, we'll look at some other representations of functions!",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-angle-offset-deg-null.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-angle-offset-deg-null.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -6555,7 +7011,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-angle-offset-deg-nul
     },
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -6653,7 +7109,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-angle-offset-deg-nul
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-angle-offset-deg-null.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-angle-offset-deg-null.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -6683,7 +7139,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-angle-offset-deg-nul
     },
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -6762,7 +7218,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-angle-offset-deg-nul
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-backgroundImage-with-empty-string-coordinates.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-backgroundImage-with-empty-string-coordinates.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -6828,7 +7284,7 @@ $3$ | $8$
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -6913,7 +7369,7 @@ $3$ | $8$
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-backgroundImage-with-empty-string-coordinates.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-backgroundImage-with-empty-string-coordinates.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -6965,7 +7421,7 @@ $3$ | $8$
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -7040,7 +7496,7 @@ $3$ | $8$
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-locked-figure-colors.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-locked-figure-colors.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -7060,7 +7516,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-figure-colors
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -7207,7 +7663,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-figure-colors
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-locked-figure-colors.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-locked-figure-colors.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -7227,7 +7683,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-figure-colors
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -7374,7 +7830,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-figure-colors
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-locked-figures-missing-weights.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-locked-figures-missing-weights.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -7394,7 +7850,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-figures-missi
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -7650,7 +8106,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-figures-missi
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-locked-figures-missing-weights.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-locked-figures-missing-weights.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -7670,7 +8126,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-figures-missi
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -7926,7 +8382,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-figures-missi
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-locked-function-with-null-domain-element.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-locked-function-with-null-domain-element.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -7944,7 +8400,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-function-with
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -8017,7 +8473,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-function-with
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-locked-function-with-null-domain-element.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-locked-function-with-null-domain-element.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -8035,7 +8491,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-function-with
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -8107,7 +8563,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-function-with
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-locked-label-with-missing-color-size-text.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-locked-label-with-missing-color-size-text.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -8125,7 +8581,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-label-with-mi
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -8194,7 +8650,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-label-with-mi
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-locked-label-with-missing-color-size-text.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-locked-label-with-missing-color-size-text.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -8212,7 +8668,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-label-with-mi
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -8281,7 +8737,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-locked-label-with-mi
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-locked-line-missing-showPoint1.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-locked-line-missing-showPoint1.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -8320,7 +8776,7 @@ Locked figures:
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -8446,7 +8902,7 @@ Locked figures:
         },
       },
       "interactive-graph 2": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -8520,7 +8976,7 @@ Locked figures:
         },
       },
       "interactive-graph 3": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -8584,7 +9040,7 @@ Locked figures:
         },
       },
       "interactive-graph 4": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -8646,7 +9102,7 @@ Locked figures:
         },
       },
       "interactive-graph 5": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -8708,7 +9164,7 @@ Locked figures:
         },
       },
       "interactive-graph 6": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -8770,7 +9226,7 @@ Locked figures:
         },
       },
       "interactive-graph 7": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -8832,7 +9288,7 @@ Locked figures:
         },
       },
       "interactive-graph 8": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -9133,7 +9589,7 @@ Locked figures:
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-locked-line-missing-showPoint1.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-locked-line-missing-showPoint1.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -9172,7 +9628,7 @@ Locked figures:
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -9235,7 +9691,7 @@ Locked figures:
         },
       },
       "interactive-graph 2": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -9297,7 +9753,7 @@ Locked figures:
         },
       },
       "interactive-graph 3": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -9361,7 +9817,7 @@ Locked figures:
         },
       },
       "interactive-graph 4": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -9423,7 +9879,7 @@ Locked figures:
         },
       },
       "interactive-graph 5": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -9485,7 +9941,7 @@ Locked figures:
         },
       },
       "interactive-graph 6": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -9547,7 +10003,7 @@ Locked figures:
         },
       },
       "interactive-graph 7": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -9609,7 +10065,7 @@ Locked figures:
         },
       },
       "interactive-graph 8": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -9898,7 +10354,7 @@ Locked figures:
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-missing-graph.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-missing-graph.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -9983,7 +10439,7 @@ $\\begin{align}
       "replace": false,
       "widgets": {
         "explanation 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "We can move $\\purpleD {B_V}$ to the right in the diagram to get the right angle triangle as shown below.
@@ -10128,7 +10584,7 @@ $B_E\\ \\sin{45\\degree}\\downarrow$
     },
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "choices": [
@@ -10194,7 +10650,7 @@ $B_E\\ \\sin{45\\degree}\\downarrow$
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-missing-graph.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-missing-graph.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -10245,7 +10701,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-missing-graph.ts ret
     },
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -10299,7 +10755,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-missing-graph.ts ret
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-missing-gridStep.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-missing-gridStep.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -10320,7 +10776,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-missing-gridStep.ts 
       "replace": false,
       "widgets": {
         "interactive-graph 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "backgroundImage": {
@@ -10386,7 +10842,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-missing-gridStep.ts 
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -10450,7 +10906,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-missing-gridStep.ts 
         },
       },
       "interactive-graph 2": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -10518,7 +10974,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-missing-gridStep.ts 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-missing-gridStep.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-missing-gridStep.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -10545,7 +11001,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-missing-gridStep.ts 
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -10599,7 +11055,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-missing-gridStep.ts 
         },
       },
       "interactive-graph 2": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -10667,7 +11123,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-missing-gridStep.ts 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-missing-labels.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-missing-labels.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -10784,7 +11240,7 @@ $A$ $(1,0)$ is transformed into $A'$ $(4,7)$.  ",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-missing-labels.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-missing-labels.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -10821,7 +11277,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-missing-labels.ts re
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -10885,7 +11341,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-missing-labels.ts re
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-polygon-with-exact-match.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-polygon-with-exact-match.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -11042,7 +11498,7 @@ Draw the rhombus in the first quadrant.
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-polygon-with-exact-match.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-polygon-with-exact-match.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -11083,7 +11539,7 @@ Draw the rhombus in the first quadrant.
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -11158,7 +11614,7 @@ Draw the rhombus in the first quadrant.
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-with-string-backgroundImage-left.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-with-string-backgroundImage-left.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -11181,7 +11637,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-with-string-backgrou
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -11267,7 +11723,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-with-string-backgrou
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "choices": [
@@ -11312,7 +11768,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-with-string-backgrou
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-with-string-backgroundImage-left.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-with-string-backgroundImage-left.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -11335,7 +11791,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-with-string-backgrou
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -11406,7 +11862,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-with-string-backgrou
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -11445,7 +11901,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-with-string-backgrou
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-without-show-point-labels.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-without-show-point-labels.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -11461,7 +11917,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-without-show-point-l
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -11563,7 +12019,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-without-show-point-l
 }
 `;
 
-exports[`parseAndMigratePerseusItem given interactive-graph-without-show-point-labels.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given interactive-graph-without-show-point-labels.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -11579,7 +12035,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-without-show-point-l
     "images": {},
     "widgets": {
       "interactive-graph 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "backgroundImage": {
@@ -11660,7 +12116,7 @@ exports[`parseAndMigratePerseusItem given interactive-graph-without-show-point-l
 }
 `;
 
-exports[`parseAndMigratePerseusItem given item-with-null-itemDataVersion.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given item-with-null-itemDataVersion.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -11743,7 +12199,7 @@ ___
     "metadata": null,
     "widgets": {
       "definition 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -11758,7 +12214,7 @@ ___
         },
       },
       "explanation 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -11822,7 +12278,7 @@ ___
 }
 `;
 
-exports[`parseAndMigratePerseusItem given item-with-null-itemDataVersion.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given item-with-null-itemDataVersion.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -11905,7 +12361,7 @@ ___
     "metadata": null,
     "widgets": {
       "definition 1": {
-        "alignment": "default",
+        "alignment": "inline",
         "graded": true,
         "key": null,
         "options": {
@@ -11920,7 +12376,7 @@ ___
         },
       },
       "explanation 1": {
-        "alignment": "default",
+        "alignment": "inline",
         "graded": true,
         "key": null,
         "options": {
@@ -11981,7 +12437,7 @@ ___
 }
 `;
 
-exports[`parseAndMigratePerseusItem given label-image.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given label-image.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -12071,7 +12527,7 @@ $9 \\times 5 =$ [[☃ numeric-input 1]]",
     "images": {},
     "widgets": {
       "label-image 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "choices": [
@@ -12112,7 +12568,7 @@ $9 \\times 5 =$ [[☃ numeric-input 1]]",
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -12142,7 +12598,7 @@ $9 \\times 5 =$ [[☃ numeric-input 1]]",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given label-image.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given label-image.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -12193,7 +12649,7 @@ $9 \\times 5 =$ [[☃ numeric-input 1]]",
     "images": {},
     "widgets": {
       "label-image 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -12230,7 +12686,7 @@ $9 \\times 5 =$ [[☃ numeric-input 1]]",
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -12260,7 +12716,7 @@ $9 \\times 5 =$ [[☃ numeric-input 1]]",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given label-image-missing-static.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given label-image-missing-static.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -12294,7 +12750,7 @@ Non-renewable source can be exhausted with continuous use",
     "images": {},
     "widgets": {
       "categorizer 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "categories": [
@@ -12402,7 +12858,7 @@ Non-renewable source can be exhausted with continuous use",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given label-image-missing-static.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given label-image-missing-static.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -12434,7 +12890,7 @@ exports[`parseAndMigratePerseusItem given label-image-missing-static.ts returns 
     "images": {},
     "widgets": {
       "categorizer 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "categories": [
@@ -12458,7 +12914,7 @@ exports[`parseAndMigratePerseusItem given label-image-missing-static.ts returns 
         },
       },
       "dropdown 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "ariaLabel": undefined,
@@ -12479,7 +12935,7 @@ exports[`parseAndMigratePerseusItem given label-image-missing-static.ts returns 
         },
       },
       "label-image 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [],
@@ -12499,7 +12955,7 @@ exports[`parseAndMigratePerseusItem given label-image-missing-static.ts returns 
         },
       },
       "matcher 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "labels": [
@@ -12527,7 +12983,7 @@ exports[`parseAndMigratePerseusItem given label-image-missing-static.ts returns 
         },
       },
       "sorter 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correct": [
@@ -12551,7 +13007,7 @@ exports[`parseAndMigratePerseusItem given label-image-missing-static.ts returns 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given label-image-with-preferredPopoverDirection.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given label-image-with-preferredPopoverDirection.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": true,
@@ -12574,7 +13030,7 @@ Order L-R: -2.9, -2 5/8, -7/3
     "images": {},
     "widgets": {
       "label-image 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "choices": [
@@ -12628,7 +13084,7 @@ Order L-R: -2.9, -2 5/8, -7/3
 }
 `;
 
-exports[`parseAndMigratePerseusItem given label-image-with-preferredPopoverDirection.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given label-image-with-preferredPopoverDirection.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": true,
@@ -12651,7 +13107,7 @@ Order L-R: -2.9, -2 5/8, -7/3
     "images": {},
     "widgets": {
       "label-image 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -12699,7 +13155,7 @@ Order L-R: -2.9, -2 5/8, -7/3
 }
 `;
 
-exports[`parseAndMigratePerseusItem given lights-puzzle.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given lights-puzzle.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -12745,7 +13201,7 @@ exports[`parseAndMigratePerseusItem given lights-puzzle.ts returns the same resu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given lights-puzzle.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given lights-puzzle.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -12763,7 +13219,7 @@ exports[`parseAndMigratePerseusItem given lights-puzzle.ts returns the same resu
     "images": {},
     "widgets": {
       "lights-puzzle 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "gradeIncompleteAsWrong": false,
@@ -12797,7 +13253,7 @@ exports[`parseAndMigratePerseusItem given lights-puzzle.ts returns the same resu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given matcher-with-null-options.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given matcher-with-null-options.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -12839,7 +13295,7 @@ exports[`parseAndMigratePerseusItem given matcher-with-null-options.ts returns t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given matcher-with-null-options.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given matcher-with-null-options.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -12856,7 +13312,7 @@ exports[`parseAndMigratePerseusItem given matcher-with-null-options.ts returns t
     "images": {},
     "widgets": {
       "matcher 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "labels": [
@@ -12888,7 +13344,7 @@ exports[`parseAndMigratePerseusItem given matcher-with-null-options.ts returns t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given matrix-missing-version.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given matrix-missing-version.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -12996,7 +13452,7 @@ exports[`parseAndMigratePerseusItem given matrix-missing-version.ts returns the 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given matrix-missing-version.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given matrix-missing-version.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -13059,7 +13515,7 @@ exports[`parseAndMigratePerseusItem given matrix-missing-version.ts returns the 
     "images": {},
     "widgets": {
       "matrix 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "answers": [],
@@ -13082,7 +13538,7 @@ exports[`parseAndMigratePerseusItem given matrix-missing-version.ts returns the 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given matrix-with-nulls-in-answer.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given matrix-with-nulls-in-answer.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -13100,7 +13556,7 @@ exports[`parseAndMigratePerseusItem given matrix-with-nulls-in-answer.ts returns
     "images": {},
     "widgets": {
       "matrix 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -13139,7 +13595,7 @@ exports[`parseAndMigratePerseusItem given matrix-with-nulls-in-answer.ts returns
 }
 `;
 
-exports[`parseAndMigratePerseusItem given matrix-with-nulls-in-answer.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given matrix-with-nulls-in-answer.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -13157,7 +13613,7 @@ exports[`parseAndMigratePerseusItem given matrix-with-nulls-in-answer.ts returns
     "images": {},
     "widgets": {
       "matrix 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "answers": [],
@@ -13180,7 +13636,7 @@ exports[`parseAndMigratePerseusItem given matrix-with-nulls-in-answer.ts returns
 }
 `;
 
-exports[`parseAndMigratePerseusItem given matrix-with-string-answer-element.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given matrix-with-string-answer-element.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": true,
@@ -13207,7 +13663,7 @@ $x_1\\cdot\\vec{v_1}+x_2\\cdot\\vec{v_2}+...+x_n\\cdot\\vec{v_n}$
       "replace": false,
       "widgets": {
         "explanation 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "We learned that for 2-dimensional matrices, the first column is the image of the unit vector $\\left[\\begin{array}{c}1\\\\\\\\0\\end{array}\\right]$ and the second column is the image of the unit vector $\\left[\\begin{array}{c}0\\\\\\\\1\\end{array}\\right]$.
@@ -13401,7 +13857,7 @@ $\\left[\\begin{array}{c}
     "images": {},
     "widgets": {
       "matrix 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -13437,7 +13893,7 @@ $\\left[\\begin{array}{c}
 }
 `;
 
-exports[`parseAndMigratePerseusItem given matrix-with-string-answer-element.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given matrix-with-string-answer-element.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": true,
@@ -13495,7 +13951,7 @@ $\\left[\\begin{array}{c}
     "images": {},
     "widgets": {
       "matrix 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "answers": [],
@@ -13518,7 +13974,7 @@ $\\left[\\begin{array}{c}
 }
 `;
 
-exports[`parseAndMigratePerseusItem given measurer-missing-image.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given measurer-missing-image.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -13616,7 +14072,7 @@ exports[`parseAndMigratePerseusItem given measurer-missing-image.ts returns the 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given measurer-missing-image.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given measurer-missing-image.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -13651,7 +14107,7 @@ exports[`parseAndMigratePerseusItem given measurer-missing-image.ts returns the 
     "images": {},
     "widgets": {
       "dropdown 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "ariaLabel": undefined,
@@ -13696,7 +14152,7 @@ exports[`parseAndMigratePerseusItem given measurer-missing-image.ts returns the 
         },
       },
       "measurer 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "box": [
@@ -13727,7 +14183,7 @@ exports[`parseAndMigratePerseusItem given measurer-missing-image.ts returns the 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given measurer-missing-static.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given measurer-missing-static.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -13770,7 +14226,7 @@ exports[`parseAndMigratePerseusItem given measurer-missing-static.ts returns the
 }
 `;
 
-exports[`parseAndMigratePerseusItem given measurer-missing-static.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given measurer-missing-static.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -13788,7 +14244,7 @@ exports[`parseAndMigratePerseusItem given measurer-missing-static.ts returns the
     "images": {},
     "widgets": {
       "measurer 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "box": [
@@ -13815,7 +14271,7 @@ exports[`parseAndMigratePerseusItem given measurer-missing-static.ts returns the
 }
 `;
 
-exports[`parseAndMigratePerseusItem given measurer-missing-version.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given measurer-missing-version.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -13920,7 +14376,7 @@ exports[`parseAndMigratePerseusItem given measurer-missing-version.ts returns th
 }
 `;
 
-exports[`parseAndMigratePerseusItem given measurer-missing-version.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given measurer-missing-version.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -13962,7 +14418,7 @@ exports[`parseAndMigratePerseusItem given measurer-missing-version.ts returns th
     "images": {},
     "widgets": {
       "dropdown 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "ariaLabel": undefined,
@@ -14007,7 +14463,7 @@ exports[`parseAndMigratePerseusItem given measurer-missing-version.ts returns th
         },
       },
       "measurer 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "box": [
@@ -14038,7 +14494,7 @@ exports[`parseAndMigratePerseusItem given measurer-missing-version.ts returns th
 }
 `;
 
-exports[`parseAndMigratePerseusItem given number-line-missing-snapDivisions.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given number-line-missing-snapDivisions.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -14115,7 +14571,7 @@ The graph of the solution of the inequality, $c ≥ 8.75$, looks like this:
       "replace": false,
       "widgets": {
         "number-line 3": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "correctRel": "ge",
@@ -14182,7 +14638,7 @@ The graph of the solution of the inequality, $c ≥ 8.75$, looks like this:
     },
     "widgets": {
       "expression 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answerForms": [
@@ -14219,7 +14675,7 @@ The graph of the solution of the inequality, $c ≥ 8.75$, looks like this:
         },
       },
       "number-line 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "correctRel": "ge",
@@ -14258,7 +14714,7 @@ The graph of the solution of the inequality, $c ≥ 8.75$, looks like this:
 }
 `;
 
-exports[`parseAndMigratePerseusItem given number-line-missing-snapDivisions.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given number-line-missing-snapDivisions.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -14324,7 +14780,7 @@ exports[`parseAndMigratePerseusItem given number-line-missing-snapDivisions.ts r
     },
     "widgets": {
       "expression 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answerForms": [],
@@ -14354,7 +14810,7 @@ exports[`parseAndMigratePerseusItem given number-line-missing-snapDivisions.ts r
         },
       },
       "number-line 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correctX": null,
@@ -14392,7 +14848,7 @@ exports[`parseAndMigratePerseusItem given number-line-missing-snapDivisions.ts r
 }
 `;
 
-exports[`parseAndMigratePerseusItem given number-line-missing-static.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given number-line-missing-static.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -14446,7 +14902,7 @@ exports[`parseAndMigratePerseusItem given number-line-missing-static.ts returns 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given number-line-missing-static.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given number-line-missing-static.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -14464,7 +14920,7 @@ exports[`parseAndMigratePerseusItem given number-line-missing-static.ts returns 
     "images": {},
     "widgets": {
       "number-line 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correctX": null,
@@ -14502,7 +14958,7 @@ exports[`parseAndMigratePerseusItem given number-line-missing-static.ts returns 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given number-line-with-empty-strings-in-label-range.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given number-line-with-empty-strings-in-label-range.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -14631,7 +15087,7 @@ exports[`parseAndMigratePerseusItem given number-line-with-empty-strings-in-labe
 }
 `;
 
-exports[`parseAndMigratePerseusItem given number-line-with-empty-strings-in-label-range.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given number-line-with-empty-strings-in-label-range.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -14671,7 +15127,7 @@ exports[`parseAndMigratePerseusItem given number-line-with-empty-strings-in-labe
     "images": {},
     "widgets": {
       "number-line 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correctX": null,
@@ -14705,7 +15161,7 @@ exports[`parseAndMigratePerseusItem given number-line-with-empty-strings-in-labe
         },
       },
       "radio 2": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -14744,7 +15200,7 @@ exports[`parseAndMigratePerseusItem given number-line-with-empty-strings-in-labe
 }
 `;
 
-exports[`parseAndMigratePerseusItem given number-line-with-null-correctX.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given number-line-with-null-correctX.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -14840,7 +15296,7 @@ $=(31-31) -8$",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given number-line-with-null-correctX.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given number-line-with-null-correctX.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -14877,7 +15333,7 @@ exports[`parseAndMigratePerseusItem given number-line-with-null-correctX.ts retu
     "images": {},
     "widgets": {
       "number-line 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correctX": null,
@@ -14911,7 +15367,7 @@ exports[`parseAndMigratePerseusItem given number-line-with-null-correctX.ts retu
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -14941,7 +15397,7 @@ exports[`parseAndMigratePerseusItem given number-line-with-null-correctX.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-answer-with-null-value.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-answer-with-null-value.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -14987,7 +15443,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-answer-with-null-value.t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-answer-with-null-value.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-answer-with-null-value.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -15005,7 +15461,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-answer-with-null-value.t
     "images": {},
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -15035,7 +15491,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-answer-with-null-value.t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-answer-with-simplify-true.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-answer-with-simplify-true.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -15064,7 +15520,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-answer-with-simplify-tru
     "images": {},
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -15093,7 +15549,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-answer-with-simplify-tru
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-answer-with-simplify-true.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-answer-with-simplify-true.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -15124,7 +15580,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-answer-with-simplify-tru
     "images": {},
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -15154,7 +15610,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-answer-with-simplify-tru
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-answer-without-value.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-answer-without-value.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -15187,7 +15643,7 @@ $\\dfrac{2}{3}\\times \\dfrac{2}{3}\\times\\dfrac{2}{3}=\\boxed{\\dfrac{8}{27}}$
     "images": {},
     "widgets": {
       "expression 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answerForms": [
@@ -15223,7 +15679,7 @@ $\\dfrac{2}{3}\\times \\dfrac{2}{3}\\times\\dfrac{2}{3}=\\boxed{\\dfrac{8}{27}}$
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -15256,7 +15712,7 @@ $\\dfrac{2}{3}\\times \\dfrac{2}{3}\\times\\dfrac{2}{3}=\\boxed{\\dfrac{8}{27}}$
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-answer-without-value.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-answer-without-value.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -15285,7 +15741,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-answer-without-value.ts 
     "images": {},
     "widgets": {
       "expression 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answerForms": [],
@@ -15313,7 +15769,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-answer-without-value.ts 
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -15346,7 +15802,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-answer-without-value.ts 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-center-aligned.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-center-aligned.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -15375,7 +15831,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-center-aligned.ts return
     "images": {},
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -15404,7 +15860,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-center-aligned.ts return
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-center-aligned.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-center-aligned.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -15435,7 +15891,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-center-aligned.ts return
     "images": {},
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -15465,7 +15921,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-center-aligned.ts return
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-missing-coefficient.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-missing-coefficient.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -15515,7 +15971,7 @@ What is the radius of the mattress when it is rolled up into a cylinder.
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-missing-coefficient.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-missing-coefficient.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -15537,7 +15993,7 @@ What is the radius of the mattress when it is rolled up into a cylinder.
     "images": {},
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -15567,7 +16023,7 @@ What is the radius of the mattress when it is rolled up into a cylinder.
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-missing-labelText.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-missing-labelText.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -15848,7 +16304,7 @@ Heart rate is described as the number of heart beats per minute.  The normal hum
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-missing-labelText.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-missing-labelText.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -15922,7 +16378,7 @@ Heart rate is described as the number of heart beats per minute.  The normal hum
     },
     "widgets": {
       "expression 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answerForms": [],
@@ -15950,7 +16406,7 @@ Heart rate is described as the number of heart beats per minute.  The normal hum
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -15976,7 +16432,7 @@ Heart rate is described as the number of heart beats per minute.  The normal hum
         },
       },
       "sequence 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "json": [
@@ -15999,7 +16455,7 @@ Heart rate is described as the number of heart beats per minute.  The normal hum
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-right-aligned.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-right-aligned.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -16028,7 +16484,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-right-aligned.ts returns
     "images": {},
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -16057,7 +16513,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-right-aligned.ts returns
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-right-aligned.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-right-aligned.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -16088,7 +16544,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-right-aligned.ts returns
     "images": {},
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -16118,7 +16574,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-right-aligned.ts returns
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-with-null-answerForms.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -16367,7 +16823,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -16395,7 +16851,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts
         },
       },
       "numeric-input 2": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -16423,7 +16879,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts
         },
       },
       "numeric-input 3": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -16451,7 +16907,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -16490,7 +16946,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-with-null-answerForms.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -16596,7 +17052,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "key": null,
         "options": {
@@ -16623,7 +17079,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts
         },
       },
       "numeric-input 2": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "key": null,
         "options": {
@@ -16650,7 +17106,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts
         },
       },
       "numeric-input 3": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "key": null,
         "options": {
@@ -16677,7 +17133,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "key": null,
         "options": {
@@ -16712,7 +17168,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-null-answerForms.ts
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-accepted.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-with-simplify-accepted.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": true,
@@ -16869,7 +17325,7 @@ Stella landed $1.68$ kilometers from the skydiving center.",
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -16923,7 +17379,7 @@ Stella landed $1.68$ kilometers from the skydiving center.",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-accepted.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-with-simplify-accepted.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": true,
@@ -17014,7 +17470,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-accepted.t
         },
       },
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -17068,7 +17524,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-accepted.t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-false.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-with-simplify-false.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -17094,7 +17550,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-false.ts r
     },
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -17124,7 +17580,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-false.ts r
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-false.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-with-simplify-false.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -17150,7 +17606,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-false.ts r
     },
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -17180,7 +17636,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-false.ts r
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-true-string.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-with-simplify-true-string.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -17287,7 +17743,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-true-strin
     "images": {},
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "answers": [
@@ -17317,7 +17773,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-true-strin
 }
 `;
 
-exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-true-string.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given numeric-input-with-simplify-true-string.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -17404,7 +17860,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-true-strin
     "images": {},
     "widgets": {
       "numeric-input 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -17434,7 +17890,7 @@ exports[`parseAndMigratePerseusItem given numeric-input-with-simplify-true-strin
 }
 `;
 
-exports[`parseAndMigratePerseusItem given orderer-option-missing-images.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given orderer-option-missing-images.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -17456,7 +17912,7 @@ A **unit fraction** is a fraction with a numerator of $1$. [[☃ explanation 2]]
       "replace": false,
       "widgets": {
         "explanation 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "We can decompose $54$ into $50+4$.",
@@ -17472,7 +17928,7 @@ A **unit fraction** is a fraction with a numerator of $1$. [[☃ explanation 2]]
           },
         },
         "explanation 2": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "$\\dfrac15$ is a unit fraction because the numerator (top number) is $1$.",
@@ -17511,7 +17967,7 @@ Let's decompose $\\dfrac59$ into unit fractions.
       "replace": false,
       "widgets": {
         "explanation 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "
@@ -17531,7 +17987,7 @@ $\\dfrac59$ can be broken up into $\\dfrac19+\\dfrac19+\\dfrac19+\\dfrac19+\\dfr
           },
         },
         "graded-group 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "content": "**Drag the cards to create an expression that is equivalent to $\\dfrac59$.**
@@ -17541,7 +17997,7 @@ $\\dfrac59$ can be broken up into $\\dfrac19+\\dfrac19+\\dfrac19+\\dfrac19+\\dfr
             "title": "",
             "widgets": {
               "orderer 1": {
-                "alignment": "default",
+                "alignment": undefined,
                 "graded": true,
                 "options": {
                   "correctOptions": [
@@ -17648,7 +18104,7 @@ How can we decompose $\\dfrac38$?
       "replace": false,
       "widgets": {
         "explanation 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "$\\dfrac18+\\dfrac18+\\dfrac18$
@@ -17666,7 +18122,7 @@ How can we decompose $\\dfrac38$?
           },
         },
         "graded-group 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "content": "**Write an expression decomposing $\\dfrac38$ into unit fractions.**
@@ -17680,7 +18136,7 @@ How can we decompose $\\dfrac38$?
             "title": "",
             "widgets": {
               "expression 1": {
-                "alignment": "default",
+                "alignment": undefined,
                 "graded": true,
                 "options": {
                   "answerForms": [
@@ -17745,7 +18201,7 @@ How can we decompose $\\dfrac64$?
       "replace": false,
       "widgets": {
         "explanation 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "$\\dfrac14+\\dfrac14+\\dfrac14+\\dfrac14+\\dfrac14+\\dfrac14$",
@@ -17761,7 +18217,7 @@ How can we decompose $\\dfrac64$?
           },
         },
         "graded-group 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "content": "**Drag the cards to create an expression that is equivalent to $\\dfrac64$.**
@@ -17773,7 +18229,7 @@ How can we decompose $\\dfrac64$?
             "title": "",
             "widgets": {
               "orderer 1": {
-                "alignment": "default",
+                "alignment": undefined,
                 "graded": true,
                 "options": {
                   "correctOptions": [
@@ -17901,7 +18357,7 @@ How can we decompose $\\dfrac64$?
       "replace": false,
       "widgets": {
         "explanation 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "$\\dfrac29=\\dfrac19+\\dfrac19$",
@@ -17917,7 +18373,7 @@ How can we decompose $\\dfrac64$?
           },
         },
         "explanation 2": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "$\\dfrac13+\\dfrac13+\\dfrac13+\\dfrac13+\\dfrac13$",
@@ -17933,7 +18389,7 @@ How can we decompose $\\dfrac64$?
           },
         },
         "explanation 3": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "$\\dfrac16+\\dfrac16+\\dfrac16+\\dfrac16+\\dfrac16=\\dfrac56$
@@ -17950,7 +18406,7 @@ How can we decompose $\\dfrac64$?
           },
         },
         "explanation 4": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "explanation": "
@@ -17972,7 +18428,7 @@ $\\dfrac23$ | $\\dfrac13+\\dfrac13$",
           },
         },
         "graded-group 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "content": "**Which shows $\\dfrac29$ decomposed into unit fractions?**
@@ -17984,7 +18440,7 @@ $\\dfrac23$ | $\\dfrac13+\\dfrac13$",
             "title": "",
             "widgets": {
               "radio 1": {
-                "alignment": "default",
+                "alignment": undefined,
                 "graded": true,
                 "options": {
                   "choices": [
@@ -18034,7 +18490,7 @@ $\\dfrac23$ | $\\dfrac13+\\dfrac13$",
           },
         },
         "graded-group 2": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "content": "**Write an expression showing $\\dfrac53$ decomposed into unit fractions.**
@@ -18048,7 +18504,7 @@ $\\dfrac23$ | $\\dfrac13+\\dfrac13$",
             "title": "",
             "widgets": {
               "expression 1": {
-                "alignment": "default",
+                "alignment": undefined,
                 "graded": true,
                 "options": {
                   "answerForms": [
@@ -18093,7 +18549,7 @@ $\\dfrac23$ | $\\dfrac13+\\dfrac13$",
           },
         },
         "graded-group 3": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "content": "**What fraction is equal to $\\dfrac16+\\dfrac16+\\dfrac16+\\dfrac16+\\dfrac16$?**
@@ -18107,7 +18563,7 @@ $\\dfrac23$ | $\\dfrac13+\\dfrac13$",
             "title": "",
             "widgets": {
               "numeric-input 1": {
-                "alignment": "default",
+                "alignment": undefined,
                 "graded": true,
                 "options": {
                   "answers": [
@@ -18146,7 +18602,7 @@ $\\dfrac23$ | $\\dfrac13+\\dfrac13$",
           },
         },
         "graded-group 4": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "options": {
             "content": "**Match each fraction to its equivalent expression.**
@@ -18160,7 +18616,7 @@ $\\dfrac23$ | $\\dfrac13+\\dfrac13$",
             "title": "",
             "widgets": {
               "matcher 1": {
-                "alignment": "default",
+                "alignment": undefined,
                 "graded": true,
                 "options": {
                   "labels": [
@@ -18207,7 +18663,7 @@ $\\dfrac23$ | $\\dfrac13+\\dfrac13$",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given orderer-option-missing-images.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given orderer-option-missing-images.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -18257,7 +18713,7 @@ exports[`parseAndMigratePerseusItem given orderer-option-missing-images.ts retur
 }
 `;
 
-exports[`parseAndMigratePerseusItem given orderer-option-missing-widgets.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given orderer-option-missing-widgets.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -18383,7 +18839,7 @@ exports[`parseAndMigratePerseusItem given orderer-option-missing-widgets.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given orderer-option-missing-widgets.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given orderer-option-missing-widgets.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -18421,7 +18877,7 @@ exports[`parseAndMigratePerseusItem given orderer-option-missing-widgets.ts retu
     },
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -18465,7 +18921,7 @@ exports[`parseAndMigratePerseusItem given orderer-option-missing-widgets.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given orderer-with-invalid-height.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given orderer-with-invalid-height.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -18542,7 +18998,7 @@ exports[`parseAndMigratePerseusItem given orderer-with-invalid-height.ts returns
 }
 `;
 
-exports[`parseAndMigratePerseusItem given orderer-with-invalid-height.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given orderer-with-invalid-height.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -18574,7 +19030,7 @@ exports[`parseAndMigratePerseusItem given orderer-with-invalid-height.ts returns
     "images": {},
     "widgets": {
       "orderer 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correctOptions": [],
@@ -18611,7 +19067,7 @@ exports[`parseAndMigratePerseusItem given orderer-with-invalid-height.ts returns
 }
 `;
 
-exports[`parseAndMigratePerseusItem given orderer-with-undefined-options.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given orderer-with-undefined-options.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -18744,7 +19200,7 @@ A free body diagram of the **box** is shown below.
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "choices": [
@@ -18792,7 +19248,7 @@ A free body diagram of the **box** is shown below.
         },
       },
       "sorter 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "correct": [
@@ -18816,7 +19272,7 @@ A free body diagram of the **box** is shown below.
 }
 `;
 
-exports[`parseAndMigratePerseusItem given orderer-with-undefined-options.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given orderer-with-undefined-options.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -18923,7 +19379,7 @@ A free body diagram of the **box** is shown below.
         },
       },
       "orderer 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correctOptions": [],
@@ -18940,7 +19396,7 @@ A free body diagram of the **box** is shown below.
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -18980,7 +19436,7 @@ A free body diagram of the **box** is shown below.
         },
       },
       "sorter 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correct": [
@@ -19004,7 +19460,7 @@ A free body diagram of the **box** is shown below.
 }
 `;
 
-exports[`parseAndMigratePerseusItem given plotter-missing-scaleY-and-snapsPerLine.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given plotter-missing-scaleY-and-snapsPerLine.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -19123,7 +19579,7 @@ $\\green5 - \\red3= \\purple{2}$",
 }
 `;
 
-exports[`parseAndMigratePerseusItem given plotter-missing-scaleY-and-snapsPerLine.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given plotter-missing-scaleY-and-snapsPerLine.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -19168,7 +19624,7 @@ exports[`parseAndMigratePerseusItem given plotter-missing-scaleY-and-snapsPerLin
     },
     "widgets": {
       "input-number 1": {
-        "alignment": "default",
+        "alignment": "inline-block",
         "graded": true,
         "options": {
           "answers": [
@@ -19193,7 +19649,7 @@ exports[`parseAndMigratePerseusItem given plotter-missing-scaleY-and-snapsPerLin
         },
       },
       "plotter 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "categories": [
@@ -19240,7 +19696,7 @@ exports[`parseAndMigratePerseusItem given plotter-missing-scaleY-and-snapsPerLin
 }
 `;
 
-exports[`parseAndMigratePerseusItem given plotter-with-undefined-plotDimensions.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given plotter-with-undefined-plotDimensions.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -19362,7 +19818,7 @@ exports[`parseAndMigratePerseusItem given plotter-with-undefined-plotDimensions.
 }
 `;
 
-exports[`parseAndMigratePerseusItem given plotter-with-undefined-plotDimensions.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given plotter-with-undefined-plotDimensions.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -19401,7 +19857,7 @@ exports[`parseAndMigratePerseusItem given plotter-with-undefined-plotDimensions.
     "images": {},
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -19445,7 +19901,7 @@ exports[`parseAndMigratePerseusItem given plotter-with-undefined-plotDimensions.
 }
 `;
 
-exports[`parseAndMigratePerseusItem given question-missing-content.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given question-missing-content.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -19464,7 +19920,7 @@ exports[`parseAndMigratePerseusItem given question-missing-content.ts returns th
 }
 `;
 
-exports[`parseAndMigratePerseusItem given question-missing-content.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given question-missing-content.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -19483,7 +19939,7 @@ exports[`parseAndMigratePerseusItem given question-missing-content.ts returns th
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-choice-ids-set-to-empty-string.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-choice-ids-set-to-empty-string.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -19504,7 +19960,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-ids-set-to-empty-string.t
     "images": {},
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "choices": [
@@ -19562,7 +20018,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-ids-set-to-empty-string.t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-choice-ids-set-to-empty-string.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-choice-ids-set-to-empty-string.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -19583,7 +20039,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-ids-set-to-empty-string.t
     "images": {},
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -19631,7 +20087,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-ids-set-to-empty-string.t
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-choice-missing-content.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -19907,7 +20363,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts return
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-choice-missing-content.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -19931,7 +20387,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts return
     "images": {},
     "widgets": {
       "group 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "content": "
@@ -19940,7 +20396,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts return
           "images": {},
           "widgets": {
             "radio 1": {
-              "alignment": "default",
+              "alignment": "block",
               "graded": true,
               "options": {
                 "choices": [
@@ -19989,7 +20445,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts return
         },
       },
       "group 2": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "content": "
@@ -19998,7 +20454,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts return
           "images": {},
           "widgets": {
             "radio 1": {
-              "alignment": "default",
+              "alignment": "block",
               "graded": true,
               "options": {
                 "choices": [
@@ -20047,7 +20503,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts return
         },
       },
       "group 3": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "content": "
@@ -20056,7 +20512,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts return
           "images": {},
           "widgets": {
             "radio 1": {
-              "alignment": "default",
+              "alignment": "block",
               "graded": true,
               "options": {
                 "choices": [
@@ -20105,7 +20561,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts return
         },
       },
       "group 4": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "content": "
@@ -20114,7 +20570,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts return
           "images": {},
           "widgets": {
             "radio 1": {
-              "alignment": "default",
+              "alignment": "block",
               "graded": true,
               "options": {
                 "choices": [
@@ -20167,7 +20623,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-missing-content.ts return
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-choice-v2-with-rationale.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -20443,7 +20899,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-choice-v2-with-rationale.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -20467,7 +20923,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts retu
     "images": {},
     "widgets": {
       "group 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "content": "
@@ -20476,7 +20932,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts retu
           "images": {},
           "widgets": {
             "radio 1": {
-              "alignment": "default",
+              "alignment": "block",
               "graded": true,
               "options": {
                 "choices": [
@@ -20525,7 +20981,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts retu
         },
       },
       "group 2": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "content": "
@@ -20534,7 +20990,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts retu
           "images": {},
           "widgets": {
             "radio 1": {
-              "alignment": "default",
+              "alignment": "block",
               "graded": true,
               "options": {
                 "choices": [
@@ -20583,7 +21039,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts retu
         },
       },
       "group 3": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "content": "
@@ -20592,7 +21048,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts retu
           "images": {},
           "widgets": {
             "radio 1": {
-              "alignment": "default",
+              "alignment": "block",
               "graded": true,
               "options": {
                 "choices": [
@@ -20641,7 +21097,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts retu
         },
       },
       "group 4": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "content": "
@@ -20650,7 +21106,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts retu
           "images": {},
           "widgets": {
             "radio 1": {
-              "alignment": "default",
+              "alignment": "block",
               "graded": true,
               "options": {
                 "choices": [
@@ -20703,7 +21159,7 @@ exports[`parseAndMigratePerseusItem given radio-choice-v2-with-rationale.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-missing-noneOfTheAbove.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-missing-noneOfTheAbove.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -20727,7 +21183,7 @@ B &= \\{x: x \\text{ is a square in the plane P} \\}
     "images": {},
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "choices": [
@@ -20765,7 +21221,7 @@ B &= \\{x: x \\text{ is a square in the plane P} \\}
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-missing-noneOfTheAbove.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-missing-noneOfTheAbove.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -20789,7 +21245,7 @@ B &= \\{x: x \\text{ is a square in the plane P} \\}
     "images": {},
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -20823,7 +21279,7 @@ B &= \\{x: x \\text{ is a square in the plane P} \\}
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-with-extra-fields-from-go-schema.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -20873,7 +21329,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
     "metadata": null,
     "widgets": {
       "definition 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -20888,7 +21344,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
         },
       },
       "definition 2": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -20903,7 +21359,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
         },
       },
       "definition 3": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -20918,7 +21374,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
         },
       },
       "explanation 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -20978,7 +21434,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -21038,7 +21494,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-with-extra-fields-from-go-schema.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -21088,7 +21544,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
     "metadata": null,
     "widgets": {
       "definition 1": {
-        "alignment": "default",
+        "alignment": "inline",
         "graded": true,
         "key": null,
         "options": {
@@ -21103,7 +21559,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
         },
       },
       "definition 2": {
-        "alignment": "default",
+        "alignment": "inline",
         "graded": true,
         "key": null,
         "options": {
@@ -21118,7 +21574,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
         },
       },
       "definition 3": {
-        "alignment": "default",
+        "alignment": "inline",
         "graded": true,
         "key": null,
         "options": {
@@ -21133,7 +21589,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
         },
       },
       "explanation 1": {
-        "alignment": "default",
+        "alignment": "inline",
         "graded": true,
         "key": null,
         "options": {
@@ -21190,7 +21646,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "key": null,
         "options": {
@@ -21238,7 +21694,7 @@ exports[`parseAndMigratePerseusItem given radio-with-extra-fields-from-go-schema
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-with-null-options.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-with-null-options.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -21256,7 +21712,7 @@ exports[`parseAndMigratePerseusItem given radio-with-null-options.ts returns the
       "replace": false,
       "widgets": {
         "explanation 1": {
-          "alignment": "default",
+          "alignment": undefined,
           "graded": true,
           "key": null,
           "options": {
@@ -21304,7 +21760,7 @@ exports[`parseAndMigratePerseusItem given radio-with-null-options.ts returns the
     "metadata": null,
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -21357,7 +21813,7 @@ exports[`parseAndMigratePerseusItem given radio-with-null-options.ts returns the
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-with-null-options.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-with-null-options.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -21401,7 +21857,7 @@ exports[`parseAndMigratePerseusItem given radio-with-null-options.ts returns the
     "metadata": null,
     "widgets": {
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "key": null,
         "options": {
@@ -21446,7 +21902,7 @@ exports[`parseAndMigratePerseusItem given radio-with-null-options.ts returns the
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-with-null-widgets.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-with-null-widgets.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -21502,7 +21958,7 @@ ___
     "metadata": null,
     "widgets": {
       "explanation 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -21562,7 +22018,7 @@ ___
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "key": null,
         "options": {
@@ -21621,7 +22077,7 @@ ___
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-with-null-widgets.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-with-null-widgets.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -21677,7 +22133,7 @@ ___
     "metadata": null,
     "widgets": {
       "explanation 1": {
-        "alignment": "default",
+        "alignment": "inline",
         "graded": true,
         "key": null,
         "options": {
@@ -21734,7 +22190,7 @@ ___
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "key": null,
         "options": {
@@ -21782,7 +22238,7 @@ ___
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-with-weird-alignment.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-with-weird-alignment.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -21841,7 +22297,7 @@ exports[`parseAndMigratePerseusItem given radio-with-weird-alignment.ts returns 
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "choices": [
@@ -21880,7 +22336,7 @@ exports[`parseAndMigratePerseusItem given radio-with-weird-alignment.ts returns 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given radio-with-weird-alignment.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given radio-with-weird-alignment.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -21939,7 +22395,7 @@ exports[`parseAndMigratePerseusItem given radio-with-weird-alignment.ts returns 
         },
       },
       "radio 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "choices": [
@@ -21983,7 +22439,7 @@ exports[`parseAndMigratePerseusItem given radio-with-weird-alignment.ts returns 
 }
 `;
 
-exports[`parseAndMigratePerseusItem given simulator-widget.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given simulator-widget.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -22038,7 +22494,7 @@ exports[`parseAndMigratePerseusItem given simulator-widget.ts returns the same r
 }
 `;
 
-exports[`parseAndMigratePerseusItem given simulator-widget.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given simulator-widget.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -22056,7 +22512,7 @@ exports[`parseAndMigratePerseusItem given simulator-widget.ts returns the same r
     "images": {},
     "widgets": {
       "simulator 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "numTrials": 100,
@@ -22073,7 +22529,7 @@ exports[`parseAndMigratePerseusItem given simulator-widget.ts returns the same r
         },
       },
       "sorter 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correct": [
@@ -22097,7 +22553,7 @@ exports[`parseAndMigratePerseusItem given simulator-widget.ts returns the same r
 }
 `;
 
-exports[`parseAndMigratePerseusItem given sorter-with-legend-and-variant.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given sorter-with-legend-and-variant.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -22115,7 +22571,7 @@ exports[`parseAndMigratePerseusItem given sorter-with-legend-and-variant.ts retu
     "images": {},
     "widgets": {
       "sorter 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "correct": [
@@ -22147,7 +22603,7 @@ exports[`parseAndMigratePerseusItem given sorter-with-legend-and-variant.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given sorter-with-legend-and-variant.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given sorter-with-legend-and-variant.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -22165,7 +22621,7 @@ exports[`parseAndMigratePerseusItem given sorter-with-legend-and-variant.ts retu
     "images": {},
     "widgets": {
       "sorter 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correct": [
@@ -22197,7 +22653,7 @@ exports[`parseAndMigratePerseusItem given sorter-with-legend-and-variant.ts retu
 }
 `;
 
-exports[`parseAndMigratePerseusItem given sorter-without-legend-and-variant.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given sorter-without-legend-and-variant.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -22215,7 +22671,7 @@ exports[`parseAndMigratePerseusItem given sorter-without-legend-and-variant.ts r
     "images": {},
     "widgets": {
       "sorter 1": {
-        "alignment": "default",
+        "alignment": undefined,
         "graded": true,
         "options": {
           "correct": [
@@ -22239,7 +22695,7 @@ exports[`parseAndMigratePerseusItem given sorter-without-legend-and-variant.ts r
 }
 `;
 
-exports[`parseAndMigratePerseusItem given sorter-without-legend-and-variant.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given sorter-without-legend-and-variant.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -22257,7 +22713,7 @@ exports[`parseAndMigratePerseusItem given sorter-without-legend-and-variant.ts r
     "images": {},
     "widgets": {
       "sorter 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correct": [
@@ -22281,7 +22737,7 @@ exports[`parseAndMigratePerseusItem given sorter-without-legend-and-variant.ts r
 }
 `;
 
-exports[`parseAndMigratePerseusItem given transformer-widget.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusItem > given transformer-widget.ts > returns the same result as before 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -22445,7 +22901,7 @@ exports[`parseAndMigratePerseusItem given transformer-widget.ts returns the same
 }
 `;
 
-exports[`parseAndMigratePerseusItem given transformer-widget.ts returns the same result as before with answer information removed 1`] = `
+exports[`parseAndMigratePerseusItem > given transformer-widget.ts > returns the same result as before with answer information removed 1`] = `
 {
   "answerArea": {
     "calculator": false,
@@ -22463,7 +22919,7 @@ exports[`parseAndMigratePerseusItem given transformer-widget.ts returns the same
     "images": {},
     "widgets": {
       "transformer 1": {
-        "alignment": "default",
+        "alignment": "block",
         "graded": true,
         "options": {
           "correct": {
@@ -22611,7 +23067,7 @@ exports[`parseAndMigratePerseusItem given transformer-widget.ts returns the same
 }
 `;
 
-exports[`parseAndMigratePerseusRenderer given basic-renderer.ts returns the same result as before 1`] = `
+exports[`parseAndMigratePerseusRenderer > given basic-renderer.ts > returns the same result as before 1`] = `
 {
   "content": "Hello from a renderer fixture.",
   "images": {},
@@ -22619,7 +23075,7 @@ exports[`parseAndMigratePerseusRenderer given basic-renderer.ts returns the same
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from categorizer.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from categorizer.ts > returns the same result as before 1`] = `
 {
   "categorizer 1": {
     "values": [
@@ -22630,7 +23086,7 @@ exports[`parseAndMigrateUserInputMap given the data from categorizer.ts returns 
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from cs-program.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from cs-program.ts > returns the same result as before 1`] = `
 {
   "cs-program 1": {
     "message": null,
@@ -22647,7 +23103,7 @@ exports[`parseAndMigrateUserInputMap given the data from cs-program.ts returns t
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from dropdown.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from dropdown.ts > returns the same result as before 1`] = `
 {
   "dropdown 1": {
     "value": 1,
@@ -22655,13 +23111,13 @@ exports[`parseAndMigrateUserInputMap given the data from dropdown.ts returns the
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from expression.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from expression.ts > returns the same result as before 1`] = `
 {
   "expression 1": "\\sqrt{x}",
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from free-response.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from free-response.ts > returns the same result as before 1`] = `
 {
   "free-response 1": {
     "currentValue": "hello",
@@ -22669,7 +23125,7 @@ exports[`parseAndMigrateUserInputMap given the data from free-response.ts return
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from grapher.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from grapher.ts > returns the same result as before 1`] = `
 {
   "grapher 1": {
     "coords": [
@@ -22785,7 +23241,7 @@ exports[`parseAndMigrateUserInputMap given the data from grapher.ts returns the 
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from group.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from group.ts > returns the same result as before 1`] = `
 {
   "group 1": {
     "radio 1": {
@@ -22797,7 +23253,7 @@ exports[`parseAndMigrateUserInputMap given the data from group.ts returns the sa
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from iframe.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from iframe.ts > returns the same result as before 1`] = `
 {
   "iframe 1": {
     "status": "correct",
@@ -22813,7 +23269,7 @@ exports[`parseAndMigrateUserInputMap given the data from iframe.ts returns the s
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from input-number.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from input-number.ts > returns the same result as before 1`] = `
 {
   "input-number 1": {
     "currentValue": "42",
@@ -22821,7 +23277,7 @@ exports[`parseAndMigrateUserInputMap given the data from input-number.ts returns
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from interactive-graph.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from interactive-graph.ts > returns the same result as before 1`] = `
 {
   "interactive-graph 1": {
     "type": "angle",
@@ -23079,7 +23535,7 @@ exports[`parseAndMigrateUserInputMap given the data from interactive-graph.ts re
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from label-image.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from label-image.ts > returns the same result as before 1`] = `
 {
   "label-image 1": {
     "markers": [
@@ -23097,7 +23553,7 @@ exports[`parseAndMigrateUserInputMap given the data from label-image.ts returns 
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from matcher.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from matcher.ts > returns the same result as before 1`] = `
 {
   "matcher 1": {
     "left": [
@@ -23110,7 +23566,7 @@ exports[`parseAndMigrateUserInputMap given the data from matcher.ts returns the 
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from matrix.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from matrix.ts > returns the same result as before 1`] = `
 {
   "matrix 1": {
     "answers": [
@@ -23127,7 +23583,7 @@ exports[`parseAndMigrateUserInputMap given the data from matrix.ts returns the s
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from number-line.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from number-line.ts > returns the same result as before 1`] = `
 {
   "number-line 1": {
     "numDivisions": 3,
@@ -23137,7 +23593,7 @@ exports[`parseAndMigrateUserInputMap given the data from number-line.ts returns 
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from numeric-input.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from numeric-input.ts > returns the same result as before 1`] = `
 {
   "numeric-input 1": {
     "currentValue": "42",
@@ -23145,7 +23601,7 @@ exports[`parseAndMigrateUserInputMap given the data from numeric-input.ts return
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from orderer.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from orderer.ts > returns the same result as before 1`] = `
 {
   "orderer 1": {
     "current": [
@@ -23156,7 +23612,7 @@ exports[`parseAndMigrateUserInputMap given the data from orderer.ts returns the 
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from plotter.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from plotter.ts > returns the same result as before 1`] = `
 {
   "plotter 1": [
     1,
@@ -23165,7 +23621,7 @@ exports[`parseAndMigrateUserInputMap given the data from plotter.ts returns the 
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from radio.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from radio.ts > returns the same result as before 1`] = `
 {
   "radio 1": {
     "selectedChoiceIds": [
@@ -23176,7 +23632,7 @@ exports[`parseAndMigrateUserInputMap given the data from radio.ts returns the sa
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from sorter.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from sorter.ts > returns the same result as before 1`] = `
 {
   "sorter 1": {
     "changed": true,
@@ -23188,7 +23644,7 @@ exports[`parseAndMigrateUserInputMap given the data from sorter.ts returns the s
 }
 `;
 
-exports[`parseAndMigrateUserInputMap given the data from table.ts returns the same result as before 1`] = `
+exports[`parseAndMigrateUserInputMap > given the data from table.ts > returns the same result as before 1`] = `
 {
   "table 1": [
     [
