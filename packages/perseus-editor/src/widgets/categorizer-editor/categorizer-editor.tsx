@@ -8,13 +8,13 @@ import _ from "underscore";
 
 import TextListEditor from "../../components/text-list-editor";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusCategorizerWidgetOptions} from "@khanacademy/perseus-core";
 import type {PropsFor} from "@khanacademy/wonder-blocks-core";
 
 const Categorizer = CategorizerWidget.widget;
 
-type Props = WidgetEditorProps<PerseusCategorizerWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusCategorizerWidgetOptions>;
 
 /**
  * An editor for adding a categorizer widget that allows users to sort items into categories.

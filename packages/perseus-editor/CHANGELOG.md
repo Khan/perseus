@@ -1,5 +1,19 @@
 # @khanacademy/perseus-editor
 
+## 46.1.5
+
+### Patch Changes
+
+-   [#4629](https://github.com/Khan/perseus/pull/4629) [`e5b9391`](https://github.com/Khan/perseus/commit/e5b9391a22377b595259ca6efcf9bc00cafeed78) Thanks [@jandrade](https://github.com/jandrade)! - Update Wonder Blocks peer/dev dependencies to the CSS Modules releases (e.g. `@khanacademy/wonder-blocks-core` 13.0.0), and adapt KeypadButton and Explanation to WB rendering plain style objects as inline styles
+
+-   Updated dependencies [[`7f5842f`](https://github.com/Khan/perseus/commit/7f5842f16c8505474f169a6f590c56f5b1a6eaaa), [`8dab55a`](https://github.com/Khan/perseus/commit/8dab55af07eb90ef1a0696b5dd54efafbd17dc7a), [`e5b9391`](https://github.com/Khan/perseus/commit/e5b9391a22377b595259ca6efcf9bc00cafeed78)]:
+    -   @khanacademy/perseus-core@43.0.1
+    -   @khanacademy/perseus@95.1.2
+    -   @khanacademy/math-input@30.2.9
+    -   @khanacademy/keypad-context@6.0.19
+    -   @khanacademy/kmath@3.1.12
+    -   @khanacademy/perseus-linter@8.3.2
+
 ## 46.1.4
 
 ### Patch Changes

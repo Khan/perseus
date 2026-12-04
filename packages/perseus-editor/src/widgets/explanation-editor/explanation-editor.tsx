@@ -4,12 +4,12 @@ import _ from "underscore";
 
 import Editor from "../../editor";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusExplanationWidgetOptions} from "@khanacademy/perseus-core";
 
 const {TextInput} = components;
 
-type Props = WidgetEditorProps<PerseusExplanationWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusExplanationWidgetOptions>;
 
 /**
  * An editor for adding an explanation widget that provides supplementary information to users.
