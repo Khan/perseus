@@ -2,10 +2,10 @@ import {LabeledTextField} from "@khanacademy/wonder-blocks-form";
 import {spacing} from "@khanacademy/wonder-blocks-tokens";
 import * as React from "react";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusPhetSimulationWidgetOptions} from "@khanacademy/perseus-core";
 
-type Props = WidgetEditorProps<PerseusPhetSimulationWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusPhetSimulationWidgetOptions>;
 
 /**
  * An editor for adding a PhET simulation widget that allows users to interact

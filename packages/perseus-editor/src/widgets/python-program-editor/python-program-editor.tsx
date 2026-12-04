@@ -1,12 +1,12 @@
 import {components} from "@khanacademy/perseus";
 import * as React from "react";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusPythonProgramWidgetOptions} from "@khanacademy/perseus-core";
 
 const {NumberInput, TextInput} = components;
 
-type Props = WidgetEditorProps<PerseusPythonProgramWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusPythonProgramWidgetOptions>;
 
 /**
  * An editor for adding a Python program widget that allows users to write, edit and execute Python code.
