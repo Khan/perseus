@@ -23,14 +23,17 @@ export default defineConfig({
     // so a run reuses the previous run's build. CI doesn't restore the cache
     // between jobs, so there it would only be written and never reused.
     performance: {buildCache: !process.env.CI},
-    // Run each test file in a new VM context in a reused worker process,
-    // instead of in a new process. That skips most of the per-file setup, and
-    // roughly halves the suite's CPU time. A worker that has grown past 1GB is
-    // replaced after its file, so a worker that runs many files, as on a CI
-    // runner with few cores, stays under Node's heap limit.
     pool: {
+        // Run each test file in a new VM context in a reused worker process,
+        // instead of in a new process. That skips most of the per-file setup, and
+        // roughly halves the suite's CPU time.
         type: "vmForks",
+        // A worker that has grown past 1GB is replaced after its file, so a
+        // worker that runs many files, as on a CI runner with few cores, stays
+        // under Node's heap limit.
         memoryLimit: "1GB",
+        // The maxWorkers value is based on data collected on an M4 MacBook Pro.
+        // https://docs.google.com/spreadsheets/d/1nDpc8DmumpwWumJvi0YCjIw_VxsYloRZ_gwhDNAcutg/edit
         maxWorkers: +(process.env.RSTEST_MAX_WORKERS || 12),
     },
     // Used only with `--coverage` (see utils/test-with-coverage.sh).
