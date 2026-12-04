@@ -401,7 +401,7 @@ describe("Editor", () => {
 
     it("inserts a widget at the cursor when renderWidgetControls calls addWidget", async () => {
         // Arrange
-        const onChange = jest.fn();
+        const onChange = rs.fn();
         render(
             <Harnessed
                 content="AB"
