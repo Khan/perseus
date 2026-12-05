@@ -84,16 +84,17 @@
     background: var(--wb-semanticColor-core-background-instructive-subtle);
 }
 
-/* A filled blank's box includes the placed tile's resting margin (the
- * space reserved for its hidden menu), so an outline on the blank would
- * float away from the tile at the sides and overlap it at the top and
- * bottom. Outline the placed tile instead, so the highlight follows the
- * tile's edges and corner radius evenly on every side. */
+/* Don't show the outline if the blank has a tile in it, since the padding
+ * causes it to have an awkward gap between the outline and the tile.
+ * The outline is moved to the child instead (below) to get the spacing
+ * right. */
 .container.filled.dropTarget {
     outline: none;
     background: transparent;
 }
 
+/* Move the outline to the dropTarget child so that it hugs the tile when
+ * occupied. */
 .container.filled.dropTarget > * {
     outline: var(--wb-border-width-medium) dashed
         var(--wb-semanticColor-core-border-instructive-default);

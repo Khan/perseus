@@ -146,7 +146,8 @@ export function AnswerTile(props: AnswerTileProps): React.ReactElement {
     // A tile appears under the pointer when it mounts after a drop, or
     // when the drop animation ends and it settles back in its blank.
     // The browser updates :hover a moment later, so the menu is held
-    // open briefly instead of collapsing and animating open again.
+    // open briefly instead of collapsing and animating open again while
+    // the mouse is over it at the time of the drop.
     const [isSettling, setIsSettling] = React.useState(true);
     // Adjusted during render, not in an effect, so the frame where the
     // move ends already holds the menu open.
@@ -174,9 +175,8 @@ export function AnswerTile(props: AnswerTileProps): React.ReactElement {
         scoring != null && styles[scoring],
         isDraggable && styles.draggable,
         isDragging && styles.dragging,
-        // dnd-kit removes its dragging attribute before React re-renders,
-        // so a moving tile skips this class rather than relying on that
-        // attribute to keep its menu open.
+        // Only collapse the menu button when the tile is resting in its
+        // blank, not when dragging, animating, or hovering.
         hidesMenuAtRest && !isMoving && !isSettling && styles.hidesMenuAtRest,
         fillsBlank && styles.fillsBlank,
         compact && styles.compact,
