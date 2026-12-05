@@ -12,6 +12,8 @@
     min-block-size: var(--wb-sizing-size_480);
     min-inline-size: var(--wb-sizing-size_640);
 
+    margin-inline: 0;
+
     padding-block: var(--wb-sizing-size_080);
     padding-inline: var(--wb-sizing-size_100);
 
@@ -28,6 +30,75 @@
         var(--wb-semanticColor-core-border-neutral-subtle);
     color: var(--wb-semanticColor-core-foreground-neutral-strong);
     box-shadow: 0 2px 2px var(--wb-semanticColor-core-shadow-transparent-low);
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: all 250ms;
+    }
+
+    &.draggable {
+        cursor: grab;
+    }
+
+    &.draggable:hover,
+    &.dragging {
+        box-shadow: 0 4px 8px
+            var(--wb-semanticColor-core-shadow-transparent-low);
+    }
+
+    &.dragging {
+        border-radius: var(--wb-border-radius-radius_120);
+        cursor: grabbing;
+    }
+
+    /* A tile that fills its blank, content at the start. The menu stays
+     * visible (there is no .hides-menu-at-rest collapse). */
+    &.fills-blank {
+        flex-grow: 1;
+        inline-size: 100%;
+        block-size: 100%;
+    }
+
+    /* A tile in a sub/superscript blank rests as a small value chip.
+     * Hover or focus restores the full size, which makes room for the
+     * menu. These rules must come after the .hidesMenuAtRest rules. */
+    &.compact:not(:hover):not(:focus-within) {
+        min-block-size: 28px;
+        min-inline-size: 26px;
+        padding-block: var(--wb-sizing-size_020);
+        padding-inline: var(--wb-sizing-size_040);
+        font-size: 12px;
+        line-height: var(--wb-sizing-size_160);
+    }
+
+    &.hides-menu-at-rest {
+        --answer-tile-menu-space: calc(
+            var(--wb-sizing-size_240) + 2 * var(--wb-sizing-size_060)
+        );
+    }
+}
+
+/* At rest, no dragging or focus or hover */
+.hides-menu-at-rest:not(
+        .draggable:hover,
+        .draggable:focus-within,
+        .dragging,
+        [data-dnd-dragging],
+        [data-dnd-placeholder]
+    ) {
+    margin-inline: calc(var(--answer-tile-menu-space) * 3 / 16);
+    min-inline-size: calc(
+        var(--wb-sizing-size_640) - 2 * var(--answer-tile-menu-space) * 3 / 16
+    );
+
+    .content {
+        padding-inline: calc(var(--answer-tile-menu-space) * 5 / 16);
+    }
+
+    .start-container {
+        inline-size: 0;
+        margin-inline-end: 0;
+        opacity: 0;
+    }
 }
 
 /* Scored borders are 2px. The default border is 1px. Scored tiles
@@ -65,91 +136,9 @@
     box-shadow: none;
 }
 
-.draggable,
-.draggable :global(.mathjax-selectable) {
-    user-select: none;
-    -webkit-touch-callout: none;
-}
-
-.draggable :global(.mathjax-selectable) {
-    pointer-events: none;
-}
-
-.draggable {
-    cursor: grab;
-}
-
-.draggable:hover,
-.dragging {
-    box-shadow: 0 4px 8px var(--wb-semanticColor-core-shadow-transparent-low);
-}
-
-.dragging {
-    border-radius: var(--wb-border-radius-radius_120);
-    cursor: grabbing;
-}
-
-/* A placed tile hides its menu at rest but keeps the menu's space, so
- * showing the menu does not reflow the line. The space is the menu
- * box, its gap, and the content's end padding. Hover or focus shows the
- * menu, and the tile grows into its margin. */
-.hidesMenuAtRest {
-    --answer-tile-menu-space: calc(
-        var(--wb-sizing-size_240) + 2 * var(--wb-sizing-size_060)
-    );
-}
-
-/* At rest, the menu's space sits partly outside the tile (as margin),
- * and partly inside it (as padding) on .content:
- * 3/16 of the space per side outside and 5/16 inside, as specified by design.
- * 3/16 + 5/16 = 8/16 (half on each side)
- *
- * A narrow tile (e.g. blank or one character) is padded up to the
- * minimum width - without this adjustment the margin would make it wider at
- * rest than on hover, and the line would reflow. Taking the margin off
- * the minimum keeps the tile's outer width at least 64px either way. */
-.hidesMenuAtRest:not(:hover):not(:focus-within) {
-    margin-inline: calc(var(--answer-tile-menu-space) * 3 / 16);
-    min-inline-size: calc(
-        var(--wb-sizing-size_640) - 2 * var(--answer-tile-menu-space) * 3 / 16
-    );
-
-    .content {
-        padding-inline: calc(var(--answer-tile-menu-space) * 5 / 16);
-    }
-}
-
-.hidesMenuAtRest:not(:hover):not(:focus-within) .startContainer {
-    min-inline-size: 0;
-    inline-size: 0;
-    margin-inline-end: 0;
-    overflow: hidden;
-    opacity: 0;
-}
-
-/* A tile that fills its blank, content at the start. The menu stays
- * visible (there is no .hidesMenuAtRest collapse). */
-.fillsBlank {
-    flex-grow: 1;
-    inline-size: 100%;
-    block-size: 100%;
-}
-
-.fillsBlank .content {
+.fills-blank .content {
     max-inline-size: none;
     justify-content: flex-start;
-}
-
-/* A tile in a sub/superscript blank rests as a small value chip.
- * Hover or focus restores the full size, which makes room for the
- * menu. These rules must come after the .hidesMenuAtRest rules. */
-.compact:not(:hover):not(:focus-within) {
-    min-block-size: 28px;
-    min-inline-size: 26px;
-    padding-block: var(--wb-sizing-size_020);
-    padding-inline: var(--wb-sizing-size_040);
-    font-size: 12px;
-    line-height: var(--wb-sizing-size_160);
 }
 
 .compact:not(:hover):not(:focus-within) .content {
@@ -158,13 +147,18 @@
 
 /* The box at the start of the tile. It holds the actions menu or the
  * scored icon, and it owns the 6px gap before the content. */
-.startContainer {
+.start-container {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-inline-size: var(--wb-sizing-size_240);
+    inline-size: var(--wb-sizing-size_240);
     block-size: var(--wb-sizing-size_240);
     margin-inline-end: var(--wb-sizing-size_060);
+    opacity: 1;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: all 250ms;
+    }
 }
 
 .content {
@@ -176,9 +170,21 @@
     /* Text wraps at this width. TeX does not wrap, so wide TeX can go
      * past this limit. Content never scrolls. */
     max-inline-size: 200px;
-    padding-inline-end: var(--wb-sizing-size_060);
+    /* Add padding to make the spacing look better when the start icon is present. */
+    padding-inline: 0 var(--wb-sizing-size_060);
     /* The rendered markdown inherits the scored text color. */
     color: inherit;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: all 250ms;
+    }
+}
+
+/* Ensure the text doesn't get squished while updating width on animation/drag.
+ * The rule needs !important to beat dnd-kit's width rule. */
+.tile:not(.fills-blank)[data-dnd-dragging]:not([data-dnd-dropping]) {
+    inline-size: max-content !important;
+    max-inline-size: none !important;
 }
 
 /* Images keep their set height. They must not overflow the tile. */
@@ -189,11 +195,11 @@
 
 /* Narrow mode: a placed tile fills its blank, content at the start. */
 @container fitb-answer-zone (width < 504px) {
-    .hidesMenuAtRest {
+    .hides-menu-at-rest {
         flex-grow: 1;
     }
 
-    .hidesMenuAtRest .content {
+    .hides-menu-at-rest .content {
         justify-content: flex-start;
     }
 }
