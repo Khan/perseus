@@ -21,9 +21,6 @@ function getChoiceName(tile: PerseusFillInTheBlankTile, index: number) {
     return tile.content.trim() || tile.label.trim() || `Choice ${index + 1}`;
 }
 
-/**
- * Picks which choice from the choice bank correctly fills one blank.
- */
 export function BlankEditor({
     blankId,
     correctId,
