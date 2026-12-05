@@ -1,13 +1,10 @@
-import {
-    generateTestPerseusItem,
-    generateTestPerseusRenderer,
-} from "@khanacademy/perseus-core";
+import {generateTestPerseusRenderer} from "@khanacademy/perseus-core";
 import {act} from "@testing-library/react";
 
-import {renderItem} from "../../__testutils__/render-item";
+import {renderQuestion} from "../../__testutils__/render-question";
 import {registerAllWidgetsForTesting} from "../../util/register-all-widgets-for-testing";
 
-import type {PerseusItem} from "@khanacademy/perseus-core";
+import type {PerseusRenderer} from "@khanacademy/perseus-core";
 
 /**
  * [LEMS-3185] These are tests for the legacy Serialization API.
@@ -26,8 +23,8 @@ import type {PerseusItem} from "@khanacademy/perseus-core";
  * This API needs to be removed and these tests need to be removed with it.
  */
 describe("NumberLine serialization", () => {
-    function generateBasicNumberLine(): PerseusItem {
-        const question = generateTestPerseusRenderer({
+    function generateBasicNumberLine(): PerseusRenderer {
+        const item = generateTestPerseusRenderer({
             content: "[[☃ number-line 1]]",
             widgets: {
                 "number-line 1": {
@@ -50,7 +47,6 @@ describe("NumberLine serialization", () => {
                 },
             },
         });
-        const item = generateTestPerseusItem({question});
         return item;
     }
 
@@ -68,10 +64,9 @@ describe("NumberLine serialization", () => {
 
     it("should serialize the current state", async () => {
         // Arrange
-        const {renderer} = renderItem(generateBasicNumberLine());
+        const {renderer} = renderQuestion(generateBasicNumberLine());
 
-        const [numberLine] =
-            renderer.questionRenderer!.findWidgets("number-line 1");
+        const [numberLine] = renderer.findWidgets("number-line 1");
         act(() => numberLine.movePosition(-2.5));
 
         // Act
@@ -79,25 +74,22 @@ describe("NumberLine serialization", () => {
 
         // Assert
         expect(state).toEqual({
-            question: {
-                "number-line 1": {
-                    alignment: "block",
-                    static: false,
-                    range: [-4, 4],
-                    labelRange: [null, null],
-                    labelStyle: "decimal",
-                    labelTicks: true,
-                    divisionRange: [1, 10],
-                    snapDivisions: 2,
-                    isInequality: false,
-                    isTickCtrl: false,
-                    numLinePosition: -2.5,
-                    numDivisions: 8,
-                    // pretty sure this is wrong, but it's the existing behavior
-                    rel: "ge",
-                },
+            "number-line 1": {
+                alignment: "block",
+                static: false,
+                range: [-4, 4],
+                labelRange: [null, null],
+                labelStyle: "decimal",
+                labelTicks: true,
+                divisionRange: [1, 10],
+                snapDivisions: 2,
+                isInequality: false,
+                isTickCtrl: false,
+                numLinePosition: -2.5,
+                numDivisions: 8,
+                // pretty sure this is wrong, but it's the existing behavior
+                rel: "ge",
             },
-            hints: [],
         });
     });
 });

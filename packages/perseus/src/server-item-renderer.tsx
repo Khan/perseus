@@ -67,12 +67,6 @@ type SerializedState = {
  */
 export type ServerItemRendererHandle = KeypadContextRendererInterface &
     GetPromptJSONInterface & {
-        /**
-         * The question's Renderer, or null while ServerItemRenderer isn't
-         * mounted. Prefer the methods on this handle; this is here for
-         * callers that still need the Renderer itself.
-         */
-        readonly questionRenderer: Renderer | null;
         focus(): boolean | null | undefined;
         /**
          * Returns an object of the widget `.getUserInput()` results
@@ -280,7 +274,6 @@ const ServerItemRenderer = React.forwardRef<ServerItemRendererHandle, Props>(
 
         const onRendererBlur = React.useCallback(
             (blurPath: FocusPath) => {
-
                 // Failsafe: abort if ID is different, because focus probably
                 // happened before blur
                 if (!_.isEqual(blurPath, currentFocusRef.current)) {
@@ -322,9 +315,6 @@ const ServerItemRenderer = React.forwardRef<ServerItemRendererHandle, Props>(
         // another render and repeat indefinitely.
         const handle = React.useMemo<ServerItemRendererHandle>(
             () => ({
-                get questionRenderer() {
-                    return getQuestionRenderer("questionRenderer");
-                },
                 focus: () => getQuestionRenderer("focus")?.focus() ?? false,
                 blur: () => {
                     if (currentFocusRef.current) {

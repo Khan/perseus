@@ -1,4 +1,3 @@
-import type {Mock} from "@rstest/core";
 import {
     generateRadioChoice,
     generateSimpleRadioItem,
@@ -759,7 +758,6 @@ describe("server item renderer", () => {
             // Act, Assert
             expect(() => renderer.blur()).not.toThrow();
             expect(renderer.focus()).toBe(false);
-            expect(renderer.questionRenderer).toBeNull();
             expect(renderer.getWidgetIds()).toEqual([]);
             expect(renderer.getPromptJSON()).toEqual({
                 content: "",
@@ -769,7 +767,7 @@ describe("server item renderer", () => {
 
         it("returns empty user input and logs once after unmounting", async () => {
             // Arrange
-            const logSpy = jest.spyOn(testDependencies.Log, "log");
+            const logSpy = rs.spyOn(testDependencies.Log, "log");
             const item = generateTestPerseusItem({
                 question: generateTestPerseusRenderer({
                     content: "[[☃ mock-widget 1]]",

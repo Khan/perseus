@@ -1,17 +1,14 @@
-import {
-    generateTestPerseusItem,
-    generateTestPerseusRenderer,
-} from "@khanacademy/perseus-core";
+import {generateTestPerseusRenderer} from "@khanacademy/perseus-core";
 import {act} from "@testing-library/react";
 import * as React from "react";
 
-import {renderItem} from "../../__testutils__/render-item";
+import {renderQuestion} from "../../__testutils__/render-question";
 import * as Dependencies from "../../dependencies";
 import {testDependencies} from "../../testing/test-dependencies";
 import {registerAllWidgetsForTesting} from "../../util/register-all-widgets-for-testing";
 
 import type {MatcherHandle} from "./matcher";
-import type {PerseusItem} from "@khanacademy/perseus-core";
+import type {PerseusRenderer} from "@khanacademy/perseus-core";
 
 /**
  * [LEMS-3185] These are tests for the legacy Serialization API.
@@ -30,8 +27,8 @@ import type {PerseusItem} from "@khanacademy/perseus-core";
  * This API needs to be removed and these tests need to be removed with it.
  */
 describe("Matcher serialization", () => {
-    function generateBasicMatcher(): PerseusItem {
-        const question = generateTestPerseusRenderer({
+    function generateBasicMatcher(): PerseusRenderer {
+        const item = generateTestPerseusRenderer({
             content: "[[☃ matcher 1]]",
             widgets: {
                 "matcher 1": {
@@ -46,7 +43,6 @@ describe("Matcher serialization", () => {
                 },
             },
         });
-        const item = generateTestPerseusItem({question});
         return item;
     }
 
@@ -76,10 +72,9 @@ describe("Matcher serialization", () => {
 
     it("should serialize the current state", async () => {
         // Arrange
-        const {renderer} = renderItem(generateBasicMatcher());
+        const {renderer} = renderQuestion(generateBasicMatcher());
 
-        const matcher: MatcherHandle =
-            renderer.questionRenderer!.findWidgets("matcher 1")[0];
+        const matcher: MatcherHandle = renderer.findWidgets("matcher 1")[0];
         act(() => {
             // these don't seem to do anything
             // but I think they're supposed to?
@@ -93,16 +88,13 @@ describe("Matcher serialization", () => {
 
         // Assert
         expect(state).toEqual({
-            question: {
-                "matcher 1": {
-                    left: ["Uno", "Dos", "Tres"],
-                    right: ["One", "Two", "Three"],
-                    labels: ["English", "Spanish"],
-                    orderMatters: false,
-                    padding: true,
-                },
+            "matcher 1": {
+                left: ["Uno", "Dos", "Tres"],
+                right: ["One", "Two", "Three"],
+                labels: ["English", "Spanish"],
+                orderMatters: false,
+                padding: true,
             },
-            hints: [],
         });
     });
 });

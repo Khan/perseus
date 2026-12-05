@@ -147,3 +147,49 @@ import {useRef} from "react";
 import {ServerItemRenderer} from "@khanacademy/perseus";
 import {scoreQuestion} from "@khanacademy/perseus-score";
 import type {ServerItemRendererHandle} from "@khanacademy/perseus";
+
+function Exercise({item}, {item: PerseusItem}) {
+    const rendererRef = useRef<ServerItemRendererHandle>(null);
+
+    function handleSubmit() {
+        const userInput = rendererRef.current?.getUserInput();
+        const score = scoreQuestion(item.question, userInput, "en");
+        console.log(`The user's score: ${score}`);
+    }
+
+    return (
+        <>
+            <ServerItemRenderer
+                ref={rendererRef}
+                item={item}
+                problemNum={1}
+                reviewMode={false}
+                apiOptions={{}}
+            />
+            <button onClick={handleSubmit}>Submit</button>
+        </>
+    );
+}
+```
+
+## Rendering an Article
+
+For long-form, read-only content, use `ArticleRenderer` instead:
+
+```tsx
+import {ArticleRenderer} from "@khanacademy/perseus";
+import type {PerseusArticle} from "@khanacademy/perseus-core";
+
+function Article({article: PerseusArticle}) {
+    return <ArticleRenderer json={article} />;
+}
+```
+
+Articles are never scored, but they can contain embedded "knowledge check"
+widgets (`GradedGroup` / `GradedGroupSet`) that give learners in-line practice.
+
+## Next Steps
+
+-   Browse the **Widget Gallery** in this Storybook to see all available widgets
+-   Read the **Renderers Overview** for a deeper look at renderer configuration
+-   See **`ApiOptions`** for the full list of options you can pass to renderers
