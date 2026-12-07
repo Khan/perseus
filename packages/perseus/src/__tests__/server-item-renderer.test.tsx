@@ -725,7 +725,9 @@ describe("server item renderer", () => {
         expect(latestHandle).toBe(initialHandle);
     });
 
-    it("renders when an inline callback ref stores the handle in parent state", () => {
+    // Regression test: a handle that changed on every render looped forever
+    // ("Maximum update depth exceeded") when the parent stored it in state.
+    it("doesn't loop when an inline callback ref stores the handle in parent state", () => {
         // Arrange
         const item = generateTestPerseusItem();
         function Example() {
