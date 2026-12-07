@@ -181,13 +181,14 @@ describe("server item renderer", () => {
 
     it("calls onRendered once every asset has settled", () => {
         // Arrange
-        // This TeX holds on to its onRender callback so the test decides when
-        // the math finishes rendering.
-        let settleMath: (() => void) | undefined;
+        let markMathRenderingComplete: (() => void) | undefined;
         rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
             ...testDependencies,
             TeX: ({children, onRender}) => {
-                settleMath = onRender;
+                // We capture the `onRender` callback for math so we can
+                // control when it tells its parent that rendering has
+                // completed.
+                markMathRenderingComplete = onRender;
                 return <span className="mock-TeX">{children}</span>;
             },
         });
@@ -205,8 +206,8 @@ describe("server item renderer", () => {
         );
         expect(onRendered).not.toHaveBeenCalled();
 
-        // Act
-        act(() => settleMath?.());
+        // Act - Math finishes rendering
+        act(() => markMathRenderingComplete?.());
 
         // Assert
         expect(onRendered).toHaveBeenCalledWith(true);
@@ -214,11 +215,14 @@ describe("server item renderer", () => {
 
     it("also calls a LoadingContext provider's onRendered", () => {
         // Arrange
-        let settleMath: (() => void) | undefined;
+        let markMathRenderingComplete: (() => void) | undefined;
         rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
             ...testDependencies,
             TeX: ({children, onRender}) => {
-                settleMath = onRender;
+                // We capture the `onRender` callback for math so we can
+                // control when it tells its parent that rendering has
+                // completed.
+                markMathRenderingComplete = onRender;
                 return <span className="mock-TeX">{children}</span>;
             },
         });
@@ -240,8 +244,8 @@ describe("server item renderer", () => {
             </RenderStateRoot>,
         );
 
-        // Act
-        act(() => settleMath?.());
+        // Act - Math finishes rendering
+        act(() => markMathRenderingComplete?.());
 
         // Assert
         expect(onRenderedProp).toHaveBeenCalledWith(true);
