@@ -17,7 +17,6 @@ import {PerseusI18nContext} from "./components/i18n-context";
 import {DependenciesContext} from "./dependencies";
 import HintsRenderer from "./hints-renderer";
 import LoadingContext from "./loading-context";
-import {Log} from "./logging/log";
 import {ApiOptions} from "./perseus-api";
 import Renderer from "./renderer";
 import UserInputManager from "./user-input-manager";
@@ -129,27 +128,6 @@ const ServerItemRenderer = React.forwardRef<ServerItemRendererHandle, Props>(
             },
             [],
         );
-        const reportedUseWhileUnmountedRef = React.useRef(false);
-        // For the handle's methods. Callers can keep the handle past unmount
-        // (or call it before mount); then the methods do nothing and return
-        // empty values rather than throw, since throwing turned that caller
-        // bug into crashes (Perseus #4126, reverted in #4285). The first such
-        // call is logged so the caller can be fixed.
-        const getQuestionRenderer = React.useCallback(
-            (method: string): Renderer | null => {
-                const renderer = questionRendererRef.current;
-                if (renderer == null && !reportedUseWhileUnmountedRef.current) {
-                    reportedUseWhileUnmountedRef.current = true;
-                    Log.log(
-                        "ServerItemRenderer's handle was used while it " +
-                            "wasn't mounted; the call did nothing",
-                        {method},
-                    );
-                }
-                return renderer;
-            },
-            [],
-        );
         const hintsRendererRef = React.useRef<HintsRenderer | null>(null);
         const currentFocusRef = React.useRef<FocusPath>(null);
         const userInputRef = React.useRef<UserInputMap>({});
@@ -200,8 +178,8 @@ const ServerItemRenderer = React.forwardRef<ServerItemRendererHandle, Props>(
 
         const getInputPaths = React.useCallback(
             (): ReadonlyArray<FocusPath> =>
-                getQuestionRenderer("getInputPaths")?.getInputPaths() ?? [],
-            [getQuestionRenderer],
+                questionRendererRef.current?.getInputPaths() ?? [],
+            [],
         );
 
         // Sets the current focus path and element and
@@ -312,37 +290,34 @@ const ServerItemRenderer = React.forwardRef<ServerItemRendererHandle, Props>(
 
         // Keep the handle stable even when a caller supplies a new callback
         // ref. Some callers store it in state, so a new object would trigger
-        // another render and repeat indefinitely.
+        // another render and repeat indefinitely. While the Renderer isn't
+        // mounted, the methods do nothing and return empty values.
         const handle = React.useMemo<ServerItemRendererHandle>(
             () => ({
-                focus: () => getQuestionRenderer("focus")?.focus() ?? false,
+                focus: () => questionRendererRef.current?.focus() ?? false,
                 blur: () => {
                     if (currentFocusRef.current) {
-                        getQuestionRenderer("blur")?.blurPath(
+                        questionRendererRef.current?.blurPath(
                             currentFocusRef.current,
                         );
                     }
                 },
                 getPromptJSON: () =>
-                    getQuestionRenderer("getPromptJSON")?.getPromptJSON() ?? {
+                    questionRendererRef.current?.getPromptJSON() ?? {
                         content: "",
                         widgets: {},
                     },
                 getUserInput: () =>
-                    getQuestionRenderer("getUserInput")
-                        ? userInputRef.current
-                        : {},
+                    questionRendererRef.current ? userInputRef.current : {},
                 getWidgetIds: () =>
-                    getQuestionRenderer("getWidgetIds")?.getWidgetIds() ?? [],
+                    questionRendererRef.current?.getWidgetIds() ?? [],
                 getSerializedState: () => ({
                     question:
-                        getQuestionRenderer(
-                            "getSerializedState",
-                        )?.getSerializedState() ?? {},
+                        questionRendererRef.current?.getSerializedState() ?? {},
                     hints: hintsRendererRef.current?.getSerializedState(),
                 }),
             }),
-            [getQuestionRenderer],
+            [],
         );
         React.useImperativeHandle(ref, () => handle, [handle]);
 

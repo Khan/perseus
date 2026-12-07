@@ -753,9 +753,6 @@ describe("server item renderer", () => {
     });
 
     describe("handle used after unmounting", () => {
-        // Callers sometimes keep the handle past unmount (focusing the
-        // question that was just replaced, say). Perseus #4126 made that
-        // throw, which broke them, so the handle does nothing instead.
         it("does nothing and returns empty values", () => {
             // Arrange
             const {renderer, unmount} = renderItem(itemWithMockWidget);
@@ -771,9 +768,8 @@ describe("server item renderer", () => {
             });
         });
 
-        it("returns empty user input and logs once after unmounting", async () => {
+        it("returns empty user input", async () => {
             // Arrange
-            const logSpy = rs.spyOn(testDependencies.Log, "log");
             const item = generateTestPerseusItem({
                 question: generateTestPerseusRenderer({
                     content: "[[☃ mock-widget 1]]",
@@ -797,31 +793,9 @@ describe("server item renderer", () => {
 
             // Act
             const userInput = renderer.getUserInput();
-            renderer.getUserInput();
 
             // Assert
             expect(userInput).toEqual({});
-            expect(logSpy).toHaveBeenCalledTimes(1);
-            expect(logSpy).toHaveBeenCalledWith(expect.any(String), {
-                method: "getUserInput",
-            });
-        });
-
-        it("logs the first use, so the caller can be fixed", () => {
-            // Arrange
-            const logSpy = rs.spyOn(testDependencies.Log, "log");
-            const {renderer, unmount} = renderItem(itemWithMockWidget);
-            unmount();
-
-            // Act
-            renderer.focus();
-            renderer.getWidgetIds();
-
-            // Assert
-            expect(logSpy).toHaveBeenCalledTimes(1);
-            expect(logSpy).toHaveBeenCalledWith(expect.any(String), {
-                method: "focus",
-            });
         });
     });
 
