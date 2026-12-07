@@ -1,5 +1,25 @@
 # @khanacademy/perseus-editor
 
+## 47.0.0
+
+### Major Changes
+
+-   [#4580](https://github.com/Khan/perseus/pull/4580) [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove `padding` from Sorter schema
+
+### Patch Changes
+
+-   [#4577](https://github.com/Khan/perseus/pull/4577) [`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove dnd-widget-sorter feature flag
+
+-   [#4643](https://github.com/Khan/perseus/pull/4643) [`03e08cb`](https://github.com/Khan/perseus/commit/03e08cbc5159f5e640f24e94267b62ba974857e0) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved widget options to an `options` prop in the Dropdown editor.
+
+-   Updated dependencies [[`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5), [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa), [`cf1b0e6`](https://github.com/Khan/perseus/commit/cf1b0e660de04493e3059b5a78d613b441395128), [`ca34d1b`](https://github.com/Khan/perseus/commit/ca34d1b1213ea79238d95bead2159f4bddce44fd)]:
+    -   @khanacademy/perseus-core@44.0.0
+    -   @khanacademy/perseus@96.0.0
+    -   @khanacademy/keypad-context@6.0.21
+    -   @khanacademy/kmath@3.1.14
+    -   @khanacademy/math-input@30.2.11
+    -   @khanacademy/perseus-linter@8.3.4
+
 ## 46.1.6
 
 ### Patch Changes

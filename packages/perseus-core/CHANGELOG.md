@@ -1,5 +1,13 @@
 # @khanacademy/perseus-core
 
+## 44.0.0
+
+### Major Changes
+
+-   [#4577](https://github.com/Khan/perseus/pull/4577) [`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove dnd-widget-sorter feature flag
+
+-   [#4580](https://github.com/Khan/perseus/pull/4580) [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove `padding` from Sorter schema
+
 ## 43.0.2
 
 ### Patch Changes

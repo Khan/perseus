@@ -1,5 +1,27 @@
 # @khanacademy/perseus
 
+## 96.0.0
+
+### Major Changes
+
+-   [#4576](https://github.com/Khan/perseus/pull/4576) [`cf1b0e6`](https://github.com/Khan/perseus/commit/cf1b0e660de04493e3059b5a78d613b441395128) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove old Sorter widget from the codebase
+
+### Patch Changes
+
+-   [#4577](https://github.com/Khan/perseus/pull/4577) [`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove dnd-widget-sorter feature flag
+
+-   [#4580](https://github.com/Khan/perseus/pull/4580) [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove `padding` from Sorter schema
+
+-   [#4579](https://github.com/Khan/perseus/pull/4579) [`ca34d1b`](https://github.com/Khan/perseus/commit/ca34d1b1213ea79238d95bead2159f4bddce44fd) Thanks [@handeyeco](https://github.com/handeyeco)! - Move Sorter files from sorter/new/ to sorter/
+
+-   Updated dependencies [[`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5), [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa)]:
+    -   @khanacademy/perseus-core@44.0.0
+    -   @khanacademy/keypad-context@6.0.21
+    -   @khanacademy/kmath@3.1.14
+    -   @khanacademy/math-input@30.2.11
+    -   @khanacademy/perseus-linter@8.3.4
+    -   @khanacademy/perseus-score@10.0.6
+
 ## 95.1.3
 
 ### Patch Changes
