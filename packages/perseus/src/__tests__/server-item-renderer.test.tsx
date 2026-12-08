@@ -8,7 +8,7 @@ import {
 } from "@khanacademy/perseus-core";
 import {scoreQuestion} from "@khanacademy/perseus-score";
 import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
-import {within, render, screen, act, waitFor} from "@testing-library/react";
+import {render, screen, act, waitFor} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
@@ -24,18 +24,15 @@ import {
 import {renderItem} from "../__testutils__/render-item";
 import {ENTRANCE_TRANSITION_DURATION_MS} from "../components/zoomable";
 import * as Dependencies from "../dependencies";
-import {ServerItemRenderer} from "../server-item-renderer";
+import LoadingContext from "../loading-context";
+import ServerItemRenderer from "../server-item-renderer";
 import {
     testDependencies,
     testDependenciesV2,
 } from "../testing/test-dependencies";
 import {registerWidget} from "../widgets";
-import MockAssetLoadingWidgetExport from "../widgets/mock-widgets/mock-asset-loading-widget.testutils";
 import MockWidget from "../widgets/mock-widgets/mock-widget";
 
-import {mockedAssetItem} from "./test-items/mock-asset-loading-item.testdata";
-
-import type {MockAssetLoadingWidgetHandle} from "../widgets/mock-widgets/mock-asset-loading-widget.testutils";
 import type {MockWidget as MockWidgetType} from "../widgets/mock-widgets/mock-widget-types";
 import type {KeypadAPI} from "@khanacademy/math-input";
 import type {Mock} from "@rstest/core";
@@ -125,34 +122,23 @@ describe("server item renderer", () => {
         });
     });
 
-    it("should return the DOM node for the requested focus path", async () => {
+    it("renders only the hints that hintsVisible allows", () => {
         // Arrange
-        const {renderer} = renderItem(itemWithMockWidget);
-
-        // Act
-        const node = renderer.getDOMNodeForPath(["mock-widget 1"]);
-
-        // Assert
-        // @ts-expect-error - TS2345 - Argument of type 'Element | Text | null | undefined' is not assignable to parameter of type 'HTMLElement'.
-        expect(await within(node).findAllByRole("textbox")).toHaveLength(1);
-    });
-
-    it("should return the number of hints available", () => {
-        // Arrange
-        const {renderer} = renderItem({
-            ...itemWithMockWidget,
+        const item = generateTestPerseusItem({
             hints: [
-                {content: "Hint #1", images: {}, widgets: {}},
-                {content: "Hint #2", images: {}, widgets: {}},
-                {content: "Hint #3", images: {}, widgets: {}},
+                generateTestPerseusRenderer({content: "First hint"}),
+                generateTestPerseusRenderer({content: "Second hint"}),
+                generateTestPerseusRenderer({content: "Third hint"}),
             ],
         });
 
         // Act
-        const numHints = renderer.getNumHints();
+        renderItem(item, {}, {hintsVisible: 2});
 
         // Assert
-        expect(numHints).toBe(3);
+        expect(screen.getByText("First hint")).toBeInTheDocument();
+        expect(screen.getByText("Second hint")).toBeInTheDocument();
+        expect(screen.queryByText("Third hint")).not.toBeInTheDocument();
     });
 
     it("should return all widget ids", () => {
@@ -192,65 +178,77 @@ describe("server item renderer", () => {
         expect(answerableCallback).toHaveBeenCalledWith(true);
     });
 
-    it("should call the onRendered callback when all assets loaded", () => {
-        // This is an involved test. We create a mock widget that gives us
-        // access to the setAssetStatus function that is passed down by the
-        // render tree created.
-        // Finally we re-render and poke the asset status to loaded. At that
-        // everything is loaded.
-
+    it("calls onRendered once every asset has settled", () => {
         // Arrange
-        registerWidget(
-            "mock-asset-loading-widget",
-            MockAssetLoadingWidgetExport,
-        );
-
+        let markMathRenderingComplete: (() => void) | undefined;
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
+            ...testDependencies,
+            TeX: ({children, onRender}) => {
+                // We capture the `onRender` callback for math so we can
+                // control when it tells its parent that rendering has
+                // completed.
+                markMathRenderingComplete = onRender;
+                return <span className="mock-TeX">{children}</span>;
+            },
+        });
         const onRendered = rs.fn();
-        let renderer: ServerItemRenderer | null | undefined;
-        const {rerender} = render(
+        render(
             <RenderStateRoot>
                 <ServerItemRenderer
-                    ref={(component) => (renderer = component)}
-                    item={mockedAssetItem}
+                    item={itemWithMath}
                     problemNum={0}
                     reviewMode={false}
-                    onRendered={onRendered}
                     dependencies={testDependenciesV2}
+                    onRendered={onRendered}
                 />
             </RenderStateRoot>,
         );
-        if (renderer == null) {
-            throw new Error("Renderer failed to render.");
-        }
+        expect(onRendered).not.toHaveBeenCalled();
 
-        const mockedWidget = renderer.questionRenderer.getWidgetInstance(
-            "mock-asset-loading-widget 1",
-        );
-        if (mockedWidget == null) {
-            throw new Error("Couldn't find mocked widget!");
-        }
-
-        rerender(
-            <RenderStateRoot>
-                <ServerItemRenderer
-                    item={mockedAssetItem}
-                    problemNum={1}
-                    reviewMode={false}
-                    onRendered={onRendered}
-                    dependencies={testDependenciesV2}
-                />
-            </RenderStateRoot>,
-        );
-
-        // Act
-        // setAssetStatus() is not part of the Widget interface, it's specific
-        // this test.
-        // eslint-disable-next-line no-restricted-syntax
-        const widget = mockedWidget as MockAssetLoadingWidgetHandle;
-        act(() => widget.setAssetStatus("ABC", true));
+        // Act - Math finishes rendering
+        act(() => markMathRenderingComplete?.());
 
         // Assert
         expect(onRendered).toHaveBeenCalledWith(true);
+    });
+
+    it("also calls a LoadingContext provider's onRendered", () => {
+        // Arrange
+        let markMathRenderingComplete: (() => void) | undefined;
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
+            ...testDependencies,
+            TeX: ({children, onRender}) => {
+                // We capture the `onRender` callback for math so we can
+                // control when it tells its parent that rendering has
+                // completed.
+                markMathRenderingComplete = onRender;
+                return <span className="mock-TeX">{children}</span>;
+            },
+        });
+        const onRenderedProp = rs.fn();
+        const onRenderedFromContext = rs.fn();
+        render(
+            <RenderStateRoot>
+                <LoadingContext.Provider
+                    value={{onRendered: onRenderedFromContext}}
+                >
+                    <ServerItemRenderer
+                        item={itemWithMath}
+                        problemNum={0}
+                        reviewMode={false}
+                        dependencies={testDependenciesV2}
+                        onRendered={onRenderedProp}
+                    />
+                </LoadingContext.Provider>
+            </RenderStateRoot>,
+        );
+
+        // Act - Math finishes rendering
+        act(() => markMathRenderingComplete?.());
+
+        // Assert
+        expect(onRenderedProp).toHaveBeenCalledWith(true);
+        expect(onRenderedFromContext).toHaveBeenCalledWith(true);
     });
 
     it("does not call the onRendered callback while math is still rendering", () => {
@@ -259,9 +257,7 @@ describe("server item renderer", () => {
         // hasn't finished with yet.
         rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
             ...testDependencies,
-            TeX: ({children}: {children: React.ReactNode}) => (
-                <span className="mock-TeX">{children}</span>
-            ),
+            TeX: ({children}) => <span className="mock-TeX">{children}</span>,
         });
 
         const onRendered = rs.fn();
@@ -293,14 +289,10 @@ describe("server item renderer", () => {
         // https://legacy.reactjs.org/docs/hooks-reference.html#uselayouteffect
         rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
             ...testDependencies,
-            TeX: ({
-                children,
-                onRender,
-            }: {
-                children: React.ReactNode;
-                onRender?: () => void;
-            }) => {
-                React.useLayoutEffect(() => onRender?.(), [onRender]);
+            TeX: ({children, onRender}) => {
+                React.useLayoutEffect(() => {
+                    onRender?.();
+                }, [onRender]);
                 return <span className="mock-TeX">{children}</span>;
             },
         });
@@ -330,14 +322,10 @@ describe("server item renderer", () => {
         // in order to get the Zoomable measuring.
         rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
             ...testDependencies,
-            TeX: ({
-                children,
-                onRender,
-            }: {
-                children: React.ReactNode;
-                onRender?: () => void;
-            }) => {
-                React.useEffect(() => onRender?.(), [onRender]);
+            TeX: ({children, onRender}) => {
+                React.useEffect(() => {
+                    onRender?.();
+                }, [onRender]);
                 return <span className="mock-TeX">{children}</span>;
             },
         });
@@ -708,28 +696,32 @@ describe("server item renderer", () => {
                 [["mock-widget 1"], null],
             ]);
         });
+    });
 
-        it("should focus the widget requested in focusPath()", () => {
-            // Arrange
-            const onFocusChange = rs.fn();
-            const {renderer} = renderItem(itemWithMockWidget, {
-                onFocusChange,
-            });
-
-            // Act
-            act(() => renderer.focusPath(["mock-widget 1"]));
-
-            // We have some async processes that need to be resolved here
-            rs.runAllTimers();
-
-            // Assert
-            expect(onFocusChange).toHaveBeenCalledWith(
-                ["mock-widget 1"],
-                null,
-                0,
-                expect.any(Object),
+    it("keeps the same handle when a callback ref changes", () => {
+        // Arrange
+        const item = generateTestPerseusItem();
+        const captureHandle = rs.fn();
+        function Example() {
+            return (
+                <RenderStateRoot>
+                    <ServerItemRenderer
+                        ref={(node) => captureHandle(node)}
+                        item={item}
+                        dependencies={testDependenciesV2}
+                    />
+                </RenderStateRoot>
             );
-        });
+        }
+        const {rerender} = render(<Example />);
+        const initialHandle = captureHandle.mock.calls[0][0];
+
+        // Act
+        rerender(<Example />);
+        const latestHandle = captureHandle.mock.calls.at(-1)?.[0];
+
+        // Assert
+        expect(latestHandle).toBe(initialHandle);
     });
 
     describe("state serialization", () => {

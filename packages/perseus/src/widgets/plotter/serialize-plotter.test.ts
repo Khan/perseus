@@ -1,14 +1,13 @@
 import {
     generatePlotterOptions,
-    generateTestPerseusItem,
     generateTestPerseusRenderer,
 } from "@khanacademy/perseus-core";
 import {act} from "@testing-library/react";
 
-import {renderItem} from "../../__testutils__/render-item";
+import {renderQuestion} from "../../__testutils__/render-question";
 import {registerAllWidgetsForTesting} from "../../util/register-all-widgets-for-testing";
 
-import type {PerseusItem} from "@khanacademy/perseus-core";
+import type {PerseusRenderer} from "@khanacademy/perseus-core";
 
 /**
  * [LEMS-3185] These are tests for the legacy Serialization API.
@@ -27,8 +26,8 @@ import type {PerseusItem} from "@khanacademy/perseus-core";
  * This API needs to be removed and these tests need to be removed with it.
  */
 describe("Plotter serialization", () => {
-    function generateBasicPlotter(): PerseusItem {
-        const question = generateTestPerseusRenderer({
+    function generateBasicPlotter(): PerseusRenderer {
+        const item = generateTestPerseusRenderer({
             content:
                 "Match the horizontal with the vertical.\n\n[[☃ plotter 1]]",
             images: {},
@@ -49,7 +48,6 @@ describe("Plotter serialization", () => {
                 },
             },
         });
-        const item = generateTestPerseusItem({question});
         return item;
     }
 
@@ -67,45 +65,42 @@ describe("Plotter serialization", () => {
 
     it("should serialize the current state", async () => {
         // Arrange
-        const {renderer} = renderItem(generateBasicPlotter());
+        const {renderer} = renderQuestion(generateBasicPlotter());
         // Wait for plotter's card resizing to settle. RTL logs an error if
         // the resize happens outside an act() call.
         await act(() => Promise.resolve());
 
-        const [plotter] = renderer.questionRenderer.findWidgets("plotter 1");
+        const [plotter] = renderer.findWidgets("plotter 1");
         act(() => plotter._testInsertUserInput([3, 3, 3]));
 
         // Act
         const state = renderer.getSerializedState();
-        const userInput = renderer.getUserInput();
+        const userInput = renderer.getUserInputMap();
 
         // Assert
         expect(userInput).toEqual({
             "plotter 1": [3, 3, 3],
         });
         expect(state).toEqual({
-            question: {
-                "plotter 1": {
-                    alignment: "block",
-                    static: false,
-                    scaleY: 1,
-                    maxY: 2,
-                    snapsPerLine: 1,
-                    correct: [0, 1, 2],
-                    starting: [0, 0, 0],
-                    type: "bar",
-                    labels: ["Horizontal", "Vertical"],
-                    categories: ["0", "1", "2"],
-                    picSize: 30,
-                    picBoxHeight: 36,
-                    plotDimensions: [300, 300],
-                    labelInterval: 1,
-                    picUrl: null,
-                    // manually added to serialized state
-                    values: [3, 3, 3],
-                },
+            "plotter 1": {
+                alignment: "block",
+                static: false,
+                scaleY: 1,
+                maxY: 2,
+                snapsPerLine: 1,
+                correct: [0, 1, 2],
+                starting: [0, 0, 0],
+                type: "bar",
+                labels: ["Horizontal", "Vertical"],
+                categories: ["0", "1", "2"],
+                picSize: 30,
+                picBoxHeight: 36,
+                plotDimensions: [300, 300],
+                labelInterval: 1,
+                picUrl: null,
+                // manually added to serialized state
+                values: [3, 3, 3],
             },
-            hints: [],
         });
     });
 });

@@ -27,21 +27,16 @@ import type {
     PerseusDependenciesV2,
     SharedRendererProps,
 } from "./types";
-import type {
-    GetPromptJSONInterface,
-    RendererPromptJSON,
-} from "./widget-ai-utils/prompt-types";
+import type {GetPromptJSONInterface} from "./widget-ai-utils/prompt-types";
 import type {KeypadAPI} from "@khanacademy/math-input";
 import type {
     PerseusItem,
     ShowSolutions,
     KeypadContextRendererInterface,
-    RendererInterface,
     UserInputMap,
 } from "@khanacademy/perseus-core";
-import type {PropsFor} from "@khanacademy/wonder-blocks-core";
 
-type OwnProps = {
+type Props = Partial<SharedRendererProps> & {
     hintsVisible?: number;
     item: PerseusItem;
     problemNum?: number;
@@ -49,17 +44,13 @@ type OwnProps = {
     keypadElement?: KeypadAPI | null | undefined;
     dependencies: PerseusDependenciesV2;
     showSolutions?: ShowSolutions;
+    /**
+     * Called with `true` once the item and every asset in it (images, math)
+     * have finished rendering. A `LoadingContext` provider's `onRendered` is
+     * called too, so either way of listening works.
+     */
+    onRendered?: (isRendered: boolean) => void;
 };
-
-type HOCProps = {
-    onRendered: (isRendered: boolean) => void;
-};
-
-type Props = SharedRendererProps & OwnProps & HOCProps;
-
-type DefaultProps = Required<
-    Pick<Props, "apiOptions" | "onRendered" | "linterContext">
->;
 
 /**
  * @deprecated and likely a very broken API
@@ -70,329 +61,361 @@ type SerializedState = {
     hints: any;
 };
 
-export class ServerItemRenderer
-    extends React.Component<Props>
-    implements
-        RendererInterface,
-        KeypadContextRendererInterface,
-        GetPromptJSONInterface
-{
-    static contextType = PerseusI18nContext;
-    declare context: React.ContextType<typeof PerseusI18nContext>;
-
-    // @ts-expect-error - TS2564 - Property 'questionRenderer' has no initializer and is not definitely assigned in the constructor.
-    questionRenderer: Renderer;
-    hintsRenderer: any;
-    _currentFocus: FocusPath;
-    _fullyRendered: boolean;
-    /**
-     * Tracks whether each asset rendered below us (images, math, anything else
-     * that takes extra passes to settle) has finished rendering.
-     *
-     * This is deliberately not React state: assets register themselves in
-     * their constructors, while we're still rendering, and a state update
-     * from there isn't visible to us until a later render pass — by which point we'd
-     * already have called `onRendered()` under the assumption
-     * there were no assets to wait for.
-     */
-    _assetStatuses: {[assetKey: string]: boolean};
-    userInput: UserInputMap;
-
-    static defaultProps: DefaultProps = {
-        // eslint-disable-next-line no-restricted-syntax
-        apiOptions: {} as any, // a deep default is done in `this.update()`
-        linterContext: PerseusLinter.linterContextDefault,
-        onRendered: (isRendered: boolean) => {},
+/**
+ * The imperative API callers reach through a ref to the ServerItemRenderer.
+ *
+ * React sets the ref to `null` when the ServerItemRenderer unmounts. Don't
+ * keep a copy of the handle past that: its methods expect it to be mounted.
+ */
+export type ServerItemRendererHandle = KeypadContextRendererInterface &
+    GetPromptJSONInterface & {
+        // TODO(jeremy): Weirdly, KeypadContextRendererInterface has blur(),
+        // but not focus(). o_O
+        focus(): boolean | null | undefined;
+        /**
+         * Returns an object of the widget `.getUserInput()` results
+         */
+        getUserInput(): UserInputMap;
+        /**
+         * Returns an array of all widget IDs in the order they occur in
+         * the question content.
+         */
+        getWidgetIds(): ReadonlyArray<string>;
+        /**
+         * @deprecated - do not use in new code.
+         */
+        // TODO(LEMS-3185): remove serializedState
+        getSerializedState(): SerializedState;
     };
 
-    constructor(props: Props) {
-        super(props);
+function ServerItemRenderer(
+    props: Props,
+    ref: React.ForwardedRef<ServerItemRendererHandle>,
+) {
+    const {
+        apiOptions: apiOptionsProp = {},
+        dependencies,
+        hintsVisible,
+        item,
+        keypadElement,
+        linterContext = PerseusLinter.linterContextDefault,
+        problemNum,
+        reviewMode,
+        showSolutions,
+    } = props;
+    const {strings} = React.useContext(PerseusI18nContext);
+    const loadingContext = React.useContext(LoadingContext);
 
-        this._assetStatuses = {};
-        this._fullyRendered = false;
-        this.userInput = {};
+    // We notify through both of these channels so that clients can use either
+    // the direct callback prop _or_ the `LoadingContext` API.
+    function onRendered(isRendered: boolean) {
+        props.onRendered?.(isRendered);
+        loadingContext.onRendered(isRendered);
     }
 
-    componentDidMount() {
-        this._currentFocus = null;
+    // The focus handlers below are handed to the Renderers once and then
+    // called later, so they read the latest props through these refs
+    // rather than the props they closed over.
+    // TODO(jeremy): Replace `latestProps` with handlers created on each
+    // render once Renderer no longer deep-compares its props in
+    // `shouldComponentUpdate` (a new handler would re-render it every time),
+    // or with `useEffectEvent` once we're on React 19.2.
+    const latestProps = React.useRef(props);
+    latestProps.current = props;
+    const latestOnRendered = React.useRef(onRendered);
+    latestOnRendered.current = onRendered;
 
-        // In cases where we are rendering content that doesn't have any assets
-        // (things that are async loaded/rendered, such as images or TeX), we
-        // want to ensure that we fire the onRendered callback at least once.
-        // Assets register themselves in their constructors, so by the time we
-        // mount they're all in _assetStatuses (unloaded) and we can tell
-        // whether there's anything to wait for.
-        this.maybeCallOnRendered();
-    }
+    // The question Renderer while mounted; null before mount and after
+    // unmount.
+    const questionRendererRef = React.useRef<Renderer | null>(null);
+    // Stable, so React calls it with null only when the Renderer really
+    // unmounts (an inline callback gets null before every re-render).
+    // Clearing it then means a caller keeping the handle doesn't keep the
+    // unmounted Renderer, or its widgets, alive.
+    const setQuestionRenderer = React.useCallback(
+        (renderer: Renderer | null) => {
+            questionRendererRef.current = renderer;
+        },
+        [],
+    );
+    const hintsRendererRef = React.useRef<HintsRenderer | null>(null);
+    // The focused path across both the question and hints Renderers.
+    const currentFocusRef = React.useRef<FocusPath>(null);
+    // TODO(jeremy): Replace this with a `useUserInput` hook and an
+    // `onUserInputChange` prop, so callers receive input rather than polling
+    // `getUserInput()`.
+    const userInputRef = React.useRef<UserInputMap>({});
+    const fullyRenderedRef = React.useRef(false);
+    /**
+     * Tracks whether each asset rendered below us (images, math, anything
+     * else that takes extra passes to settle) has finished rendering.
+     *
+     * This is deliberately not React state: assets register themselves
+     * while we're still rendering, and a state update from there isn't
+     * visible to us until a later render pass — by which point we'd
+     * already have called `onRendered()` under the assumption there were
+     * no assets to wait for.
+     *
+     * TODO(jeremy): Have assets register in `componentDidMount` or
+     * `useLayoutEffect` instead of while rendering. Child layout effects run
+     * before ours, so this could then be state.
+     */
+    const assetStatusesRef = React.useRef<{[assetKey: string]: boolean}>({});
 
     /**
      * Reports that we've finished rendering, if every asset has settled.
      *
-     * Called once we've mounted (to cover content with no assets at all) and
-     * again on every status change, so it doesn't depend on a render pass
-     * happening at the right moment. Only ever reports once.
+     * Called once we've mounted (to cover content with no assets at all)
+     * and again on every status change, so it doesn't depend on a render
+     * pass happening at the right moment. Only ever reports once.
      */
-    maybeCallOnRendered() {
-        if (!this._fullyRendered) {
-            const assetsLoaded = Object.values(this._assetStatuses).every(
-                Boolean,
-            );
-
-            if (assetsLoaded) {
-                this._fullyRendered = true;
-                this.props.onRendered(true);
-            }
-        }
-    }
-
-    _handleFocusChange: (newFocus: FocusPath, oldFocus: FocusPath) => void = (
-        newFocus: FocusPath,
-        oldFocus: FocusPath,
-    ) => {
-        if (newFocus != null) {
-            this._setCurrentFocus(newFocus);
-        } else {
-            this._onRendererBlur(oldFocus);
-        }
-    };
-
-    // Sets the current focus path and element and
-    // send an onChangeFocus event back to our parent.
-    _setCurrentFocus(newFocus: FocusPath) {
-        const {
-            apiOptions: {isMobile, onFocusChange},
-            keypadElement,
-        } = this.props;
-
-        // By the time this happens, newFocus cannot be a prefix of
-        // prevFocused, since we must have either been called from
-        // an onFocusChange within a renderer, which is only called when
-        // this is not a prefix, or between the question and answer areas,
-        // which can never prefix each other.
-        const prevFocus = this._currentFocus;
-        this._currentFocus = newFocus;
-
-        // Determine whether the newly focused path represents an input.
-        const inputPaths = this.getInputPaths();
-        const didFocusInput =
-            this._currentFocus &&
-            inputPaths.some((inputPath) => {
-                return Util.inputPathsEqual(inputPath, this._currentFocus);
-            });
-
-        if (onFocusChange != null) {
-            // Wait for the keypad to mount before getting the height
-            setTimeout(() => {
-                // First, calculate the current keypad height
-                const keypadDomNode: HTMLElement =
-                    // eslint-disable-next-line no-restricted-syntax
-                    keypadElement?.getDOMNode() as HTMLElement;
-                const keypadHeight =
-                    // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-                    keypadDomNode && didFocusInput
-                        ? keypadDomNode.getBoundingClientRect().height
-                        : 0;
-
-                // Then call the callback
-                onFocusChange(
-                    this._currentFocus,
-                    prevFocus,
-                    keypadHeight,
-                    // @ts-expect-error [FEI-5003] - TS2345 - Argument of type 'false | Element | Text | null | undefined' is not assignable to parameter of type 'HTMLElement | undefined'.
-                    didFocusInput &&
-                        this.questionRenderer.getDOMNodeForPath(newFocus),
-                );
-            }, 0);
-        }
-
-        if (keypadElement && isMobile) {
-            if (didFocusInput) {
-                keypadElement.activate();
-            } else {
-                keypadElement.dismiss();
-            }
-        }
-    }
-
-    _onRendererBlur(blurPath: FocusPath) {
-        // Failsafe: abort if ID is different, because focus probably happened
-        // before blur
-        if (!_.isEqual(blurPath, this._currentFocus)) {
+    const maybeCallOnRendered = React.useCallback(() => {
+        if (fullyRenderedRef.current) {
             return;
         }
-
-        this._setCurrentFocus(null);
-    }
-
-    focusPath(path: FocusPath): void {
-        return this.questionRenderer.focusPath(path);
-    }
-
-    blurPath(path: FocusPath): void {
-        return this.questionRenderer.blurPath(path);
-    }
-
-    getDOMNodeForPath(path: FocusPath): Element | Text | null | undefined {
-        return this.questionRenderer.getDOMNodeForPath(path);
-    }
-
-    getInputPaths(): ReadonlyArray<FocusPath> {
-        const questionAreaInputPaths = this.questionRenderer.getInputPaths();
-        return questionAreaInputPaths;
-    }
-
-    focus(): boolean | null | undefined {
-        return this.questionRenderer.focus();
-    }
-
-    blur(): void {
-        if (this._currentFocus) {
-            this.blurPath(this._currentFocus);
+        const assetsLoaded = Object.values(assetStatusesRef.current).every(
+            Boolean,
+        );
+        if (assetsLoaded) {
+            fullyRenderedRef.current = true;
+            latestOnRendered.current(true);
         }
-    }
+    }, []);
 
-    getNumHints(): number {
-        return this.props.item.hints.length;
-    }
+    // Stable, so the AssetContext value built from it doesn't change between
+    // renders.
+    const setAssetStatus = React.useCallback(
+        (assetKey: string, status: boolean) => {
+            assetStatusesRef.current[assetKey] = status;
+            maybeCallOnRendered();
+        },
+        [maybeCallOnRendered],
+    );
 
-    getPromptJSON(): RendererPromptJSON {
-        return this.questionRenderer.getPromptJSON();
-    }
+    const getInputPaths = React.useCallback(
+        (): ReadonlyArray<FocusPath> =>
+            questionRendererRef.current?.getInputPaths() ?? [],
+        [],
+    );
 
-    /**
-     * Returns an object of the widget `.getUserInput()` results
-     */
-    getUserInput(): UserInputMap {
-        return this.userInput;
-    }
+    // Set the current focus path and element and sends an onChangeFocus event
+    // back to our parent.
+    const setCurrentFocus = React.useCallback(
+        (newFocus: FocusPath) => {
+            const {apiOptions, keypadElement} = latestProps.current;
+            const isMobile = apiOptions?.isMobile;
+            const onFocusChange = apiOptions?.onFocusChange;
 
-    /**
-     * Returns an array of all widget IDs in the order they occur in
-     * the question content.
-     */
-    getWidgetIds(): ReadonlyArray<string> {
-        return this.questionRenderer.getWidgetIds();
-    }
+            // By the time this happens, newFocus cannot be a prefix of
+            // prevFocused, since we must have either been called from
+            // an onFocusChange within a renderer, which is only called
+            // when this is not a prefix, or between the question and
+            // answer areas, which can never prefix each other.
+            const prevFocus = currentFocusRef.current;
+            currentFocusRef.current = newFocus;
 
-    /**
-     * Get a representation of the current state of the item.
-     */
-    // TODO(LEMS-3185): remove serializedState
-    /**
-     * @deprecated - do not use in new code.
-     */
-    getSerializedState(): SerializedState {
-        return {
-            question: this.questionRenderer.getSerializedState(),
-            hints: this.hintsRenderer.getSerializedState(),
-        };
-    }
+            // Determine whether the newly focused path represents an
+            // input.
+            const inputPaths = getInputPaths();
+            const didFocusInput =
+                currentFocusRef.current &&
+                inputPaths.some((inputPath) => {
+                    return Util.inputPathsEqual(
+                        inputPath,
+                        currentFocusRef.current,
+                    );
+                });
 
-    // This must be pre-bound otherwise SvgImage's shouldComponentUpdate
-    // won't behave correctly and we'll get an infinite loop.
-    setAssetStatus: (assetKey: string, status: boolean) => void = (
-        assetKey,
-        status,
-    ) => {
-        this._assetStatuses[assetKey] = status;
-        this.maybeCallOnRendered();
-    };
+            if (onFocusChange != null) {
+                // Wait for the keypad to mount before getting the height
+                setTimeout(() => {
+                    // First, calculate the current keypad height
+                    const keypadDomNode: HTMLElement =
+                        // eslint-disable-next-line no-restricted-syntax
+                        keypadElement?.getDOMNode() as HTMLElement;
+                    const keypadHeight =
+                        // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
+                        keypadDomNode && didFocusInput
+                            ? keypadDomNode.getBoundingClientRect().height
+                            : 0;
 
-    render(): React.ReactNode {
-        const apiOptions = {
-            ...ApiOptions.defaults,
-            ...this.props.apiOptions,
-            onFocusChange: this._handleFocusChange,
-        } as const;
+                    // Then call the callback
+                    onFocusChange(
+                        currentFocusRef.current,
+                        prevFocus,
+                        keypadHeight,
+                        // @ts-expect-error [FEI-5003] - TS2345 - Argument of type 'false | Element | Text | null | undefined' is not assignable to parameter of type 'HTMLElement | undefined'.
+                        // This runs a tick later, when the renderer may have
+                        // unmounted.
+                        didFocusInput &&
+                            questionRendererRef.current?.getDOMNodeForPath(
+                                newFocus,
+                            ),
+                    );
+                }, 0);
+            }
 
-        const contextValue = {
-            assetStatuses: this._assetStatuses,
-            setAssetStatus: this.setAssetStatus,
-        } as const;
+            if (keypadElement && isMobile) {
+                if (didFocusInput) {
+                    keypadElement.activate();
+                } else {
+                    keypadElement.dismiss();
+                }
+            }
+        },
+        [getInputPaths],
+    );
 
-        const questionRenderer = (
-            <AssetContext.Provider value={contextValue}>
-                <UserInputManager
-                    widgets={this.props.item.question.widgets}
-                    problemNum={this.props.problemNum ?? 0}
-                >
-                    {({userInput, handleUserInput, initializeUserInput}) => {
-                        this.userInput = userInput;
-                        return (
-                            <Renderer
-                                keypadElement={this.props.keypadElement}
-                                problemNum={this.props.problemNum}
-                                apiOptions={apiOptions}
-                                reviewMode={this.props.reviewMode}
-                                showSolutions={this.props.showSolutions}
-                                ref={(elem) => {
-                                    if (elem != null) {
-                                        this.questionRenderer = elem;
-                                    }
-                                }}
-                                content={this.props.item.question.content}
-                                widgets={this.props.item.question.widgets}
-                                images={this.props.item.question.images}
-                                linterContext={PerseusLinter.pushContextStack(
-                                    this.props.linterContext,
-                                    "question",
-                                )}
-                                strings={this.context.strings}
-                                {...this.props.dependencies}
-                                userInput={userInput}
-                                handleUserInput={(
-                                    id,
-                                    userInput,
-                                    widgetsEmpty,
-                                ) => {
-                                    handleUserInput(
-                                        id,
-                                        userInput,
-                                        widgetsEmpty,
-                                    );
-                                }}
-                                initializeUserInput={initializeUserInput}
-                                isScorable
-                            />
-                        );
-                    }}
-                </UserInputManager>
-            </AssetContext.Provider>
-        );
+    const onRendererBlur = React.useCallback(
+        (blurPath: FocusPath) => {
+            // Failsafe: abort if ID is different, because focus probably
+            // happened before blur
+            if (!_.isEqual(blurPath, currentFocusRef.current)) {
+                return;
+            }
 
-        const hintsRenderer = (
-            <HintsRenderer
-                dependencies={this.props.dependencies}
-                hints={this.props.item.hints}
-                hintsVisible={this.props.hintsVisible}
-                apiOptions={apiOptions}
-                ref={(elem) => (this.hintsRenderer = elem)}
-                linterContext={PerseusLinter.pushContextStack(
-                    this.props.linterContext,
-                    "hints",
+            setCurrentFocus(null);
+        },
+        [setCurrentFocus],
+    );
+
+    const handleFocusChange = React.useCallback(
+        (newFocus: FocusPath, oldFocus: FocusPath) => {
+            if (newFocus != null) {
+                setCurrentFocus(newFocus);
+            } else {
+                onRendererBlur(oldFocus);
+            }
+        },
+        [setCurrentFocus, onRendererBlur],
+    );
+
+    // In cases where we are rendering content that doesn't have any
+    // assets (things that are async loaded/rendered, such as images or
+    // TeX), we want to ensure that we fire the onRendered callback at
+    // least once. Assets register themselves while rendering, so by the
+    // time we mount they're all in assetStatusesRef (unloaded) and we can
+    // tell whether there's anything to wait for.
+    //
+    // This is a layout effect so it runs in the same commit phase as the
+    // children's mount effects, matching the order `componentDidMount`
+    // used to run in.
+    React.useLayoutEffect(() => {
+        maybeCallOnRendered();
+    }, [maybeCallOnRendered]);
+
+    // The handle is the same object for as long as we're mounted, even
+    // when the caller supplies a new callback ref.
+    // TODO(jeremy): Shrink the handle to `focus` and `blur`. User input could
+    // come through a prop, and widget IDs from `getWidgetIdsFromContent`.
+    const handle = React.useMemo<ServerItemRendererHandle>(
+        () => ({
+            focus: () => questionRendererRef.current!.focus(),
+            blur: () => {
+                if (currentFocusRef.current) {
+                    questionRendererRef.current!.blurPath(
+                        currentFocusRef.current,
+                    );
+                }
+            },
+            getPromptJSON: () => questionRendererRef.current!.getPromptJSON(),
+            getUserInput: () => userInputRef.current,
+            getWidgetIds: () => questionRendererRef.current!.getWidgetIds(),
+            getSerializedState: () => ({
+                question: questionRendererRef.current!.getSerializedState(),
+                hints: hintsRendererRef.current?.getSerializedState(),
+            }),
+        }),
+        [],
+    );
+    React.useImperativeHandle(ref, () => handle, [handle]);
+
+    const apiOptions = {
+        ...ApiOptions.defaults,
+        ...apiOptionsProp,
+        onFocusChange: handleFocusChange,
+    } as const;
+
+    // Build a small wrapper object around our asset status values that
+    // conforms to the API needed by the AssetContext.Provider.
+    const assetContextValue = React.useMemo(
+        () => ({
+            assetStatuses: assetStatusesRef.current,
+            setAssetStatus,
+        }),
+        [setAssetStatus],
+    );
+
+    const questionRenderer = (
+        <AssetContext.Provider value={assetContextValue}>
+            <UserInputManager
+                widgets={item.question.widgets}
+                problemNum={problemNum ?? 0}
+            >
+                {({userInput, handleUserInput, initializeUserInput}) => {
+                    userInputRef.current = userInput;
+                    return (
+                        <Renderer
+                            keypadElement={keypadElement}
+                            problemNum={problemNum}
+                            apiOptions={apiOptions}
+                            reviewMode={reviewMode}
+                            showSolutions={showSolutions}
+                            ref={setQuestionRenderer}
+                            content={item.question.content}
+                            widgets={item.question.widgets}
+                            images={item.question.images}
+                            linterContext={PerseusLinter.pushContextStack(
+                                linterContext,
+                                "question",
+                            )}
+                            strings={strings}
+                            {...dependencies}
+                            userInput={userInput}
+                            handleUserInput={(id, userInput, widgetsEmpty) => {
+                                handleUserInput(id, userInput, widgetsEmpty);
+                            }}
+                            initializeUserInput={initializeUserInput}
+                            isScorable
+                        />
+                    );
+                }}
+            </UserInputManager>
+        </AssetContext.Provider>
+    );
+
+    const hintsRenderer = (
+        <HintsRenderer
+            dependencies={dependencies}
+            hints={item.hints}
+            hintsVisible={hintsVisible}
+            apiOptions={apiOptions}
+            ref={hintsRendererRef}
+            linterContext={PerseusLinter.pushContextStack(
+                linterContext,
+                "hints",
+            )}
+            strings={strings}
+        />
+    );
+
+    return (
+        <DependenciesContext.Provider value={dependencies}>
+            <div className="framework-perseus">{questionRenderer}</div>
+            <div
+                className={classNames(
+                    "framework-perseus",
+                    // Avoid adding any horizontal padding when applying the
+                    // mobile hint styles, which are flush to the left.
+                    // NOTE(charlie): We may still want to apply this
+                    // padding for desktop exercises.
+                    !apiOptions.isMobile && css(styles.hintsContainer),
                 )}
-                strings={this.context.strings}
-            />
-        );
-
-        return (
-            <DependenciesContext.Provider value={this.props.dependencies}>
-                <div className="framework-perseus">{questionRenderer}</div>
-                <div
-                    className={classNames(
-                        "framework-perseus",
-                        // Avoid adding any horizontal padding when applying the
-                        // mobile hint styles, which are flush to the left.
-                        // NOTE(charlie): We may still want to apply this
-                        // padding for desktop exercises.
-                        !apiOptions.isMobile && css(styles.hintsContainer),
-                    )}
-                >
-                    {hintsRenderer}
-                </div>
-            </DependenciesContext.Provider>
-        );
-    }
+            >
+                {hintsRenderer}
+            </div>
+        </DependenciesContext.Provider>
+    );
 }
 
 const styles = StyleSheet.create({
@@ -403,19 +426,4 @@ const styles = StyleSheet.create({
     },
 });
 
-export default React.forwardRef<
-    ServerItemRenderer,
-    Omit<PropsFor<typeof ServerItemRenderer>, "onRendered">
->(function ServerItemRendererWithRef(props, ref) {
-    return (
-        <LoadingContext.Consumer>
-            {({onRendered}) => (
-                <ServerItemRenderer
-                    {...props}
-                    onRendered={onRendered}
-                    ref={ref}
-                />
-            )}
-        </LoadingContext.Consumer>
-    );
-});
+export default React.forwardRef(ServerItemRenderer);

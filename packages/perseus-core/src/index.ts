@@ -1,7 +1,6 @@
 export type {PerseusAnalyticsEvent, AnalyticsEventHandlerFn} from "./analytics";
 /** @hidden */
 export type {
-    RendererInterface,
     MarkerType,
     InteractiveMarkerType,
     Relationship,

@@ -1,13 +1,10 @@
-import {
-    generateTestPerseusItem,
-    generateTestPerseusRenderer,
-} from "@khanacademy/perseus-core";
+import {generateTestPerseusRenderer} from "@khanacademy/perseus-core";
 import {act} from "@testing-library/react";
 
-import {renderItem} from "../../__testutils__/render-item";
+import {renderQuestion} from "../../__testutils__/render-question";
 import {registerAllWidgetsForTesting} from "../../util/register-all-widgets-for-testing";
 
-import type {PerseusItem} from "@khanacademy/perseus-core";
+import type {PerseusRenderer} from "@khanacademy/perseus-core";
 
 /**
  * [LEMS-3185] These are tests for the legacy Serialization API.
@@ -26,8 +23,8 @@ import type {PerseusItem} from "@khanacademy/perseus-core";
  * This API needs to be removed and these tests need to be removed with it.
  */
 describe("Orderer serialization", () => {
-    function generateBasicOrderer(): PerseusItem {
-        const question = generateTestPerseusRenderer({
+    function generateBasicOrderer(): PerseusRenderer {
+        const item = generateTestPerseusRenderer({
             content: "[[☃ orderer 1]]",
             widgets: {
                 "orderer 1": {
@@ -50,7 +47,6 @@ describe("Orderer serialization", () => {
                 },
             },
         });
-        const item = generateTestPerseusItem({question});
         return item;
     }
 
@@ -68,9 +64,9 @@ describe("Orderer serialization", () => {
 
     it("should serialize the current state", async () => {
         // Arrange
-        const {renderer} = renderItem(generateBasicOrderer());
+        const {renderer} = renderQuestion(generateBasicOrderer());
 
-        const [orderer] = renderer.questionRenderer.findWidgets("orderer 1");
+        const [orderer] = renderer.findWidgets("orderer 1");
         act(() => orderer.setListValues(["2", "1", "3"]));
 
         // Act
@@ -78,65 +74,62 @@ describe("Orderer serialization", () => {
 
         // Assert
         expect(state).toEqual({
-            question: {
-                "orderer 1": {
-                    alignment: "block",
-                    static: false,
-                    // ???
-                    otherOptions: [],
-                    // The correct order
-                    correctOptions: [
-                        {
-                            content: "1",
-                            images: {},
-                            widgets: {},
-                        },
-                        {
-                            content: "2",
-                            images: {},
-                            widgets: {},
-                        },
-                        {
-                            content: "3",
-                            images: {},
-                            widgets: {},
-                        },
-                    ],
-                    // The shuffled order
-                    options: [
-                        {
-                            content: "1",
-                            images: {},
-                            widgets: {},
-                        },
-                        {
-                            content: "3",
-                            images: {},
-                            widgets: {},
-                        },
-                        {
-                            content: "2",
-                            images: {},
-                            widgets: {},
-                        },
-                    ],
-                    // the user input
-                    current: [
-                        {
-                            content: "2",
-                        },
-                        {
-                            content: "1",
-                        },
-                        {
-                            content: "3",
-                        },
-                    ],
-                    height: "normal",
-                    layout: "horizontal",
-                },
+            "orderer 1": {
+                alignment: "block",
+                static: false,
+                // ???
+                otherOptions: [],
+                // The correct order
+                correctOptions: [
+                    {
+                        content: "1",
+                        images: {},
+                        widgets: {},
+                    },
+                    {
+                        content: "2",
+                        images: {},
+                        widgets: {},
+                    },
+                    {
+                        content: "3",
+                        images: {},
+                        widgets: {},
+                    },
+                ],
+                // The shuffled order
+                options: [
+                    {
+                        content: "1",
+                        images: {},
+                        widgets: {},
+                    },
+                    {
+                        content: "3",
+                        images: {},
+                        widgets: {},
+                    },
+                    {
+                        content: "2",
+                        images: {},
+                        widgets: {},
+                    },
+                ],
+                // the user input
+                current: [
+                    {
+                        content: "2",
+                    },
+                    {
+                        content: "1",
+                    },
+                    {
+                        content: "3",
+                    },
+                ],
+                height: "normal",
+                layout: "horizontal",
             },
-            hints: [],
         });
     });
 });
