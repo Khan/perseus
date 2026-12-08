@@ -19,16 +19,30 @@ type Props = {
     /** Lint warnings inside tables are handled specially */
     insideTable: boolean;
     /**
-     * Should lint highlighting be rendered as a block to the left of
-     * the lint instead of on the right gutter?
-     */
-    blockHighlight?: boolean;
-    /**
      * How important this lint message is for the editor. Severity goes
      * from 1 (indicating an error) to 4 (offline reporting only)
      */
     severity?: Severity;
 };
+
+type LintIndicatorProps = {
+    message: string;
+    ruleName: string;
+    severity?: Severity;
+    inline?: boolean;
+};
+
+export function LintIndicator({
+    inline,
+    ...linterLinkProps
+}: LintIndicatorProps): React.ReactElement {
+    return (
+        <LinterLink
+            {...linterLinkProps}
+            style={inline ? styles.inlineHoverTarget : styles.hoverTarget}
+        />
+    );
+}
 
 /**
  * This component renders "lint" nodes in a markdown parse tree. Lint nodes
@@ -55,10 +69,8 @@ function Lint({
     message,
     ruleName,
     insideTable,
-    blockHighlight,
     severity,
 }: Props): React.ReactElement {
-    const linterLinkProps = {message, ruleName, severity} as const;
     if (insideTable) {
         // If we're inside a table, then linty nodes just get
         // a simple wrapper that allows them to be highlighted
@@ -67,25 +79,14 @@ function Lint({
         }
         return <div data-lint-inside-table="true">{children}</div>;
     }
-    if (blockHighlight) {
-        return (
-            <span
-                className={css(styles.lintContainer, styles.lintContainerBlock)}
-            >
-                <LinterLink
-                    {...linterLinkProps}
-                    style={styles.radioWidgetHoverTarget}
-                />
-                <span>{children}</span>
-            </span>
-        );
-    }
     if (inline) {
         return (
             <span className={css(styles.lintContainer)}>
-                <LinterLink
-                    {...linterLinkProps}
-                    style={styles.inlineHoverTarget}
+                <LintIndicator
+                    message={message}
+                    ruleName={ruleName}
+                    severity={severity}
+                    inline={true}
                 />
                 <span>{children}</span>
             </span>
@@ -93,7 +94,11 @@ function Lint({
     }
     return (
         <div className={css(styles.lintContainer)}>
-            <LinterLink {...linterLinkProps} style={styles.hoverTarget} />
+            <LintIndicator
+                message={message}
+                ruleName={ruleName}
+                severity={severity}
+            />
             <div>{children}</div>
         </div>
     );
@@ -141,12 +146,6 @@ const styles = StyleSheet.create({
         position: "relative",
     },
 
-    // Some elements that might be inline with bad parent styling are treated
-    // as block elements so they render and are visible.
-    lintContainerBlock: {
-        display: "block",
-    },
-
     // This is the main class for block lint. It is applied to the link element
     // that is also the hover target.
     hoverTarget: {
@@ -182,15 +181,8 @@ const styles = StyleSheet.create({
 
         ...highlightInlineContent,
     },
-
-    radioWidgetHoverTarget: {
-        // These lint targets appear in radio checkboxes, and are not able to
-        // position a lint icon in the right-most gutter thanks to a parent
-        // overflow rule. We position these icons to the left of the block
-        // where there is some room.
-        position: "absolute",
-        insetInlineStart: -60,
-    },
 });
+
+export const lintContainerStyle = styles.lintContainer;
 
 export default Lint;

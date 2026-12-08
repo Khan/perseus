@@ -1,6 +1,6 @@
 import {act} from "@testing-library/react";
 
-import {renderQuestion} from "../../widgets/__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 
 import {getPromptJSON} from "./number-line-ai-utils";
 
@@ -31,7 +31,7 @@ export const question: PerseusRenderer = {
                 correctX: -2.5,
                 isTickCtrl: false,
             },
-            alignment: "default",
+            alignment: "block",
         },
     },
 };

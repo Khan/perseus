@@ -2,6 +2,7 @@ import {generateTestPerseusRenderer} from "@khanacademy/perseus-core";
 import * as React from "react";
 
 import {themeModes} from "../../../../.storybook/modes";
+import {multiSectionArticleWithFloatedImage} from "../__testdata__/article-renderer.testdata";
 import {
     regularTextContent,
     listsContent,
@@ -9,6 +10,9 @@ import {
     tableContent,
     codeContent,
     blockquoteContent,
+    titledTableContent,
+    rowHeaderTableContent,
+    layoutTableContent,
 } from "../__testdata__/renderer.testdata";
 import ArticleRenderer from "../article-renderer";
 import {storybookDependenciesV2} from "../testing/test-dependencies";
@@ -16,7 +20,7 @@ import {useStorybookApiOptions} from "../testing/use-storybook-api-options";
 import QuestionRendererForStories from "../widgets/__testutils__/question-renderer-for-stories";
 
 import type {APIOptions} from "../types";
-import type {PerseusRenderer} from "@khanacademy/perseus-core";
+import type {PerseusRenderer, PerseusArticle} from "@khanacademy/perseus-core";
 import type {Meta, StoryObj} from "@storybook/react-vite";
 
 type Story = StoryObj;
@@ -76,6 +80,24 @@ const RenderExerciseContent = (content: string): (() => React.JSX.Element) => {
     };
 };
 
+const RenderArticleSections = (
+    sections: PerseusArticle,
+    baseApiOptions: APIOptions = {},
+): (() => React.JSX.Element) => {
+    return function Render() {
+        const apiOptions = useStorybookApiOptions(baseApiOptions);
+
+        return (
+            <ArticleRenderer
+                json={sections}
+                seed={0}
+                dependencies={storybookDependenciesV2}
+                apiOptions={apiOptions}
+            />
+        );
+    };
+};
+
 function mobileArticleStory(content: string): Story {
     return {
         render: RenderArticleContent(content, {isMobile: true}),
@@ -107,6 +129,26 @@ export const ArticleTable: Story = desktopArticleStory(tableContent);
 
 export const ArticleTableMobile: Story = mobileArticleStory(tableContent);
 
+export const ArticleTitledTable: Story =
+    desktopArticleStory(titledTableContent);
+
+export const ArticleTitledTableMobile: Story =
+    mobileArticleStory(titledTableContent);
+
+export const ArticleRowHeaderTable: Story = desktopArticleStory(
+    rowHeaderTableContent,
+);
+
+export const ArticleRowHeaderTableMobile: Story = mobileArticleStory(
+    rowHeaderTableContent,
+);
+
+export const ArticleLayoutTable: Story =
+    desktopArticleStory(layoutTableContent);
+
+export const ArticleLayoutTableMobile: Story =
+    mobileArticleStory(layoutTableContent);
+
 export const ArticleCode: Story = desktopArticleStory(codeContent);
 
 export const ArticleCodeMobile: Story = mobileArticleStory(codeContent);
@@ -115,6 +157,10 @@ export const ArticleBlockquote: Story = desktopArticleStory(blockquoteContent);
 
 export const ArticleBlockquoteMobile: Story =
     mobileArticleStory(blockquoteContent);
+
+export const MultipleSectionsWithFloatedImage: Story = {
+    render: RenderArticleSections(multiSectionArticleWithFloatedImage),
+};
 
 export const ExerciseRegularText: Story = {
     render: RenderExerciseContent(regularTextContent),

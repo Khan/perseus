@@ -3,7 +3,7 @@
     "description": "Khan Academy's new expression editor for the mobile web.",
     "author": "Khan Academy",
     "license": "MIT",
-    "version": "30.1.4",
+    "version": "30.2.11",
     "publishConfig": {
         "access": "public",
         "exports": {
@@ -74,6 +74,6 @@
     },
     "keywords": [],
     "khan": {
-        "catalogHash": "2a5f84427f0cd0df"
+        "catalogHash": "e6acbb9ef8be1191"
     }
 }

@@ -4,9 +4,7 @@ import {
 } from "@khanacademy/perseus-core";
 import {act} from "@testing-library/react";
 
-import {renderQuestion} from "../../__tests__/test-utils";
-import * as Dependencies from "../../dependencies";
-import {testDependencies} from "../../testing/test-dependencies";
+import {renderItem} from "../../__testutils__/render-item";
 import {registerAllWidgetsForTesting} from "../../util/register-all-widgets-for-testing";
 
 import type {PerseusItem} from "@khanacademy/perseus-core";
@@ -60,23 +58,17 @@ describe("NumberLine serialization", () => {
         registerAllWidgetsForTesting();
     });
 
-    beforeEach(() => {
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     afterEach(() => {
         // The Renderer uses a timer to wait for widgets to complete rendering.
         // If we don't spin the timers here, then the timer fires in the test
         // _after_ and breaks it because we do setState() in the callback,
         // and by that point the component has been unmounted.
-        act(() => jest.runOnlyPendingTimers());
+        act(() => rs.runOnlyPendingTimers());
     });
 
     it("should serialize the current state", async () => {
         // Arrange
-        const {renderer} = renderQuestion(generateBasicNumberLine());
+        const {renderer} = renderItem(generateBasicNumberLine());
 
         const [numberLine] =
             renderer.questionRenderer.findWidgets("number-line 1");
@@ -89,7 +81,7 @@ describe("NumberLine serialization", () => {
         expect(state).toEqual({
             question: {
                 "number-line 1": {
-                    alignment: "default",
+                    alignment: "block",
                     static: false,
                     range: [-4, 4],
                     labelRange: [null, null],

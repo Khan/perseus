@@ -232,7 +232,7 @@ export const comprehensiveQuestion: PerseusRenderer = {
             options: {
                 correct: ["1", "2", "3", "4", "5"],
                 layout: "horizontal",
-                padding: true,
+                variant: "scale",
             },
         },
         "input-number 1": {

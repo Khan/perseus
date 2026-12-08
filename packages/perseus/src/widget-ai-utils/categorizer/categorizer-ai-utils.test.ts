@@ -1,9 +1,7 @@
 import {screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
-import * as Dependencies from "../../dependencies";
-import {testDependencies} from "../../testing/test-dependencies";
-import {renderQuestion} from "../../widgets/__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 
 import {getPromptJSON} from "./categorizer-ai-utils";
 
@@ -22,7 +20,7 @@ const randomizedQuestion: PerseusRenderer = {
             version: {major: 0, minor: 0},
             type: "categorizer",
             graded: true,
-            alignment: "default",
+            alignment: "block",
             options: {
                 items: ["Graph $1$", "Graph $2$"],
                 values: [1, 3],
@@ -42,12 +40,8 @@ describe("Categorizer AI utils", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
-
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("it returns JSON with the expected format and fields", () => {

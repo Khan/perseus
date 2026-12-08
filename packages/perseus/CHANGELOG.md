@@ -1,5 +1,325 @@
 # @khanacademy/perseus
 
+## 96.0.0
+
+### Major Changes
+
+-   [#4576](https://github.com/Khan/perseus/pull/4576) [`cf1b0e6`](https://github.com/Khan/perseus/commit/cf1b0e660de04493e3059b5a78d613b441395128) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove old Sorter widget from the codebase
+
+### Patch Changes
+
+-   [#4577](https://github.com/Khan/perseus/pull/4577) [`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove dnd-widget-sorter feature flag
+
+-   [#4580](https://github.com/Khan/perseus/pull/4580) [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove `padding` from Sorter schema
+
+-   [#4579](https://github.com/Khan/perseus/pull/4579) [`ca34d1b`](https://github.com/Khan/perseus/commit/ca34d1b1213ea79238d95bead2159f4bddce44fd) Thanks [@handeyeco](https://github.com/handeyeco)! - Move Sorter files from sorter/new/ to sorter/
+
+-   Updated dependencies [[`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5), [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa)]:
+    -   @khanacademy/perseus-core@44.0.0
+    -   @khanacademy/keypad-context@6.0.21
+    -   @khanacademy/kmath@3.1.14
+    -   @khanacademy/math-input@30.2.11
+    -   @khanacademy/perseus-linter@8.3.4
+    -   @khanacademy/perseus-score@10.0.6
+
+## 95.1.3
+
+### Patch Changes
+
+-   [#4644](https://github.com/Khan/perseus/pull/4644) [`629e220`](https://github.com/Khan/perseus/commit/629e2205f1a8bd718d7145cd3ae2a1b4cdef4dd6) Thanks [@benchristel](https://github.com/benchristel)! - Deleted unused `#answercontent`, `.no-select`, `.perseus-input-size-normal`, and `.perseus-input-size-small` selectors.
+
+-   [#4634](https://github.com/Khan/perseus/pull/4634) [`b0f7c27`](https://github.com/Khan/perseus/commit/b0f7c27448e42dce9f4399da3739c17d1bb7214b) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - Separates out linter warnings so that they're not causing a re-build of widgets in the preview
+
+-   [#4624](https://github.com/Khan/perseus/pull/4624) [`60b75a6`](https://github.com/Khan/perseus/commit/60b75a6f191f5af1dcf4e8b34b839615886f852d) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved editor-specific CSS from `perseus` to `perseus-editor`.
+
+-   [#4628](https://github.com/Khan/perseus/pull/4628) [`1acf0bd`](https://github.com/Khan/perseus/commit/1acf0bd46126519a555c04dc365929f6117d5777) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved editor-only styles to CSS modules in the perseus-editor package.
+
+-   Updated dependencies [[`3af6d9d`](https://github.com/Khan/perseus/commit/3af6d9d0013f308a995b56bacc652b7dac96e95c)]:
+    -   @khanacademy/perseus-core@43.0.2
+    -   @khanacademy/keypad-context@6.0.20
+    -   @khanacademy/kmath@3.1.13
+    -   @khanacademy/math-input@30.2.10
+    -   @khanacademy/perseus-linter@8.3.3
+    -   @khanacademy/perseus-score@10.0.5
+
+## 95.1.2
+
+### Patch Changes
+
+-   [#4619](https://github.com/Khan/perseus/pull/4619) [`8dab55a`](https://github.com/Khan/perseus/commit/8dab55af07eb90ef1a0696b5dd54efafbd17dc7a) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - Sorter: switch to the vertical layout, legend included, when the widget is narrower than 504px
+
+-   [#4629](https://github.com/Khan/perseus/pull/4629) [`e5b9391`](https://github.com/Khan/perseus/commit/e5b9391a22377b595259ca6efcf9bc00cafeed78) Thanks [@jandrade](https://github.com/jandrade)! - Update Wonder Blocks peer/dev dependencies to the CSS Modules releases (e.g. `@khanacademy/wonder-blocks-core` 13.0.0), and adapt KeypadButton and Explanation to WB rendering plain style objects as inline styles
+
+-   Updated dependencies [[`7f5842f`](https://github.com/Khan/perseus/commit/7f5842f16c8505474f169a6f590c56f5b1a6eaaa), [`e5b9391`](https://github.com/Khan/perseus/commit/e5b9391a22377b595259ca6efcf9bc00cafeed78)]:
+    -   @khanacademy/perseus-core@43.0.1
+    -   @khanacademy/math-input@30.2.9
+    -   @khanacademy/keypad-context@6.0.19
+    -   @khanacademy/kmath@3.1.12
+    -   @khanacademy/perseus-linter@8.3.2
+    -   @khanacademy/perseus-score@10.0.4
+
+## 95.1.1
+
+### Patch Changes
+
+-   [#4610](https://github.com/Khan/perseus/pull/4610) [`e3599bd`](https://github.com/Khan/perseus/commit/e3599bd512385bcd677b82e3557f2baef189d292) Thanks [@benchristel](https://github.com/benchristel)! - Removed "default" as an option for a widget's `alignment`. To use the default alignment, callers should leave the `alignment` property unset, or set it to `undefined`.
+
+-   Updated dependencies [[`e3599bd`](https://github.com/Khan/perseus/commit/e3599bd512385bcd677b82e3557f2baef189d292)]:
+    -   @khanacademy/perseus-core@43.0.0
+    -   @khanacademy/keypad-context@6.0.18
+    -   @khanacademy/kmath@3.1.11
+    -   @khanacademy/math-input@30.2.8
+    -   @khanacademy/perseus-linter@8.3.1
+    -   @khanacademy/perseus-score@10.0.3
+
+## 95.1.0
+
+### Minor Changes
+
+-   [#4592](https://github.com/Khan/perseus/pull/4592) [`92bb751`](https://github.com/Khan/perseus/commit/92bb751aea60df42fe8e80212e2329b096d45996) Thanks [@catandthemachines](https://github.com/catandthemachines)! - Render a markdown table whose column headers are all empty as a layout table (`role="presentation"`, with the title as a paragraph rather than a caption), so screen readers don't announce rows and columns for tables used only for layout.
+
+### Patch Changes
+
+-   [#4562](https://github.com/Khan/perseus/pull/4562) [`dacdf56`](https://github.com/Khan/perseus/commit/dacdf564b46060ff15132f27fd88cf98a144e754) Thanks [@catandthemachines](https://github.com/catandthemachines)! - Add a `table-empty-column-header` lint warning for markdown tables with an empty column header, skipping row header and layout tables. Move `tableHasRowHeaders` to perseus-core so the renderer and linter share it.
+
+-   [#4593](https://github.com/Khan/perseus/pull/4593) [`3d8d5db`](https://github.com/Khan/perseus/commit/3d8d5db030bdeb6d69653abdfe7d0b43799d5f44) Thanks [@jeremywiebe](https://github.com/jeremywiebe)! - Fix Zoomable's `transition-property` so browsers apply its fade and zoom transitions
+
+-   [#4599](https://github.com/Khan/perseus/pull/4599) [`8124442`](https://github.com/Khan/perseus/commit/81244420bf691a26cc07bf833743c5448dc6b3d8) Thanks [@benchristel](https://github.com/benchristel)! - Internal: consolidated CSS for hints in hint-renderer.css
+
+-   [#4595](https://github.com/Khan/perseus/pull/4595) [`b148150`](https://github.com/Khan/perseus/commit/b148150a9838730faa306863ba9a3cbd0772af5f) Thanks [@benchristel](https://github.com/benchristel)! - Fixed rendering of locked functions in Safari. Previously, functions with asymptotes at the edge of the graph bounds didn't render.
+
+-   [#4590](https://github.com/Khan/perseus/pull/4590) [`9484b91`](https://github.com/Khan/perseus/commit/9484b91f8062208e628e2f33d5b27a399ff0a338) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - [Styles] Relocate image inversion for Dark Mode
+
+-   [#4587](https://github.com/Khan/perseus/pull/4587) [`350a342`](https://github.com/Khan/perseus/commit/350a342446efed9e81b7412a0b2083b9aeba6dfc) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - [Styles] Remove unused `.zoomable` style definition
+
+-   Updated dependencies [[`dacdf56`](https://github.com/Khan/perseus/commit/dacdf564b46060ff15132f27fd88cf98a144e754), [`5cf4078`](https://github.com/Khan/perseus/commit/5cf407825804a813e4b7de7891e413f52db18a0d), [`ced0334`](https://github.com/Khan/perseus/commit/ced03342e6cf0005355544b3f0a9dd22785394ec)]:
+    -   @khanacademy/perseus-linter@8.3.0
+    -   @khanacademy/perseus-core@42.6.0
+    -   @khanacademy/math-input@30.2.7
+    -   @khanacademy/keypad-context@6.0.17
+    -   @khanacademy/kmath@3.1.10
+    -   @khanacademy/perseus-score@10.0.2
+
+## 95.0.2
+
+### Patch Changes
+
+-   [#4597](https://github.com/Khan/perseus/pull/4597) [`d1fe849`](https://github.com/Khan/perseus/commit/d1fe84942f2cb904489fad42526b196b95b355a0) Thanks [@handeyeco](https://github.com/handeyeco)! - Override TeX user-select rule in Draggable
+
+## 95.0.1
+
+### Patch Changes
+
+-   [#4596](https://github.com/Khan/perseus/pull/4596) [`511ffda`](https://github.com/Khan/perseus/commit/511ffda98ce1cef6cf6d31882f0500c317d4beb6) Thanks [@handeyeco](https://github.com/handeyeco)! - Disable select on draggable elements for dnd-kit components
+
+-   Updated dependencies [[`f1e953e`](https://github.com/Khan/perseus/commit/f1e953ebce191080630bb42e318c0e6aab5ec2b0)]:
+    -   @khanacademy/perseus-core@42.5.1
+    -   @khanacademy/keypad-context@6.0.16
+    -   @khanacademy/kmath@3.1.9
+    -   @khanacademy/math-input@30.2.6
+    -   @khanacademy/perseus-linter@8.2.1
+    -   @khanacademy/perseus-score@10.0.1
+
+## 95.0.0
+
+### Major Changes
+
+-   [#4558](https://github.com/Khan/perseus/pull/4558) [`87cb448`](https://github.com/Khan/perseus/commit/87cb448874ee0edb7fe4e062a99e3343e4a2290c) Thanks [@benchristel](https://github.com/benchristel)! - Renamed `scorePerseusItem` to `scoreQuestion`; the old name is kept as a deprecated alias. Also removed the deprecated `score` method of `Renderer` and the export of `scoreWidgetsFunctional` from `perseus-score`.
+
+-   [#4581](https://github.com/Khan/perseus/pull/4581) [`d1791f0`](https://github.com/Khan/perseus/commit/d1791f02e8170b61fc283eee9c4d1e492f8732b1) Thanks [@jeremywiebe](https://github.com/jeremywiebe)! - Stop exporting `generateTestCategorizerWidget` and `registerAllWidgetsForTesting`, which only tests used. Use `generateCategorizerWidget` from `@khanacademy/perseus-core` instead of `generateTestCategorizerWidget`.
+
+### Minor Changes
+
+-   [#4550](https://github.com/Khan/perseus/pull/4550) [`a0b8db9`](https://github.com/Khan/perseus/commit/a0b8db913a3497f8344610791635a4489ed68800) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Update schema to handle max uses per tile (no existing content yet)
+
+### Patch Changes
+
+-   [#4541](https://github.com/Khan/perseus/pull/4541) [`18aabdc`](https://github.com/Khan/perseus/commit/18aabdcfcbe7a753263514143c1af7711de1f474) Thanks [@benchristel](https://github.com/benchristel)! - Export `isCorrect` from `@khanacademy/perseus-core`
+
+-   [#4563](https://github.com/Khan/perseus/pull/4563) [`23f1575`](https://github.com/Khan/perseus/commit/23f1575d5ff0fe467e22bc52a8d11d6cece2b7be) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - [Styles] Consolidate Graphie-specific styles
+
+-   [#4582](https://github.com/Khan/perseus/pull/4582) [`b6eee6a`](https://github.com/Khan/perseus/commit/b6eee6a714b11ee702189442ecc70de19810e755) Thanks [@benchristel](https://github.com/benchristel)! - Deleted unused CSS for MathJax-rendered math
+
+-   [#4560](https://github.com/Khan/perseus/pull/4560) [`4228723`](https://github.com/Khan/perseus/commit/4228723cb405f8201c630519f1600a559a2b8750) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Deleted references to the unused CSS class `perseus-rendered-radio`
+
+-   [#4561](https://github.com/Khan/perseus/pull/4561) [`284d4ea`](https://github.com/Khan/perseus/commit/284d4eac1d37241a6d3c20a612fe76566df228a6) Thanks [@benchristel](https://github.com/benchristel)! - Removed unused CSS rules from the Interactive Graph widget stylesheet
+
+-   [#4568](https://github.com/Khan/perseus/pull/4568) [`a335819`](https://github.com/Khan/perseus/commit/a3358196dd1a7649bac3b214868dde032b740c63) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - [Styles] Remove unused .perseus-formats-tooltip styling
+
+-   [#4569](https://github.com/Khan/perseus/pull/4569) [`18e060d`](https://github.com/Khan/perseus/commit/18e060d98eb1f9408338ff6f56c996d96795617d) Thanks [@nedredmond](https://github.com/nedredmond)! - Radio: clicking a choice's content now focuses its button, so keyboard navigation continues from that choice instead of jumping to the first focusable parent
+
+-   [#4586](https://github.com/Khan/perseus/pull/4586) [`e178624`](https://github.com/Khan/perseus/commit/e178624f485116c3727cbcfec3247d0a638d5941) Thanks [@jandrade](https://github.com/jandrade)! - Update Wonder Blocks peer/dev dependencies to the latest releases, including `@khanacademy/wonder-blocks-layout` 4.0.0, which removes the deprecated `MediaLayout` APIs (unused by Perseus)
+
+-   [#4572](https://github.com/Khan/perseus/pull/4572) [`c017260`](https://github.com/Khan/perseus/commit/c01726070a5c6a686131e0cff34683d4d76c6a83) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - Bugfix - Floated images that are taller than the surrounding text were invading space of a subsequent renderer
+
+-   [#4570](https://github.com/Khan/perseus/pull/4570) [`97d0f52`](https://github.com/Khan/perseus/commit/97d0f527acecd0619ac75529f63be3fb2dd31950) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Consolidated CSS for SVG images
+
+-   [#4567](https://github.com/Khan/perseus/pull/4567) [`8c751a4`](https://github.com/Khan/perseus/commit/8c751a4be09536040308d2abf3cc2e3e065a3c1a) Thanks [@benchristel](https://github.com/benchristel)! - Updated dependencies
+
+-   Updated dependencies [[`87cb448`](https://github.com/Khan/perseus/commit/87cb448874ee0edb7fe4e062a99e3343e4a2290c), [`d1b2485`](https://github.com/Khan/perseus/commit/d1b2485eeec77256d0f1219f49aba3cf6fa4d27c), [`18aabdc`](https://github.com/Khan/perseus/commit/18aabdcfcbe7a753263514143c1af7711de1f474), [`a0b8db9`](https://github.com/Khan/perseus/commit/a0b8db913a3497f8344610791635a4489ed68800), [`894ed72`](https://github.com/Khan/perseus/commit/894ed729bff8e27ea338eca3a11dca91c213a82a), [`79c4ac2`](https://github.com/Khan/perseus/commit/79c4ac24ad2c927cd109181b55248884be1961b2), [`e178624`](https://github.com/Khan/perseus/commit/e178624f485116c3727cbcfec3247d0a638d5941), [`8c751a4`](https://github.com/Khan/perseus/commit/8c751a4be09536040308d2abf3cc2e3e065a3c1a)]:
+    -   @khanacademy/perseus-score@10.0.0
+    -   @khanacademy/perseus-core@42.5.0
+    -   @khanacademy/perseus-linter@8.2.0
+    -   @khanacademy/math-input@30.2.5
+    -   @khanacademy/keypad-context@6.0.15
+    -   @khanacademy/kmath@3.1.8
+
+## 94.0.0
+
+### Major Changes
+
+-   [#4503](https://github.com/Khan/perseus/pull/4503) [`c8ae23d`](https://github.com/Khan/perseus/commit/c8ae23d2aa3b43d8a35e005189ccc4dfe025d953) Thanks [@benchristel](https://github.com/benchristel)! - Removed `getSaveWarnings()` methods from Perseus editors. Clients should use `@khanacademy/perseus-linter` for all linting needs. The `legacyPerseusLint` props have also been removed from the renderers and the `PreviewContent` types.
+
+### Minor Changes
+
+-   [#4462](https://github.com/Khan/perseus/pull/4462) [`f534b24`](https://github.com/Khan/perseus/commit/f534b242de153fd659b366c9ea2e066b381dd1f7) Thanks [@catandthemachines](https://github.com/catandthemachines)! - Render the first column of a markdown table as row headers (`<th scope="row">`) when its column header is empty or when every body cell in it is bold, so screen readers announce each row's label.
+
+-   [#4432](https://github.com/Khan/perseus/pull/4432) [`920d8bb`](https://github.com/Khan/perseus/commit/920d8bb75f94116f2fac4f00da2b8713f7e36f33) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - Adds sorter legend bar, end caps, and labels
+
+### Patch Changes
+
+-   [#4534](https://github.com/Khan/perseus/pull/4534) [`9249cc3`](https://github.com/Khan/perseus/commit/9249cc360f025a6433eff364eb8625890069f678) Thanks [@benchristel](https://github.com/benchristel)! - Unconditionally render `<div role="paragraph">` elements instead of `<p>` to prevent invalid DOM nesting.
+
+-   [#4523](https://github.com/Khan/perseus/pull/4523) [`0ade729`](https://github.com/Khan/perseus/commit/0ade729de3b12fbecbe5c7c6749964ca14b44f5b) Thanks [@nishasy](https://github.com/nishasy)! - [Plotter] Add disabled state to Plotter widget and remove static overlay
+
+-   [#4507](https://github.com/Khan/perseus/pull/4507) [`743d06b`](https://github.com/Khan/perseus/commit/743d06bf7e4436e44596fd9d709505e0f7e76af5) Thanks [@benchristel](https://github.com/benchristel)! - Consolidated the styling for image widget captions. Styling is now consistent across screen sizes and aligned with Wonder Blocks tokens.
+
+-   [#4509](https://github.com/Khan/perseus/pull/4509) [`318e9a6`](https://github.com/Khan/perseus/commit/318e9a604933bf3dfe1d1f46a798eacb0f2e5b72) Thanks [@benchristel](https://github.com/benchristel)! - Internal: consolidated CSS for image widget titles
+
+-   [#4547](https://github.com/Khan/perseus/pull/4547) [`3fa79d2`](https://github.com/Khan/perseus/commit/3fa79d2e66a2833588519d7dc851db84677da673) Thanks [@benchristel](https://github.com/benchristel)! - Consolidated CSS for inline code and code blocks, and made the styling consistent across desktop and mobile.
+
+-   [#4543](https://github.com/Khan/perseus/pull/4543) [`61a5988`](https://github.com/Khan/perseus/commit/61a5988aa93144234757e70fcbac38524c3b4be2) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - [Styling] Migrate remaining styling associated with lists
+
+-   [#4419](https://github.com/Khan/perseus/pull/4419) [`e86e304`](https://github.com/Khan/perseus/commit/e86e30436b76b90c8acaa529d1525b0339d06bd1) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Foundation for a fill-in-the-blank widget
+
+-   [#4556](https://github.com/Khan/perseus/pull/4556) [`6807723`](https://github.com/Khan/perseus/commit/6807723d58e413edcc86724092dce50931ca5a22) Thanks [@benchristel](https://github.com/benchristel)! - Deleted unused CSS for `<sup>` tags.
+
+-   [#4536](https://github.com/Khan/perseus/pull/4536) [`4b251fb`](https://github.com/Khan/perseus/commit/4b251fbb1361ff07ee75b24ce7b68586c7923bcc) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - [Styling] Remove redundant styling associated with headers in a mobile context
+
+-   [#4519](https://github.com/Khan/perseus/pull/4519) [`184e26e`](https://github.com/Khan/perseus/commit/184e26e0123897346a2691122909ef1991bd0523) Thanks [@nishasy](https://github.com/nishasy)! - [Number Line] Add disabled state to Number Line widget and remove static overlay
+
+-   [#4546](https://github.com/Khan/perseus/pull/4546) [`d3ef535`](https://github.com/Khan/perseus/commit/d3ef535f47ca46f64dc9b55d2abcbd6c0850a1f7) Thanks [@benchristel](https://github.com/benchristel)! - Removed the unused `blockHighlight` concept from the linting system.
+
+-   [#4454](https://github.com/Khan/perseus/pull/4454) [`49d06ee`](https://github.com/Khan/perseus/commit/49d06eec4fff2f307fa391557b6c69dd7a1a36a3) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - Normalize vertical spacing to fit the new font styles
+
+-   [#4533](https://github.com/Khan/perseus/pull/4533) [`cc332b2`](https://github.com/Khan/perseus/commit/cc332b245d97ceee80d95a26db3a526acad4c60e) Thanks [@benchristel](https://github.com/benchristel)! - Locked lines with coincident points no longer render NaN coordinates, and `NumberInput` passes only known props to its `<input>`
+
+-   [#4526](https://github.com/Khan/perseus/pull/4526) [`61c84cc`](https://github.com/Khan/perseus/commit/61c84cccfa4b9aeb25a6a7736d5ecb9915f6c6e7) Thanks [@kevinb-khan](https://github.com/kevinb-khan)! - Update Wonder Blocks peer/dev dependencies from frontend, including `@khanacademy/wonder-blocks-dropdown` 11.0.0, whose OptionItem and ActionItem now forward refs to their DOM element
+
+-   [#4548](https://github.com/Khan/perseus/pull/4548) [`bc30f01`](https://github.com/Khan/perseus/commit/bc30f0186e3b7460392663b824f7e82adc5285a4) Thanks [@benchristel](https://github.com/benchristel)! - Consolidated styling of blockquote elements, making it consistent across desktop and mobile.
+
+-   Updated dependencies [[`4163210`](https://github.com/Khan/perseus/commit/4163210b8e6b71ecda752cd1d882bb87973ee571), [`874f1a8`](https://github.com/Khan/perseus/commit/874f1a8bb4678411437be2d6fbdf844be0ef9271), [`d3ef535`](https://github.com/Khan/perseus/commit/d3ef535f47ca46f64dc9b55d2abcbd6c0850a1f7), [`b65a0f6`](https://github.com/Khan/perseus/commit/b65a0f62fd6d2a2d4d636b872111188bc7f2602c), [`4163210`](https://github.com/Khan/perseus/commit/4163210b8e6b71ecda752cd1d882bb87973ee571), [`61c84cc`](https://github.com/Khan/perseus/commit/61c84cccfa4b9aeb25a6a7736d5ecb9915f6c6e7), [`e86e304`](https://github.com/Khan/perseus/commit/e86e30436b76b90c8acaa529d1525b0339d06bd1)]:
+    -   @khanacademy/perseus-score@9.0.15
+    -   @khanacademy/perseus-linter@8.1.0
+    -   @khanacademy/perseus-core@42.4.0
+    -   @khanacademy/math-input@30.2.4
+    -   @khanacademy/keypad-context@6.0.14
+    -   @khanacademy/kmath@3.1.7
+
+## 93.1.0
+
+### Minor Changes
+
+-   [#4511](https://github.com/Khan/perseus/pull/4511) [`aa65a1f`](https://github.com/Khan/perseus/commit/aa65a1f73488da6067c5a82bfac225c23e744074) Thanks [@benchristel](https://github.com/benchristel)! - Dropped support for the deprecated 'columns' markdown parse node type. The column separator '=====' is now ignored, and has no effect on rendered content.
+
+### Patch Changes
+
+-   [#4490](https://github.com/Khan/perseus/pull/4490) [`07110c6`](https://github.com/Khan/perseus/commit/07110c6393ee705660e959f2b438734261de3b0c) Thanks [@handeyeco](https://github.com/handeyeco)! - Reduce dnd-kit pointer delay
+
+-   [#4486](https://github.com/Khan/perseus/pull/4486) [`043173f`](https://github.com/Khan/perseus/commit/043173f00fc5a794113890ff5bb12aaa2128886f) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove extra margins around TeX in Sorter widgets
+
+-   [#4489](https://github.com/Khan/perseus/pull/4489) [`33928d6`](https://github.com/Khan/perseus/commit/33928d642696436ccfd13a5ba8886710f4a55201) Thanks [@handeyeco](https://github.com/handeyeco)! - Add breakpoint for Sorter to switch from horizontal to vertical
+
+-   [#4498](https://github.com/Khan/perseus/pull/4498) [`26b5931`](https://github.com/Khan/perseus/commit/26b593173902e19d5578ed84a8f373f5ca3a8534) Thanks [@handeyeco](https://github.com/handeyeco)! - Sorter: convert TeX to text with SpeechRuleEngine for screen readers
+
+-   [#4487](https://github.com/Khan/perseus/pull/4487) [`b337344`](https://github.com/Khan/perseus/commit/b33734424004d4ba1999ff4549ba09f3f734af1f) Thanks [@handeyeco](https://github.com/handeyeco)! - Add drag and drop target styles to card bank when moving from blank
+
+-   [#4494](https://github.com/Khan/perseus/pull/4494) [`d5d3257`](https://github.com/Khan/perseus/commit/d5d3257f6c7b83b1b907ab1ae3a0b6dcd5d0a44b) Thanks [@nishasy](https://github.com/nishasy)! - [Group + Graded Group/Set] Updated Group, Graded Group, and Graded Group set parsers to drop static
+
+-   [#4488](https://github.com/Khan/perseus/pull/4488) [`19a9701`](https://github.com/Khan/perseus/commit/19a97013673b8ecd50b8e953a9d8ed2504cd531a) Thanks [@handeyeco](https://github.com/handeyeco)! - Fix long text reflow in new Sorter
+
+-   [#4527](https://github.com/Khan/perseus/pull/4527) [`f73dbd1`](https://github.com/Khan/perseus/commit/f73dbd129bc30dc8261b9fe8da8746a0a6e0ece8) Thanks [@benchristel](https://github.com/benchristel)! - Updated catalog hash
+
+-   [#4520](https://github.com/Khan/perseus/pull/4520) [`043beb2`](https://github.com/Khan/perseus/commit/043beb248736b12c0bf3d7527eee1f59260c21a7) Thanks [@benchristel](https://github.com/benchristel)! - Fixed an invalid DOM nesting issue that happened when the click-blocking "static overlay" was displayed. This overlay element appears when a widget is answered correctly.
+
+-   [#4492](https://github.com/Khan/perseus/pull/4492) [`f343966`](https://github.com/Khan/perseus/commit/f34396603982ccbd69ffe2fd784f46dbde0f27d0) Thanks [@nishasy](https://github.com/nishasy)! - [Free Response] Add disabled state to Free Response and remove overlay
+
+-   [#4499](https://github.com/Khan/perseus/pull/4499) [`b092f46`](https://github.com/Khan/perseus/commit/b092f4657f151edb98f84c9ed29eb7384a4e7e20) Thanks [@handeyeco](https://github.com/handeyeco)! - Sorter: Fix vertical jump when removing tile from blank
+
+-   [#4493](https://github.com/Khan/perseus/pull/4493) [`61b57d2`](https://github.com/Khan/perseus/commit/61b57d23d264d31776a4a5e0a41c479f53e6ccd0) Thanks [@nishasy](https://github.com/nishasy)! - [Grapher] Add disabled state to Grapher and remove overlay
+
+-   [#4514](https://github.com/Khan/perseus/pull/4514) [`c493a2b`](https://github.com/Khan/perseus/commit/c493a2b3c9f4a676368c4144622d03f0e40917e2) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - Bugfix - Tables on mobile showed at full size instead of reduced (zoomable)
+
+-   [#4495](https://github.com/Khan/perseus/pull/4495) [`cab6677`](https://github.com/Khan/perseus/commit/cab6677530a2c1d66df841beccc7ee9b91374d3f) Thanks [@nishasy](https://github.com/nishasy)! - [Label Image] Add disabled state to Label Image widget and remove static overlay
+
+-   [#4481](https://github.com/Khan/perseus/pull/4481) [`49c8b4d`](https://github.com/Khan/perseus/commit/49c8b4d7780ae9aeab10b29e822985e63501c833) Thanks [@nishasy](https://github.com/nishasy)! - [Categorizer] Update Categorizer widget to handle its own static elements and remove overlay
+
+-   [#4521](https://github.com/Khan/perseus/pull/4521) [`067c806`](https://github.com/Khan/perseus/commit/067c80623d9dc16ed0e655158d1a66958ad9bff8) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - move `mathOnlyParser` and `replaceOutsideTeX` out of the Interactive Graph widget into a shared Perseus util, so other widgets can render text-and-TeX labels without importing Interactive Graph internals.
+
+-   Updated dependencies [[`0782684`](https://github.com/Khan/perseus/commit/0782684495ed6a2a588248f67b0a569193f51009), [`aa65a1f`](https://github.com/Khan/perseus/commit/aa65a1f73488da6067c5a82bfac225c23e744074), [`d5d3257`](https://github.com/Khan/perseus/commit/d5d3257f6c7b83b1b907ab1ae3a0b6dcd5d0a44b), [`3d90cad`](https://github.com/Khan/perseus/commit/3d90cade198d395d563f01332d4d9788e3251f78)]:
+    -   @khanacademy/perseus-linter@8.0.1
+    -   @khanacademy/pure-markdown@4.0.0
+    -   @khanacademy/perseus-core@42.3.0
+    -   @khanacademy/keypad-context@6.0.13
+    -   @khanacademy/kmath@3.1.6
+    -   @khanacademy/math-input@30.2.3
+    -   @khanacademy/perseus-score@9.0.14
+
+## 93.0.3
+
+### Patch Changes
+
+-   [#4479](https://github.com/Khan/perseus/pull/4479) [`e183904`](https://github.com/Khan/perseus/commit/e183904fe87a41c5a3f878893258ffbb3047d63e) Thanks [@nishasy](https://github.com/nishasy)! - Remove static overlay from widgets that handle their own static elements already
+
+-   [#4478](https://github.com/Khan/perseus/pull/4478) [`3f65aa5`](https://github.com/Khan/perseus/commit/3f65aa58c10ce4594fbd72cd3d6f1fed63a47d9e) Thanks [@benchristel](https://github.com/benchristel)! - The editor preview no longer shows duplicate red-dot lint indicators on widgets with internal renderers
+
+-   Updated dependencies [[`d477ac6`](https://github.com/Khan/perseus/commit/d477ac65fcd6b05ee9d538c015134a97573e0f85), [`ab4be27`](https://github.com/Khan/perseus/commit/ab4be2718fe891ff4485623f67675e25ebff07ea), [`a410c69`](https://github.com/Khan/perseus/commit/a410c692a8acdd512fa6bdee20ba1ff9abff79ba), [`d0a30fd`](https://github.com/Khan/perseus/commit/d0a30fd32b2be0a9b7e56f3439acb78c997045dd), [`cb3f878`](https://github.com/Khan/perseus/commit/cb3f878314870df2299fab42ee772e73127ca218), [`c5af770`](https://github.com/Khan/perseus/commit/c5af770a0d201230568e47677d6a300c885efab4), [`3cc554f`](https://github.com/Khan/perseus/commit/3cc554f63495651b9181aee97216c4bf73e80111), [`c5e9fd8`](https://github.com/Khan/perseus/commit/c5e9fd8c9ac031e536c6d610ad91ff103601e124)]:
+    -   @khanacademy/perseus-core@42.2.0
+    -   @khanacademy/perseus-linter@8.0.0
+    -   @khanacademy/keypad-context@6.0.12
+    -   @khanacademy/kmath@3.1.5
+    -   @khanacademy/math-input@30.2.2
+    -   @khanacademy/perseus-score@9.0.13
+
+## 93.0.2
+
+### Patch Changes
+
+-   [#4452](https://github.com/Khan/perseus/pull/4452) [`9370c0d`](https://github.com/Khan/perseus/commit/9370c0d080a4bf3f3a18b32ca62659b94681cf0f) Thanks [@benchristel](https://github.com/benchristel)! - Moved markdown table styles to renderer.css, and consolidated desktop and mobile styles. The styles are now in the perseus-base layer.
+
+-   [#4448](https://github.com/Khan/perseus/pull/4448) [`c58e2a7`](https://github.com/Khan/perseus/commit/c58e2a76ef41feaa224f0030ee906b035d3c351b) Thanks [@handeyeco](https://github.com/handeyeco)! - Ban React.createElement and replace uses
+
+-   [#4443](https://github.com/Khan/perseus/pull/4443) [`e71d6ff`](https://github.com/Khan/perseus/commit/e71d6ff0c1d04d2882de142fb8c647b51c046123) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - Adjust heading font settings to match what is used in the app
+
+-   [#4459](https://github.com/Khan/perseus/pull/4459) [`70b6b86`](https://github.com/Khan/perseus/commit/70b6b86e35cfd9cf90f8c5ddc5972f6ddc435963) Thanks [@jeremywiebe](https://github.com/jeremywiebe)! - Internal: Remove stale `TODO(LEMS-4304)` comments and "active changes in the renderer" warning banners now that the feature flag cleanup is complete.
+
+-   Updated dependencies [[`c58e2a7`](https://github.com/Khan/perseus/commit/c58e2a76ef41feaa224f0030ee906b035d3c351b), [`de3f186`](https://github.com/Khan/perseus/commit/de3f186628f1cf0bedaa40286a787622f086cb34), [`2b9fa74`](https://github.com/Khan/perseus/commit/2b9fa743061dc27dfbe79392d232f712f7686216), [`645b55f`](https://github.com/Khan/perseus/commit/645b55fcc87f40c8b920f2ed0046e04b000515e9), [`00d20b8`](https://github.com/Khan/perseus/commit/00d20b86648e27e2e4a53b159078a3d802152668), [`e0afd53`](https://github.com/Khan/perseus/commit/e0afd53b939f315223c7e948cd1da8eb32c279f5)]:
+    -   @khanacademy/simple-markdown@4.0.3
+    -   @khanacademy/perseus-linter@7.0.2
+    -   @khanacademy/perseus-score@9.0.12
+    -   @khanacademy/pure-markdown@3.1.2
+    -   @khanacademy/perseus-core@42.1.1
+    -   @khanacademy/keypad-context@6.0.11
+    -   @khanacademy/kmath@3.1.4
+    -   @khanacademy/math-input@30.2.1
+
+## 93.0.1
+
+### Patch Changes
+
+-   [#4423](https://github.com/Khan/perseus/pull/4423) [`93090e7`](https://github.com/Khan/perseus/commit/93090e7a87033920257a173378fcfe72b8099f97) Thanks [@benchristel](https://github.com/benchristel)! - Set the font styles for Markdown content in a single place, and delete styles for specific elements and platforms (i.e. desktop/mobile).
+
+-   [#4431](https://github.com/Khan/perseus/pull/4431) [`5041a65`](https://github.com/Khan/perseus/commit/5041a65fc41837ddd09f447a9694ca5acefe122e) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Deleted unused code.
+
+-   Updated dependencies [[`29c19fd`](https://github.com/Khan/perseus/commit/29c19fd709b24776d10d64bdff23c3ccb6114ff4), [`4ea106b`](https://github.com/Khan/perseus/commit/4ea106be0fe054843917515c717270d006e78e77), [`5041a65`](https://github.com/Khan/perseus/commit/5041a65fc41837ddd09f447a9694ca5acefe122e)]:
+    -   @khanacademy/perseus-core@42.1.0
+    -   @khanacademy/math-input@30.2.0
+    -   @khanacademy/perseus-score@9.0.11
+    -   @khanacademy/kas@3.1.1
+    -   @khanacademy/keypad-context@6.0.10
+    -   @khanacademy/kmath@3.1.3
+    -   @khanacademy/perseus-linter@7.0.1
+
 ## 93.0.0
 
 ### Major Changes

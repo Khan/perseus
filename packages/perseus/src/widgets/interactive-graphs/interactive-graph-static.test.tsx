@@ -13,7 +13,7 @@ import {
 } from "@khanacademy/perseus-core";
 import {screen} from "@testing-library/react";
 
-import {renderQuestion} from "../__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 
 import type {PerseusRenderer} from "@khanacademy/perseus-core";
 
@@ -73,7 +73,7 @@ const questionGenerators: Record<
         }),
 };
 
-describe.each`
+describe.each<any>`
     type             | staticMode | expectedColor
     ${"Interactive"} | ${false}   | ${"var(--mafs-blue)"}
     ${"Static"}      | ${true}    | ${"var(--static-gray)"}
@@ -393,7 +393,7 @@ describe.each`
     // sinusoid - 2 points
     // polygon - 3 points + overall polygon
     // angle - 3 points
-    test.each`
+    test.each<any>`
         graphType         | expectedNumOfElements
         ${"point"}        | ${1}
         ${"segment"}      | ${3}

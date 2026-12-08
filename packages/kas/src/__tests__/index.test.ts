@@ -3,10 +3,7 @@ import _ from "underscore";
 import * as KAS from "../index";
 
 expect.extend({
-    toHaveGCD(
-        input: [string, string],
-        expected: string,
-    ): jest.CustomMatcherResult {
+    toHaveGCD(input: [string, string], expected: string) {
         const [a, b] = input;
         const actualRep = KAS.parse(a).expr.findGCD(KAS.parse(b).expr).repr();
         const expectedRep = KAS.parse(expected).expr.repr();
@@ -18,7 +15,7 @@ expect.extend({
                   message: () => `(${a}).findGCD(${b}) = ${expected}`,
               };
     },
-    toBeSimplified(input: string, options?: any): jest.CustomMatcherResult {
+    toBeSimplified(input: string, options?: any) {
         const actual = KAS.parse(input, options).expr.isSimplified();
 
         if (this.isNot) {
@@ -40,7 +37,7 @@ expect.extend({
         input: string,
         expected: ReadonlyArray<string>,
         options?: any,
-    ): jest.CustomMatcherResult {
+    ) {
         const actual = KAS.parse(input, options).expr.getConsts();
 
         if (this.isNot) {
@@ -51,7 +48,7 @@ expect.extend({
 
         return {pass: !this.isNot, message: () => ""};
     },
-    toBeExpr(input: string, reference: string): jest.CustomMatcherResult {
+    toBeExpr(input: string, reference: string) {
         const actual = KAS.parse(input)
             .expr.asExpr()
             .simplify()
@@ -69,16 +66,18 @@ expect.extend({
 });
 
 // TODO(FEI-5054): Figure out how to get global .d.ts files working with monorepos
-declare global {
-    // eslint-disable-next-line @typescript-eslint/no-namespace
-    namespace jest {
-        interface Matchers<R> {
-            toHaveGCD(expected: string): R;
-            toBeSimplified(options?: any): R;
-            toHaveConsts(expected: ReadonlyArray<string>, options?: any): R;
-            toBeExpr(reference: string): R;
-        }
-    }
+interface CustomMatchers<R = unknown> {
+    toHaveGCD(expected: string): R;
+    toBeSimplified(options?: any): R;
+    toHaveConsts(expected: ReadonlyArray<string>, options?: any): R;
+    toBeExpr(reference: string): R;
+}
+
+declare module "@rstest/core" {
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- rstest custom matcher augmentation
+    interface Assertion<T = any> extends CustomMatchers<T> {}
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- rstest custom matcher augmentation
+    interface AsymmetricMatchersContaining extends CustomMatchers {}
 }
 
 describe("KAS", () => {
@@ -306,9 +305,9 @@ describe("KAS", () => {
             expect("xy<x^2+1").toBeSimplified();
             expect("y+1<x^2+1").not.toBeSimplified();
 
-            expect("xy<x^2"); // x might be negativ.toBeSimplified();
+            expect("xy<x^2").toBeSimplified(); // x might be negative
             expect("x^2y<x^3").not.toBeSimplified();
-            expect("alnx<blnx+clnx"); // lnx might be negativ.toBeSimplified();
+            expect("alnx<blnx+clnx").toBeSimplified(); // lnx might be negative
 
             expect("xy<0").toBeSimplified();
             expect("2xy<0").not.toBeSimplified();

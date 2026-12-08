@@ -1,20 +1,21 @@
-import {renderQuestion} from "../../widgets/__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 
 import {getPromptJSON} from "./group-ai-utils";
 import {question1} from "./group-ai-utils.testdata";
 
 import type {RendererPromptJSON} from "../prompt-types";
+import type {Mock} from "@rstest/core";
 
 describe("Group AI utils", () => {
     beforeEach(() => {
         // Mocked for loading graphie in svg-image
         // eslint-disable-next-line no-restricted-syntax
-        global.fetch = jest.fn(() =>
+        global.fetch = rs.fn(() =>
             Promise.resolve({
                 text: () => "",
                 ok: true,
             }),
-        ) as jest.Mock;
+        ) as Mock;
     });
 
     it("should return a GroupPromptJSON with default values when rendererJSON is undefined", () => {

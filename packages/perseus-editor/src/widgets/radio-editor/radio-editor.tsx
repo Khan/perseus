@@ -1,4 +1,4 @@
-import {radioLogic, deriveNumCorrect} from "@khanacademy/perseus-core";
+import {deriveNumCorrect} from "@khanacademy/perseus-core";
 import Button from "@khanacademy/wonder-blocks-button";
 import {sizing} from "@khanacademy/wonder-blocks-tokens";
 import {BodyText} from "@khanacademy/wonder-blocks-typography";
@@ -7,19 +7,21 @@ import * as React from "react";
 
 import LabeledSwitch from "../../components/labeled-switch";
 
+import styles from "./radio-editor.module.css";
 import {RadioOptionSettings} from "./radio-option-settings";
 import {getMovedChoices} from "./utils";
 
 import type {RadioOptionSettingsHandle} from "./radio-option-settings";
 import type {ChoiceMovementType} from "./radio-option-settings-actions";
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {
     PerseusRadioWidgetOptions,
     PerseusRadioChoice,
 } from "@khanacademy/perseus-core";
 
 // Exported for testing
-export type RadioEditorProps = WidgetEditorProps<PerseusRadioWidgetOptions>;
+export type RadioEditorProps =
+    DeprecatedWidgetEditorProps<PerseusRadioWidgetOptions>;
 
 /**
  * An editor for adding a radio widget that allows users to select a single option from multiple choices.
@@ -29,9 +31,6 @@ class RadioEditor extends React.Component<RadioEditorProps> {
         url: "https://www.khanacademy.org/internal-courses/content-creation-best-practices/xe46daa512cd9c644:question-writing/xe46daa512cd9c644:multiple-choice/a/stems",
         label: "Multiple choice best practices",
     };
-
-    static defaultProps: PerseusRadioWidgetOptions =
-        radioLogic.defaultWidgetOptions;
 
     // Store refs to each choice editor for focus management
     // Using choice.id as key ensures refs remain valid after reorder/delete
@@ -281,15 +280,6 @@ class RadioEditor extends React.Component<RadioEditorProps> {
         return true;
     };
 
-    // TODO(LEMS-3643): Remove `getSaveWarnings` once the frontend uses
-    // the new linter rules for save warnings.
-    getSaveWarnings: () => ReadonlyArray<string> = () => {
-        if (!this.props.choices.some((choice) => choice.correct)) {
-            return ["No choice is marked as correct."];
-        }
-        return [];
-    };
-
     render(): React.ReactNode {
         const numCorrect = deriveNumCorrect(this.props.choices);
         // TODO(LEMS-4681): Remove default for editingDisabled once all
@@ -298,7 +288,7 @@ class RadioEditor extends React.Component<RadioEditorProps> {
             this.props.apiOptions?.editingDisabled ?? false;
 
         return (
-            <div>
+            <div className={styles.container}>
                 <div className="perseus-widget-row">
                     <LabeledSwitch
                         label="Randomize order"
@@ -377,29 +367,27 @@ class RadioEditor extends React.Component<RadioEditorProps> {
                     />
                 ))}
 
-                <div className="add-choice-container">
+                <Button
+                    size="small"
+                    kind="tertiary"
+                    startIcon={plusIcon}
+                    onClick={this.addChoice.bind(this, false)}
+                    style={{marginInlineEnd: "2.4rem"}}
+                    disabled={isEditingDisabled}
+                >
+                    Add a choice
+                </Button>
+                {!this.props.hasNoneOfTheAbove && (
                     <Button
                         size="small"
                         kind="tertiary"
                         startIcon={plusIcon}
-                        onClick={this.addChoice.bind(this, false)}
-                        style={{marginInlineEnd: "2.4rem"}}
+                        onClick={this.addChoice.bind(this, true)}
                         disabled={isEditingDisabled}
                     >
-                        Add a choice
+                        None of the above
                     </Button>
-                    {!this.props.hasNoneOfTheAbove && (
-                        <Button
-                            size="small"
-                            kind="tertiary"
-                            startIcon={plusIcon}
-                            onClick={this.addChoice.bind(this, true)}
-                            disabled={isEditingDisabled}
-                        >
-                            None of the above
-                        </Button>
-                    )}
-                </div>
+                )}
             </div>
         );
     }

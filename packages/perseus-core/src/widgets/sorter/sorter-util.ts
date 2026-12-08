@@ -28,12 +28,10 @@ export type SorterPublicWidgetOptions = {
      * TODO(LEMS-4535): rename this
      */
     correct: PerseusSorterWidgetOptions["correct"];
-    /**
-     * @deprecated
-     *
-     * TODO(LEMS-4538): remove padding from Sorter
-     */
-    padding: PerseusSorterWidgetOptions["padding"];
+
+    variant: PerseusSorterWidgetOptions["variant"];
+
+    legend?: PerseusSorterWidgetOptions["legend"];
 };
 
 /**

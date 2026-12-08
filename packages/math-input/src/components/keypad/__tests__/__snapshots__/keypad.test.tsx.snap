@@ -1,42 +1,37 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Rstest Snapshot v1
 
-exports[`keypad should snapshot expanded: first render 1`] = `
+exports[`keypad > should snapshot expanded > first render 1`] = `
 <div>
   <div
-    class="keypad-outer-container"
-    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; justify-content: center;"
+    class="wb-view-default-002e642c keypad-outer-container"
+    style="display: flex; align-items: center; justify-content: center;"
   >
     <div
-      class="wrapper expanded-wrapper"
-      style="align-items: stretch; border-width: var(--wb-border-width-thin); border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; border-color: var(--wb-semanticColor-core-border-neutral-subtle); max-width: 500px; border-radius: var(--wb-border-radius-radius_040);"
+      class="wb-view-default-002e642c wrapper expanded-wrapper"
+      style="border-style: solid; max-width: 500px; border-radius: var(--wb-border-radius-radius_040); position: relative;"
     >
       <div
-        id=":r7:"
-        style="display: inline-flex; flex-direction: column; align-items: stretch; position: relative;"
+        class="wb-tabs-tabs-25865423"
+        id=":ra:"
       >
         <div
-          style="position: relative; overflow-x: auto; flex-shrink: 0;"
+          class="wb-tabs-tablistWrapper-25865423"
         >
           <div
             aria-label="Keypad"
-            id=":r7:-tablist"
+            class="wb-tablist-tablist-c7032ebd"
+            id=":ra:-tablist"
             role="tablist"
-            style="display: flex; gap: var(--wb-sizing-size_080); border-block-end: var(--wb-border-width-thin) solid var(--wb-semanticColor-core-border-neutral-subtle); padding-inline: var(--wb-sizing-size_080);"
+            style="gap: var(--wb-sizing-size_080); padding-inline: var(--wb-sizing-size_080);"
           >
             <button
               aria-controls="Numbers-panel"
               aria-label="Numbers"
               aria-selected="true"
-              data-style-active-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-active-not-aria-selected-true-after="height: var(--wb-border-width-thick); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-after="content: ''; position: absolute; inset-inline-start: 0px; inset-inline-end: 0px; inset-block-end: calc(var(--wb-sizing-size_140) * -1);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-hover-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-hover-not-aria-selected-true-after="height: var(--wb-border-width-thin); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-moz-focus-inner="border: 0px;"
+              class="wb-add-style-button-16c4ff50 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-tab-root-d9dd5f00 wb-tab-tab-d9dd5f00 wb-tab-selectedTab-d9dd5f00"
               id="Numbers-tab"
               role="tab"
-              style="margin: 0px; display: flex; font-family: var(--wb-font-family-sans); font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium); align-items: center; text-wrap: nowrap; background-color: var(--wb-semanticColor-core-transparent); border: none; padding: 0px; cursor: pointer; margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080); gap: var(--wb-sizing-size_080); position: relative; color: var(--wb-semanticColor-core-foreground-instructive-default);"
+              style="margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080);"
               tabindex="0"
               type="button"
             >
@@ -57,16 +52,10 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               aria-controls="Extras-panel"
               aria-label="Extras"
               aria-selected="false"
-              data-style-active-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-active-not-aria-selected-true-after="height: var(--wb-border-width-thick); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-after="content: ''; position: absolute; inset-inline-start: 0px; inset-inline-end: 0px; inset-block-end: calc(var(--wb-sizing-size_140) * -1);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-hover-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-hover-not-aria-selected-true-after="height: var(--wb-border-width-thin); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-moz-focus-inner="border: 0px;"
+              class="wb-add-style-button-16c4ff50 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-tab-root-d9dd5f00 wb-tab-tab-d9dd5f00"
               id="Extras-tab"
               role="tab"
-              style="margin: 0px; display: flex; font-family: var(--wb-font-family-sans); font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium); align-items: center; text-wrap: nowrap; background-color: var(--wb-semanticColor-core-transparent); border: none; padding: 0px; cursor: pointer; margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080); gap: var(--wb-sizing-size_080); position: relative; color: var(--wb-semanticColor-core-foreground-neutral-subtle);"
+              style="margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080);"
               tabindex="-1"
               type="button"
             >
@@ -107,16 +96,10 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               aria-controls="Operators-panel"
               aria-label="Operators"
               aria-selected="false"
-              data-style-active-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-active-not-aria-selected-true-after="height: var(--wb-border-width-thick); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-after="content: ''; position: absolute; inset-inline-start: 0px; inset-inline-end: 0px; inset-block-end: calc(var(--wb-sizing-size_140) * -1);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-hover-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-hover-not-aria-selected-true-after="height: var(--wb-border-width-thin); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-moz-focus-inner="border: 0px;"
+              class="wb-add-style-button-16c4ff50 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-tab-root-d9dd5f00 wb-tab-tab-d9dd5f00"
               id="Operators-tab"
               role="tab"
-              style="margin: 0px; display: flex; font-family: var(--wb-font-family-sans); font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium); align-items: center; text-wrap: nowrap; background-color: var(--wb-semanticColor-core-transparent); border: none; padding: 0px; cursor: pointer; margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080); gap: var(--wb-sizing-size_080); position: relative; color: var(--wb-semanticColor-core-foreground-neutral-subtle);"
+              style="margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080);"
               tabindex="-1"
               type="button"
             >
@@ -139,16 +122,10 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               aria-controls="Geometry-panel"
               aria-label="Geometry"
               aria-selected="false"
-              data-style-active-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-active-not-aria-selected-true-after="height: var(--wb-border-width-thick); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-after="content: ''; position: absolute; inset-inline-start: 0px; inset-inline-end: 0px; inset-block-end: calc(var(--wb-sizing-size_140) * -1);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-hover-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-hover-not-aria-selected-true-after="height: var(--wb-border-width-thin); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-moz-focus-inner="border: 0px;"
+              class="wb-add-style-button-16c4ff50 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-tab-root-d9dd5f00 wb-tab-tab-d9dd5f00"
               id="Geometry-tab"
               role="tab"
-              style="margin: 0px; display: flex; font-family: var(--wb-font-family-sans); font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium); align-items: center; text-wrap: nowrap; background-color: var(--wb-semanticColor-core-transparent); border: none; padding: 0px; cursor: pointer; margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080); gap: var(--wb-sizing-size_080); position: relative; color: var(--wb-semanticColor-core-foreground-neutral-subtle);"
+              style="margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080);"
               tabindex="-1"
               type="button"
             >
@@ -175,33 +152,35 @@ exports[`keypad should snapshot expanded: first render 1`] = `
         </div>
         <div
           aria-labelledby="Numbers-tab"
-          data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
+          class="wb-tab-panel-tabPanel-fc2d02ef"
           id="Numbers-panel"
           role="tabpanel"
-          style="display: flex; flex-direction: row; flex-wrap: nowrap; background-color: var(--wb-semanticColor-core-background-neutral-subtle); direction: ltr;"
+          style="display: flex; flex-direction: row; flex-wrap: nowrap; direction: ltr;"
         >
           <div
             aria-label="Keypad"
-            class="keypad-grid expression-grid"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+            class="wb-view-default-002e642c keypad-grid expression-grid"
           >
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_1"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 1; grid-row: 3;"
+              style="grid-column: 1; grid-row: 3;"
             >
               <button
                 aria-label="1"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -220,22 +199,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_2"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 2; grid-row: 3;"
+              style="grid-column: 2; grid-row: 3;"
             >
               <button
                 aria-label="2"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -254,22 +236,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_3"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 3; grid-row: 3;"
+              style="grid-column: 3; grid-row: 3;"
             >
               <button
                 aria-label="3"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -288,22 +273,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_4"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 1; grid-row: 2;"
+              style="grid-column: 1; grid-row: 2;"
             >
               <button
                 aria-label="4"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -322,22 +310,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_5"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 2; grid-row: 2;"
+              style="grid-column: 2; grid-row: 2;"
             >
               <button
                 aria-label="5"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -356,22 +347,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_6"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 3; grid-row: 2;"
+              style="grid-column: 3; grid-row: 2;"
             >
               <button
                 aria-label="6"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -390,22 +384,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_7"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 1; grid-row: 1;"
+              style="grid-column: 1; grid-row: 1;"
             >
               <button
                 aria-label="7"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -424,22 +421,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_8"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 2; grid-row: 1;"
+              style="grid-column: 2; grid-row: 1;"
             >
               <button
                 aria-label="8"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -458,22 +458,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_9"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 3; grid-row: 1;"
+              style="grid-column: 3; grid-row: 1;"
             >
               <button
                 aria-label="9"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -492,22 +495,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_0"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 1; grid-row: 4;"
+              style="grid-column: 1; grid-row: 4;"
             >
               <button
                 aria-label="0"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -526,22 +532,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="DECIMAL"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 2; grid-row: 4;"
+              style="grid-column: 2; grid-row: 4;"
             >
               <button
                 aria-label="Decimal"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       data-testid="period-decimal"
@@ -561,22 +570,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NEGATIVE"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 3; grid-row: 4;"
+              style="grid-column: 3; grid-row: 4;"
             >
               <button
                 aria-label="Negative"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -597,22 +609,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="PERCENT"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 4; grid-row: 1;"
+              style="grid-column: 4; grid-row: 1;"
             >
               <button
                 aria-label="Percent"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -633,22 +648,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="FRAC"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 4; grid-row: 2;"
+              style="grid-column: 4; grid-row: 2;"
             >
               <button
                 aria-label="Fraction, excluding the current expression"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -669,22 +687,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="PLUS"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 5; grid-row: 1;"
+              style="grid-column: 5; grid-row: 1;"
             >
               <button
                 aria-label="Plus"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -711,22 +732,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="MINUS"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 6; grid-row: 1;"
+              style="grid-column: 6; grid-row: 1;"
             >
               <button
                 aria-label="Minus"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -747,22 +771,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="CDOT"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 5; grid-row: 2;"
+              style="grid-column: 5; grid-row: 2;"
             >
               <button
                 aria-label="Multiply"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -797,22 +824,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="LEFT_PAREN"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 5; grid-row: 3;"
+              style="grid-column: 5; grid-row: 3;"
             >
               <button
                 aria-label="Left parenthesis"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -833,22 +863,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="RIGHT_PAREN"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 6; grid-row: 3;"
+              style="grid-column: 6; grid-row: 3;"
             >
               <button
                 aria-label="Right parenthesis"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -869,22 +902,25 @@ exports[`keypad should snapshot expanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="BACKSPACE"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 6; grid-row: 4;"
+              style="grid-column: 6; grid-row: 4;"
             >
               <button
                 aria-label="Delete"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -906,27 +942,32 @@ exports[`keypad should snapshot expanded: first render 1`] = `
             </div>
           </div>
           <div
-            style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; justify-content: center; padding-block: 0; padding-inline: 1.5rem;"
+            class="wb-view-default-002e642c"
+            style="display: flex; align-items: center; justify-content: center; padding-block: 0; padding-inline: 1.5rem;"
           >
             <div
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: grid; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 140px; height: 140px; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);"
+              class="wb-view-default-002e642c"
+              style="width: 140px; height: 140px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);"
             >
               <div
-                style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 2; grid-row: 1;"
+                class="wb-view-default-002e642c"
+                style="grid-column: 2; grid-row: 1;"
               >
                 <button
                   aria-label="Up arrow"
+                  class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                   data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                   data-style-focus="outline: none;"
-                  data-style-moz-focus-inner="border: 0px;"
-                  style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                  style="width: 100%; height: 100%; position: relative;"
                   type="button"
                 >
                   <div
-                    style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%;"
+                    class="wb-view-default-002e642c"
+                    style="height: 100%; width: 100%;"
                   >
                     <div
-                      style="align-items: center; border-width: 2px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); justify-content: center; background: var(--wb-semanticColor-core-background-base-default); border-color: var(--wb-semanticColor-core-border-knockout-default); border-start-start-radius: 4px; border-start-end-radius: 4px;"
+                      class="wb-view-default-002e642c"
+                      style="box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); display: flex; justify-content: center; align-items: center; background: var(--wb-semanticColor-core-background-base-default); border-width: 2px; border-color: var(--wb-semanticColor-core-border-knockout-default); border-start-start-radius: 4px; border-start-end-radius: 4px;"
                     >
                       <svg
                         height="48"
@@ -960,21 +1001,24 @@ exports[`keypad should snapshot expanded: first render 1`] = `
                 </button>
               </div>
               <div
-                style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 3; grid-row: 2;"
+                class="wb-view-default-002e642c"
+                style="grid-column: 3; grid-row: 2;"
               >
                 <button
                   aria-label="Right arrow"
+                  class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                   data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                   data-style-focus="outline: none;"
-                  data-style-moz-focus-inner="border: 0px;"
-                  style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                  style="width: 100%; height: 100%; position: relative;"
                   type="button"
                 >
                   <div
-                    style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%;"
+                    class="wb-view-default-002e642c"
+                    style="height: 100%; width: 100%;"
                   >
                     <div
-                      style="align-items: center; border-width: 2px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); justify-content: center; background: var(--wb-semanticColor-core-background-base-default); border-color: var(--wb-semanticColor-core-border-knockout-default); border-start-end-radius: 4px; border-end-end-radius: 4px;"
+                      class="wb-view-default-002e642c"
+                      style="box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); display: flex; justify-content: center; align-items: center; background: var(--wb-semanticColor-core-background-base-default); border-width: 2px; border-color: var(--wb-semanticColor-core-border-knockout-default); border-start-end-radius: 4px; border-end-end-radius: 4px;"
                     >
                       <svg
                         height="48"
@@ -1008,21 +1052,24 @@ exports[`keypad should snapshot expanded: first render 1`] = `
                 </button>
               </div>
               <div
-                style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 2; grid-row: 3;"
+                class="wb-view-default-002e642c"
+                style="grid-column: 2; grid-row: 3;"
               >
                 <button
                   aria-label="Down arrow"
+                  class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                   data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                   data-style-focus="outline: none;"
-                  data-style-moz-focus-inner="border: 0px;"
-                  style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                  style="width: 100%; height: 100%; position: relative;"
                   type="button"
                 >
                   <div
-                    style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%;"
+                    class="wb-view-default-002e642c"
+                    style="height: 100%; width: 100%;"
                   >
                     <div
-                      style="align-items: center; border-width: 2px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); justify-content: center; background: var(--wb-semanticColor-core-background-base-default); border-color: var(--wb-semanticColor-core-border-knockout-default); border-end-start-radius: 4px; border-end-end-radius: 4px;"
+                      class="wb-view-default-002e642c"
+                      style="box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); display: flex; justify-content: center; align-items: center; background: var(--wb-semanticColor-core-background-base-default); border-width: 2px; border-color: var(--wb-semanticColor-core-border-knockout-default); border-end-start-radius: 4px; border-end-end-radius: 4px;"
                     >
                       <svg
                         height="48"
@@ -1056,21 +1103,24 @@ exports[`keypad should snapshot expanded: first render 1`] = `
                 </button>
               </div>
               <div
-                style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 1; grid-row: 2;"
+                class="wb-view-default-002e642c"
+                style="grid-column: 1; grid-row: 2;"
               >
                 <button
                   aria-label="Left arrow"
+                  class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                   data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                   data-style-focus="outline: none;"
-                  data-style-moz-focus-inner="border: 0px;"
-                  style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                  style="width: 100%; height: 100%; position: relative;"
                   type="button"
                 >
                   <div
-                    style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%;"
+                    class="wb-view-default-002e642c"
+                    style="height: 100%; width: 100%;"
                   >
                     <div
-                      style="align-items: center; border-width: 2px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); justify-content: center; background: var(--wb-semanticColor-core-background-base-default); border-color: var(--wb-semanticColor-core-border-knockout-default); border-start-start-radius: 4px; border-end-start-radius: 4px;"
+                      class="wb-view-default-002e642c"
+                      style="box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); display: flex; justify-content: center; align-items: center; background: var(--wb-semanticColor-core-background-base-default); border-width: 2px; border-color: var(--wb-semanticColor-core-border-knockout-default); border-start-start-radius: 4px; border-end-start-radius: 4px;"
                     >
                       <svg
                         height="48"
@@ -1103,7 +1153,8 @@ exports[`keypad should snapshot expanded: first render 1`] = `
                 </button>
               </div>
               <div
-                style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 2; grid-row: 2; background: var(--wb-semanticColor-core-background-base-default);"
+                class="wb-view-default-002e642c"
+                style="grid-column: 2; grid-row: 2; background: var(--wb-semanticColor-core-background-base-default);"
               />
             </div>
           </div>
@@ -1135,42 +1186,37 @@ exports[`keypad should snapshot expanded: first render 1`] = `
 </div>
 `;
 
-exports[`keypad should snapshot unexpanded: first render 1`] = `
+exports[`keypad > should snapshot unexpanded > first render 1`] = `
 <div>
   <div
-    style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+    class="wb-view-default-002e642c"
   >
     <div
-      class="wrapper"
-      style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+      class="wb-view-default-002e642c wrapper "
+      style="position: relative;"
     >
       <div
-        id=":r6:"
-        style="display: inline-flex; flex-direction: column; align-items: stretch; position: relative;"
+        class="wb-tabs-tabs-25865423"
+        id=":r9:"
       >
         <div
-          style="position: relative; overflow-x: auto; flex-shrink: 0;"
+          class="wb-tabs-tablistWrapper-25865423"
         >
           <div
             aria-label="Keypad"
-            id=":r6:-tablist"
+            class="wb-tablist-tablist-c7032ebd"
+            id=":r9:-tablist"
             role="tablist"
-            style="display: flex; gap: var(--wb-sizing-size_080); border-block-end: var(--wb-border-width-thin) solid var(--wb-semanticColor-core-border-neutral-subtle); padding-inline: var(--wb-sizing-size_080);"
+            style="gap: var(--wb-sizing-size_080); padding-inline: var(--wb-sizing-size_080);"
           >
             <button
               aria-controls="Numbers-panel"
               aria-label="Numbers"
               aria-selected="true"
-              data-style-active-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-active-not-aria-selected-true-after="height: var(--wb-border-width-thick); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-after="content: ''; position: absolute; inset-inline-start: 0px; inset-inline-end: 0px; inset-block-end: calc(var(--wb-sizing-size_140) * -1);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-hover-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-hover-not-aria-selected-true-after="height: var(--wb-border-width-thin); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-moz-focus-inner="border: 0px;"
+              class="wb-add-style-button-16c4ff50 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-tab-root-d9dd5f00 wb-tab-tab-d9dd5f00 wb-tab-selectedTab-d9dd5f00"
               id="Numbers-tab"
               role="tab"
-              style="margin: 0px; display: flex; font-family: var(--wb-font-family-sans); font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium); align-items: center; text-wrap: nowrap; background-color: var(--wb-semanticColor-core-transparent); border: none; padding: 0px; cursor: pointer; margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080); gap: var(--wb-sizing-size_080); position: relative; color: var(--wb-semanticColor-core-foreground-instructive-default);"
+              style="margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080);"
               tabindex="0"
               type="button"
             >
@@ -1191,16 +1237,10 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               aria-controls="Extras-panel"
               aria-label="Extras"
               aria-selected="false"
-              data-style-active-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-active-not-aria-selected-true-after="height: var(--wb-border-width-thick); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-after="content: ''; position: absolute; inset-inline-start: 0px; inset-inline-end: 0px; inset-block-end: calc(var(--wb-sizing-size_140) * -1);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-hover-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-hover-not-aria-selected-true-after="height: var(--wb-border-width-thin); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-moz-focus-inner="border: 0px;"
+              class="wb-add-style-button-16c4ff50 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-tab-root-d9dd5f00 wb-tab-tab-d9dd5f00"
               id="Extras-tab"
               role="tab"
-              style="margin: 0px; display: flex; font-family: var(--wb-font-family-sans); font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium); align-items: center; text-wrap: nowrap; background-color: var(--wb-semanticColor-core-transparent); border: none; padding: 0px; cursor: pointer; margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080); gap: var(--wb-sizing-size_080); position: relative; color: var(--wb-semanticColor-core-foreground-neutral-subtle);"
+              style="margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080);"
               tabindex="-1"
               type="button"
             >
@@ -1241,16 +1281,10 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               aria-controls="Operators-panel"
               aria-label="Operators"
               aria-selected="false"
-              data-style-active-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-active-not-aria-selected-true-after="height: var(--wb-border-width-thick); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-after="content: ''; position: absolute; inset-inline-start: 0px; inset-inline-end: 0px; inset-block-end: calc(var(--wb-sizing-size_140) * -1);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-hover-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-hover-not-aria-selected-true-after="height: var(--wb-border-width-thin); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-moz-focus-inner="border: 0px;"
+              class="wb-add-style-button-16c4ff50 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-tab-root-d9dd5f00 wb-tab-tab-d9dd5f00"
               id="Operators-tab"
               role="tab"
-              style="margin: 0px; display: flex; font-family: var(--wb-font-family-sans); font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium); align-items: center; text-wrap: nowrap; background-color: var(--wb-semanticColor-core-transparent); border: none; padding: 0px; cursor: pointer; margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080); gap: var(--wb-sizing-size_080); position: relative; color: var(--wb-semanticColor-core-foreground-neutral-subtle);"
+              style="margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080);"
               tabindex="-1"
               type="button"
             >
@@ -1273,16 +1307,10 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               aria-controls="Geometry-panel"
               aria-label="Geometry"
               aria-selected="false"
-              data-style-active-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-active-not-aria-selected-true-after="height: var(--wb-border-width-thick); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-after="content: ''; position: absolute; inset-inline-start: 0px; inset-inline-end: 0px; inset-block-end: calc(var(--wb-sizing-size_140) * -1);"
-              data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-              data-style-hover-not-aria-selected-true="color: var(--wb-semanticColor-core-foreground-instructive-default);"
-              data-style-hover-not-aria-selected-true-after="height: var(--wb-border-width-thin); background-color: var(--wb-semanticColor-core-background-instructive-default);"
-              data-style-moz-focus-inner="border: 0px;"
+              class="wb-add-style-button-16c4ff50 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-tab-root-d9dd5f00 wb-tab-tab-d9dd5f00"
               id="Geometry-tab"
               role="tab"
-              style="margin: 0px; display: flex; font-family: var(--wb-font-family-sans); font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium); align-items: center; text-wrap: nowrap; background-color: var(--wb-semanticColor-core-transparent); border: none; padding: 0px; cursor: pointer; margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080); gap: var(--wb-sizing-size_080); position: relative; color: var(--wb-semanticColor-core-foreground-neutral-subtle);"
+              style="margin-block-start: var(--wb-sizing-size_080); margin-block-end: var(--wb-sizing-size_080);"
               tabindex="-1"
               type="button"
             >
@@ -1309,33 +1337,35 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
         </div>
         <div
           aria-labelledby="Numbers-tab"
-          data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
+          class="wb-tab-panel-tabPanel-fc2d02ef"
           id="Numbers-panel"
           role="tabpanel"
-          style="display: flex; flex-direction: row; flex-wrap: nowrap; background-color: var(--wb-semanticColor-core-background-neutral-subtle); direction: ltr;"
+          style="display: flex; flex-direction: row; flex-wrap: nowrap; direction: ltr;"
         >
           <div
             aria-label="Keypad"
-            class="keypad-grid expression-grid"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+            class="wb-view-default-002e642c keypad-grid expression-grid"
           >
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_1"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 1; grid-row: 3;"
+              style="grid-column: 1; grid-row: 3;"
             >
               <button
                 aria-label="1"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1354,22 +1384,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_2"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 2; grid-row: 3;"
+              style="grid-column: 2; grid-row: 3;"
             >
               <button
                 aria-label="2"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1388,22 +1421,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_3"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 3; grid-row: 3;"
+              style="grid-column: 3; grid-row: 3;"
             >
               <button
                 aria-label="3"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1422,22 +1458,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_4"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 1; grid-row: 2;"
+              style="grid-column: 1; grid-row: 2;"
             >
               <button
                 aria-label="4"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1456,22 +1495,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_5"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 2; grid-row: 2;"
+              style="grid-column: 2; grid-row: 2;"
             >
               <button
                 aria-label="5"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1490,22 +1532,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_6"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 3; grid-row: 2;"
+              style="grid-column: 3; grid-row: 2;"
             >
               <button
                 aria-label="6"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1524,22 +1569,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_7"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 1; grid-row: 1;"
+              style="grid-column: 1; grid-row: 1;"
             >
               <button
                 aria-label="7"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1558,22 +1606,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_8"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 2; grid-row: 1;"
+              style="grid-column: 2; grid-row: 1;"
             >
               <button
                 aria-label="8"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1592,22 +1643,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_9"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 3; grid-row: 1;"
+              style="grid-column: 3; grid-row: 1;"
             >
               <button
                 aria-label="9"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1626,22 +1680,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NUM_0"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 1; grid-row: 4;"
+              style="grid-column: 1; grid-row: 4;"
             >
               <button
                 aria-label="0"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1660,22 +1717,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="DECIMAL"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 2; grid-row: 4;"
+              style="grid-column: 2; grid-row: 4;"
             >
               <button
                 aria-label="Decimal"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       data-testid="period-decimal"
@@ -1695,22 +1755,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="NEGATIVE"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 3; grid-row: 4;"
+              style="grid-column: 3; grid-row: 4;"
             >
               <button
                 aria-label="Negative"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1731,22 +1794,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="PERCENT"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 4; grid-row: 1;"
+              style="grid-column: 4; grid-row: 1;"
             >
               <button
                 aria-label="Percent"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1767,22 +1833,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="FRAC"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 4; grid-row: 2;"
+              style="grid-column: 4; grid-row: 2;"
             >
               <button
                 aria-label="Fraction, excluding the current expression"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1803,22 +1872,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="PLUS"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 5; grid-row: 1;"
+              style="grid-column: 5; grid-row: 1;"
             >
               <button
                 aria-label="Plus"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1845,22 +1917,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="MINUS"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 6; grid-row: 1;"
+              style="grid-column: 6; grid-row: 1;"
             >
               <button
                 aria-label="Minus"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1881,22 +1956,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="CDOT"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 5; grid-row: 2;"
+              style="grid-column: 5; grid-row: 2;"
             >
               <button
                 aria-label="Multiply"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1931,22 +2009,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="LEFT_PAREN"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 5; grid-row: 3;"
+              style="grid-column: 5; grid-row: 3;"
             >
               <button
                 aria-label="Left parenthesis"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -1967,22 +2048,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="RIGHT_PAREN"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 6; grid-row: 3;"
+              style="grid-column: 6; grid-row: 3;"
             >
               <button
                 aria-label="Right parenthesis"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"
@@ -2003,22 +2087,25 @@ exports[`keypad should snapshot unexpanded: first render 1`] = `
               </button>
             </div>
             <div
+              class="wb-view-default-002e642c"
               data-testid="BACKSPACE"
-              style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; grid-column: 6; grid-row: 4;"
+              style="grid-column: 6; grid-row: 4;"
             >
               <button
                 aria-label="Delete"
+                class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
                 data-style-focus="outline: none;"
-                data-style-moz-focus-inner="border: 0px;"
-                style="margin: 0px; border: none; padding: 0px; width: 100%; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; height: 100%; position: relative;"
+                style="width: 100%; height: 100%; box-sizing: border-box; position: relative;"
                 type="button"
               >
                 <div
-                  style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: 100%; width: 100%; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
+                  class="wb-view-default-002e642c"
+                  style="padding: 1px; height: 100%; width: 100%; box-sizing: border-box; border-radius: 7px; border: var(--wb-border-width-medium) solid transparent;"
                 >
                   <div
-                    style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 1px; position: relative; z-index: 0; min-block-size: 42px; min-inline-size: 42px; justify-content: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; font-family: var(--wb-font-family-sans);"
+                    class="wb-view-default-002e642c"
+                    style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
                       fill="none"

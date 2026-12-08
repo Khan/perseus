@@ -1,4 +1,4 @@
-import {range} from "../../utils/range";
+import {range} from "../../utils/range.testutils";
 
 import {getSorterPublicWidgetOptions, shuffleSorter} from "./sorter-util";
 
@@ -14,7 +14,7 @@ describe("getSorterPublicWidgetOptions", () => {
         const options: PerseusSorterWidgetOptions = {
             correct: ["$15$ grams", "$55$ grams", "$0.005$ kilograms"],
             layout: "horizontal",
-            padding: true,
+            variant: "scale",
         };
 
         // Act
@@ -24,7 +24,7 @@ describe("getSorterPublicWidgetOptions", () => {
         expect(publicWidgetOptions).toEqual({
             correct: ["$15$ grams", "$0.005$ kilograms", "$55$ grams"],
             layout: "horizontal",
-            padding: true,
+            variant: "scale",
         });
     });
 
@@ -33,7 +33,7 @@ describe("getSorterPublicWidgetOptions", () => {
         const options: PerseusSorterWidgetOptions = {
             correct: [],
             layout: "horizontal",
-            padding: true,
+            variant: "scale",
         };
 
         // Act
@@ -41,6 +41,30 @@ describe("getSorterPublicWidgetOptions", () => {
 
         // Assert
         expect(publicWidgetOptions.correct).toEqual([]);
+    });
+
+    it("keeps the legend", () => {
+        // Arrange
+        const legend: PerseusSorterWidgetOptions["legend"] = {
+            startCap: "arrow",
+            endCap: "bar",
+            startLabel: "Lowest",
+            endLabel: "Highest",
+            ariaLabel: "Interest rates from lowest to highest",
+            position: "above",
+        };
+        const options: PerseusSorterWidgetOptions = {
+            correct: ["$x$", "$y$", "$z$"],
+            layout: "horizontal",
+            variant: "scale",
+            legend,
+        };
+
+        // Act
+        const publicWidgetOptions = getSorterPublicWidgetOptions(options);
+
+        // Assert
+        expect(publicWidgetOptions.legend).toEqual(legend);
     });
 });
 

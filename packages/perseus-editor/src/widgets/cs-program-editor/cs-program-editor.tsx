@@ -10,7 +10,6 @@ import * as React from "react";
 import BlurInput from "../../components/blur-input";
 import InfoTip from "../../components/info-tip";
 import {PairsEditor} from "../../components/pairs-editor";
-import {deprecatedChangeableChange} from "../../mixins/changeable";
 
 import type {WidgetEditorProps} from "../widget-editor-props";
 import type {PerseusCSProgramWidgetOptions} from "@khanacademy/perseus-core";
@@ -39,21 +38,8 @@ type Props = WidgetEditorProps<PerseusCSProgramWidgetOptions>;
  * This is the main editor for this widget, to specify all the options.
  */
 class CSProgramEditor extends React.Component<Props> {
-    change: (...args: ReadonlyArray<unknown>) => any = (...args) => {
-        // @ts-expect-error - TS2345 - Argument of type 'readonly unknown[]' is not assignable to parameter of type 'any[]'.
-        return deprecatedChangeableChange.apply(this, args);
-    };
-
     handleChange(changed: Partial<PerseusCSProgramWidgetOptions>) {
-        this.props.onChange({
-            programID: this.props.programID,
-            programType: this.props.programType,
-            settings: this.props.settings,
-            showEditor: this.props.showEditor,
-            showButtons: this.props.showButtons,
-            height: this.props.height,
-            ...changed,
-        });
+        this.props.onChange({...this.props.options, ...changed});
     }
 
     _handleProgramIDChange: (arg1: string) => void = (programID) => {
@@ -113,42 +99,46 @@ class CSProgramEditor extends React.Component<Props> {
                 <label>
                     Url or Program ID:{" "}
                     <BlurInput
-                        value={this.props.programID}
+                        value={this.props.options.programID}
                         onChange={this._handleProgramIDChange}
                     />
                 </label>
                 <br />
                 <Checkbox
                     label="Show Editor"
-                    checked={this.props.showEditor}
+                    checked={this.props.options.showEditor}
                     onChange={(value) => {
                         this.handleChange({showEditor: value});
                     }}
                 />
                 <InfoTip>
-                    If you show the editor, you should use the
-                    &quot;full-width&quot; alignment to make room for the width
-                    of the editor.
+                    <p>
+                        If you show the editor, you should use the
+                        &quot;full-width&quot; alignment to make room for the
+                        width of the editor.
+                    </p>
                 </InfoTip>
                 <br />
                 <Checkbox
                     label="Show Buttons"
-                    checked={this.props.showButtons}
+                    checked={this.props.options.showButtons}
                     onChange={(value) => {
                         this.handleChange({showButtons: value});
                     }}
                 />
                 <br />
-                {/* eslint-disable-next-line jsx-a11y/label-has-associated-control -- TODO(LEMS-2871): Address a11y error */}
                 <label>
                     Settings:
                     <PairsEditor
-                        pairs={this.props.settings}
+                        pairs={this.props.options.settings}
                         onChange={(settings) => this.handleChange({settings})}
                     />
                     <InfoTip>
-                        Settings that you add here are available to the program
-                        as an object returned by <code>Program.settings()</code>
+                        <p>
+                            Settings that you add here are available to the
+                            program as an object returned by{" "}
+                            <code>Program.settings()</code>
+                        </p>
                     </InfoTip>
                 </label>
             </div>

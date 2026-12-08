@@ -23,6 +23,15 @@ permissions:
     pull-requests: write
     issues: write
 
+env:
+    # These jobs also install the base branch's dependencies. While that branch
+    # still depends on Cypress, its postinstall would download the Cypress
+    # binary, which isn't needed to build and whose host isn't allowed here.
+    #
+    # TODO(LEMS-4706): Remove once main no longer depends on Cypress (that is,
+    # once the Cypress to Playwright migration has merged).
+    CYPRESS_INSTALL_BINARY: 0
+
 jobs:
     check_schema_change:
         name: "Schema Change"
@@ -31,7 +40,7 @@ jobs:
         concurrency:
             group: ${{ github.workflow }}-schema-change-${{ github.event.pull_request.number || github.ref }}
             cancel-in-progress: true
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         # No matrix here, on purpose: a matrix appends its values to the check
         # name (e.g. "Schema Change (ubuntu-latest, 24.x)"), so bumping Node
         # would rename the required check and cause the Ruleset that protects
@@ -80,9 +89,20 @@ jobs:
 
                       Usually this means you need to update the Go parser
                       that Content Platform maintains. Follow these
-                      [steps](https://khanacademy.atlassian.net/wiki/spaces/LC/pages/4161831001/Releasing+and+deploying+a+data-schema+change+in+Perseus#tl%3Bdr)
-                      on how to release.
+                      [steps](https://www.khanacademy.org/r/perseus/deploying)
+                      on how to deploy.
                       [See this list of post-mortems for more information.](https://khanacademy.atlassian.net/wiki/spaces/ENG/pages/4504322159/Content+Platform+Breaks)
+
+
+                      **Ensure old data still parses.** Although this PR changes
+                      the schema, the parser must still accept old versions of
+                      the data and migrate them to the new shape. Add a
+                      parser regression test: put a new item that uses the
+                      old shape in `regression-tests/item-data/`, then
+                      confirm it parses and its snapshot shows the migrated
+                      shape. Add new fixtures only; never edit existing
+                      ones.
+                      [How to write a regression test.](https://github.com/Khan/perseus/tree/main/packages/perseus-core/src/parse-perseus-json#regression-testing-against-old-data)
 
     check_item_splitting:
         name: "Item Splitting"
@@ -91,7 +111,7 @@ jobs:
         concurrency:
             group: ${{ github.workflow }}-item-splitting-${{ github.event.pull_request.number || github.ref }}
             cancel-in-progress: true
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         # No matrix here, on purpose: a matrix appends its values to the check
         # name (e.g. "Item Splitting (ubuntu-latest, 24.x)"), so bumping Node
         # would rename the required check and cause the Ruleset that protects

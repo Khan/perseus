@@ -1,9 +1,7 @@
 import {act, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
-import * as Dependencies from "../../dependencies";
-import {testDependencies} from "../../testing/test-dependencies";
-import {renderQuestion} from "../__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 
 import {question1} from "./explanation.testdata";
 
@@ -53,22 +51,18 @@ describe("Explanation", function () {
             matches: (mediaQuery ?? query) === query ? doesMatch : !doesMatch,
             media: query,
             onchange: null,
-            addEventListener: jest.fn(),
-            addListener: jest.fn(),
-            removeListener: jest.fn(),
-            removeEventListener: jest.fn(),
-            dispatchEvent: jest.fn(),
+            addEventListener: rs.fn(),
+            addListener: rs.fn(),
+            removeListener: rs.fn(),
+            removeEventListener: rs.fn(),
+            dispatchEvent: rs.fn(),
         });
     };
 
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
-
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("should snapshot", () => {
@@ -94,7 +88,7 @@ describe("Explanation", function () {
 
     it("should send analytics when widget is rendered", () => {
         // Arrange
-        const onAnalyticsEventSpy = jest.fn();
+        const onAnalyticsEventSpy = rs.fn();
         const dependencies = {
             analytics: {onAnalyticsEvent: onAnalyticsEventSpy},
         };
@@ -187,7 +181,7 @@ describe("Explanation", function () {
 
     it("uses transitions when it is expanded/collapsed", async () => {
         // Arrange
-        jest.spyOn(window, "matchMedia").mockImplementation(
+        rs.spyOn(window, "matchMedia").mockImplementation(
             getMatchMediaMockFn(
                 true,
                 "(prefers-reduced-motion: no-preference)",
@@ -218,10 +212,14 @@ describe("Explanation", function () {
 
     // TODO (LEMS-3815): Remove test when legacy styles are removed
     it("does NOT use transitions when matchMedia is not available", async () => {
-        const fakeWindow = Object.create(window);
-        fakeWindow.matchMedia = undefined;
+        // Define `matchMedia` on the fake rather than assign it: where the
+        // test environment's `window` has an inherited setter for it, an
+        // assignment would remove the real window's `matchMedia` instead.
+        const fakeWindow = Object.create(window, {
+            matchMedia: {value: undefined},
+        });
         // eslint-disable-next-line no-restricted-syntax
-        jest.spyOn(window, "window", "get").mockReturnValue(fakeWindow as any);
+        rs.spyOn(window, "window", "get").mockReturnValue(fakeWindow as any);
         renderQuestion(question1);
 
         // Act - expand
@@ -238,7 +236,7 @@ describe("Explanation", function () {
     // TODO (LEMS-3815): Remove test when legacy styles are removed
     it("does NOT use transitions when the user prefers reduced motion", async () => {
         // Arrange
-        jest.spyOn(window, "matchMedia").mockImplementation(
+        rs.spyOn(window, "matchMedia").mockImplementation(
             getMatchMediaMockFn(
                 false,
                 "(prefers-reduced-motion: no-preference)",

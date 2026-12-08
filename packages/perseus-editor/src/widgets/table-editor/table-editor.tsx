@@ -1,26 +1,20 @@
 import {ApiOptions, components, TableWidget, Util} from "@khanacademy/perseus";
-import {
-    tableLogic,
-    type PerseusTableWidgetOptions,
-} from "@khanacademy/perseus-core";
+import {type PerseusTableWidgetOptions} from "@khanacademy/perseus-core";
 import * as React from "react";
 import _ from "underscore";
 
 import InfoTip from "../../components/info-tip";
 import Editor from "../../editor";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PropsFor} from "@khanacademy/wonder-blocks-core";
 
 const {NumberInput} = components;
 const Table = TableWidget.widget;
 
-type Props = WidgetEditorProps<PerseusTableWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusTableWidgetOptions>;
 
 class TableEditor extends React.Component<Props> {
-    static defaultProps: PerseusTableWidgetOptions =
-        tableLogic.defaultWidgetOptions;
-
     numberOfColumns = React.createRef<components.NumberInput>();
 
     handleChange = (changes: Partial<PerseusTableWidgetOptions>) => {
@@ -135,7 +129,6 @@ class TableEditor extends React.Component<Props> {
                     <label>
                         Number of rows:{" "}
                         <NumberInput
-                            ref="numberOfRows"
                             value={this.props.rows}
                             onChange={(val) => {
                                 if (val !== 0) {

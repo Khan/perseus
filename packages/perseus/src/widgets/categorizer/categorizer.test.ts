@@ -1,16 +1,13 @@
-import {scorePerseusItem} from "@khanacademy/perseus-score";
-import {screen} from "@testing-library/react";
+import {scoreQuestion} from "@khanacademy/perseus-score";
+import {screen, within} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
-import * as Dependencies from "../../dependencies";
-import {testDependencies} from "../../testing/test-dependencies";
+import {renderQuestion} from "../../__testutils__/render-question";
 import {registerAllWidgetsForTesting} from "../../util/register-all-widgets-for-testing";
 import {
     getAnswerfulItem,
     getAnswerlessItem,
-    scorePerseusItemTesting,
-} from "../../util/test-utils";
-import {renderQuestion} from "../__testutils__/render-question";
+} from "../../util/scoring.testutils";
 
 import CategorizerExport from "./categorizer";
 import {question1} from "./categorizer.testdata";
@@ -23,12 +20,8 @@ describe("categorizer widget", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
-
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("should snapshot", () => {
@@ -65,7 +58,7 @@ describe("categorizer widget", () => {
         const {renderer} = renderQuestion(question1, {apiOptions});
 
         // Act
-        const score = scorePerseusItem(
+        const score = scoreQuestion(
             question1,
             renderer.getUserInputMap(),
             "en",
@@ -94,7 +87,7 @@ describe("categorizer widget", () => {
         await userEvent.click(firstItem);
 
         // act
-        const score = scorePerseusItem(
+        const score = scoreQuestion(
             question1,
             renderer.getUserInputMap(),
             "en",
@@ -139,9 +132,10 @@ describe("categorizer widget", () => {
             })[1],
         );
 
-        const score = scorePerseusItemTesting(
+        const score = scoreQuestion(
             question1,
             renderer.getUserInputMap(),
+            "en",
         );
 
         // assert
@@ -167,7 +161,7 @@ describe("categorizer widget", () => {
 
     it("should send analytics event when widget is rendered", () => {
         // Arrange
-        const onAnalyticsEventSpy = jest.fn();
+        const onAnalyticsEventSpy = rs.fn();
         const dependencies = {
             analytics: {onAnalyticsEvent: onAnalyticsEventSpy},
         };
@@ -186,6 +180,74 @@ describe("categorizer widget", () => {
         });
     });
 
+    describe.each([
+        {
+            name: "static",
+            isStatic: true,
+            readOnly: false,
+        },
+        {
+            name: "read-only",
+            isStatic: false,
+            readOnly: true,
+        },
+    ])("when $name", ({isStatic, readOnly}) => {
+        const staticQuestion = {
+            ...question1,
+            widgets: {
+                "categorizer 1": {
+                    ...question1.widgets["categorizer 1"],
+                    static: isStatic,
+                },
+            },
+        };
+
+        it("does not change user input when a choice is clicked", async () => {
+            // Arrange
+            const {renderer} = renderQuestion(staticQuestion, {
+                apiOptions: {isMobile: false, readOnly},
+            });
+            // Static widgets start with the correct answer filled in, so
+            // compare against the initial input instead of a fixed value.
+            const initialUserInput = renderer.getUserInputMap();
+
+            // Act
+            await userEvent.click(
+                screen.getAllByRole("button", {
+                    name: "Nonlinear relationship",
+                })[0],
+            );
+
+            // Assert
+            expect(renderer.getUserInputMap()).toEqual(initialUserInput);
+        });
+
+        it("marks choices as aria-disabled", () => {
+            // Arrange, Act
+            renderQuestion(staticQuestion, {
+                apiOptions: {isMobile: false, readOnly},
+            });
+
+            // Assert
+            const table = screen.getByRole("table");
+            for (const choice of within(table).getAllByRole("button")) {
+                expect(choice).toHaveAttribute("aria-disabled", "true");
+            }
+        });
+
+        it("disables the radio inputs on mobile", () => {
+            // Arrange, Act
+            renderQuestion(staticQuestion, {
+                apiOptions: {isMobile: true, readOnly},
+            });
+
+            // Assert
+            for (const radio of screen.getAllByRole("radio")) {
+                expect(radio).toBeDisabled();
+            }
+        });
+    });
+
     describe("interactive: full vs answerless", () => {
         beforeAll(() => {
             registerAllWidgetsForTesting();
@@ -194,12 +256,8 @@ describe("categorizer widget", () => {
         let userEvent: UserEvent;
         beforeEach(() => {
             userEvent = userEventLib.setup({
-                advanceTimers: jest.advanceTimersByTime,
+                advanceTimers: rs.advanceTimersByTime,
             });
-
-            jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
         });
 
         const options: PerseusCategorizerWidgetOptions = {
@@ -237,7 +295,7 @@ describe("categorizer widget", () => {
             );
 
             const userInput = renderer.getUserInputMap();
-            const score = scorePerseusItem(
+            const score = scoreQuestion(
                 getAnswerfulItem("categorizer", options).question,
                 userInput,
                 "en",

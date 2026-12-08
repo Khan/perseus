@@ -131,7 +131,7 @@ code {
 .perseus-widget-editor .perseus-widget-editor-title.closed {
     border-radius: 3px;
 }
-.perseus-widget-editor .perseus-widget-editor-title :first-child {
+.perseus-widget-editor .perseus-widget-editor-title > :first-child {
     flex-grow: 1;
 }
 .perseus-widget-editor .perseus-widget-editor-title > a {
@@ -141,6 +141,8 @@ code {
 .perseus-widget-editor .perseus-widget-editor-title .alignment {
     margin-right: 5px;
 }
+/* TODO(benchristel): This selector probably doesn't match anything (no
+    .simple-button in the title). Can it be deleted? */
 .perseus-widget-editor .perseus-widget-editor-title .simple-button {
     font-size: 13px;
     padding: 0 10px;
@@ -235,25 +237,6 @@ code {
     margin-right: 3px;
     margin-top: 2px;
     text-align: right;
-}
-.MathJax .math {
-    color: inherit;
-}
-#perseus {
-    margin: 20px;
-    z-index: 10;
-}
-#perseus #problemarea #workarea {
-    margin: 0;
-}
-#perseus #problemarea #workarea .perseus-image-caption {
-    top: 0px !important;
-}
-#perseus .add-choice-container {
-    display: flex;
-    flex-direction: row;
-    margin-bottom: 20px;
-    text-align: left;
 }
 #problemarea {
     font-size: 14px;
@@ -730,9 +713,6 @@ code {
 .perseus-widget-radio .perseus-textarea-pair > textarea,
 .perseus-widget-radio .perseus-textarea-pair > .perseus-textarea-underlay {
     padding: 5px;
-}
-.perseus-widget-editor-content .add-choice-container .simple-button {
-    margin-right: 10px;
 }
 .perseus-widget-editor-content .perseus-widget-radio {
     position: static;

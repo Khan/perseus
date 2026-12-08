@@ -1,21 +1,13 @@
+import {scoreQuestion} from "@khanacademy/perseus-score";
 import {act} from "react-dom/test-utils";
 
-import * as Dependencies from "../../dependencies";
-import {testDependencies} from "../../testing/test-dependencies";
-import {scorePerseusItemTesting} from "../../util/test-utils";
-import {renderQuestion} from "../__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 
 import {question1} from "./iframe.testdata";
 
 import type {APIOptions} from "../../types";
 
 describe("iframe widget", () => {
-    beforeEach(() => {
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("should snapshot", () => {
         // Arrange
         const apiOptions: APIOptions = {
@@ -56,9 +48,10 @@ describe("iframe widget", () => {
                 window.dispatchEvent(fakeEvent);
             });
 
-            const score = scorePerseusItemTesting(
+            const score = scoreQuestion(
                 question1,
                 renderer.getUserInputMap(),
+                "en",
             );
             expect(score).toHaveBeenAnsweredCorrectly();
             expect(score.message).toBe("Nicely done!");
@@ -76,9 +69,10 @@ describe("iframe widget", () => {
                 window.dispatchEvent(fakeEvent);
             });
 
-            const score = scorePerseusItemTesting(
+            const score = scoreQuestion(
                 question1,
                 renderer.getUserInputMap(),
+                "en",
             );
             expect(score).toHaveBeenAnsweredIncorrectly();
             expect(score.message).toBe("Try again.");
@@ -86,9 +80,10 @@ describe("iframe widget", () => {
 
         it("should retain initial invalid score if postMessage is missing testsPassed", () => {
             const {renderer} = renderQuestion(question1);
-            const initialScore = scorePerseusItemTesting(
+            const initialScore = scoreQuestion(
                 question1,
                 renderer.getUserInputMap(),
+                "en",
             );
             const expectedInitialMessage = "Keep going, you're not there yet!";
             expect(initialScore).toHaveInvalidInput(expectedInitialMessage);
@@ -104,18 +99,20 @@ describe("iframe widget", () => {
                 window.dispatchEvent(fakeEvent);
             });
 
-            const currentScore = scorePerseusItemTesting(
+            const currentScore = scoreQuestion(
                 question1,
                 renderer.getUserInputMap(),
+                "en",
             );
             expect(currentScore).toHaveInvalidInput(expectedInitialMessage);
         });
 
         it("should retain initial invalid score if postMessage data is not valid JSON", () => {
             const {renderer} = renderQuestion(question1);
-            const initialScore = scorePerseusItemTesting(
+            const initialScore = scoreQuestion(
                 question1,
                 renderer.getUserInputMap(),
+                "en",
             );
             const expectedInitialMessage = "Keep going, you're not there yet!";
             expect(initialScore).toHaveInvalidInput(expectedInitialMessage);
@@ -127,9 +124,10 @@ describe("iframe widget", () => {
                 window.dispatchEvent(fakeEvent);
             });
 
-            const currentScore = scorePerseusItemTesting(
+            const currentScore = scoreQuestion(
                 question1,
                 renderer.getUserInputMap(),
+                "en",
             );
             expect(currentScore).toHaveInvalidInput(expectedInitialMessage);
         });

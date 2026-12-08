@@ -2,7 +2,7 @@ import {generateMatrixOptions} from "@khanacademy/perseus-core";
 import {screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
-import {renderQuestion} from "../../widgets/__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 
 import {getPromptJSON} from "./matrix-ai-utils";
 
@@ -32,7 +32,7 @@ const question: PerseusRenderer = {
                 ],
                 matrixBoardSize: [3, 4],
             },
-            alignment: "default",
+            alignment: "block",
         },
     },
 };
@@ -41,7 +41,7 @@ describe("Matrix AI utils", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
     });
 

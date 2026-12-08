@@ -5,7 +5,7 @@ import {
 } from "@khanacademy/perseus-core";
 import {act} from "@testing-library/react";
 
-import {renderQuestion} from "../../widgets/__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 
 import {getPromptJSON} from "./expression-ai-utils";
 
@@ -58,7 +58,7 @@ describe("Expression AI utils", () => {
         // Act
         const input = "x+1";
         act(() => widget.insert(input));
-        act(() => jest.runOnlyPendingTimers());
+        act(() => rs.runOnlyPendingTimers());
 
         const json = renderer.getPromptJSON();
 

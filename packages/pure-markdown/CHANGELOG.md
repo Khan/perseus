@@ -1,5 +1,18 @@
 # @khanacademy/pure-markdown
 
+## 4.0.0
+
+### Major Changes
+
+-   [#4511](https://github.com/Khan/perseus/pull/4511) [`aa65a1f`](https://github.com/Khan/perseus/commit/aa65a1f73488da6067c5a82bfac225c23e744074) Thanks [@benchristel](https://github.com/benchristel)! - Dropped support for the deprecated 'columns' markdown parse node type. The column separator '=====' is now ignored, and has no effect on rendered content.
+
+## 3.1.2
+
+### Patch Changes
+
+-   Updated dependencies [[`c58e2a7`](https://github.com/Khan/perseus/commit/c58e2a76ef41feaa224f0030ee906b035d3c351b)]:
+    -   @khanacademy/simple-markdown@4.0.3
+
 ## 3.1.1
 
 ### Patch Changes

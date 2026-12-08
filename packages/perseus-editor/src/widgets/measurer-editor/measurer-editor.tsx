@@ -1,12 +1,11 @@
 import {components} from "@khanacademy/perseus";
-import {measurerLogic} from "@khanacademy/perseus-core";
 import {Checkbox} from "@khanacademy/wonder-blocks-form";
 import * as React from "react";
 import _ from "underscore";
 
 import InfoTip from "../../components/info-tip";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusMeasurerWidgetOptions} from "@khanacademy/perseus-core";
 
 const {NumberInput, RangeInput} = components;
@@ -17,12 +16,9 @@ const defaultImage = {
     left: 0,
 } as const;
 
-type Props = WidgetEditorProps<PerseusMeasurerWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusMeasurerWidgetOptions>;
 
 class MeasurerEditor extends React.Component<Props> {
-    static defaultProps: PerseusMeasurerWidgetOptions =
-        measurerLogic.defaultWidgetOptions;
-
     className = "perseus-widget-measurer";
 
     handleChange(changes: Partial<PerseusMeasurerWidgetOptions>) {
@@ -83,7 +79,6 @@ class MeasurerEditor extends React.Component<Props> {
                     <input
                         type="text"
                         className="perseus-widget-measurer-url"
-                        ref="image-url"
                         defaultValue={image.url}
                         onChange={this._changeUrl}
                     />

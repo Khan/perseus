@@ -1,13 +1,12 @@
 import {act, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
-import * as Dependencies from "../../dependencies";
-import {testDependencies} from "../../testing/test-dependencies";
-import {renderQuestion} from "../../widgets/__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 import {article1} from "../../widgets/graded-group-set/graded-group-set.testdata";
 
 import {getPromptJSON} from "./graded-group-set-ai-utils";
 
+import type {Mock} from "@rstest/core";
 import type {UserEvent} from "@testing-library/user-event";
 
 describe("GradedGroupSet AI utils", () => {
@@ -15,21 +14,17 @@ describe("GradedGroupSet AI utils", () => {
 
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
-
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
 
         // Mocked for loading graphie in svg-image
         // eslint-disable-next-line no-restricted-syntax
-        global.fetch = jest.fn(() =>
+        global.fetch = rs.fn(() =>
             Promise.resolve({
                 text: () => "",
                 ok: true,
             }),
-        ) as jest.Mock;
+        ) as Mock;
     });
 
     it("it returns JSON with the expected format and fields", () => {
@@ -39,7 +34,7 @@ describe("GradedGroupSet AI utils", () => {
             widgets: {
                 "numeric-input 1": {
                     type: "numeric-input",
-                    alignment: "default",
+                    alignment: "inline-block",
                     options: {
                         labelText: "Numeric input label",
                         size: "Normal",
@@ -89,7 +84,7 @@ describe("GradedGroupSet AI utils", () => {
                     widgets: {
                         "numeric-input 1": {
                             type: "numeric-input",
-                            alignment: "default",
+                            alignment: "inline-block",
                             options: {
                                 labelText: "Numeric input label",
                                 size: "Normal",
@@ -131,7 +126,7 @@ describe("GradedGroupSet AI utils", () => {
 
         // Act
         await userEvent.click(screen.getByRole("button", {name: "Explain"}));
-        act(() => jest.runOnlyPendingTimers());
+        act(() => rs.runOnlyPendingTimers());
 
         // Assert
         expect(renderer.getPromptJSON()).toEqual(collapsedJSON);
@@ -143,7 +138,7 @@ describe("GradedGroupSet AI utils", () => {
 
         // Act
         await userEvent.click(screen.getByRole("button", {name: "Explain"}));
-        act(() => jest.runOnlyPendingTimers());
+        act(() => rs.runOnlyPendingTimers());
 
         const json = renderer.getPromptJSON();
 

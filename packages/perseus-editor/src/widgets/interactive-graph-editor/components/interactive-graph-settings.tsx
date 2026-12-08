@@ -9,6 +9,7 @@ import {Checkbox} from "@khanacademy/wonder-blocks-form";
 import * as React from "react";
 import _ from "underscore";
 
+import graphSettingsStyles from "../../../components/graph-settings.module.css";
 import Heading from "../../../components/heading";
 import InfoTip from "../../../components/info-tip";
 import LabeledRow from "../locked-figures/labeled-row";
@@ -131,8 +132,6 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
     _isMounted = false;
 
     bgUrlRef = React.createRef<HTMLInputElement>();
-    labelXRef = React.createRef<HTMLInputElement>();
-    labelYRef = React.createRef<HTMLInputElement>();
 
     static stateFromProps(props: Props) {
         return {
@@ -250,6 +249,7 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
             );
         };
 
+        // TODO(benchristel): We shouldn't need to use a ref for this.
         const url = this.bgUrlRef.current?.value;
         if (url) {
             Util.getImageSize(url, (width, height) => {
@@ -557,7 +557,7 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
                 />
                 {this.state.isExpanded && (
                     <View>
-                        <div className="graph-settings">
+                        <div className={graphSettingsStyles.container}>
                             <div className="perseus-widget-row">
                                 <LabeledRow label="Label Location">
                                     <ButtonGroup
@@ -585,8 +585,9 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
                                     <LabeledRow label="x Label">
                                         <input
                                             type="text"
-                                            className="graph-settings-axis-label"
-                                            ref={this.labelXRef}
+                                            className={
+                                                graphSettingsStyles.axisLabel
+                                            }
                                             onChange={(e) =>
                                                 this.changeLabel(0, e)
                                             }
@@ -601,8 +602,9 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
                                     <LabeledRow label="y Label">
                                         <input
                                             type="text"
-                                            className="graph-settings-axis-label"
-                                            ref={this.labelYRef}
+                                            className={
+                                                graphSettingsStyles.axisLabel
+                                            }
                                             onChange={(e) =>
                                                 this.changeLabel(1, e)
                                             }
@@ -705,7 +707,6 @@ class InteractiveGraphSettings extends React.Component<Props, State> {
                                             and snap step to values that are
                                             valid for the current range.
                                         </p>
-                                        <br />
                                         <p>
                                             This is useful when the range is
                                             changed, and the graph errors due to

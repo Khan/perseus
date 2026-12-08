@@ -3,13 +3,11 @@ import {
     generateDefinitionWidget,
     generateTestPerseusRenderer,
 } from "@khanacademy/perseus-core";
-import {screen, waitFor} from "@testing-library/react";
+import {scoreQuestion} from "@khanacademy/perseus-score";
+import {act, screen, waitFor} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
-import * as Dependencies from "../../dependencies";
-import {testDependencies} from "../../testing/test-dependencies";
-import {scorePerseusItemTesting} from "../../util/test-utils";
-import {renderQuestion} from "../__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 
 import type {PerseusRenderer} from "@khanacademy/perseus-core";
 import type {UserEvent} from "@testing-library/user-event";
@@ -32,12 +30,8 @@ describe("Definition widget", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
-
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("should have a default snapshot", async () => {
@@ -50,7 +44,7 @@ describe("Definition widget", () => {
 
     it("should send analytics event when widget is rendered", () => {
         // Arrange
-        const onAnalyticsEventSpy = jest.fn();
+        const onAnalyticsEventSpy = rs.fn();
         const dependencies = {
             analytics: {onAnalyticsEvent: onAnalyticsEventSpy},
         };
@@ -76,6 +70,8 @@ describe("Definition widget", () => {
         // Act
         const definitionAnchor = screen.getByText("the Pequots");
         await userEvent.click(definitionAnchor);
+        // Let the Popover's async floating-ui positioning settle inside act().
+        await act(() => Promise.resolve());
 
         // Assert
         const tooltip = screen.getByRole("dialog");
@@ -146,10 +142,7 @@ describe("Definition widget", () => {
         const {renderer} = renderQuestion(question);
 
         // Act
-        const score = scorePerseusItemTesting(
-            question,
-            renderer.getUserInputMap(),
-        );
+        const score = scoreQuestion(question, renderer.getUserInputMap(), "en");
 
         // Assert
         expect(score).toHaveBeenAnsweredCorrectly({
@@ -167,9 +160,9 @@ describe("Definition widget", () => {
 
         beforeEach(() => {
             // Popover's focus management (floating-ui) moves focus using
-            // microtasks and animation frames, which Jest's fake timers hold
+            // microtasks and animation frames, which fake timers hold
             // back.
-            jest.useRealTimers();
+            rs.useRealTimers();
             userEvent = userEventLib.setup();
         });
 

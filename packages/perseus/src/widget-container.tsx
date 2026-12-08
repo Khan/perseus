@@ -1,16 +1,10 @@
-/***********************************************************************
- *                                                                     *
- * WARNING!!!! THERE ARE ACTIVE CHANGES HAPPENING IN THE RENDERER!     *
- *                                                                     *
- ***********************************************************************/
-// TODO(LEMS-4304): feature flag cleanup - rename this file to widget-container.tsx.
-// This file is the new widget container that will replace the old container.
-
 import {CoreWidgetRegistry} from "@khanacademy/perseus-core";
+import {css} from "aphrodite";
 import classNames from "classnames";
 import * as React from "react";
 import ReactDOM from "react-dom";
 
+import {LintIndicator, lintContainerStyle} from "./components/lint";
 import UnsupportedWidgetMessage from "./components/unsupported-widget-message";
 import {DependenciesContext} from "./dependencies";
 import ErrorBoundary from "./error-boundary";
@@ -18,13 +12,41 @@ import {containerSizeClass, getClassFromWidth} from "./util/sizing-utils";
 import {getWidgetSubType} from "./widget-type-utils";
 import * as Widgets from "./widgets";
 
+import type {Severity} from "./components/linter-link";
 import type {WidgetProps} from "./types";
+
+// List of widgets that don't handle their own static elements.
+// Until they do, we need to keep using the "static overlay".
+//
+// TODO(nisha): Remove each widgets from the list as they're worked on,
+// and then delete this list after every widget handles its own
+// static elements.
+const widgetsNeedingOverlay: string[] = [
+    "cs-program",
+    "expression",
+    "iframe",
+    "input-number",
+    "matcher",
+    "matrix",
+    "numeric-input",
+    "orderer",
+    "sorter",
+    "table",
+];
+
+export type WidgetLint = {
+    message: string;
+    ruleName: string;
+    severity?: Severity;
+    insideTable: boolean;
+};
 
 type Props = {
     type: string; // widget type/name,
     id: string; // widget id
     // TODO(benchristel): Pass real type arguments here.
     widgetProps: WidgetProps<any, any>;
+    lint?: WidgetLint;
 };
 
 type State = {
@@ -82,12 +104,12 @@ class WidgetContainer extends React.Component<Props, State> {
         const userAgent = navigator.userAgent;
 
         let alignment = this.props.widgetProps.alignment;
-        if (alignment == null || alignment === "default") {
+        if (alignment == null) {
             alignment = CoreWidgetRegistry.getDefaultAlignment(type);
         }
 
         // This will set the WidgetContainer's alignment
-        className += CoreWidgetRegistry.getAlignmentClassName(type, alignment);
+        className += CoreWidgetRegistry.getAlignmentClassName(alignment);
 
         const subType =
             getWidgetSubType(type, this.props.widgetProps.options) ?? "null";
@@ -126,12 +148,18 @@ class WidgetContainer extends React.Component<Props, State> {
         // div on top of the widget and overflow: hidden the container.
         // Ideally widgets themselves should know how to prevent interaction.
         // UPDATE HTML5: `inert` on the underlying div would be better
-        const isStatic = this.props.widgetProps.static || apiOptions.readOnly;
+        //
+        // TODO(nisha): Remove `shouldUseStaticOverlay` after all the widgets
+        // handle their own static elements.
+        const shouldUseStaticOverlay =
+            (this.props.widgetProps.static || apiOptions.readOnly) &&
+            widgetsNeedingOverlay.includes(type);
         const staticContainerStyles = {
             position: "relative",
             overflow: "visible",
         } as const;
         const staticOverlayStyles = {
+            display: "block",
             width: "100%",
             height: "100%",
             position: "absolute",
@@ -161,11 +189,31 @@ class WidgetContainer extends React.Component<Props, State> {
         // We default to an empty object for style instead of null
         // because of a strange bug where the static styles aren't applied
         // after toggling static mode.
+        const lint = this.props.lint;
+        const showLintIndicator = lint != null && !lint.insideTable;
+
         return (
-            <Container className="deprecated-perseus-container">
+            <Container
+                className={classNames(
+                    "deprecated-perseus-container",
+                    showLintIndicator && css(lintContainerStyle),
+                )}
+                data-lint-inside-table={lint?.insideTable ? "true" : undefined}
+            >
+                {showLintIndicator && (
+                    <LintIndicator
+                        message={lint.message}
+                        ruleName={lint.ruleName}
+                        severity={lint.severity}
+                        inline={Container === "span"}
+                    />
+                )}
                 <Container
                     className={className}
-                    style={isStatic ? staticContainerStyles : {}}
+                    // TODO(nisha): Remove `staticContainerStyles` and
+                    // `staticOverlayStyles` after all the widgets handle
+                    // their own static elements.
+                    style={shouldUseStaticOverlay ? staticContainerStyles : {}}
                 >
                     <DependenciesContext.Consumer>
                         {({analytics}) => (
@@ -196,8 +244,13 @@ class WidgetContainer extends React.Component<Props, State> {
                                     containerSizeClass={this.state.sizeClass}
                                     ref={this.widgetRef}
                                 />
-                                {isStatic && (
-                                    <div style={staticOverlayStyles} />
+                                {/* TODO(nisha): Remove this span once all widgets
+                                    handle their own disabled elements. */}
+                                {shouldUseStaticOverlay && (
+                                    <span
+                                        data-testid="widget-container-static-overlay"
+                                        style={staticOverlayStyles}
+                                    />
                                 )}
                             </ErrorBoundary>
                         )}

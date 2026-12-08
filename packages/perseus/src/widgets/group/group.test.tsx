@@ -1,11 +1,15 @@
-import {scorePerseusItem} from "@khanacademy/perseus-score";
+import {
+    generateDropdownOptions,
+    generateDropdownWidget,
+    generateGroupOptions,
+    generateGroupWidget,
+    generateTestPerseusRenderer,
+} from "@khanacademy/perseus-core";
+import {scoreQuestion} from "@khanacademy/perseus-score";
 import {act, screen, waitFor} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
-import * as Dependencies from "../../dependencies";
-import {testDependencies} from "../../testing/test-dependencies";
-import {scorePerseusItemTesting} from "../../util/test-utils";
-import {renderQuestion} from "../__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 
 import {
     getFullGroupTestItem,
@@ -13,27 +17,24 @@ import {
     question1,
 } from "./group.testdata";
 
+import type {Mock} from "@rstest/core";
 import type {UserEvent} from "@testing-library/user-event";
 
 describe("group widget", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
-
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
 
         // Mocked for loading graphie in svg-image
         // eslint-disable-next-line no-restricted-syntax
-        global.fetch = jest.fn(() =>
+        global.fetch = rs.fn(() =>
             Promise.resolve({
                 text: () => "",
                 ok: true,
             }),
-        ) as jest.Mock;
+        ) as Mock;
     });
 
     it("should snapshot", () => {
@@ -47,7 +48,7 @@ describe("group widget", () => {
     describe("focus management", () => {
         it("should map focus event to onFocusChange", () => {
             // Arrange
-            const onFocusChange = jest.fn();
+            const onFocusChange = rs.fn();
 
             const {renderer} = renderQuestion(question1, {
                 apiOptions: {
@@ -67,7 +68,7 @@ describe("group widget", () => {
 
         it("should map blur event to onFocusChange", async () => {
             // Arrange
-            const onFocusChange = jest.fn();
+            const onFocusChange = rs.fn();
 
             const {renderer} = renderQuestion(question1, {
                 apiOptions: {
@@ -171,7 +172,7 @@ describe("group widget", () => {
         expect(state).toEqual({
             "group 1": {
                 "radio 1": {
-                    alignment: "default",
+                    alignment: "block",
                     choiceStates: [
                         expectedChoiceState,
                         expectedChoiceState,
@@ -238,7 +239,7 @@ describe("group widget", () => {
                     title: "",
                 },
                 "numeric-input 1": {
-                    alignment: "default",
+                    alignment: "inline-block",
                     answerForms: [],
                     coefficient: false,
                     currentValue: "99",
@@ -248,7 +249,7 @@ describe("group widget", () => {
                     static: false,
                 },
                 "numeric-input 2": {
-                    alignment: "default",
+                    alignment: "inline-block",
                     answerForms: [],
                     coefficient: false,
                     currentValue: "",
@@ -280,7 +281,7 @@ describe("group widget", () => {
         );
 
         const guess = renderer.getUserInputMap();
-        const score = scorePerseusItem(question1, guess, "en");
+        const score = scoreQuestion(question1, guess, "en");
 
         // Assert
         expect(score).toHaveBeenAnsweredCorrectly();
@@ -397,9 +398,10 @@ describe("group widget", () => {
             );
 
             const userInput = renderer.getUserInputMap();
-            const score = scorePerseusItemTesting(
+            const score = scoreQuestion(
                 getFullGroupTestItem().question,
                 userInput,
+                "en",
             );
 
             // Assert
@@ -418,9 +420,10 @@ describe("group widget", () => {
             );
 
             const userInput = renderer.getUserInputMap();
-            const score = scorePerseusItemTesting(
+            const score = scoreQuestion(
                 getFullGroupTestItem().question,
                 userInput,
+                "en",
             );
 
             // Assert
@@ -432,13 +435,72 @@ describe("group widget", () => {
             const {renderer} = renderQuestion(question);
 
             const userInput = renderer.getUserInputMap();
-            const score = scorePerseusItemTesting(
+            const score = scoreQuestion(
                 getFullGroupTestItem().question,
                 userInput,
+                "en",
             );
 
             // Assert
             expect(score).toHaveInvalidInput();
         });
+    });
+
+    it("disables the nested widgets when read-only", () => {
+        // Arrange, Act
+        renderQuestion(
+            generateTestPerseusRenderer({
+                content: "[[☃ group 1]]",
+                widgets: {
+                    "group 1": generateGroupWidget({
+                        options: generateGroupOptions({
+                            content: "[[☃ dropdown 1]]",
+                            widgets: {
+                                "dropdown 1": generateDropdownWidget(),
+                            },
+                        }),
+                    }),
+                },
+            }),
+            {apiOptions: {readOnly: true}},
+        );
+
+        // Assert
+        expect(screen.getByRole("combobox")).toHaveAttribute(
+            "aria-disabled",
+            "true",
+        );
+    });
+
+    it("renders a nested widget that is static on its own as static", () => {
+        // Arrange, Act
+        renderQuestion(
+            generateTestPerseusRenderer({
+                content: "[[☃ group 1]]",
+                widgets: {
+                    "group 1": generateGroupWidget({
+                        options: generateGroupOptions({
+                            content: "[[☃ dropdown 1]]",
+                            widgets: {
+                                "dropdown 1": generateDropdownWidget({
+                                    static: true,
+                                    options: generateDropdownOptions({
+                                        choices: [
+                                            {content: "Wrong", correct: false},
+                                            {content: "Right", correct: true},
+                                        ],
+                                    }),
+                                }),
+                            },
+                        }),
+                    }),
+                },
+            }),
+        );
+
+        // Assert
+        const dropdown = screen.getByRole("combobox");
+        expect(dropdown).toHaveAttribute("aria-disabled", "true");
+        expect(dropdown).toHaveTextContent("Right");
     });
 });

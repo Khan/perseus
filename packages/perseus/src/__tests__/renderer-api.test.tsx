@@ -1,21 +1,17 @@
-import {describe, beforeEach, it} from "@jest/globals";
-import {act, render, screen} from "@testing-library/react";
+import {describe, beforeEach, it} from "@rstest/core";
+import {act, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
-import * as Dependencies from "../dependencies";
+import {renderQuestion} from "../__testutils__/render-question";
 import {ClassNames} from "../perseus-api";
-import Renderer from "../renderer";
-import {mockStrings} from "../strings";
-import {testDependencies} from "../testing/test-dependencies";
 import {registerWidget} from "../widgets";
-import {renderQuestion} from "../widgets/__testutils__/render-question";
-import {MockWidget} from "../widgets/mock-widgets";
+import MockWidget from "../widgets/mock-widgets/mock-widget";
 
-import imageItem from "./test-items/image-item";
-import mockWidget1Item from "./test-items/mock-widget-1-item";
-import mockWidget2Item from "./test-items/mock-widget-2-item";
-import tableItem from "./test-items/table-item";
+import imageItem from "./test-items/image-item.testdata";
+import mockWidget1Item from "./test-items/mock-widget-1-item.testdata";
+import mockWidget2Item from "./test-items/mock-widget-2-item.testdata";
+import tableItem from "./test-items/table-item.testdata";
 
 import type {UserEvent} from "@testing-library/user-event";
 
@@ -26,12 +22,9 @@ describe("Perseus API", function () {
 
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
 
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
         registerWidget("mock-widget", MockWidget);
     });
 
@@ -98,7 +91,7 @@ describe("Perseus API", function () {
 
     describe("onFocusChange", function () {
         it("should be called from focused to blurred to back on one input", async function () {
-            const onFocusChange = jest.fn();
+            const onFocusChange = rs.fn();
             renderQuestion(mockWidget1Item.question, {
                 apiOptions: {onFocusChange},
             });
@@ -107,7 +100,7 @@ describe("Perseus API", function () {
 
             // Act - focus
             await userEvent.click(input);
-            act(() => jest.runOnlyPendingTimers());
+            act(() => rs.runOnlyPendingTimers());
 
             // Assert
             expect(onFocusChange).toHaveBeenCalledTimes(1);
@@ -116,7 +109,7 @@ describe("Perseus API", function () {
             // Act - blur
             onFocusChange.mockReset();
             await userEvent.tab();
-            act(() => jest.runOnlyPendingTimers());
+            act(() => rs.runOnlyPendingTimers());
 
             // Assert
             expect(onFocusChange).toHaveBeenCalledTimes(1);
@@ -124,7 +117,7 @@ describe("Perseus API", function () {
         });
 
         it("should be called focusing between two inputs", async function () {
-            const onFocusChange = jest.fn();
+            const onFocusChange = rs.fn();
             renderQuestion(mockWidget2Item.question, {
                 apiOptions: {onFocusChange},
             });
@@ -133,12 +126,12 @@ describe("Perseus API", function () {
             const input1 = inputs[0];
             const input2 = inputs[1];
             await userEvent.click(input1);
-            act(() => jest.runOnlyPendingTimers());
+            act(() => rs.runOnlyPendingTimers());
 
             // Act - move focus to new input
             onFocusChange.mockReset();
             await userEvent.click(input2);
-            act(() => jest.runOnlyPendingTimers());
+            act(() => rs.runOnlyPendingTimers());
 
             expect(onFocusChange).toHaveBeenCalledTimes(1);
             expect(onFocusChange).toHaveBeenCalledWith(
@@ -156,16 +149,9 @@ describe("Perseus API", function () {
                 </span>
             );
 
-            render(
-                <Renderer
-                    content={itemWidget.question.content}
-                    images={itemWidget.question.images}
-                    widgets={itemWidget.question.widgets}
-                    problemNum={0}
-                    apiOptions={{widgetPlaceholder}}
-                    strings={mockStrings}
-                />,
-            );
+            renderQuestion(itemWidget.question, {
+                apiOptions: {widgetPlaceholder},
+            });
 
             expect(screen.getByTestId("widget-container")).toBeInTheDocument();
             expect(screen.getByTestId("widget-container")).toHaveTextContent(
@@ -179,16 +165,9 @@ describe("Perseus API", function () {
                     [IMAGE]
                 </span>
             );
-            render(
-                <Renderer
-                    content={imageItem.question.content}
-                    images={imageItem.question.images}
-                    widgets={imageItem.question.widgets}
-                    problemNum={0}
-                    strings={mockStrings}
-                    apiOptions={{imagePlaceholder}}
-                />,
-            );
+            renderQuestion(imageItem.question, {
+                apiOptions: {imagePlaceholder},
+            });
 
             expect(screen.getByTestId("image-container")).toBeInTheDocument();
             expect(screen.getByTestId("image-container")).toHaveTextContent(

@@ -4,7 +4,7 @@ import {
     splitPerseusItem,
     type PerseusItem,
 } from "@khanacademy/perseus-core";
-import {scorePerseusItem} from "@khanacademy/perseus-score";
+import {scoreQuestion} from "@khanacademy/perseus-score";
 import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
 import {within, render, screen, act, waitFor} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
@@ -19,6 +19,7 @@ import {
     itemWithMath,
     itemWithTable,
 } from "../__testdata__/server-item-renderer.testdata";
+import {renderItem} from "../__testutils__/render-item";
 import {ENTRANCE_TRANSITION_DURATION_MS} from "../components/zoomable";
 import * as Dependencies from "../dependencies";
 import {ServerItemRenderer} from "../server-item-renderer";
@@ -27,13 +28,12 @@ import {
     testDependenciesV2,
 } from "../testing/test-dependencies";
 import {registerWidget} from "../widgets";
-import {MockWidget} from "../widgets/mock-widgets";
-import MockAssetLoadingWidgetExport from "../widgets/mock-widgets/mock-asset-loading-widget";
+import MockAssetLoadingWidgetExport from "../widgets/mock-widgets/mock-asset-loading-widget.testutils";
+import MockWidget from "../widgets/mock-widgets/mock-widget";
 
-import {mockedAssetItem} from "./test-items/mock-asset-loading-item";
-import {renderQuestion} from "./test-utils";
+import {mockedAssetItem} from "./test-items/mock-asset-loading-item.testdata";
 
-import type {MockAssetLoadingWidgetHandle} from "../widgets/mock-widgets/mock-asset-loading-widget";
+import type {MockAssetLoadingWidgetHandle} from "../widgets/mock-widgets/mock-asset-loading-widget.testutils";
 import type {KeypadAPI} from "@khanacademy/math-input";
 import type {UserEvent} from "@testing-library/user-event";
 
@@ -45,10 +45,10 @@ describe("server item renderer", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
 
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
             testDependencies,
         );
     });
@@ -58,12 +58,12 @@ describe("server item renderer", () => {
         // If we don't spin the timers here, then the timer fires in the test
         // _after_ and breaks it because we do setState() in the callback,
         // and by that point the component has been unmounted.
-        act(() => jest.runOnlyPendingTimers());
+        act(() => rs.runOnlyPendingTimers());
     });
 
     it("should snapshot", () => {
         // Arrange and Act
-        const {container} = renderQuestion({
+        const {container} = renderItem({
             ...itemWithMockWidget,
             hints: [
                 {content: "Hint #1", images: {}, widgets: {}},
@@ -78,7 +78,7 @@ describe("server item renderer", () => {
 
     it("should render the content", () => {
         // Arrange and Act
-        renderQuestion(itemWithMockWidget);
+        renderItem(itemWithMockWidget);
 
         // Assert
         expect(screen.getByRole("textbox")).toBeVisible();
@@ -86,7 +86,7 @@ describe("server item renderer", () => {
 
     it("should pass showSolutions to the widgets", () => {
         // Arrange
-        const {container} = renderQuestion(
+        const {container} = renderItem(
             itemWithRadioAndExpressionWidgets,
             Object.freeze({}),
             {
@@ -103,8 +103,8 @@ describe("server item renderer", () => {
 
     it("calls onInteraction callback with the current user data", async () => {
         // Arrange
-        const interactionCallback = jest.fn();
-        renderQuestion(itemWithTwoMockWidgets, {
+        const interactionCallback = rs.fn();
+        renderItem(itemWithTwoMockWidgets, {
             interactionCallback,
         });
 
@@ -112,7 +112,7 @@ describe("server item renderer", () => {
         const inputs = screen.getAllByRole("textbox");
         await userEvent.type(inputs[0], "1");
         await userEvent.type(inputs[1], "2");
-        act(() => jest.runOnlyPendingTimers()); // Renderer uses setTimeout setting widget props
+        act(() => rs.runOnlyPendingTimers()); // Renderer uses setTimeout setting widget props
 
         // Assert
         expect(interactionCallback).toHaveBeenCalledWith({
@@ -123,7 +123,7 @@ describe("server item renderer", () => {
 
     it("should return the DOM node for the requested focus path", async () => {
         // Arrange
-        const {renderer} = renderQuestion(itemWithMockWidget);
+        const {renderer} = renderItem(itemWithMockWidget);
 
         // Act
         const node = renderer.getDOMNodeForPath(["mock-widget 1"]);
@@ -135,7 +135,7 @@ describe("server item renderer", () => {
 
     it("should return the number of hints available", () => {
         // Arrange
-        const {renderer} = renderQuestion({
+        const {renderer} = renderItem({
             ...itemWithMockWidget,
             hints: [
                 {content: "Hint #1", images: {}, widgets: {}},
@@ -153,7 +153,7 @@ describe("server item renderer", () => {
 
     it("should return all widget ids", () => {
         // Arrange
-        const {renderer} = renderQuestion(itemWithTwoMockWidgets);
+        const {renderer} = renderItem(itemWithTwoMockWidgets);
 
         // Act
         const widgetIds = renderer.getWidgetIds();
@@ -164,7 +164,7 @@ describe("server item renderer", () => {
 
     it("should call the answerable callback when no widgets are empty", async () => {
         // Arrange
-        const answerableCallback = jest.fn();
+        const answerableCallback = rs.fn();
         render(
             <RenderStateRoot>
                 <ServerItemRenderer
@@ -201,7 +201,7 @@ describe("server item renderer", () => {
             MockAssetLoadingWidgetExport,
         );
 
-        const onRendered = jest.fn();
+        const onRendered = rs.fn();
         let renderer: ServerItemRenderer | null | undefined;
         const {rerender} = render(
             <RenderStateRoot>
@@ -253,14 +253,14 @@ describe("server item renderer", () => {
         // Arrange
         // This TeX never reports rendering, standing in for math that MathJax
         // hasn't finished with yet.
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue({
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
             ...testDependencies,
             TeX: ({children}: {children: React.ReactNode}) => (
                 <span className="mock-TeX">{children}</span>
             ),
         });
 
-        const onRendered = jest.fn();
+        const onRendered = rs.fn();
 
         // Act
         render(
@@ -287,7 +287,7 @@ describe("server item renderer", () => {
         // has mounted, which is the case we're covering. (`useEffect` runs
         // after paint, so it would land after `componentDidMount` instead.)
         // https://legacy.reactjs.org/docs/hooks-reference.html#uselayouteffect
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue({
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
             ...testDependencies,
             TeX: ({
                 children,
@@ -300,7 +300,7 @@ describe("server item renderer", () => {
                 return <span className="mock-TeX">{children}</span>;
             },
         });
-        const onRendered = jest.fn();
+        const onRendered = rs.fn();
 
         // Act
         render(
@@ -324,7 +324,7 @@ describe("server item renderer", () => {
         // Arrange
         // The default test TeX never fires onRender, so we need one that does
         // in order to get the Zoomable measuring.
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue({
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
             ...testDependencies,
             TeX: ({
                 children,
@@ -338,7 +338,7 @@ describe("server item renderer", () => {
             },
         });
 
-        const onRendered = jest.fn();
+        const onRendered = rs.fn();
 
         // Act
         render(
@@ -368,7 +368,7 @@ describe("server item renderer", () => {
         // the length of that animation.
 
         // Arrange
-        const onRendered = jest.fn();
+        const onRendered = rs.fn();
 
         // Act
         render(
@@ -397,13 +397,11 @@ describe("server item renderer", () => {
         expect(onRendered).not.toHaveBeenCalled();
 
         // The entrance animation is running now, so we're still not settled.
-        act(() =>
-            jest.advanceTimersByTime(ENTRANCE_TRANSITION_DURATION_MS - 1),
-        );
+        act(() => rs.advanceTimersByTime(ENTRANCE_TRANSITION_DURATION_MS - 1));
         expect(onRendered).not.toHaveBeenCalled();
 
         // Now wait for the animation to complete
-        act(() => jest.advanceTimersByTime(2));
+        act(() => rs.advanceTimersByTime(2));
         expect(onRendered).toHaveBeenCalledWith(true);
     });
 
@@ -426,7 +424,7 @@ describe("server item renderer", () => {
             hints: [],
         };
 
-        const onRendered = jest.fn();
+        const onRendered = rs.fn();
 
         // Act
         render(
@@ -446,7 +444,7 @@ describe("server item renderer", () => {
     });
 
     it("should get prompt JSON with the correct content and widgets", () => {
-        const {renderer} = renderQuestion(itemWithTwoMockWidgets);
+        const {renderer} = renderItem(itemWithTwoMockWidgets);
 
         const json = renderer.getPromptJSON();
 
@@ -460,8 +458,8 @@ describe("server item renderer", () => {
     describe("focus management", () => {
         it("calls onFocusChange when focusing the renderer", async () => {
             // Arranged
-            const onFocusChange = jest.fn();
-            const {renderer} = renderQuestion(itemWithMockWidget, {
+            const onFocusChange = rs.fn();
+            const {renderer} = renderItem(itemWithMockWidget, {
                 onFocusChange,
             });
 
@@ -469,7 +467,7 @@ describe("server item renderer", () => {
             const gotFocus = await act(() => renderer.focus());
 
             // We have some async processes that need to be resolved here
-            jest.runAllTimers();
+            rs.runAllTimers();
 
             // Assert
             expect(gotFocus).toBe(true);
@@ -483,7 +481,7 @@ describe("server item renderer", () => {
 
         it("activates the keypadElement when focusing the renderer on mobile", async () => {
             // Arranged
-            const onFocusChange = jest.fn();
+            const onFocusChange = rs.fn();
             const keypadElementDOMNode = document.createElement("div");
 
             // We need to mock the getBoundingClientRect() method for our
@@ -495,16 +493,16 @@ describe("server item renderer", () => {
                 }) as DOMRect;
 
             const keypadElement: KeypadAPI = {
-                getDOMNode: jest
+                getDOMNode: rs
                     .fn()
                     .mockImplementation(() => keypadElementDOMNode),
-                activate: jest.fn(),
-                dismiss: jest.fn(),
-                configure: jest.fn(),
-                setCursor: jest.fn(),
-                setKeyHandler: jest.fn(),
+                activate: rs.fn(),
+                dismiss: rs.fn(),
+                configure: rs.fn(),
+                setCursor: rs.fn(),
+                setKeyHandler: rs.fn(),
             };
-            const {renderer} = renderQuestion(
+            const {renderer} = renderItem(
                 itemWithNumericInput,
                 {onFocusChange, isMobile: true},
                 {keypadElement},
@@ -514,7 +512,7 @@ describe("server item renderer", () => {
             const gotFocus = await act(() => renderer.focus());
 
             // We have some async processes that need to be resolved here
-            jest.runAllTimers();
+            act(() => rs.runAllTimers());
 
             // Assert
             expect(keypadElement.activate).toHaveBeenCalled();
@@ -529,8 +527,8 @@ describe("server item renderer", () => {
 
         it("calls onFocusChange when blurring the renderer", () => {
             // Arrange
-            const onFocusChange = jest.fn();
-            const {renderer} = renderQuestion(itemWithMockWidget, {
+            const onFocusChange = rs.fn();
+            const {renderer} = renderItem(itemWithMockWidget, {
                 onFocusChange,
             });
             act(() => renderer.focus());
@@ -539,7 +537,7 @@ describe("server item renderer", () => {
             act(() => renderer.blur());
 
             // We have some async processes that need to be resolved here
-            jest.runAllTimers();
+            rs.runAllTimers();
 
             // Assert
             expect(onFocusChange).toHaveBeenCalledTimes(2);
@@ -553,7 +551,7 @@ describe("server item renderer", () => {
 
         it("dismisses the keypadElement when blurring the renderer on mobile", () => {
             // Arranged
-            const onFocusChange = jest.fn();
+            const onFocusChange = rs.fn();
             const keypadElementDOMNode = document.createElement("div");
 
             // We need to mock the getBoundingClientRect() method for our
@@ -565,16 +563,16 @@ describe("server item renderer", () => {
                 }) as DOMRect;
 
             const keypadElement: KeypadAPI = {
-                getDOMNode: jest
+                getDOMNode: rs
                     .fn()
                     .mockImplementation(() => keypadElementDOMNode),
-                activate: jest.fn(),
-                dismiss: jest.fn(),
-                configure: jest.fn(),
-                setCursor: jest.fn(),
-                setKeyHandler: jest.fn(),
+                activate: rs.fn(),
+                dismiss: rs.fn(),
+                configure: rs.fn(),
+                setCursor: rs.fn(),
+                setKeyHandler: rs.fn(),
             };
-            const {renderer} = renderQuestion(
+            const {renderer} = renderItem(
                 itemWithNumericInput,
                 {onFocusChange, isMobile: true},
                 {keypadElement},
@@ -585,7 +583,7 @@ describe("server item renderer", () => {
             act(() => renderer.blur());
 
             // We have some async processes that need to be resolved here
-            jest.runAllTimers();
+            act(() => rs.runAllTimers());
 
             // Assert
             expect(keypadElement.dismiss).toHaveBeenCalled();
@@ -600,8 +598,8 @@ describe("server item renderer", () => {
 
         it("should focus the widget requested in focusPath()", () => {
             // Arrange
-            const onFocusChange = jest.fn();
-            const {renderer} = renderQuestion(itemWithMockWidget, {
+            const onFocusChange = rs.fn();
+            const {renderer} = renderItem(itemWithMockWidget, {
                 onFocusChange,
             });
 
@@ -609,7 +607,7 @@ describe("server item renderer", () => {
             act(() => renderer.focusPath(["mock-widget 1"]));
 
             // We have some async processes that need to be resolved here
-            jest.runAllTimers();
+            rs.runAllTimers();
 
             // Assert
             expect(onFocusChange).toHaveBeenCalledWith(
@@ -624,7 +622,7 @@ describe("server item renderer", () => {
     describe("state serialization", () => {
         it("should serialize the current state", async () => {
             // Arrange
-            const {renderer} = renderQuestion({
+            const {renderer} = renderItem({
                 ...itemWithMockWidget,
                 hints: [
                     {content: "Hint #1", images: {}, widgets: {}},
@@ -642,7 +640,7 @@ describe("server item renderer", () => {
                 hints: [{}, {}, {}],
                 question: {
                     "mock-widget 1": {
-                        alignment: "default",
+                        alignment: "block",
                         currentValue: "-42",
                         static: false,
                         value: "3",
@@ -654,7 +652,7 @@ describe("server item renderer", () => {
 
     describe("content editing", () => {
         const renderQuestionWithLint = (highlightLint: boolean) =>
-            renderQuestion(itemWithLintingError, undefined, {
+            renderItem(itemWithLintingError, undefined, {
                 linterContext: {
                     contentType: "exercise",
                     highlightLint,
@@ -731,7 +729,7 @@ describe("server item renderer", () => {
             const answerless = splitPerseusItem(answerful);
 
             // render starting with answerless data
-            const {renderer, rerender} = renderQuestion(answerless);
+            const {renderer, rerender} = renderItem(answerless);
 
             // select the right answer
             await userEvent.click(
@@ -765,7 +763,7 @@ describe("server item renderer", () => {
 
             // score user input
             const userInput = renderer.getUserInput();
-            const score = scorePerseusItem(answerful.question, userInput, "en");
+            const score = scoreQuestion(answerful.question, userInput, "en");
             expect(score).toEqual({
                 type: "points",
                 total: 1,

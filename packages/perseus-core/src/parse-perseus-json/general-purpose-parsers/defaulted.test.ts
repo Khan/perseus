@@ -3,7 +3,7 @@ import {success} from "../result";
 import {defaulted, defaultedNonEmptyString} from "./defaulted";
 import {nullable} from "./nullable";
 import {number} from "./number";
-import {ctx, parseFailureWith} from "./test-helpers";
+import {ctx, parseFailureWith} from "./parser.testutils";
 
 import type {Parser} from "../parser-types";
 
@@ -46,7 +46,7 @@ describe("defaulted()", () => {
 describe("defaultedNonEmptyString()", () => {
     const stringWithDefault = defaultedNonEmptyString(() => "default-id");
 
-    it.each`
+    it.each<any>`
         input        | expected        | description
         ${undefined} | ${"default-id"} | ${"undefined"}
         ${null}      | ${"default-id"} | ${"null"}

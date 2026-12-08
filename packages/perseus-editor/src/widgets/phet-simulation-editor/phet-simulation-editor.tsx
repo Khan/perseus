@@ -1,24 +1,17 @@
-import {makeSafeUrl} from "@khanacademy/perseus-core";
-import {
-    phetSimulationLogic,
-    type PerseusPhetSimulationWidgetOptions,
-} from "@khanacademy/perseus-core";
 import {LabeledTextField} from "@khanacademy/wonder-blocks-form";
 import {spacing} from "@khanacademy/wonder-blocks-tokens";
 import * as React from "react";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
+import type {PerseusPhetSimulationWidgetOptions} from "@khanacademy/perseus-core";
 
-type Props = WidgetEditorProps<PerseusPhetSimulationWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusPhetSimulationWidgetOptions>;
 
 /**
  * An editor for adding a PhET simulation widget that allows users to interact
  * with physics simulations.
  */
 class PhetSimulationEditor extends React.Component<Props> {
-    static defaultProps: PerseusPhetSimulationWidgetOptions =
-        phetSimulationLogic.defaultWidgetOptions;
-
     handleChange(changes: Partial<PerseusPhetSimulationWidgetOptions>) {
         this.props.onChange({
             url: this.props.url,
@@ -26,18 +19,6 @@ class PhetSimulationEditor extends React.Component<Props> {
             ...changes,
         });
     }
-
-    // TODO(LEMS-3643): Remove `getSaveWarnings` once the frontend uses
-    // the new linter rules for save warnings.
-    getSaveWarnings: () => ReadonlyArray<string> = () => {
-        if (
-            makeSafeUrl(this.props.url, "en", "https://phet.colorado.edu") ===
-            null
-        ) {
-            return ["Please enter a URL from the PhET domain."];
-        }
-        return [];
-    };
 
     render(): React.ReactNode {
         return (

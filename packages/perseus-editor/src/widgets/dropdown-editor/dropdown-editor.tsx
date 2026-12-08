@@ -1,7 +1,3 @@
-import {
-    dropdownLogic,
-    type PerseusDropdownWidgetOptions,
-} from "@khanacademy/perseus-core";
 import Button from "@khanacademy/wonder-blocks-button";
 import {TextField} from "@khanacademy/wonder-blocks-form";
 import IconButton from "@khanacademy/wonder-blocks-icon-button";
@@ -14,7 +10,10 @@ import _ from "underscore";
 
 import InfoTip from "../../components/info-tip";
 
+import styles from "./dropdown-editor.module.css";
+
 import type {WidgetEditorProps} from "../widget-editor-props";
+import type {PerseusDropdownWidgetOptions} from "@khanacademy/perseus-core";
 
 type Props = WidgetEditorProps<PerseusDropdownWidgetOptions>;
 
@@ -22,21 +21,12 @@ type Props = WidgetEditorProps<PerseusDropdownWidgetOptions>;
  * An editor for adding a dropdown widget that allows users to select an option from a predefined list.
  */
 class DropdownEditor extends React.Component<Props> {
-    static defaultProps: PerseusDropdownWidgetOptions =
-        dropdownLogic.defaultWidgetOptions;
-
     handleChange(changed: Partial<PerseusDropdownWidgetOptions>) {
-        this.props.onChange({
-            choices: this.props.choices,
-            placeholder: this.props.placeholder,
-            visibleLabel: this.props.visibleLabel,
-            ariaLabel: this.props.ariaLabel,
-            ...changed,
-        });
+        this.props.onChange({...this.props.options, ...changed});
     }
 
     onCorrectChange(choiceIndex: number) {
-        const choices = this.props.choices.map(function (choice, i) {
+        const choices = this.props.options.choices.map(function (choice, i) {
             return _.extend({}, choice, {
                 correct: i === choiceIndex,
             });
@@ -45,7 +35,7 @@ class DropdownEditor extends React.Component<Props> {
     }
 
     onContentChange(choiceIndex: number, newContent: string) {
-        const choices = this.props.choices.slice();
+        const choices = [...this.props.options.choices];
         const choice = _.clone(choices[choiceIndex]);
         choice.content = newContent;
         choices[choiceIndex] = choice;
@@ -53,13 +43,13 @@ class DropdownEditor extends React.Component<Props> {
     }
 
     addChoice: () => void = () => {
-        const choices = this.props.choices;
+        const choices = this.props.options.choices;
         const blankChoice = {content: "", correct: false} as const;
         this.handleChange({choices: choices.concat([blankChoice])});
     };
 
     removeChoice: (arg1: number) => void = (choiceIndex) => {
-        const choices = [...this.props.choices];
+        const choices = [...this.props.options.choices];
         choices.splice(choiceIndex, 1);
         this.handleChange({choices});
     };
@@ -68,7 +58,7 @@ class DropdownEditor extends React.Component<Props> {
         const dropdownGroupName = _.uniqueId("perseus_dropdown_");
         const editingDisabled = this.props.apiOptions?.editingDisabled ?? false;
         return (
-            <div className="perseus-widget-dropdown">
+            <div className={styles.container}>
                 <div className="dropdown-info">
                     <BodyText size="medium" weight="bold" tag="span">
                         Dropdown
@@ -87,7 +77,7 @@ class DropdownEditor extends React.Component<Props> {
                     <BodyText tag="label">
                         Visible label
                         <TextField
-                            value={this.props.visibleLabel ?? ""}
+                            value={this.props.options.visibleLabel ?? ""}
                             onChange={(visibleLabel) =>
                                 this.handleChange({visibleLabel})
                             }
@@ -101,7 +91,7 @@ class DropdownEditor extends React.Component<Props> {
                     <BodyText tag="label">
                         Aria label
                         <TextField
-                            value={this.props.ariaLabel ?? ""}
+                            value={this.props.options.ariaLabel ?? ""}
                             onChange={(ariaLabel) =>
                                 this.handleChange({ariaLabel})
                             }
@@ -130,7 +120,7 @@ class DropdownEditor extends React.Component<Props> {
                     <BodyText tag="label">
                         Placeholder
                         <TextField
-                            value={this.props.placeholder}
+                            value={this.props.options.placeholder}
                             onChange={(placeholder) =>
                                 this.handleChange({placeholder})
                             }
@@ -148,7 +138,7 @@ class DropdownEditor extends React.Component<Props> {
                 </div>
                 <BodyText>Choices</BodyText>
                 <ul className="dropdown-choices">
-                    {this.props.choices.map((choice, i) => {
+                    {this.props.options.choices.map((choice, i) => {
                         const choiceBackgroundColor = choice.correct
                             ? semanticColor.core.background.success.subtle
                             : semanticColor.core.background.critical.subtle;
@@ -189,16 +179,14 @@ class DropdownEditor extends React.Component<Props> {
                     }, this)}
                 </ul>
 
-                <div className="add-choice-container">
-                    <Button
-                        kind="secondary"
-                        disabled={editingDisabled}
-                        onClick={this.addChoice}
-                        startIcon={plusIcon}
-                    >
-                        Add a choice
-                    </Button>
-                </div>
+                <Button
+                    kind="secondary"
+                    disabled={editingDisabled}
+                    onClick={this.addChoice}
+                    startIcon={plusIcon}
+                >
+                    Add a choice
+                </Button>
             </div>
         );
     }

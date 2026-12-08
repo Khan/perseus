@@ -51,7 +51,7 @@ export const imageWidget: ImageWidget = {
 export const mockWidget: MockWidget = {
     type: "mock-widget",
     graded: true,
-    alignment: "default",
+    alignment: "block",
     options: {
         value: "0.3333333333333333",
     },
@@ -152,7 +152,7 @@ export const mockedRandomItem: PerseusRenderer = {
                     },
                 ],
             },
-            alignment: "default",
+            alignment: "block",
         },
         "radio 2": {
             graded: true,
@@ -195,7 +195,7 @@ export const mockedRandomItem: PerseusRenderer = {
                     },
                 ],
             },
-            alignment: "default",
+            alignment: "block",
         },
     },
 } as PerseusRenderer;
@@ -207,6 +207,8 @@ I have reset the sensors to scan for frequencies outside the usual range. By emi
 ## Warp Core Dynamics
 
 Exceeding reaction chamber thermal limit. We have begun power-supply calibration. Force fields have been established on all turbo lifts and crawlways. Computer, run a level-two diagnostic on warp-drive systems. Antimatter containment positive. Warp drive within normal parameters. I read an ion trail characteristic of a freighter escape pod. The bomb had a molecular-decay detonator. Detecting some unusual fluctuations in subspace frequencies.
+
+The warp core usually consists of a matter/antimatter reaction assembly utilizing deuterium and antideuterium reacting in a dilithium crystal matrix, producing a maximum output of four thousand teradynes per second. Antimatter containment is achieved through the use of magnetic fields, which guid and direct the antimatter through the antimatter integrator to injector coils, which precisely compress and stream the antimatter into the form which enters the intermix chamber.
 
 ### Alien Life Forms
 
@@ -243,11 +245,56 @@ This is a paragraph after the block math.
 
 export const tableContent = `# Article with a Markdown table
 
+| column A | column B (right aligned) | column C (centered)    |
+| -------- | -----------------------: | :--------------------: |
+| turtles  | 42                       | $\\text{\\red{red}}$   |
+| bats     | 96                       | $\\text{\\blue{blue}}$ |
+| cabbages | 0                        | $\\dfrac{1}{2}$        |
+`;
+
+export const titledTableContent = `# Article with a Markdown table
+
+|| Magical Creatures ||
 | column A | column B | column C |
 | -------- | -------- | -------- |
 | turtles  | 42       | $\\text{\\red{red}}$ |
 | bats     | 96       | $\\text{\\blue{blue}}$ |
 | cabbages | 0        | $\\dfrac{1}{2}$ |
+`;
+
+export const rowHeaderTableContent = `# Article with Markdown tables with row headers
+
+An empty first column header makes the first column row headers:
+
+|          | column A | column B |
+| -------- | -------- | -------- |
+| turtles  | 42       | $\\text{\\red{red}}$ |
+| bats     | 96       | $\\text{\\blue{blue}}$ |
+
+A bold first column also makes the first column row headers:
+
+| creature     | column A | column B |
+| ------------ | -------- | -------- |
+| **turtles**  | 42       | $\\text{\\red{red}}$ |
+| **bats**     | 96       | $\\text{\\blue{blue}}$ |
+`;
+
+export const layoutTableContent = `# Article with Markdown layout tables
+
+All empty column headers make a layout table:
+
+|          |          |          |
+| -------- | -------- | -------- |
+| turtles  | 42       | $\\text{\\red{red}}$ |
+| bats     | 96       | $\\text{\\blue{blue}}$ |
+
+A layout table's title is rendered as a paragraph rather than a caption:
+
+|| Magical Creatures ||
+|          |          |          |
+| -------- | -------- | -------- |
+| turtles  | 42       | $\\text{\\red{red}}$ |
+| bats     | 96       | $\\text{\\blue{blue}}$ |
 `;
 
 export const codeContent = `# Article with code

@@ -3,12 +3,14 @@ import {
     getDefaultAnswerArea,
     parseAndMigratePerseusItem,
 } from "@khanacademy/perseus-core";
+import classNames from "classnames";
 import * as React from "react";
 import _ from "underscore";
 
 import {A11yContext, createA11yContextValue} from "./components/a11y-context";
 import IssuesPanel from "./components/issues-panel";
 import JsonEditor from "./components/json-editor";
+import styles from "./editor-page.module.css";
 import ItemEditor from "./item-editor";
 import {createDeviceApiOptionsDeriver} from "./util/derive-device-api-options";
 import {gatherLinterIssues} from "./util/gather-linter-issues";
@@ -88,8 +90,6 @@ type State = {
 };
 
 class EditorPage extends React.Component<Props, State> {
-    itemEditor = React.createRef<ItemEditor>();
-
     // Derives the preview's device-adjusted apiOptions with a stable reference
     // across renders (see createDeviceApiOptionsDeriver for why that matters).
     deriveDeviceApiOptions = createDeviceApiOptionsDeriver();
@@ -204,10 +204,6 @@ class EditorPage extends React.Component<Props, State> {
         });
     }
 
-    getSaveWarnings(): any {
-        return this.itemEditor.current?.getSaveWarnings();
-    }
-
     handleChange = (toChange: Partial<PerseusItem>) => {
         const newProps = _(this.props).pick("question", "hints", "answerArea");
         _(newProps).extend(toChange);
@@ -228,7 +224,6 @@ class EditorPage extends React.Component<Props, State> {
     };
 
     render(): React.ReactNode {
-        let className = "framework-perseus";
         const editingDisabled = this.props.apiOptions?.editingDisabled ?? false;
 
         const touch =
@@ -239,9 +234,11 @@ class EditorPage extends React.Component<Props, State> {
             touch,
         });
 
-        if (deviceBasedApiOptions.isMobile) {
-            className += " " + ClassNames.MOBILE;
-        }
+        const className = classNames(
+            "framework-perseus",
+            styles.editorPage,
+            deviceBasedApiOptions.isMobile && ClassNames.MOBILE,
+        );
 
         return (
             <Dependencies.DependenciesContext.Provider
@@ -254,7 +251,7 @@ class EditorPage extends React.Component<Props, State> {
                         editingDisabled: this.props.apiOptions?.editingDisabled,
                     }}
                 >
-                    <div id="perseus" className={className}>
+                    <div className={className}>
                         <div style={{marginBlockEnd: 10}}>
                             {!this.props.jsonMode && (
                                 <HUD
@@ -303,7 +300,6 @@ class EditorPage extends React.Component<Props, State> {
                                     </div>
                                 </div>
                                 <ItemEditor
-                                    ref={this.itemEditor}
                                     itemId={this.props.itemId}
                                     question={this.props.question}
                                     hints={this.props.hints}

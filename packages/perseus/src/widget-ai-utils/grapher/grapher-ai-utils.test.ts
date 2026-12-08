@@ -1,4 +1,4 @@
-import {renderQuestion} from "../../widgets/__testutils__/render-question";
+import {renderQuestion} from "../../__testutils__/render-question";
 
 import {getPromptJSON} from "./grapher-ai-utils";
 
@@ -13,7 +13,7 @@ const question: PerseusRenderer = {
     widgets: {
         "grapher 1": {
             type: "grapher",
-            alignment: "default",
+            alignment: "block",
             static: false,
             graded: true,
             options: {

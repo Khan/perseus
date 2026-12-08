@@ -55,7 +55,7 @@ describe("core-widget-registry", () => {
             graded: true,
             static: false,
             version: {major: 0, minor: 0},
-            alignment: "default",
+            alignment: "block",
         } as unknown as PerseusWidget;
 
         beforeEach(() => {
@@ -78,14 +78,14 @@ describe("core-widget-registry", () => {
                 type: "non-existent-widget",
                 options: {foo: 1},
             } as unknown as PerseusWidget;
-            const traverseRenderer = jest.fn();
+            const traverseRenderer = rs.fn();
 
             expect(traverseChildWidgets(widget, traverseRenderer)).toBe(widget);
         });
 
         it("returns the widget unchanged if widget has no traverseChildWidgets", () => {
             const widget = validRadioWidget;
-            const traverseRenderer = jest.fn();
+            const traverseRenderer = rs.fn();
 
             const result = traverseChildWidgets(widget, traverseRenderer);
             expect(result).toBe(widget);
@@ -98,7 +98,7 @@ describe("core-widget-registry", () => {
                 // eslint-disable-next-line no-restricted-syntax
                 options: {foo: 1} as any,
             };
-            const traverseRenderer = jest.fn();
+            const traverseRenderer = rs.fn();
 
             const result = traverseChildWidgets(widget, traverseRenderer);
 
@@ -114,12 +114,12 @@ describe("core-widget-registry", () => {
             registerWidget("_inline-widget_", {
                 name: "_inline-widget_",
                 defaultWidgetOptions: {},
-                defaultAlignment: "inline-block",
+                supportedAlignments: ["inline-block"],
             });
             registerWidget("_block-widget_", {
                 name: "_block-widget_",
                 defaultWidgetOptions: {},
-                defaultAlignment: "block",
+                supportedAlignments: ["block"],
             });
             registerWidget("_no-alignment-widget_", {
                 name: "_no-alignment-widget_",
@@ -139,8 +139,8 @@ describe("core-widget-registry", () => {
             expect(isInlineWidget("_no-alignment-widget_")).toBe(false);
         });
 
-        it("uses the default alignment when alignment is 'default'", () => {
-            expect(isInlineWidget("_inline-widget_", "default")).toBe(true);
+        it("uses the default alignment when alignment is undefined", () => {
+            expect(isInlineWidget("_inline-widget_", undefined)).toBe(true);
         });
 
         it("uses the given alignment instead of the default", () => {

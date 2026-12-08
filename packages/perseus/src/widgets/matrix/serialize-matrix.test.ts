@@ -6,9 +6,7 @@ import {
 import {screen, act} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
-import {renderQuestion} from "../../__tests__/test-utils";
-import * as Dependencies from "../../dependencies";
-import {testDependencies} from "../../testing/test-dependencies";
+import {renderItem} from "../../__testutils__/render-item";
 import {registerAllWidgetsForTesting} from "../../util/register-all-widgets-for-testing";
 
 import type {PerseusItem} from "@khanacademy/perseus-core";
@@ -58,12 +56,8 @@ describe("Matrix serialization", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventLib.setup({
-            advanceTimers: jest.advanceTimersByTime,
+            advanceTimers: rs.advanceTimersByTime,
         });
-
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     afterEach(() => {
@@ -71,12 +65,12 @@ describe("Matrix serialization", () => {
         // If we don't spin the timers here, then the timer fires in the test
         // _after_ and breaks it because we do setState() in the callback,
         // and by that point the component has been unmounted.
-        act(() => jest.runOnlyPendingTimers());
+        act(() => rs.runOnlyPendingTimers());
     });
 
     it("should serialize the current state", async () => {
         // Arrange
-        const {renderer} = renderQuestion(generateBasicMatrix());
+        const {renderer} = renderItem(generateBasicMatrix());
 
         await userEvent.type(screen.getAllByRole("textbox")[0], "1");
         await userEvent.type(screen.getAllByRole("textbox")[1], "2");
@@ -90,7 +84,7 @@ describe("Matrix serialization", () => {
         expect(state).toEqual({
             question: {
                 "matrix 1": {
-                    alignment: "default",
+                    alignment: "block",
                     static: false,
                     matrixBoardSize: [2, 2],
                     prefix: "",

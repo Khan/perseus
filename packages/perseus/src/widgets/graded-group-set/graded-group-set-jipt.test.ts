@@ -4,15 +4,17 @@
  * easier for translators.
  */
 
+import {renderQuestion} from "../../__testutils__/render-question";
 import * as Dependencies from "../../dependencies";
 import {testDependencies} from "../../testing/test-dependencies";
-import {renderQuestion} from "../__testutils__/render-question";
 
 import {article1} from "./graded-group-set.testdata";
 
+import type {Mock} from "@rstest/core";
+
 describe("graded-group-set", () => {
     beforeEach(() => {
-        jest.spyOn(Dependencies, "getDependencies").mockReturnValue({
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue({
             ...testDependencies,
             JIPT: {
                 useJIPT: true,
@@ -21,12 +23,12 @@ describe("graded-group-set", () => {
 
         // Mocked for loading graphie in svg-image
         // eslint-disable-next-line no-restricted-syntax
-        global.fetch = jest.fn(() =>
+        global.fetch = rs.fn(() =>
             Promise.resolve({
                 text: () => "",
                 ok: true,
             }),
-        ) as jest.Mock;
+        ) as Mock;
     });
 
     it("should render all graded groups", () => {
