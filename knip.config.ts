@@ -95,6 +95,9 @@ const config: KnipConfig = {
         "packages/math-input": basePackageConfigWithTestHelpers,
         "packages/perseus": basePackageConfigWithTestHelpers,
         "packages/perseus-editor": basePackageConfigWithTestHelpers,
+        // The Claude plugin has no TypeScript, only Markdown skills.
+        // TODO(anakaren): revisit this when the plugin gets a TypeScript MCP server.
+        "packages/perseus-claude-plugin": ignoredPackageConfig,
         "packages/perseus-core": {
             ...basePackageConfig,
             entry: [
