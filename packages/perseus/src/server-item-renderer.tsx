@@ -106,6 +106,8 @@ function ServerItemRenderer(
     const {strings} = React.useContext(PerseusI18nContext);
     const loadingContext = React.useContext(LoadingContext);
 
+    // We notify through both of these channels so that clients can use either
+    // the direct callback prop _or_ the `LoadingContext` API.
     function onRendered(isRendered: boolean) {
         props.onRendered?.(isRendered);
         loadingContext.onRendered(isRendered);
@@ -114,6 +116,10 @@ function ServerItemRenderer(
     // The focus handlers below are handed to the Renderers once and then
     // called later, so they read the latest props through these refs
     // rather than the props they closed over.
+    // TODO(jeremy): Replace `latestProps` with handlers created on each
+    // render once Renderer no longer deep-compares its props in
+    // `shouldComponentUpdate` (a new handler would re-render it every time),
+    // or with `useEffectEvent` once we're on React 19.2.
     const latestProps = React.useRef(props);
     latestProps.current = props;
     const latestOnRendered = React.useRef(onRendered);
@@ -133,7 +139,11 @@ function ServerItemRenderer(
         [],
     );
     const hintsRendererRef = React.useRef<HintsRenderer | null>(null);
+    // The focused path across both the question and hints Renderers.
     const currentFocusRef = React.useRef<FocusPath>(null);
+    // TODO(jeremy): Replace this with a `useUserInput` hook and an
+    // `onUserInputChange` prop, so callers receive input rather than polling
+    // `getUserInput()`.
     const userInputRef = React.useRef<UserInputMap>({});
     const fullyRenderedRef = React.useRef(false);
     /**
@@ -145,6 +155,10 @@ function ServerItemRenderer(
      * visible to us until a later render pass — by which point we'd
      * already have called `onRendered()` under the assumption there were
      * no assets to wait for.
+     *
+     * TODO(jeremy): Have assets register in `componentDidMount` or
+     * `useLayoutEffect` instead of while rendering. Child layout effects run
+     * before ours, so this could then be state.
      */
     const assetStatusesRef = React.useRef<{[assetKey: string]: boolean}>({});
 
@@ -168,8 +182,8 @@ function ServerItemRenderer(
         }
     }, []);
 
-    // This must be stable, otherwise SvgImage's shouldComponentUpdate
-    // won't behave correctly and we'll get an infinite loop.
+    // Stable, so the AssetContext value built from it doesn't change between
+    // renders.
     const setAssetStatus = React.useCallback(
         (assetKey: string, status: boolean) => {
             assetStatusesRef.current[assetKey] = status;
@@ -292,6 +306,8 @@ function ServerItemRenderer(
 
     // The handle is the same object for as long as we're mounted, even
     // when the caller supplies a new callback ref.
+    // TODO(jeremy): Shrink the handle to `focus` and `blur`. User input could
+    // come through a prop, and widget IDs from `getWidgetIdsFromContent`.
     const handle = React.useMemo<ServerItemRendererHandle>(
         () => ({
             focus: () => questionRendererRef.current!.focus(),
