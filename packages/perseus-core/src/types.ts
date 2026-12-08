@@ -1,20 +1,6 @@
 // Types that can be shared between Perseus packages
 // ideally without causing circular dependencies
 
-// Interfact currently only implemented by
-// ServerItemRenderer
-export interface RendererInterface {
-    // TODO(LEMS-3185): remove serializedState
-    /**
-     * @deprecated - do not use in new code.
-     */
-    getSerializedState(): any;
-    // TODO(LEMS-3185): remove serializedState
-    blur(): void;
-    focus(): boolean | null | undefined;
-    props: any;
-}
-
 // Base marker, with the props that are set by the editor.
 export type MarkerType = {
     // The list of correct answers expected for the marker.
