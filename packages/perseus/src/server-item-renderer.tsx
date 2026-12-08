@@ -69,6 +69,8 @@ type SerializedState = {
  */
 export type ServerItemRendererHandle = KeypadContextRendererInterface &
     GetPromptJSONInterface & {
+        // TODO(jeremy): Weirdly, KeypadContextRendererInterface has blur(),
+        // but not focus(). o_O
         focus(): boolean | null | undefined;
         /**
          * Returns an object of the widget `.getUserInput()` results
@@ -79,12 +81,10 @@ export type ServerItemRendererHandle = KeypadContextRendererInterface &
          * the question content.
          */
         getWidgetIds(): ReadonlyArray<string>;
-        // TODO(LEMS-3185): remove serializedState
         /**
-         * Get a representation of the current state of the item.
-         *
          * @deprecated - do not use in new code.
          */
+        // TODO(LEMS-3185): remove serializedState
         getSerializedState(): SerializedState;
     };
 
@@ -320,6 +320,8 @@ function ServerItemRenderer(
         onFocusChange: handleFocusChange,
     } as const;
 
+    // Build a small wrapper object around our asset status values that
+    // conforms to the API needed by the AssetContext.Provider.
     const assetContextValue = React.useMemo(
         () => ({
             assetStatuses: assetStatusesRef.current,
