@@ -13000,11 +13000,11 @@ table: [[☃ table 1]]
                                       aria-disabled="true"
                                       aria-invalid="false"
                                       aria-required="false"
-                                      class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-vertical-fe3cd78f wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f"
+                                      class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f wb-text-area-autoResize-fe3cd78f"
                                       id="aria-label-:r59:"
                                       placeholder="Ex. Point at (x, y)"
                                       readonly=""
-                                      style="min-block-size: calc((1 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
+                                      style="min-block-size: calc((1 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin))); height: calc(0px + 1px + 1px); max-height: calc((6 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
                                     />
                                   </div>
                                   <button
