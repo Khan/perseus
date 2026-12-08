@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Publishes the Claude plugin to GitHub Releases when its version has no
-# complete release yet. Runs in CI after Changesets publishes; see publish.yml.
+# complete release yet. See publish.yml.
 # Safe to re-run, like `changeset publish`: a failed run is fixed by re-running
 # the job.
 set -euo pipefail
