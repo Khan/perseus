@@ -1,5 +1,12 @@
 # @khanacademy/perseus
 
+## 96.0.1
+
+### Patch Changes
+
+-   Updated dependencies [[`b41ce6e`](https://github.com/Khan/perseus/commit/b41ce6e359168784c324e47cb213caca3963cadf)]:
+    -   @khanacademy/perseus-linter@8.4.0
+
 ## 96.0.0
 
 ### Major Changes

@@ -1,5 +1,11 @@
 # @khanacademy/perseus-linter
 
+## 8.4.0
+
+### Minor Changes
+
+-   [#4647](https://github.com/Khan/perseus/pull/4647) [`b41ce6e`](https://github.com/Khan/perseus/commit/b41ce6e359168784c324e47cb213caca3963cadf) Thanks [@handeyeco](https://github.com/handeyeco)! - Add lint rule to prevent Sorter from having duplicate cards
+
 ## 8.3.4
 
 ### Patch Changes

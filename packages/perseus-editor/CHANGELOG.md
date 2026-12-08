@@ -1,5 +1,21 @@
 # @khanacademy/perseus-editor
 
+## 47.0.1
+
+### Patch Changes
+
+-   [#4648](https://github.com/Khan/perseus/pull/4648) [`acb0080`](https://github.com/Khan/perseus/commit/acb0080e15197d46fc1968df33e06cf87f04b1a0) Thanks [@jandrade](https://github.com/jandrade)! - Fix the negative margins in the locked point and vector settings, which were dropped as invalid CSS, and make the locked figure aria label field grow with its content
+
+-   [#4603](https://github.com/Khan/perseus/pull/4603) [`d5847c1`](https://github.com/Khan/perseus/commit/d5847c1b80d49d05fd898b836c87d65f57f88fd2) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Add the Editor component and "Insert Blank" button to FITB editor
+
+-   [#4601](https://github.com/Khan/perseus/pull/4601) [`9795f1b`](https://github.com/Khan/perseus/commit/9795f1b8c86ff2576e0c1f64a6548f9a7614a10e) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Add ability to override extra controls in Editor component
+
+-   [#4604](https://github.com/Khan/perseus/pull/4604) [`32851b8`](https://github.com/Khan/perseus/commit/32851b876ac6b10df1b69ae6a3eaf46383868fe5) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Add Choice settings to FITB editor
+
+-   Updated dependencies [[`b41ce6e`](https://github.com/Khan/perseus/commit/b41ce6e359168784c324e47cb213caca3963cadf)]:
+    -   @khanacademy/perseus-linter@8.4.0
+    -   @khanacademy/perseus@96.0.1
+
 ## 47.0.0
 
 ### Major Changes
