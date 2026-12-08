@@ -7,7 +7,8 @@ Convert `ServerItemRenderer` to a function component. Its ref is now a
 type export, and offers only `focus`, `blur`, `getPromptJSON`, `getUserInput`,
 `getWidgetIds`, and `getSerializedState`: `questionRenderer`, `focusPath`,
 `blurPath`, `getDOMNodeForPath`, `getInputPaths` and `getNumHints` are gone
-(use the item's `hints.length` instead).
+(use the item's `hints.length` instead). The ref is `null` once
+`ServerItemRenderer` unmounts; don't call a copy of the handle after that.
 
 `ServerItemRenderer` also takes an `onRendered` prop, called once the item
 and its assets have rendered; a `LoadingContext` provider's `onRendered` is

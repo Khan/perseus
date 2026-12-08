@@ -63,6 +63,9 @@ type SerializedState = {
 
 /**
  * The imperative API callers reach through a ref to the ServerItemRenderer.
+ *
+ * React sets the ref to `null` when the ServerItemRenderer unmounts. Don't
+ * keep a copy of the handle past that: its methods expect it to be mounted.
  */
 export type ServerItemRendererHandle = KeypadContextRendererInterface &
     GetPromptJSONInterface & {
@@ -290,30 +293,23 @@ const ServerItemRenderer = React.forwardRef<ServerItemRendererHandle, Props>(
 
         // Keep the handle stable even when a caller supplies a new callback
         // ref. Some callers store it in state, so a new object would trigger
-        // another render and repeat indefinitely. While the Renderer isn't
-        // mounted, the methods do nothing and return empty values.
+        // another render and repeat indefinitely.
         const handle = React.useMemo<ServerItemRendererHandle>(
             () => ({
-                focus: () => questionRendererRef.current?.focus() ?? false,
+                focus: () => questionRendererRef.current!.focus(),
                 blur: () => {
                     if (currentFocusRef.current) {
-                        questionRendererRef.current?.blurPath(
+                        questionRendererRef.current!.blurPath(
                             currentFocusRef.current,
                         );
                     }
                 },
                 getPromptJSON: () =>
-                    questionRendererRef.current?.getPromptJSON() ?? {
-                        content: "",
-                        widgets: {},
-                    },
-                getUserInput: () =>
-                    questionRendererRef.current ? userInputRef.current : {},
-                getWidgetIds: () =>
-                    questionRendererRef.current?.getWidgetIds() ?? [],
+                    questionRendererRef.current!.getPromptJSON(),
+                getUserInput: () => userInputRef.current,
+                getWidgetIds: () => questionRendererRef.current!.getWidgetIds(),
                 getSerializedState: () => ({
-                    question:
-                        questionRendererRef.current?.getSerializedState() ?? {},
+                    question: questionRendererRef.current!.getSerializedState(),
                     hints: hintsRendererRef.current?.getSerializedState(),
                 }),
             }),

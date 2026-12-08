@@ -752,53 +752,6 @@ describe("server item renderer", () => {
         expect(screen.getByText("Renderer ready")).toBeInTheDocument();
     });
 
-    describe("handle used after unmounting", () => {
-        it("does nothing and returns empty values", () => {
-            // Arrange
-            const {renderer, unmount} = renderItem(itemWithMockWidget);
-            unmount();
-
-            // Act, Assert
-            expect(() => renderer.blur()).not.toThrow();
-            expect(renderer.focus()).toBe(false);
-            expect(renderer.getWidgetIds()).toEqual([]);
-            expect(renderer.getPromptJSON()).toEqual({
-                content: "",
-                widgets: {},
-            });
-        });
-
-        it("returns empty user input", async () => {
-            // Arrange
-            const item = generateTestPerseusItem({
-                question: generateTestPerseusRenderer({
-                    content: "[[☃ mock-widget 1]]",
-                    widgets: {
-                        "mock-widget 1": {
-                            type: "mock-widget",
-                            options: {value: ""},
-                        } satisfies MockWidgetType,
-                    },
-                }),
-            });
-            const {renderer, unmount} = renderItem(item);
-            await userEvent.type(
-                screen.getByRole("textbox", {name: "Mock Widget"}),
-                "42",
-            );
-            expect(renderer.getUserInput()).toEqual({
-                "mock-widget 1": {currentValue: "42"},
-            });
-            unmount();
-
-            // Act
-            const userInput = renderer.getUserInput();
-
-            // Assert
-            expect(userInput).toEqual({});
-        });
-    });
-
     describe("state serialization", () => {
         it("should serialize the current state", async () => {
             // Arrange
