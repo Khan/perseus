@@ -179,12 +179,15 @@ describe("fill-in-the-blank-editor", () => {
             );
 
             // Assert
-            expect(onChange).toHaveBeenLastCalledWith(
-                expect.objectContaining({
-                    tiles: options.tiles,
-                    randomize: true,
-                }),
-            );
+            expect(onChange).toHaveBeenLastCalledWith({
+                content: expect.stringContaining("[[☃ blank 2]]"),
+                widgets: {
+                    "blank 1": options.widgets["blank 1"],
+                    "blank 2": expect.objectContaining({type: "blank"}),
+                },
+                tiles: options.tiles,
+                randomize: true,
+            });
         });
 
         it("keeps the tiles and randomize setting when typing", async () => {
@@ -200,12 +203,12 @@ describe("fill-in-the-blank-editor", () => {
             );
 
             // Assert
-            expect(onChange).toHaveBeenLastCalledWith(
-                expect.objectContaining({
-                    tiles: options.tiles,
-                    randomize: true,
-                }),
-            );
+            expect(onChange).toHaveBeenLastCalledWith({
+                content: "The [[☃ blank 1]] drum.x",
+                widgets: options.widgets,
+                tiles: options.tiles,
+                randomize: true,
+            });
         });
 
         it("numbers a new blank after the existing ones", async () => {
