@@ -9,8 +9,12 @@ const styles = {
         paddingLeft: "0.2rem",
     },
     content: {
-        borderLeft:
-            "var(--wb-border-width-none) solid var(--wb-semanticColor-core-border-neutral-subtle)",
+        // Longhands, not the `borderLeft` shorthand: contentExpanded
+        // overrides borderLeftWidth, and React warns when a rerender mixes
+        // a shorthand with its longhands in an inline style.
+        borderLeftColor: "var(--wb-semanticColor-core-border-neutral-subtle)",
+        borderLeftStyle: "solid",
+        borderLeftWidth: "var(--wb-border-width-none)",
         display: "inline-grid",
         position: "relative",
     },
