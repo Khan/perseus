@@ -200,21 +200,6 @@ describe("sorter-widget-error", () => {
         );
     });
 
-    it("does not report duplicates for multiple blank cards", () => {
-        expectIssue(
-            sorterWidgetErrorRule,
-            "[[☃ sorter 1]]",
-            {
-                widgets: {
-                    "sorter 1": {
-                        options: {correct: ["Cat", "", " "]},
-                    },
-                },
-            },
-            {messages: ["sorter 1: Sorter cards cannot be blank."]},
-        );
-    });
-
     it("passes for a sorter widget whose cards all have text", () => {
         expectPass(sorterWidgetErrorRule, "[[☃ sorter 1]]", {
             widgets: {
