@@ -73,7 +73,7 @@ function LockedFigureAria(props: Props) {
                 }}
                 placeholder="Ex. Point at (x, y)"
                 rows={1}
-                resizeType="vertical"
+                autoResize={true}
             />
 
             <Button
