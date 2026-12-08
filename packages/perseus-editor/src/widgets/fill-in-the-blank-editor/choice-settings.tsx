@@ -12,9 +12,6 @@ import styles from "./fill-in-the-blank-editor.module.css";
 
 import type {PerseusFillInTheBlankTile} from "@khanacademy/perseus-core";
 
-// Keep the InfoTip next to the label instead of at the far end of the row.
-const contextLabelStyles = {contextLabel: {marginInlineEnd: "auto"}};
-
 type Props = {
     tile: PerseusFillInTheBlankTile;
     index: number;
@@ -141,3 +138,6 @@ export function ChoiceSettings({
         </PerseusEditorAccordion>
     );
 }
+
+// Keep the InfoTip next to the label instead of at the far end of the row.
+const contextLabelStyles = {contextLabel: {marginInlineEnd: "auto"}};
