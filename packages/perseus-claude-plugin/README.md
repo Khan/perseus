@@ -35,8 +35,8 @@ they treat any `github.com` URL as a Git repository.
 Build the plugin and load it into one session:
 
 ```bash
-packages/perseus-claude-plugin/build.sh
-claude --plugin-dir packages/perseus-claude-plugin/dist/perseus-claude-plugin.zip
+./build.sh
+claude --plugin-dir ./dist/perseus-claude-plugin
 ```
 
 ## Release (Engineers)

@@ -14,7 +14,7 @@ TAG="$PACKAGE_NAME@$VERSION"
 # Never moves, so its marketplace.json URL is the one authors' settings use.
 LATEST_TAG=claude-plugin-latest
 DIST_DIR="$PACKAGE_DIR/dist"
-ZIP_NAME=perseus-claude-plugin.zip
+ZIP_NAME="perseus-claude-plugin-$VERSION.zip"
 MARKETPLACE_NAME=marketplace.json
 
 # A release is complete when it has marketplace.json, since that's the last
@@ -61,24 +61,9 @@ ZIP_URL=$(gh release view "$TAG" --json assets \
     --jq ".assets[] | select(.name == \"$ZIP_NAME\") | .url")
 ZIP_SHA256=$(sha256sum "$DIST_DIR/$ZIP_NAME" | cut -d " " -f 1)
 
-node -e '
-    const fs = require("node:fs");
-    const [packageDir, zipUrl, zipSha256, marketplacePath] =
-        process.argv.slice(1);
-    const pluginJson = require(`./${packageDir}/.claude-plugin/plugin.json`);
-    const marketplace = {
-        name: "perseus",
-        owner: {name: "Khan Academy"},
-        plugins: [
-            {
-                name: pluginJson.name,
-                description: pluginJson.description,
-                source: {source: "archive", url: zipUrl, sha256: zipSha256},
-            },
-        ],
-    };
-    fs.writeFileSync(marketplacePath, JSON.stringify(marketplace, null, 4));
-' "$PACKAGE_DIR" "$ZIP_URL" "$ZIP_SHA256" "$DIST_DIR/$MARKETPLACE_NAME"
+utils/write-claude-plugin-marketplace.ts \
+    "$PACKAGE_DIR/.claude-plugin/plugin.json" "$ZIP_URL" "$ZIP_SHA256" \
+    "$DIST_DIR/$MARKETPLACE_NAME"
 
 gh release upload "$TAG" "$DIST_DIR/$MARKETPLACE_NAME"
 upload_to_latest
