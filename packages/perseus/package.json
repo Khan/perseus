@@ -3,7 +3,7 @@
     "description": "Core Perseus API (includes renderers and widgets)",
     "author": "Khan Academy",
     "license": "MIT",
-    "version": "95.1.1",
+    "version": "96.0.0",
     "publishConfig": {
         "access": "public",
         "exports": {
@@ -125,6 +125,6 @@
     },
     "keywords": [],
     "khan": {
-        "catalogHash": "2b111d1af15c7078"
+        "catalogHash": "2a000889d6c9995b"
     }
 }

@@ -6,15 +6,16 @@ import {
 } from "@khanacademy/perseus-core";
 import * as React from "react";
 
-import {ServerItemRendererWithDebugUI} from "../../../testing/server-item-renderer-with-debug-ui";
-import {articleDecorator} from "../../__testutils__/story-decorators";
+import {ServerItemRendererWithDebugUI} from "../../testing/server-item-renderer-with-debug-ui";
+import {articleDecorator} from "../__testutils__/story-decorators";
+
 import {
     basicQuestion,
     longTextWithTeX,
     simpleTexQuestion,
     texQuestion,
     twoCardVerticalQuestion,
-} from "../sorter.testdata";
+} from "./sorter.testdata";
 
 import type {PerseusItem, SorterLegend} from "@khanacademy/perseus-core";
 import type {Meta, StoryObj} from "@storybook/react-vite";
@@ -27,12 +28,11 @@ const meta = {
     title: "Widgets/Sorter/Drag and Drop",
     component: ServerItemRendererWithDebugUI,
     tags: ["!autodocs"],
-    globals: {featureFlags: ["dnd-widget-sorter"]},
     parameters: {
         docs: {
             description: {
                 component:
-                    "The drag-and-drop Sorter, behind the `dnd-widget-sorter` feature flag. Learners drag each card from the choice bank into a blank, or move it with the card's actions menu.",
+                    "The drag-and-drop Sorter. Learners drag each card from the choice bank into a blank, or move it with the card's actions menu.",
             },
         },
     },

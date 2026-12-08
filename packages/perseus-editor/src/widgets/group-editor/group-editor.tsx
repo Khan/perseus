@@ -2,10 +2,10 @@ import * as React from "react";
 
 import Editor from "../../editor";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusGroupWidgetOptions} from "@khanacademy/perseus-core";
 
-type Props = WidgetEditorProps<PerseusGroupWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusGroupWidgetOptions>;
 
 class GroupEditor extends React.Component<Props> {
     render(): React.ReactNode {

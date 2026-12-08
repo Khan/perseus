@@ -1,6 +1,5 @@
 import {components} from "@khanacademy/perseus";
 import * as React from "react";
-import _ from "underscore";
 
 import Editor from "../../editor";
 
@@ -28,11 +27,7 @@ class DefinitionEditor extends React.Component<Props> {
     }
 
     handleChange(changed: Partial<PerseusDefinitionWidgetOptions>) {
-        this.props.onChange({
-            togglePrompt: this.props.togglePrompt,
-            definition: this.props.definition,
-            ...changed,
-        });
+        this.props.onChange({...this.props.options, ...changed});
     }
 
     render(): React.ReactNode {
@@ -49,7 +44,7 @@ class DefinitionEditor extends React.Component<Props> {
                     <label>
                         Word to be defined:{" "}
                         <TextInput
-                            value={this.props.togglePrompt}
+                            value={this.props.options.togglePrompt}
                             onChange={(togglePrompt) =>
                                 this.handleChange({togglePrompt})
                             }
@@ -60,18 +55,11 @@ class DefinitionEditor extends React.Component<Props> {
                 <div className="perseus-widget-row">
                     <Editor
                         apiOptions={this.props.apiOptions}
-                        content={this.props.definition}
+                        content={this.props.options.definition}
                         widgetEnabled={false}
                         placeholder="definition goes here"
-                        onChange={(props) => {
-                            const newProps: Record<string, any> = {};
-                            // TODO(LEMS-4610): remove this _.has check once
-                            // the editor passes the entire Renderer to
-                            // onChange.
-                            if (_.has(props, "content")) {
-                                newProps.definition = props.content;
-                            }
-                            this.handleChange(newProps);
+                        onChange={({content}) => {
+                            this.handleChange({definition: content});
                         }}
                     />
                 </div>

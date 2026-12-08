@@ -1,5 +1,8 @@
 import {ApiOptions, Dependencies} from "@khanacademy/perseus";
-import {generateInteractiveGraphOptions} from "@khanacademy/perseus-core";
+import {
+    generateInteractiveGraphOptions,
+    getDefaultFigureForType,
+} from "@khanacademy/perseus-core";
 import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
 import {render, screen, waitFor, within} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
@@ -60,6 +63,48 @@ describe("InteractiveGraphEditor", () => {
                 "Graph the correct answer in the graph below and ensure the equation or point coordinates displayed represent the correct answer.",
             ),
         ).toBeInTheDocument();
+    });
+
+    it("renders the given locked figures", async () => {
+        // Arrange, Act
+        render(
+            <InteractiveGraphEditor
+                {...segmentProps}
+                lockedFigures={[getDefaultFigureForType("point")]}
+            />,
+            {wrapper: RenderStateRoot},
+        );
+
+        // Assert
+        expect(
+            await screen.findByRole("button", {name: /^Point/}),
+        ).toBeInTheDocument();
+    });
+
+    it("calls onChange when a locked figure is added", async () => {
+        // Arrange
+        const onChangeMock = rs.fn();
+        render(
+            <InteractiveGraphEditor
+                {...segmentProps}
+                lockedFigures={[]}
+                onChange={onChangeMock}
+            />,
+            {wrapper: RenderStateRoot},
+        );
+
+        // Act
+        await userEvent.click(
+            screen.getByRole("button", {name: "Add locked figure"}),
+        );
+        await userEvent.click(await screen.findByText("point"));
+
+        // Assert
+        expect(onChangeMock).toHaveBeenCalledWith(
+            expect.objectContaining({
+                lockedFigures: [getDefaultFigureForType("point")],
+            }),
+        );
     });
 
     it("changing the graph should call onChange", async () => {

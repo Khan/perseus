@@ -1,4 +1,4 @@
-import {render, screen} from "@testing-library/react";
+import {act, render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
@@ -46,6 +46,9 @@ describe("Marker", () => {
             await userEvent.click(
                 screen.getByRole("button", {name: "Edit marker: Marker 1"}),
             );
+            // Let the Popover's async floating-ui positioning settle inside
+            // act().
+            await act(() => Promise.resolve());
 
             // Assert
             expect(screen.getByDisplayValue("Marker 1")).toBeInTheDocument();
@@ -77,6 +80,9 @@ describe("Marker", () => {
             await userEvent.click(
                 screen.getByRole("button", {name: "Edit marker: Marker 1"}),
             );
+            // Let the Popover's async floating-ui positioning settle inside
+            // act().
+            await act(() => Promise.resolve());
 
             // Assert
             expect(screen.getByDisplayValue("Marker 1")).toBeInTheDocument();
