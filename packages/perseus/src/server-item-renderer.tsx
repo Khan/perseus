@@ -198,8 +198,8 @@ function ServerItemRenderer(
         [],
     );
 
-    // Sets the current focus path and element and
-    // send an onChangeFocus event back to our parent.
+    // Set the current focus path and element and sends an onChangeFocus event
+    // back to our parent.
     const setCurrentFocus = React.useCallback(
         (newFocus: FocusPath) => {
             const {apiOptions, keypadElement} = latestProps.current;
@@ -245,8 +245,8 @@ function ServerItemRenderer(
                         prevFocus,
                         keypadHeight,
                         // @ts-expect-error [FEI-5003] - TS2345 - Argument of type 'false | Element | Text | null | undefined' is not assignable to parameter of type 'HTMLElement | undefined'.
-                        // This runs a tick later, when the renderer
-                        // may have unmounted.
+                        // This runs a tick later, when the renderer may have
+                        // unmounted.
                         didFocusInput &&
                             questionRendererRef.current?.getDOMNodeForPath(
                                 newFocus,
