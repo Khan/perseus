@@ -1031,7 +1031,7 @@ describe("renderer", () => {
 
         it("doesn't report a blur after unmounting while it's pending", async () => {
             // Arrange
-            const onFocusChange = jest.fn();
+            const onFocusChange = rs.fn();
             const {unmount} = renderQuestion(question2, {
                 apiOptions: {onFocusChange},
             });
@@ -1041,7 +1041,7 @@ describe("renderer", () => {
 
             // Act
             unmount();
-            act(() => jest.runAllTimers());
+            act(() => rs.runAllTimers());
 
             // Assert
             expect(onFocusChange.mock.calls).toEqual([
