@@ -5,9 +5,6 @@
 // TODO(LEMS-4610): delete this file once the migration is complete.
 //  The migration is complete when the array is empty.
 export const widgetEditorsWithOptionsSpread = [
-    "cs-program",
-    "definition",
-    "dropdown",
     "explanation",
     "expression",
     "fill-in-the-blank",
