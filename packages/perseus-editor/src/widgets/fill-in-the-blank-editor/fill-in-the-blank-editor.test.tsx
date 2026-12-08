@@ -255,7 +255,7 @@ describe("fill-in-the-blank-editor", () => {
     });
 
     describe("choices", () => {
-        it("disables Add a choice when editing is disabled", () => {
+        it(`disables "Add a choice" button when editing is disabled`, () => {
             // Arrange, Act
             render(
                 <FillInTheBlankEditor
