@@ -1,5 +1,51 @@
 # @khanacademy/perseus-editor
 
+## 47.0.0
+
+### Major Changes
+
+-   [#4580](https://github.com/Khan/perseus/pull/4580) [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove `padding` from Sorter schema
+
+### Patch Changes
+
+-   [#4577](https://github.com/Khan/perseus/pull/4577) [`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove dnd-widget-sorter feature flag
+
+-   [#4643](https://github.com/Khan/perseus/pull/4643) [`03e08cb`](https://github.com/Khan/perseus/commit/03e08cbc5159f5e640f24e94267b62ba974857e0) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved widget options to an `options` prop in the Dropdown editor.
+
+-   Updated dependencies [[`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5), [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa), [`cf1b0e6`](https://github.com/Khan/perseus/commit/cf1b0e660de04493e3059b5a78d613b441395128), [`ca34d1b`](https://github.com/Khan/perseus/commit/ca34d1b1213ea79238d95bead2159f4bddce44fd)]:
+    -   @khanacademy/perseus-core@44.0.0
+    -   @khanacademy/perseus@96.0.0
+    -   @khanacademy/keypad-context@6.0.21
+    -   @khanacademy/kmath@3.1.14
+    -   @khanacademy/math-input@30.2.11
+    -   @khanacademy/perseus-linter@8.3.4
+
+## 46.1.6
+
+### Patch Changes
+
+-   [#4641](https://github.com/Khan/perseus/pull/4641) [`cbaea74`](https://github.com/Khan/perseus/commit/cbaea740e8aa3fcb068fd514f540f5855bb5471f) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved widget options to an `options` prop in the CS Program editor.
+
+-   [#4642](https://github.com/Khan/perseus/pull/4642) [`0d35009`](https://github.com/Khan/perseus/commit/0d3500978a3eb14f3806e0bd477ac4e575768d0e) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved widget options to an `options` prop in the Definition editor.
+
+-   [#4638](https://github.com/Khan/perseus/pull/4638) [`fd56353`](https://github.com/Khan/perseus/commit/fd5635365a5cc613d9299725aef6c8e1a373ad9d) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Scaffolded the migration of widget editors to use an `options` prop.
+
+-   [#4640](https://github.com/Khan/perseus/pull/4640) [`5ef2752`](https://github.com/Khan/perseus/commit/5ef2752890ca6d046508a53b45e2135fc6e9a63d) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved widget options to an `options` prop in the Categorizer editor.
+
+-   [#4624](https://github.com/Khan/perseus/pull/4624) [`60b75a6`](https://github.com/Khan/perseus/commit/60b75a6f191f5af1dcf4e8b34b839615886f852d) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved editor-specific CSS from `perseus` to `perseus-editor`.
+
+-   [#4628](https://github.com/Khan/perseus/pull/4628) [`1acf0bd`](https://github.com/Khan/perseus/commit/1acf0bd46126519a555c04dc365929f6117d5777) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved editor-only styles to CSS modules in the perseus-editor package.
+
+-   [#4636](https://github.com/Khan/perseus/pull/4636) [`1a95970`](https://github.com/Khan/perseus/commit/1a959708caa09408d28bfa440b27af4b6a735b7a) Thanks [@benchristel](https://github.com/benchristel)! - Fixed a bug where icons and some other elements were too big or cut off in the widget editors.
+
+-   Updated dependencies [[`629e220`](https://github.com/Khan/perseus/commit/629e2205f1a8bd718d7145cd3ae2a1b4cdef4dd6), [`b0f7c27`](https://github.com/Khan/perseus/commit/b0f7c27448e42dce9f4399da3739c17d1bb7214b), [`3af6d9d`](https://github.com/Khan/perseus/commit/3af6d9d0013f308a995b56bacc652b7dac96e95c), [`60b75a6`](https://github.com/Khan/perseus/commit/60b75a6f191f5af1dcf4e8b34b839615886f852d), [`1acf0bd`](https://github.com/Khan/perseus/commit/1acf0bd46126519a555c04dc365929f6117d5777)]:
+    -   @khanacademy/perseus@95.1.3
+    -   @khanacademy/perseus-core@43.0.2
+    -   @khanacademy/keypad-context@6.0.20
+    -   @khanacademy/kmath@3.1.13
+    -   @khanacademy/math-input@30.2.10
+    -   @khanacademy/perseus-linter@8.3.3
+
 ## 46.1.5
 
 ### Patch Changes
