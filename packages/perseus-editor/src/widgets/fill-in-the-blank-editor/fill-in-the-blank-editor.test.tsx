@@ -312,13 +312,15 @@ describe("fill-in-the-blank-editor", () => {
             );
 
             // Assert
-            expect(onChange).toHaveBeenLastCalledWith(
-                expect.objectContaining({
-                    content: options.content,
-                    widgets: options.widgets,
-                    randomize: true,
-                }),
-            );
+            expect(onChange).toHaveBeenLastCalledWith({
+                content: options.content,
+                widgets: options.widgets,
+                tiles: [
+                    {...options.tiles[0], content: "djembes"},
+                    options.tiles[1],
+                ],
+                randomize: true,
+            });
         });
 
         it("updates a choice's answer text", async () => {
