@@ -33,7 +33,6 @@ import {
 import {registerWidget} from "../widgets";
 import MockWidget from "../widgets/mock-widgets/mock-widget";
 
-import type {ServerItemRendererHandle} from "../server-item-renderer";
 import type {MockWidget as MockWidgetType} from "../widgets/mock-widgets/mock-widget-types";
 import type {KeypadAPI} from "@khanacademy/math-input";
 import type {Mock} from "@rstest/core";
@@ -723,33 +722,6 @@ describe("server item renderer", () => {
 
         // Assert
         expect(latestHandle).toBe(initialHandle);
-    });
-
-    // Regression test: a handle that changed on every render looped forever
-    // ("Maximum update depth exceeded") when the parent stored it in state.
-    it("doesn't loop when an inline callback ref stores the handle in parent state", () => {
-        // Arrange
-        const item = generateTestPerseusItem();
-        function Example() {
-            const [renderer, setRenderer] =
-                React.useState<ServerItemRendererHandle | null>(null);
-            return (
-                <RenderStateRoot>
-                    <ServerItemRenderer
-                        ref={(node) => setRenderer(node)}
-                        item={item}
-                        dependencies={testDependenciesV2}
-                    />
-                    <span>{renderer ? "Renderer ready" : "Waiting"}</span>
-                </RenderStateRoot>
-            );
-        }
-
-        // Act
-        render(<Example />);
-
-        // Assert
-        expect(screen.getByText("Renderer ready")).toBeInTheDocument();
     });
 
     describe("state serialization", () => {

@@ -291,9 +291,8 @@ const ServerItemRenderer = React.forwardRef<ServerItemRendererHandle, Props>(
             maybeCallOnRendered();
         }, [maybeCallOnRendered]);
 
-        // Keep the handle stable even when a caller supplies a new callback
-        // ref. Some callers store it in state, so a new object would trigger
-        // another render and repeat indefinitely.
+        // The handle is the same object for as long as we're mounted, even
+        // when the caller supplies a new callback ref.
         const handle = React.useMemo<ServerItemRendererHandle>(
             () => ({
                 focus: () => questionRendererRef.current!.focus(),
