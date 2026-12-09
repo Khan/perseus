@@ -9,8 +9,9 @@ import styles from "./fill-in-the-blank-editor.module.css";
 import type {PerseusFillInTheBlankTile} from "@khanacademy/perseus-core";
 
 type Props = {
-    /** The blank's widget id, e.g. "blank 1". */
+    /** Which blank this is: its key in the widgets map, e.g. "blank 1". */
     blankId: string;
+    /** UUID referencing the correct answer tile. */
     correctId: string;
     tiles: ReadonlyArray<PerseusFillInTheBlankTile>;
     editingDisabled: boolean;
