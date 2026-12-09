@@ -9,9 +9,324 @@ Implement the Timeline variant from the
 - [Drag-and-drop overview](https://khanacademy.atlassian.net/wiki/spaces/LC/pages/4711973105/Overview)
 - [Sorter design spec](https://khanacademy.atlassian.net/wiki/spaces/LC/pages/4712005818/Sorter)
 - [Sorter Figma design](https://www.figma.com/design/kVVUz62ZEMflR7cJVuVBUS/Drag-and-Drop-Widgets?node-id=2036-99)
+- [Figma: Timeline Variant section](https://www.figma.com/design/kVVUz62ZEMflR7cJVuVBUS/Drag-and-Drop-Widgets?node-id=2569-6007)
+- [Figma Make prototype](https://www.figma.com/make/DPvnAVowuMBONM761EqqU8/Sorter-Widget)
+  (linked from the spec; not used for this plan)
 
 ## Out of scope
 
 Ignore the Sentence variant entirely. The spec and Figma describe it, but
 it isn't part of this work. Don't add it to the schema, the renderer, the
 editor or the linter, and don't design the timeline code around it.
+
+Also out of scope: scoring (a timeline scores exactly like a scale), the
+choice bank, tiles, the actions menu, and the scale's own layout.
+
+## Starting point
+
+- `variant: "scale" | "timeline"` is in the schema
+  (`perseus-core/src/data-schema.ts`) and the parser, which defaults a
+  missing variant to `"scale"`.
+- `sorter.tsx` never reads `options.variant`, so a timeline renders as a
+  scale.
+- `SORTER_MAX_HORIZONTAL_CARDS = 5`
+  (`perseus-core/src/widgets/sorter/sorter-util.ts`) forces the vertical
+  layout above 5 cards. It's used by `sorter.tsx`, `sorter-editor.tsx`
+  (`displaysVertically` and the "will display vertically" banner) and
+  `legend-editor.tsx` (the Position InfoTip).
+- The scale switches to vertical below `NARROW_SORTER_WIDTH = 504` using
+  `useIsNarrow(ref, maxWidth)`, which returns `false` when the width is 0
+  (jsdom).
+- The editor has `variantOptions` and `handleVariantChange` (which swaps
+  default caps: arrow for scale, bar for timeline), but the Variant dropdown
+  is commented out. Three editor tests are `it.skip` until it ships.
+- The linter's `sorter-widget-warning` warns above 5 cards ("discouraged"
+  and "in horizontal layout"). Both would fire on valid 6–7 card timelines.
+- Authors can't pick Timeline yet, so no content has `variant: "timeline"`.
+  The renderer PRs change nothing for learners. The editor PR turns the
+  feature on last, so no feature flag is needed.
+
+## Design, measured from Figma
+
+All values come from the Timeline Variant section. Every one maps to an
+existing WB token.
+
+| What                                     | Figma          | Token / source                                     |
+| ---------------------------------------- | -------------- | -------------------------------------------------- |
+| Connector and legend line stroke         | 2px, `#8a8b90` | `--wb-border-width-medium`, `--wb-semanticColor-core-border-neutral-default` (same as `LegendBar`) |
+| Connector length (blank edge to line)    | 40px           | `--wb-sizing-size_400`                             |
+| Gap between blanks in a row              | 16px           | `--wb-sizing-size_160`                             |
+| Line to labels                           | 16px           | `--wb-sizing-size_160`                             |
+| Default caps                             | bar / bar      | already `getDefaultLegend("timeline")`             |
+| Vertical: connector from line to blank   | ~26px          | the existing 24px (`size_240`) gap between bar and column |
+
+Layouts in Figma:
+
+- **Single row** ("3 items", "4 items", "Sorter Legend End/Start"): blanks
+  share the width equally. Legend below: blanks, 40px connectors, line,
+  labels. Legend above: labels, line, 40px connectors, blanks.
+- **Staggered** ("5/6/7 items"): top row of odd blanks, 40px connectors,
+  line, 40px connectors, bottom row of even blanks. The labels sit under the
+  line at each end, inside the 40px band above the bottom row. Bottom-row
+  blanks are offset by half a blank (`(blank + gap) / 2`).
+- **Vertical** ("Sorter Timeline Vertical"): the same as the scale's
+  vertical layout (bar at the inline start, start label, blanks, end label
+  in one column) plus a horizontal connector from the bar to the vertical
+  middle of each blank.
+
+## Decisions
+
+These settle the gaps between the spec, ticket and Figma. Check them while
+playtesting and adjust with Design afterwards.
+
+1. **Staggered blanks fill the width.** The 7-blank frame fills the width,
+   but the 5- and 6-blank frames keep 7-blank sizes and center them (and the
+   6-blank frame overflows the container). The spec says blanks fill the
+   available space, so every staggered layout uses `N + 1` equal grid
+   tracks with each blank spanning 2. That matches the 7-blank frame
+   exactly: 8 tracks of 70px with 16px gaps give 156px blanks at a 172px
+   pitch and an 86px offset.
+2. **A legend is always present on timelines.** `legend` is optional only
+   for legacy content, which is all Scale. The renderer still needs a
+   fallback for the type: a timeline with no legend renders the scale
+   layout. `sorter-legend-missing` already flags it.
+3. **Minimum blank width is 112px**, about what the scale allows today (at
+   504px, 4 blanks get 114px). One constant drives every breakpoint, so
+   Design feedback means changing one number.
+
+   With `MIN = 112` and `GAP = 16`:
+
+   - Single row needs `N × MIN + (N − 1) × GAP`.
+   - Staggered needs `(N + 1) × T + N × GAP`, where the track width is
+     `T = (MIN − GAP) / 2 = 48`.
+
+   | Blanks | Single row at or above | Staggered at or above | Vertical below |
+   | ------ | ---------------------- | --------------------- | -------------- |
+   | 3      | 368px                  | 240px                 | 240px          |
+   | 4      | 496px                  | 304px                 | 304px          |
+   | 5      | never                  | 368px                 | 368px          |
+   | 6      | never                  | 432px                 | 432px          |
+   | 7      | never                  | 496px                 | 496px          |
+
+4. **Choosing a layout**, in order:
+   1. `layout: "vertical"`, or more than 7 cards: vertical.
+   2. Narrower than "staggered at or above": vertical.
+   3. 5 or more cards, or narrower than "single row at or above":
+      staggered.
+   4. Otherwise: single row.
+
+   With fewer than 3 cards (the linter warns), the same rules give a single
+   row.
+5. **`legend.position` only applies to the single row.** In the staggered
+   layout the line is always in the middle, including a 3–4 card timeline
+   that staggers because it's narrow. The spec only allows the legend above
+   with fewer than 5 blanks.
+6. **Card limits.** All variants keep `SORTER_MAX_CARDS` (10) in the editor.
+   The linter steers timelines to 3–7 cards. A timeline with 8–10 cards
+   renders vertically, like a scale with more than 5, so an author who
+   switches legacy content to Timeline loses no cards.
+7. **Stagger order.** "Odd blanks above" means 1-based: blanks 1, 3, 5, 7
+   are on top. That gives 5 → 3/2, 6 → 3/3, 7 → 4/3, as the spec says.
+
+## Implementation shape
+
+- **Files.** New code goes in `packages/perseus/src/widgets/sorter/timeline/`:
+  - `timeline-layout.ts`: pure functions with no React.
+    `TIMELINE_MIN_BLANK_WIDTH`, `TIMELINE_GAP` (16, must match
+    `--wb-sizing-size_160`), `getSingleRowMinWidth(count)`,
+    `getStaggeredMinWidth(count)` and
+    `getTimelineLayout({count, layout, fitsSingleRow, fitsStaggered})`,
+    which returns `"single-row" | "staggered" | "vertical"`.
+  - `timeline-answer-zone.tsx` and `timeline-answer-zone.module.css`: the
+    legend, connectors and blank list for every timeline layout.
+- **`sorter.tsx` picks a variant and nothing more.** It builds the blank
+  elements (`BlankComponent` with its optional `AnswerTile`) as an array in
+  blank order. The scale wraps them in its existing `<ol>` and
+  `AnswerZone`. The timeline passes them to
+  `<TimelineAnswerZone legend layout blanks />`, which wraps each one in
+  its own `<li>`. The scale's markup and CSS don't change.
+- **Measuring.** Call `useIsNarrow(sorterRef, …)` twice, unconditionally,
+  with `getSingleRowMinWidth(count)` and `getStaggeredMinWidth(count)`. That
+  avoids changing the hook. jsdom reports width 0, so Rstest always gets the
+  widest layout for the card count.
+- **One grid for both horizontal layouts.** The wrapper is
+  `display: grid` with `grid-template-columns: repeat(var(--tracks), 1fr)`
+  and `column-gap: var(--wb-sizing-size_160)`. The `<ol>` spans the whole
+  grid with `grid-template-columns: subgrid; grid-template-rows: subgrid`,
+  so its `<li>`s share tracks and rows with the legend line and labels.
+  Supported by our `cssTarget` (chrome144, safari16.6).
+  - Single row: `--tracks: N`, and each blank spans 1 track.
+  - Staggered: `--tracks: N + 1`, and blank `i` (0-based) starts at track
+    `i + 1` and spans 2.
+  - The rows are: blanks above, line, blanks below. The labels go in the
+    row next to the line on the side with no blanks: above it for a single
+    row with the legend above, below it otherwise.
+  - Set the column start with an inline `style={{gridColumn: …}}`, the only
+    per-item computed value. Row placement and the connector side come from
+    classes (`above` / `below`).
+- **Connectors** are an `::after` on each `<li>`, so they're out of the
+  accessibility tree with no extra markup. Draw them with
+  `border-inline-start` (a vertical line) or `border-block-start` (vertical
+  layout), not a background, so they show in forced-colors mode. Center
+  them with `inset-inline-start: 50%` and a negative margin of half the
+  border width. Use logical properties only, so RTL needs no special cases.
+  An `above` item has `padding-block-end: var(--wb-sizing-size_400)` with
+  the connector in that padding. A `below` item has the same at the block
+  start.
+- **Labels in the staggered layout** overlap the bottom row's padding band
+  at each end. Give the labels container `pointer-events: none` so it never
+  covers a tile.
+- **Accessibility.** In every layout there's one `<ol>` in blank order,
+  labeled by `legend.ariaLabel`. Staggering is visual only, so reading
+  order and tab order follow blank number.
+- **Testing.**
+  - Rstest (`sorter.test.tsx`, `timeline-layout.test.ts`) covers layout
+    choice, list order, row classes, labels and legend bar orientation.
+  - Real geometry (which row is above the line, breakpoints, connectors
+    touching the line) needs Playwright (`sorter.spec.ts`). Apply the
+    `playwright-component-testing` skill.
+- **Test data.** Add `generateTimelineQuestion(count, overrides?)` to
+  `sorter.testdata.ts`, shared by tests, stories and Playwright. It takes
+  the first `count` of these, in order: "Normandy invasion",
+  "Battle of the Bulge", "Yalta Conference", "Germany surrenders",
+  "Atom bombs dropped", "Japan surrenders", "Nuremberg trials begin". The
+  legend is `startLabel: "1944"`, `endLabel: "1946"`, bar caps,
+  `ariaLabel: "Events, from 1944 at the start to 1946 at the end"`,
+  `position: "below"`. Build it with `generateSorterOptions` and
+  `generateSorterLegend`.
+
+## PRs
+
+Each PR is small, reviewable on its own and leaves `main` shippable.
+Matthew creates the branches and adds the changesets.
+
+### 1. Core: per-variant card limits
+
+- `perseus-core/src/widgets/sorter/sorter-util.ts`: add
+  - `SORTER_TIMELINE_MIN_CARDS = 3`
+  - `SORTER_TIMELINE_MAX_CARDS = 7`
+  - `SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS = 4`
+  - `getSorterMaxHorizontalCards(variant)`, which returns 5 for scale and 7
+    for timeline
+
+  Export them from `perseus-core/src/index.ts`. Keep
+  `SORTER_MAX_HORIZONTAL_CARDS` as the scale value.
+- Use the helper in `sorter.tsx` (forced vertical) and `sorter-editor.tsx`
+  (`displaysVertically`, the banner condition and its text).
+  `legend-editor.tsx`'s InfoTip uses `getSorterMaxHorizontalCards(variant)`.
+- Tests: `sorter-util.test.ts` for the helper. In the editor, the banner
+  doesn't show for a 6-card timeline and does show for a 6-card scale.
+- No visible change: timelines can't be authored yet.
+
+### 2. Linter: timeline card count
+
+- `perseus-linter/src/rules/sorter-widget-warning.ts`:
+  - When `variant === "timeline"`, warn
+    `"Timeline Sorter needs at least 3 cards."` below
+    `SORTER_TIMELINE_MIN_CARDS` and
+    `"Timeline Sorter cannot have more than 7 cards."` above
+    `SORTER_TIMELINE_MAX_CARDS`. Build both messages from the constants.
+  - Only check the "more than 5 … in horizontal layout" and "more than 5 …
+    is discouraged" warnings when `variant === "scale"`. The
+    `SORTER_MAX_CARDS` warning still applies to both.
+- Tests in `sorter-widget-warning.test.ts`:
+  - 2 and 8 timeline cards warn, and 3 and 7 don't.
+  - A 6-card horizontal timeline gets neither scale warning.
+  - Existing scale tests stay as they are.
+
+### 3. Renderer: single-row timeline with connectors
+
+- Add `timeline/timeline-layout.ts` (constants and both min-width functions;
+  `getTimelineLayout` returns `"single-row"` or `"vertical"` for now) and
+  `timeline/timeline-answer-zone.tsx` with its CSS module. Implement only
+  the single row, for both legend positions.
+- `sorter.tsx`: refactor the blank elements into an array (scale output
+  unchanged). Render `TimelineAnswerZone` when
+  `variant === "timeline" && legend != null`.
+- Add `generateTimelineQuestion` to `sorter.testdata.ts`.
+- Rstest:
+  - One list labeled by the aria label, with items in blank order.
+  - Each item is `above` with legend below and `below` with legend above.
+  - Labels render.
+  - A timeline without a legend renders the scale layout.
+- Stories in `sorter.stories.tsx`: `Timeline3`, `Timeline4`,
+  `TimelineLegendAbove`.
+
+### 4. Renderer: staggered timeline (5–7 blanks)
+
+- `getTimelineLayout` returns `"staggered"` for 5–7 cards.
+  `TimelineAnswerZone` adds the staggered grid (`N + 1` tracks, span 2,
+  alternating rows) with labels below the line, and ignores `position`.
+- Rstest:
+  - Blanks 1, 3, 5, 7 are `above` and 2, 4, 6 are `below`, for 5, 6 and 7
+    cards.
+  - List order is unchanged.
+  - `position: "above"` doesn't change the placement.
+- `timeline-layout.test.ts`: layout choice for counts 2–8.
+- Playwright: for 5 cards, each odd blank's box is above the legend bar's
+  box and each even blank's is below it.
+- Stories: `Timeline5`, `Timeline6`, `Timeline7`.
+
+### 5. Renderer: vertical timeline
+
+- `getTimelineLayout` returns `"vertical"` for `layout: "vertical"` and
+  for more than 7 cards. `TimelineAnswerZone` renders the vertical layout:
+  a vertical `LegendBar` at the inline start, and a column with the start
+  label, the list and the end label. That is the scale's structure. Each
+  item gets a horizontal connector from the bar to its middle.
+- Rstest: the vertical legend bar renders for `layout: "vertical"` and for
+  8 cards, and the list order is unchanged.
+- Stories: `TimelineVertical` and `TimelineRtl` (5 cards, `rtlDecorator`;
+  the legend is on the right and connectors point right).
+
+### 6. Renderer: responsive timeline
+
+- `sorter.tsx`: call `useIsNarrow` twice with the two min widths, and pass
+  `fitsSingleRow` and `fitsStaggered` to `getTimelineLayout`, which applies
+  the full rule order from Decision 4.
+- `timeline-layout.test.ts`: the threshold table, checking each width at
+  and 1px below its boundary for 3–7 cards.
+- Playwright in `sorter.spec.ts`, sizing the container to each width:
+  - A 4-card timeline is one row at 496px, staggered at 495px, and vertical
+    at 303px.
+  - A 7-card timeline is staggered at 496px and vertical at 495px.
+- No new stories. Resize the existing ones in Storybook to check.
+
+### 7. Editor: turn on the Variant dropdown
+
+- `sorter-editor.tsx`:
+  - Uncomment the Variant `LabeledField` above Layout.
+  - Remove both `eslint-disable` lines and the three TODO comments.
+  - Un-skip the three variant tests in `sorter-editor.test.tsx`.
+- Position control: rename `LegendEditor`'s `displaysVertically` prop to
+  `isPositionFixed`. Set it to `displaysVertically || (variant ===
+  "timeline" && correct.length > SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS)`.
+  The InfoTip reads "Position only applies to sorters that display in one
+  horizontal row: horizontal scales with up to 5 cards and horizontal
+  timelines with up to 4 cards." Build the numbers from the constants.
+- Tests:
+  - Position is disabled for a 5-card timeline and enabled for a 4-card
+    one.
+  - The banner shows for an 8-card horizontal timeline and not for a
+    7-card one.
+- Add a `Timeline` story to `sorter-editor.stories.tsx`.
+- After this merges, authors can create timelines. Playtest before
+  announcing it.
+
+## Playtest checklist
+
+Check these in Storybook after PR 6 and bring the results to Design:
+
+- [ ] Staggered 5- and 6-card timelines that fill the width (Decision 1)
+      look right next to Figma's centered version.
+- [ ] 112px is wide enough for a typical tile (drag handle, text, actions
+      menu) before the layout switches.
+- [ ] Connectors meet the legend line cleanly, with no gap and no overlap,
+      above and below.
+- [ ] Long legend labels (up to the 30-character lint limit) in the
+      staggered layout don't run into the bottom row's first and last
+      connectors.
+- [ ] RTL and forced-colors mode show the connectors on the correct side.
+- [ ] Screen reader and keyboard order follow blank number in all three
+      layouts.
+- [ ] Scale stories are unchanged in Chromatic.
