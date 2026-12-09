@@ -131,34 +131,34 @@ Implement the Timeline variant from the
 ## PRs
 
 Each PR is small enough to review on its own and leaves `main` shippable.
-Timelines can't be authored until PR 8, so the renderer PRs before it change
-nothing for learners.
+Timelines can't be authored until the last PR turns on the editor dropdown,
+so the renderer PRs before it change nothing for learners.
 
-1. **Plan** (this PR). Adds `PLAN.md`.
-2. **Core: per-variant card limits.** Add timeline min/max constants (3/7)
-   and a helper for the horizontal card limit of a variant (scale 5,
-   timeline 7). Switch `sorter.tsx` and the editor to the helper. Includes
-   unit tests. No visible change for scales. (R6)
-3. **Linter: timeline card count.** Warn below 3 or above 7 cards for
-   timelines, and limit the two above-5 warnings to scales. Includes tests.
-   (R13, R14)
-4. **Renderer: single-row timeline with connectors.** A new timeline answer
-   zone for 3–4 blanks that respects `legend.position` and draws the
-   connectors. Includes testdata, Rstest coverage, and stories for 3 and 4
-   blanks. (R1, R2, R8, R9)
-5. **Renderer: staggered timeline for 5–7 blanks.** Grid stagger with the
-   legend in the middle, ignoring `position`. Includes stories for 5, 6 and
-   7 blanks, and tests for which row each blank is in and for list order.
-   (R3, R4)
-6. **Renderer: responsive stagger for 3–4 blanks.** Generalize `useIsNarrow`
-   to report width, and stagger a single row when it no longer fits.
-   Includes Playwright coverage at several widths. (R5)
-7. **Renderer: vertical timeline.** Legend at the start, connectors on the
-   start side of the blanks, used for `layout: "vertical"` and when
-   staggered blanks don't fit. Includes vertical and RTL stories and
-   Playwright coverage of the switch. (R7)
-8. **Editor: turn on the Variant dropdown.** Uncomment the dropdown, remove
-   the lint disables and TODOs, re-enable the skipped tests, and make the
-   vertical banner and legend position control variant-aware. (R10–R12)
+- [x] **Plan** (this PR). Adds `PLAN.md`.
+- [ ] **Core: per-variant card limits.** Add timeline min/max constants (3/7)
+  and a helper for the horizontal card limit of a variant (scale 5,
+  timeline 7). Switch `sorter.tsx` and the editor to the helper. Includes
+  unit tests. No visible change for scales. (R6)
+- [ ] **Linter: timeline card count.** Warn below 3 or above 7 cards for
+  timelines, and limit the two above-5 warnings to scales. Includes tests.
+  (R13, R14)
+- [ ] **Renderer: single-row timeline with connectors.** A new timeline answer
+  zone for 3–4 blanks that respects `legend.position` and draws the
+  connectors. Includes testdata, Rstest coverage, and stories for 3 and 4
+  blanks. (R1, R2, R8, R9)
+- [ ] **Renderer: staggered timeline for 5–7 blanks.** Grid stagger with the
+  legend in the middle, ignoring `position`. Includes stories for 5, 6 and
+  7 blanks, and tests for which row each blank is in and for list order.
+  (R3, R4)
+- [ ] **Renderer: responsive stagger for 3–4 blanks.** Generalize `useIsNarrow`
+  to report width, and stagger a single row when it no longer fits.
+  Includes Playwright coverage at several widths. (R5)
+- [ ] **Renderer: vertical timeline.** Legend at the start, connectors on the
+  start side of the blanks, used for `layout: "vertical"` and when
+  staggered blanks don't fit. Includes vertical and RTL stories and
+  Playwright coverage of the switch. (R7)
+- [ ] **Editor: turn on the Variant dropdown.** Uncomment the dropdown, remove
+  the lint disables and TODOs, re-enable the skipped tests, and make the
+  vertical banner and legend position control variant-aware. (R10–R12)
 
-Matthew adds the changesets for these PRs.
+The engineer adds the changesets for these PRs.
