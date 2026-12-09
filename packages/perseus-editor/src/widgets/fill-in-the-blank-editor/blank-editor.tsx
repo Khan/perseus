@@ -13,7 +13,7 @@ type Props = {
     blankId: string;
     /** UUID referencing the correct answer tile. */
     correctId: string;
-    tiles: ReadonlyArray<PerseusFillInTheBlankTile>;
+    tiles: PerseusFillInTheBlankTile[];
     editingDisabled: boolean;
     onCorrectIdChange: (correctId: string) => void;
 };
