@@ -281,6 +281,40 @@ jobs:
                       genfiles/playwright/report
                       genfiles/playwright/test-results
 
+    claude_plugin:
+        name: Build the Claude plugin
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checking out latest commit
+              uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+            - name: Secure Network
+              uses: Khan/actions@secure-network-v1
+              timeout-minutes: 5
+              with:
+                  conf-files: .github/npm-extra-domains.conf
+
+            - name: Get changed files
+              uses: Khan/actions@30cadf1146cce2e3cdd2510dc8378063e9b08b58 # get-changed-files-v3
+              id: changed
+
+            # The plugin bundles these packages, so a change to one can break
+            # its build. Other PRs skip it.
+            - name: Find changes the plugin build depends on
+              uses: Khan/actions@069171ef7dea82ab80a8e499c4217d9b812f6af4 # filter-files-v3
+              id: plugin-files
+              with:
+                  changed-files: ${{ steps.changed.outputs.files }}
+                  files: "packages/perseus-claude-plugin/,packages/perseus/,packages/perseus-core/,packages/perseus-linter/,packages/perseus-score/,utils/stamp-claude-plugin-node.ts,utils/stamp-claude-plugin-version.ts"
+
+            - name: Install & cache node_modules
+              if: steps.plugin-files.outputs.filtered != '[]'
+              uses: ./.github/actions/shared-node-cache
+
+            - name: Build the plugin
+              if: steps.plugin-files.outputs.filtered != '[]'
+              run: packages/perseus-claude-plugin/build.sh
+
     check_builds:
         name: Check builds for changes in size
         runs-on: ubuntu-latest

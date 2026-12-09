@@ -2,5 +2,8 @@
     "name": "@khanacademy/perseus-claude-plugin",
     "version": "0.0.2",
     "private": true,
-    "description": "Write, check and preview Perseus items."
+    "description": "Write, check and preview Perseus items.",
+    "devDependencies": {
+        "vite": "8.3.1"
+    }
 }

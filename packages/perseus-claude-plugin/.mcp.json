@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "perseus": {
+            "command": "sh",
+            "args": [
+                "${CLAUDE_PLUGIN_ROOT}/scripts/launch.sh",
+                "${CLAUDE_PLUGIN_DATA}",
+                "${CLAUDE_PLUGIN_ROOT}/scripts/server.mjs"
+            ]
+        }
+    }
+}

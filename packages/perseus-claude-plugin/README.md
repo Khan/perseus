@@ -39,6 +39,15 @@ Build the plugin and load it into one session:
 claude --plugin-dir ./dist/perseus-claude-plugin
 ```
 
+The MCP server and other Node entry points are bundled by `vite.config.mts`
+and run through `scripts/launch.sh`, which downloads the Node pinned in
+`node-version.json` into the plugin's data folder on first run. To add an entry,
+list it in `vite.config.mts`.
+
+To bump Node, update `node-version.json` with the new version and its
+`darwin-arm64` and `darwin-x64` `.tar.gz` checksums from
+`https://nodejs.org/dist/<version>/SHASUMS256.txt`.
+
 ## Release (Engineers)
 
 A Perseus release that bumps this package's version publishes the plugin to
