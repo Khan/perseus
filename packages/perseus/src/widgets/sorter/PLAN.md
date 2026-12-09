@@ -3,6 +3,12 @@
 Implement the Timeline variant from the
 [Sorter spec](https://khanacademy.atlassian.net/wiki/spaces/LC/pages/4712005818/Sorter).
 
+## Links
+
+- [PER-4792](https://khanacademy.atlassian.net/browse/PER-4792): Jira ticket
+- [Drag-and-drop overview](https://khanacademy.atlassian.net/wiki/spaces/LC/pages/4711973105/Overview)
+- [Sorter design spec](https://khanacademy.atlassian.net/wiki/spaces/LC/pages/4712005818/Sorter)
+
 ## Where things stand
 
 - `variant: "scale" | "timeline"` is in the schema
