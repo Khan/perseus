@@ -37,7 +37,9 @@ export function BlankEditor({
     // Start collapsed so a long list of blanks stays scannable, except for a
     // blank that still needs an answer.
     const [expanded, setExpanded] = React.useState(selectedValue === "");
+    // Used to identify the header in the `aria-labelledby`
     const headerId = React.useId();
+    // Used to identify the panel in the `aria-controls`
     const panelId = React.useId();
 
     // "blank 1" -> "Blank 1"
