@@ -1,5 +1,8 @@
 import {ApiOptions} from "@khanacademy/perseus";
-import {getWidgetIdsFromContent, isFeatureOn} from "@khanacademy/perseus-core";
+import {
+    getWidgetIdsFromContentByType,
+    isFeatureOn,
+} from "@khanacademy/perseus-core";
 import Button from "@khanacademy/wonder-blocks-button";
 import {Heading} from "@khanacademy/wonder-blocks-typography";
 import plusIcon from "@phosphor-icons/core/bold/plus-bold.svg";
@@ -13,11 +16,8 @@ import styles from "./fill-in-the-blank-editor.module.css";
 
 import type {APIOptions} from "@khanacademy/perseus";
 import type {
-    BlankWidget,
     PerseusFillInTheBlankTile,
     PerseusFillInTheBlankWidgetOptions,
-    PerseusWidget,
-    PerseusWidgetsMap,
 } from "@khanacademy/perseus-core";
 
 // TODO(benchristel): Define Props in terms of WidgetEditorProps. We can't do
@@ -27,30 +27,6 @@ import type {
 interface Props extends PerseusFillInTheBlankWidgetOptions {
     onChange: (options: PerseusFillInTheBlankWidgetOptions) => void;
     apiOptions?: APIOptions;
-}
-
-function isBlank(
-    entry: [string, PerseusWidget],
-): entry is [string, BlankWidget] {
-    return entry[1].type === "blank";
-}
-
-/**
- * The blanks in `content`, in the order the learner reads them. A blank's id
- * can appear in `widgets` after its placeholder was deleted from the content;
- * those are left out.
- */
-function getBlanksInContent(
-    content: string,
-    widgets: PerseusWidgetsMap,
-): Array<[string, BlankWidget]> {
-    const blanksById = new Map(Object.entries(widgets).filter(isBlank));
-    return getWidgetIdsFromContent(content).flatMap((id) => {
-        const blank = blanksById.get(id);
-        return blank == null
-            ? []
-            : [[id, blank] satisfies [string, BlankWidget]];
-    });
 }
 
 /**
@@ -71,7 +47,10 @@ export default function FillInTheBlankEditor({
     }
 
     const editingDisabled = apiOptions?.editingDisabled ?? false;
-    const blanks = getBlanksInContent(content, widgets);
+    // The blanks in the order the learner reads them. A blank can stay in
+    // `widgets` after its placeholder is deleted from `content`; those are
+    // left out.
+    const blankIds = getWidgetIdsFromContentByType("blank", content, widgets);
 
     function handleChange(
         changes: Partial<PerseusFillInTheBlankWidgetOptions>,
@@ -80,10 +59,7 @@ export default function FillInTheBlankEditor({
     }
 
     function handleCorrectIdChange(blankId: string, correctId: string) {
-        const blank = blanks.find(([id]) => id === blankId)?.[1];
-        if (blank == null) {
-            return;
-        }
+        const blank = widgets[blankId];
         handleChange({
             widgets: {
                 ...widgets,
@@ -121,7 +97,8 @@ export default function FillInTheBlankEditor({
         // Unset the answer of every blank that pointed at the removed tile,
         // so no blank is left naming a tile that doesn't exist.
         const newWidgets = {...widgets};
-        for (const [id, blank] of blanks) {
+        for (const id of blankIds) {
+            const blank = widgets[id];
             if (blank.options.correctId === tileId) {
                 newWidgets[id] = {
                     ...blank,
@@ -170,13 +147,15 @@ export default function FillInTheBlankEditor({
                 <Heading size="medium" tag="h3">
                     Blanks
                 </Heading>
-                {blanks.length > 0 ? (
+                {blankIds.length > 0 ? (
                     <ul className={`${styles.list} ${styles.blankList}`}>
-                        {blanks.map(([blankId, blank]) => (
+                        {blankIds.map((blankId) => (
                             <li key={blankId} className={styles.listItem}>
                                 <BlankEditor
                                     blankId={blankId}
-                                    correctId={blank.options.correctId}
+                                    correctId={
+                                        widgets[blankId].options.correctId
+                                    }
                                     tiles={tiles}
                                     editingDisabled={editingDisabled}
                                     onCorrectIdChange={(correctId) =>
