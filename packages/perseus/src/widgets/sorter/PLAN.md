@@ -44,7 +44,8 @@ Implement the Timeline variant from the
 - R5. With 4 or fewer blanks, when the container is too narrow for one row,
   the blanks stagger the same way as R3.
 - R6. 5–7 timeline blanks don't trigger the scale's forced-vertical rule
-  (`SORTER_MAX_HORIZONTAL_CARDS`). That rule stays scale-only.
+  (`SORTER_MAX_HORIZONTAL_CARDS`). That rule stays scale-only. Timelines
+  with more than 7 cards always render vertically.
 
 ### Renderer: vertical timeline
 
@@ -103,15 +104,58 @@ Implement the Timeline variant from the
    to. Recommendation: draw connectors and stagger only when `legend` is
    set. Without one, fall back to the scale layout. The
    `sorter-legend-missing` linter rule already flags this case.
+
+   **Answer:** Every timeline has a legend. `legend` is optional only to
+   support legacy content, and all legacy content uses the Scale variant.
+   The timeline renderer can assume a legend is present and needs no
+   fallback for a missing one.
 2. **When the layout switches.** The spec says the layout changes "when
    blanks can no longer fit a tile," but tiles have no minimum width today.
    Recommendation: set a minimum blank width with Design, and work out the
    stagger and vertical thresholds from that width and the blank count. To
    do this, generalize `useIsNarrow` into a hook that returns the container
    width.
+
+   **Answer:** Start with a reasonable minimum width and refine it with
+   Design once there's a working prototype. The starting minimum blank width
+   is **112px**. That's about what the scale already allows: at
+   `NARROW_SORTER_WIDTH` (504px), 4 blanks with 16px gaps get
+   `(504 - 3 × 16) / 4 = 114px` each. Using the same value means a 4-blank
+   timeline and a 4-blank scale leave the single row at the same width.
+
+   With a 16px gap (`--wb-sizing-size_160`), the narrowest container that fits
+   each layout is:
+
+   - Single row: `N × 112 + (N - 1) × 16`
+   - Staggered: `N + 1` grid tracks, each blank spanning 2 tracks, so each
+     track needs `(112 - 16) / 2 = 48px`. That gives
+     `(N + 1) × 48 + N × 16`.
+
+   | Blanks | Single row at or above | Staggered at or above | Vertical below |
+   | ------ | ---------------------- | --------------------- | -------------- |
+   | 3      | 368px                  | 240px                 | 240px          |
+   | 4      | 496px                  | 304px                 | 304px          |
+   | 5      | never                  | 368px                 | 368px          |
+   | 6      | never                  | 432px                 | 432px          |
+   | 7      | never                  | 496px                 | 496px          |
+
+   Compute these thresholds from one minimum-width constant rather than
+   hard-coding the table, so that one number is all we change when Design
+   gives feedback.
 3. **Card limits in the editor.** The ticket covers this in the linter only,
    so "Add a card" stays capped at `SORTER_MAX_CARDS` (10) for timelines.
    Confirm that's what we want.
+
+   **Answer:** All variants share `SORTER_MAX_CARDS` (10). Lint rules (R13)
+   encourage authors to stay within the timeline's 3–7 cards, but the editor
+   doesn't enforce that range. That way, an author who switches legacy
+   content with many cards to Timeline doesn't lose any cards.
+
+   This means a timeline can have 8–10 cards. That's more than the stagger
+   supports, so it gets the same treatment as a scale with more than 5
+   cards: the per-variant horizontal limit from the "Core: per-variant card
+   limits" PR (7 for timelines) forces it into the vertical layout, where any
+   number of cards fits.
 
 ## Implementation notes
 
