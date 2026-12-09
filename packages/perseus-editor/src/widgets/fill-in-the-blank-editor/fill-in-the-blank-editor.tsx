@@ -169,7 +169,7 @@ export default function FillInTheBlankEditor({
                         ))}
                     </ul>
                 ) : (
-                    <p>No blanks yet. Use “Insert blank” to add one.</p>
+                    <p>No blanks yet.</p>
                 )}
             </section>
 
