@@ -485,7 +485,7 @@ function getCandidateCost(
     const weightOutOfBounds = 100;
 
     const {anchorPx} = label;
-    const normalizeArea = LABEL_OFFSET_PX * LABEL_OFFSET_PX;
+    const offsetStepArea = LABEL_OFFSET_PX * LABEL_OFFSET_PX;
     const ownClearance = labelClearance(label.size);
 
     const centerOf = (r: Rect): vec.Vector2 => [
@@ -513,7 +513,8 @@ function getCandidateCost(
 
             return (
                 penalty +
-                overlapArea(inflatedCandidateBox, otherLabelBox) / normalizeArea
+                overlapArea(inflatedCandidateBox, otherLabelBox) /
+                    offsetStepArea
             );
         },
         0,
@@ -546,7 +547,7 @@ function getCandidateCost(
     const tickPenalty = obstacles.tickZones.reduce(
         (penalty, zone) =>
             penalty +
-            overlapArea(candidateBox, rectToBox(zone)) / normalizeArea,
+            overlapArea(candidateBox, rectToBox(zone)) / offsetStepArea,
         0,
     );
 
@@ -590,7 +591,7 @@ function getCandidateCost(
         (candidateRect.right - candidateRect.left) *
         (candidateRect.bottom - candidateRect.top);
     const outOfBounds =
-        (candidateArea - overlapArea(candidateBox, graphBox)) / normalizeArea;
+        (candidateArea - overlapArea(candidateBox, graphBox)) / offsetStepArea;
 
     return (
         weightDeviation * deviation +
@@ -627,7 +628,7 @@ function strokeDistanceIgnoringAnchor(
     const fromB = vec.dist(anchorPx, b);
 
     const anchorIsAtAnEnd = Math.min(fromA, fromB) <= LABEL_OFFSET_PX;
-    if (length === 0 || LABEL_OFFSET_PX >= length || !anchorIsAtAnEnd) {
+    if (length === 0 || length <= LABEL_OFFSET_PX || !anchorIsAtAnEnd) {
         return segmentToBoxDistance([a, b], box);
     }
 
