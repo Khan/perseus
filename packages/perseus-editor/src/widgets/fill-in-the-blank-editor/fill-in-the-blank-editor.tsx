@@ -149,10 +149,10 @@ export default function FillInTheBlankEditor({
                 </Heading>
                 {blankIds.length > 0 ? (
                     <ul className={`${styles.list} ${styles.blankList}`}>
-                        {blankIds.map((blankId) => (
+                        {blankIds.map((blankId, index) => (
                             <li key={blankId} className={styles.listItem}>
                                 <BlankEditor
-                                    blankId={blankId}
+                                    index={index}
                                     correctId={
                                         widgets[blankId].options.correctId
                                     }

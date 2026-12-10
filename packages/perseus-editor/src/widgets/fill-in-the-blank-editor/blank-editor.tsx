@@ -9,8 +9,8 @@ import styles from "./fill-in-the-blank-editor.module.css";
 import type {PerseusFillInTheBlankTile} from "@khanacademy/perseus-core";
 
 type Props = {
-    /** Which blank this is: its key in the widgets map, e.g. "blank 1". */
-    blankId: string;
+    /** The blank's position in the content, counting from 0. */
+    index: number;
     /** UUID referencing the correct answer tile. */
     correctId: string;
     tiles: PerseusFillInTheBlankTile[];
@@ -23,7 +23,7 @@ function getChoiceName(tile: PerseusFillInTheBlankTile, index: number) {
 }
 
 export function BlankEditor({
-    blankId,
+    index,
     correctId,
     tiles,
     editingDisabled,
@@ -42,8 +42,8 @@ export function BlankEditor({
     // Used to identify the panel in the `aria-controls`
     const panelId = React.useId();
 
-    // "blank 1" -> "Blank 1"
-    const blankName = blankId.charAt(0).toUpperCase() + blankId.slice(1);
+    // Named by position, like the renderer's blank labels.
+    const blankName = `Blank ${index + 1}`;
     const header =
         correctIndex === -1
             ? blankName
