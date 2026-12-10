@@ -504,11 +504,11 @@ function getCandidateCost(
     const labelPenalty = obstacles.placedLabels.reduce(
         (penalty, otherLabel) => {
             // The clearance the pair needs is set by whichever label is larger.
-            const required = Math.max(
+            const requiredClearance = Math.max(
                 ownClearance,
                 labelClearance(otherLabel.size),
             );
-            const inflatedCandidateBox = inflate(required);
+            const inflatedCandidateBox = inflate(requiredClearance);
             const otherLabelBox = rectToBox(otherLabel.rect);
 
             return (
@@ -571,14 +571,14 @@ function getCandidateCost(
                   [segment.fromPx, segment.toPx],
                   candidateBox,
               );
-        const required = besideOwnLine
+        const requiredClearance = besideOwnLine
             ? LABEL_OFFSET_PX + segment.strokeWidth / 2
             : ownClearance + segment.strokeWidth / 2;
 
-        if (distance >= required) {
+        if (distance >= requiredClearance) {
             return penalty;
         }
-        return penalty + (required - distance) / LABEL_OFFSET_PX;
+        return penalty + (requiredClearance - distance) / LABEL_OFFSET_PX;
     }, 0);
 
     // The graph's own bounds, in pixels. Both intervals run from 0 because the
