@@ -164,6 +164,11 @@ function getCandidates(
         );
     }
 
+    /**
+     * This loop generates candidates in a circle around the point,
+     * radiating outward - the 8 cardinal directions, scaled to the 4 distance
+     * variations of each.
+     */
     for (const scale of candidateRadiusScales) {
         const distance = LABEL_OFFSET_PX * scale;
 
