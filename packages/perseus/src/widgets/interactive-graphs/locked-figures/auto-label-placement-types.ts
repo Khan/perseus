@@ -103,7 +103,7 @@ export type PixelSegment = {
     owner?: SegmentObstacle;
 };
 
-/** The label being scored, reduced to what scoring reads. */
+/** The label having its cost calculated, reduced to just what it needs. */
 export type LabelInfo = {
     /** Identifies this label, so it can skip the point it names. */
     key: string;

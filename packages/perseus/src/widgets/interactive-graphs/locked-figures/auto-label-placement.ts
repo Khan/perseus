@@ -440,7 +440,7 @@ function rectToBox(rect: Rect): Box {
  * stays on a comparable scale to the overlap terms, all of which are
  * normalized by the same area.
  */
-function scoreCandidate(
+function getCandidateCost(
     candidateRect: Rect,
     label: LabelInfo,
     idealRect: Rect,
@@ -731,9 +731,9 @@ export function getAutoLabelPlacements(
             segments: segmentsPx,
         };
 
-        const scored = candidates.map((candidate) => ({
+        const candidateCosts = candidates.map((candidate) => ({
             candidate,
-            score: scoreCandidate(
+            cost: getCandidateCost(
                 candidate.rect,
                 labelInfo,
                 idealRect,
@@ -741,9 +741,9 @@ export function getAutoLabelPlacements(
                 graphInfo,
             ),
         }));
-        // Strictly better, so ties keep the earlier (more ideal) position.
-        const bestCandidate = scored.reduce((best, entry) =>
-            entry.score < best.score ? entry : best,
+        // Strictly cheaper, so ties keep the earlier (more ideal) position.
+        const bestCandidate = candidateCosts.reduce((best, entry) =>
+            entry.cost < best.cost ? entry : best,
         ).candidate;
 
         placements.set(label.key, {
