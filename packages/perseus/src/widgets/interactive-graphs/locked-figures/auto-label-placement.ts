@@ -19,11 +19,11 @@ import type {
     LabelSize,
     LabelToPlace,
     Obstacles,
-    PixelSegment,
     PointObstacle,
     PointObstacleInput,
     Rect,
     SegmentObstacle,
+    SegmentObstacleInput,
 } from "./auto-label-placement-types";
 import type {Box, Segment} from "../math";
 import type {GraphDimensions} from "../types";
@@ -88,7 +88,7 @@ function getCandidates(
     pointPx: [number, number],
     referencePx: [number, number],
     graphInfo: AutoLabelGraphInfo,
-    ownerSegmentPx: PixelSegment | undefined,
+    ownerSegmentPx: SegmentObstacle | undefined,
 ): Candidate[] {
     // Fractions along a segment to try when a label can't sit at its midpoint.
     const slidePositions = [0.3, 0.7];
@@ -116,7 +116,7 @@ function getCandidates(
         // A line label belongs beside its line, so perpendicular positions
         // come first; the radial ones below are the fallback when those are
         // taken. Prefer the side facing away from the middle of the graph.
-        const {a, b} = ownerSegmentPx;
+        const {fromPx: a, toPx: b} = ownerSegmentPx;
         const midpoint: vec.Vector2 = [(a[X] + b[X]) / 2, (a[Y] + b[Y]) / 2];
         const perpendicular = perpendicularTo([a, b]);
         // Which way the perpendicular leans relative to the middle of the
@@ -254,13 +254,13 @@ function getLabelRect(
  * does.
  */
 function getPerpendicularCandidate(
-    segmentPx: PixelSegment,
+    segmentPx: SegmentObstacle,
     positionAlongSegment: number,
     side: 1 | -1,
     size: LabelSize,
     graphInfo: AutoLabelGraphInfo,
 ): Candidate {
-    const {a, b, strokeWidth} = segmentPx;
+    const {fromPx: a, toPx: b, strokeWidth} = segmentPx;
     const dx = b[X] - a[X];
     const dy = b[Y] - a[Y];
 
@@ -537,7 +537,7 @@ function getCandidateCost(
         // point can sit on a line, and its label is still held the full
         // distance away.
         const isOwnLine =
-            segment.owner != null && segment.owner === label.ownerSegment;
+            segment.source != null && segment.source === label.ownerSegment;
 
         // Ownership is the same for every candidate; proximity is what makes
         // the relief positional.
@@ -548,7 +548,10 @@ function getCandidateCost(
         // A label beside its own line only has to clear the stroke.
         const distance = besideOwnLine
             ? strokeDistanceIgnoringAnchor(segment, candidateBox, anchorPx)
-            : segmentToBoxDistance([segment.a, segment.b], candidateBox);
+            : segmentToBoxDistance(
+                  [segment.fromPx, segment.toPx],
+                  candidateBox,
+              );
         const required = besideOwnLine
             ? labelOffsetPx + segment.strokeWidth / 2
             : ownClearance + segment.strokeWidth / 2;
@@ -596,11 +599,11 @@ function getCandidateCost(
  * obstacle, so the whole line is measured.
  */
 function strokeDistanceIgnoringAnchor(
-    segment: PixelSegment,
+    segment: SegmentObstacle,
     box: Box,
     anchorPx: [number, number],
 ): number {
-    const {a, b} = segment;
+    const {fromPx: a, toPx: b} = segment;
     const length = vec.dist(a, b);
     const fromA = vec.dist(anchorPx, a);
     const fromB = vec.dist(anchorPx, b);
@@ -638,7 +641,7 @@ function strokeDistanceIgnoringAnchor(
 export function getAutoLabelPlacements(
     labels: ReadonlyArray<LabelToPlace>,
     graphInfo: AutoLabelGraphInfo,
-    segments: ReadonlyArray<SegmentObstacle> = [],
+    segments: ReadonlyArray<SegmentObstacleInput> = [],
     points: ReadonlyArray<PointObstacleInput> = [],
 ): ReadonlyMap<string, LabelPlacement> {
     // A graph with no range has no pixel geometry to reason about — every
@@ -656,11 +659,11 @@ export function getAutoLabelPlacements(
 
     const referencePx = getReferencePointInPixels(graphInfo);
     const tickZones = getTickZones(graphInfo);
-    const segmentsPx: PixelSegment[] = segments.map((segment) => ({
-        a: pointToPixel(segment.from, graphInfo),
-        b: pointToPixel(segment.to, graphInfo),
+    const segmentsPx: SegmentObstacle[] = segments.map((segment) => ({
+        fromPx: pointToPixel(segment.from, graphInfo),
+        toPx: pointToPixel(segment.to, graphInfo),
         strokeWidth: segment.strokeWidth,
-        owner: segment,
+        source: segment,
     }));
 
     // Radius of a rendered locked point: mafs draws the circle at 6px and
@@ -713,7 +716,7 @@ export function getAutoLabelPlacements(
             referencePx,
             graphInfo,
             label.labelsTheLine && label.ownerSegment
-                ? segmentsPx.find((s) => s.owner === label.ownerSegment)
+                ? segmentsPx.find((s) => s.source === label.ownerSegment)
                 : undefined,
         );
         const idealRect = candidates[0].rect;

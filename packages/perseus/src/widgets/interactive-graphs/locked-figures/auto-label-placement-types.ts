@@ -49,7 +49,7 @@ export type LabelToPlace = {
      * exempt from that one segment's clearance near its own anchor; it is
      * meant to sit beside the line, not be pushed away from it.
      */
-    ownerSegment?: SegmentObstacle;
+    ownerSegment?: SegmentObstacleInput;
     /**
      * Whether this label names the line itself rather than one of its points.
      * A line's own label is placed beside the line; an endpoint's label still
@@ -58,7 +58,11 @@ export type LabelToPlace = {
     labelsTheLine?: boolean;
 };
 
-/** A drawn point that labels have to stay clear of. */
+/**
+ * A drawn point that labels have to stay clear of.
+ * This is the raw point data, in graph units, that the placement algorithm uses
+ * to build its pixel-space obstacles.
+ */
 export type PointObstacleInput = {
     /** Where the point sits, in graph units. */
     coord: Coord;
@@ -75,13 +79,42 @@ export type PointObstacleInput = {
     radiusPx?: number;
 };
 
-/** A drawn line from which labels should stay clear. */
-export type SegmentObstacle = {
+/** A point that labels have to stay clear of, in pixel space. */
+export type PointObstacle = {
+    centerPx: [number, number];
+    radiusPx: number;
+    /** Which labels own this point, so each can skip its own. */
+    ownerKeys: Set<string>;
+};
+
+/** A drawn line from which labels should stay clear.
+ * This is the raw line data, in graph units, that the placement algorithm uses
+ * to build its pixel-space obstacles.
+ */
+export type SegmentObstacleInput = {
     /** The segment's ends, in graph units. */
     from: Coord;
     to: Coord;
     /** Stroke width in pixels. */
     strokeWidth: number;
+};
+
+/** A drawn line in pixel space, ready to measure against. */
+export type SegmentObstacle = {
+    fromPx: [number, number];
+    toPx: [number, number];
+    strokeWidth: number;
+    /** The input this was built from, so a label can recognize its own line. */
+    source?: SegmentObstacleInput;
+};
+
+/** Everything a candidate position has to avoid. */
+export type Obstacles = {
+    /** Labels already positioned, with the sizes that set their gaps. */
+    placedLabels: ReadonlyArray<{rect: Rect; size: LabelSize}>;
+    points: ReadonlyArray<PointObstacle>;
+    tickZones: ReadonlyArray<Rect>;
+    segments: ReadonlyArray<SegmentObstacle>;
 };
 
 /** Where to draw a label: the top-left corner of its box, in pixels. */
@@ -92,15 +125,6 @@ export type LabelPlacement = {
 /** A position being considered for a label, with the box it would occupy. */
 export type Candidate = {
     rect: Rect;
-};
-
-/** A drawn line in pixel space, ready to measure against. */
-export type PixelSegment = {
-    a: [number, number];
-    b: [number, number];
-    strokeWidth: number;
-    /** The obstacle this came from, so a label can recognize its own line. */
-    owner?: SegmentObstacle;
 };
 
 /**
@@ -117,24 +141,7 @@ export type CostInput = {
      * The line this label belongs to, if any. Matched by reference against a
      * segment's `owner`, so this has to stay the caller's own object.
      */
-    ownerSegment?: SegmentObstacle;
+    ownerSegment?: SegmentObstacleInput;
     /** The point this label names, in pixels. */
     anchorPx: [number, number];
-};
-
-/** A point that labels have to stay clear of. */
-export type PointObstacle = {
-    centerPx: [number, number];
-    radiusPx: number;
-    /** Which labels own this point, so each can skip its own. */
-    ownerKeys: Set<string>;
-};
-
-/** Everything a candidate position has to avoid. */
-export type Obstacles = {
-    /** Labels already positioned, with the sizes that set their gaps. */
-    placedLabels: ReadonlyArray<{rect: Rect; size: LabelSize}>;
-    points: ReadonlyArray<PointObstacle>;
-    tickZones: ReadonlyArray<Rect>;
-    segments: ReadonlyArray<PixelSegment>;
 };
