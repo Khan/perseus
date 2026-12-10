@@ -451,7 +451,7 @@ function rectToBox(rect: Rect): Box {
 }
 
 /**
- * How poor a position is for a label — lower is better.
+ * The penalty cost for a label — lower is better.
  *
  * Distance from the ideal position is measured in offset-steps so that it
  * stays on a comparable scale to the overlap terms, all of which are
@@ -540,7 +540,8 @@ function getCandidateCost(
 
         // The point has intruded into the label's clearance. Penalize by
         // penetration depth rather than area: depth pushes the label out
-        // along the shortest way clear.
+        // along the shortest way clear. Note that `gap` is negative, so
+        // subtracting it adds to the penalty.
         return penalty - gap / LABEL_OFFSET_PX;
     }, 0);
 
@@ -558,8 +559,8 @@ function getCandidateCost(
         const isOwnLine =
             segment.source != null && segment.source === label.ownerSegment;
 
-        // Ownership is the same for every candidate; proximity is what makes
-        // the relief positional.
+        // Without the distance test, every candidate for this label would get
+        // the reduced clearance — including ones far along the line.
         const besideOwnLine =
             isOwnLine &&
             boxToPointDistance(candidateBox, anchorPx) <= ownClearance;
@@ -642,7 +643,7 @@ function strokeDistanceIgnoringAnchor(
 }
 
 /**
- * Picks where to draw every point label on a graph, so that labels avoid each
+ * Picks where to draw every label on a graph, so that labels avoid each
  * other, the points, the axis tick numbers, and the graph's edges.
  *
  * Each label is placed once, against the labels already placed, so the pass
@@ -714,19 +715,20 @@ export function getAutoLabelPlacements(
     }
     const pointObstacles = [...pointsByCoord.values()];
 
-    // Outermost first. Ties break on key so the order is total, and placement
-    // doesn't shift when figures are reordered.
+    // Furthest from the reference point first: those labels have the fewest
+    // directions open to them.
     const sortedLabels = [...labels].sort((a, b) => {
         const distance = (label: LabelToPlace) => {
             const px = pointToPixel(label.anchorCoord, graphInfo);
             return vec.dist(px, referencePointPx);
         };
         const difference = distance(b) - distance(a);
+        // Break ties on key, so reordering the figures never changes which
+        // label picks first.
         return difference === 0 ? a.key.localeCompare(b.key) : difference;
     });
 
     const placedLabels: Array<{rect: Rect; size: LabelSize}> = [];
-
     for (const label of sortedLabels) {
         const labelToPlacePx: LabelToPlacePx = {
             key: label.key,
@@ -761,6 +763,7 @@ export function getAutoLabelPlacements(
                 graphInfo,
             ),
         }));
+
         // Strictly cheaper, so ties keep the earlier (more ideal) position.
         const bestCandidate = candidateCosts.reduce((best, entry) =>
             entry.cost < best.cost ? entry : best,
