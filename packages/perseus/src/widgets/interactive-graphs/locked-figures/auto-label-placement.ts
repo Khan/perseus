@@ -365,35 +365,40 @@ function getTickZones(graphInfo: AutoLabelGraphInfo): Rect[] {
  */
 function getYTickZoneWidth(graphInfo: AutoLabelGraphInfo): number {
     // Derived from measurements of the rendered ticks: a positive single digit
-    // occupies 27px, each additional digit adds 6px, and a minus sign adds 5px.
-    const yTickZoneBaseWidthPx = 27;
-    const yTickZoneDigitWidthPx = 6;
-    const yTickZoneMinusWidthPx = 5;
+    // occupies 27px, each additional digit adds 6px, and a minus sign adds
+    // 5px. A decimal point or comma is narrower, adding half what a digit
+    // does.
+    const baseWidthPx = 27;
+    const digitWidthPx = 6;
+    const minusWidthPx = 5;
+    const narrowCharacterWidthPx = 3;
 
     const [, [yMin, yMax]] = graphInfo.range;
-    const step = graphInfo.tickStep?.[Y];
-
     // Without a step there's no way to know which values are drawn; assume the
     // range's own bounds are the widest labels.
-    const candidates = [yMin, yMax];
+    const tickValues = [yMin, yMax];
+
+    const step = graphInfo.tickStep?.[Y];
     if (step && step > 0) {
         // The extremes of the range produce the longest numbers, so the
         // widest label is at one end or the other.
-        candidates.push(Math.floor(yMax / step) * step);
-        candidates.push(Math.ceil(yMin / step) * step);
+        tickValues.push(Math.floor(yMax / step) * step);
+        tickValues.push(Math.ceil(yMin / step) * step);
     }
 
-    const widest = candidates.reduce((max, value) => {
-        const digits = Math.max(
-            1,
-            Math.floor(Math.abs(value)).toString().length,
-        );
+    const widest = tickValues.reduce((max, value) => {
+        const text = Math.abs(value).toString();
+        const narrowCharacterCount = (text.match(/[.,]/g) ?? []).length;
+        // The base width covers the first digit, so only the rest are added.
+        const digitCount = text.length - narrowCharacterCount - 1;
+
         const width =
-            yTickZoneBaseWidthPx +
-            (digits - 1) * yTickZoneDigitWidthPx +
-            (value < 0 ? yTickZoneMinusWidthPx : 0);
+            baseWidthPx +
+            digitCount * digitWidthPx +
+            narrowCharacterCount * narrowCharacterWidthPx +
+            (value < 0 ? minusWidthPx : 0);
         return Math.max(max, width);
-    }, yTickZoneBaseWidthPx);
+    }, baseWidthPx);
 
     return widest;
 }
