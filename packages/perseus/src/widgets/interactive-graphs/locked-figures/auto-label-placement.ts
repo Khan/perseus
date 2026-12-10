@@ -85,7 +85,7 @@ function fitOffsetWithinGraph(
 
 function getCandidates(
     label: LabelToPlacePx,
-    referencePx: [number, number],
+    referencePointPx: [number, number],
     graphInfo: AutoLabelGraphInfo,
     ownerSegmentPx: SegmentObstacle | undefined,
 ): Candidate[] {
@@ -122,7 +122,7 @@ function getCandidates(
         // graph. A segment pointing straight away from the reference gives no
         // preference either way, and either side reads equally well.
         const outward: 1 | -1 =
-            vec.dot(perpendicular, vec.sub(midpoint, referencePx)) >= 0
+            vec.dot(perpendicular, vec.sub(midpoint, referencePointPx)) >= 0
                 ? 1
                 : -1;
         const sides: Array<1 | -1> = [outward, outward === 1 ? -1 : 1];
@@ -160,7 +160,7 @@ function getCandidates(
         }
     } else {
         candidates.push(
-            toCandidate(getLabelOffsetInPixels(pointPx, referencePx)),
+            toCandidate(getLabelOffsetInPixels(pointPx, referencePointPx)),
         );
     }
 
@@ -203,10 +203,10 @@ function getCandidates(
  */
 function getLabelOffsetInPixels(
     pointPx: [number, number],
-    referencePx: [number, number],
+    referencePointPx: [number, number],
 ): [number, number] {
-    const dx = pointPx[X] - referencePx[X];
-    const dy = pointPx[Y] - referencePx[Y];
+    const dx = pointPx[X] - referencePointPx[X];
+    const dy = pointPx[Y] - referencePointPx[Y];
 
     const distance = Math.hypot(dx, dy);
     if (distance === 0) {
@@ -660,7 +660,7 @@ export function getAutoLabelPlacements(
 
     const placements = new Map<string, LabelPlacement>();
 
-    const referencePx = getReferencePointInPixels(graphInfo);
+    const referencePointPx = getReferencePointInPixels(graphInfo);
     const tickZones = getTickZones(graphInfo);
     const segmentsPx: SegmentObstacle[] = segments.map((segment) => ({
         fromPx: pointToPixel(segment.from, graphInfo),
@@ -703,7 +703,7 @@ export function getAutoLabelPlacements(
     const sortedLabels = [...labels].sort((a, b) => {
         const distance = (label: LabelToPlace) => {
             const px = pointToPixel(label.anchorCoord, graphInfo);
-            return vec.dist(px, referencePx);
+            return vec.dist(px, referencePointPx);
         };
         const difference = distance(b) - distance(a);
         return difference === 0 ? a.key.localeCompare(b.key) : difference;
@@ -721,7 +721,7 @@ export function getAutoLabelPlacements(
 
         const candidates = getCandidates(
             labelToPlacePx,
-            referencePx,
+            referencePointPx,
             graphInfo,
             label.labelsTheLine && label.ownerSegment
                 ? segmentsPx.find((s) => s.source === label.ownerSegment)
