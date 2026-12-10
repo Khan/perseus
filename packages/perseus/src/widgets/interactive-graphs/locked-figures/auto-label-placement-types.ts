@@ -36,7 +36,7 @@ export type AutoLabelGraphInfo = GraphDimensions & {
 };
 
 /** A label to place, and the point to which it belongs. */
-export type LabelPlacementItem = {
+export type LabelToPlace = {
     /** Identifies this label amongst all labels to be placed. */
     key: string;
     /** The owning point, in graph units. */
@@ -103,8 +103,12 @@ export type PixelSegment = {
     owner?: SegmentObstacle;
 };
 
-/** The label having its cost calculated, reduced to just what it needs. */
-export type LabelInfo = {
+/**
+ * What `getCandidateCost` reads about the label it is costing: a
+ * `LabelToPlace` narrowed to the fields the calculation uses, with its anchor
+ * already converted to pixels.
+ */
+export type CostInput = {
     /** Identifies this label, so it can skip the point it names. */
     key: string;
     /** The rendered size, or an assumed one before measurement. */

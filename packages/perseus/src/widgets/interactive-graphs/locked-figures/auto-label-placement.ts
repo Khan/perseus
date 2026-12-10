@@ -14,10 +14,10 @@ import {
 import type {
     AutoLabelGraphInfo,
     Candidate,
-    LabelInfo,
+    CostInput,
     LabelPlacement,
-    LabelPlacementItem,
     LabelSize,
+    LabelToPlace,
     Obstacles,
     PixelSegment,
     PointObstacle,
@@ -84,7 +84,7 @@ function fitOffsetWithinGraph(
 }
 
 function getCandidates(
-    item: LabelPlacementItem,
+    label: LabelToPlace,
     pointPx: [number, number],
     referencePx: [number, number],
     graphInfo: AutoLabelGraphInfo,
@@ -97,7 +97,7 @@ function getCandidates(
     // it needs to.
     const candidateRadiusScales = [1, 1.5, 2, 3];
 
-    const {size} = item;
+    const {size} = label;
     const toCandidate = (offsetPx: [number, number]): Candidate => {
         // Run every candidate through the bounds check, so a position that
         // would hang off an edge is moved to the point's other side first.
@@ -442,7 +442,7 @@ function rectToBox(rect: Rect): Box {
  */
 function getCandidateCost(
     candidateRect: Rect,
-    label: LabelInfo,
+    label: CostInput,
     idealRect: Rect,
     obstacles: Obstacles,
     graphSizePx: GraphDimensions,
@@ -633,10 +633,10 @@ function strokeDistanceIgnoringAnchor(
  * only moves when something is in the way.
  *
  * Positions are returned as the top-left corner of the label's box, keyed by
- * `LabelPlacementItem.key`.
+ * `LabelToPlace.key`.
  */
 export function getAutoLabelPlacements(
-    labels: ReadonlyArray<LabelPlacementItem>,
+    labels: ReadonlyArray<LabelToPlace>,
     graphInfo: AutoLabelGraphInfo,
     segments: ReadonlyArray<SegmentObstacle> = [],
     points: ReadonlyArray<PointObstacleInput> = [],
@@ -695,7 +695,7 @@ export function getAutoLabelPlacements(
     // Outermost first. Ties break on key so the order is total, and placement
     // doesn't shift when figures are reordered.
     const sortedLabels = [...labels].sort((a, b) => {
-        const distance = (label: LabelPlacementItem) => {
+        const distance = (label: LabelToPlace) => {
             const px = pointToPixel(label.anchorCoord, graphInfo);
             return vec.dist(px, referencePx);
         };
@@ -718,7 +718,7 @@ export function getAutoLabelPlacements(
         );
         const idealRect = candidates[0].rect;
 
-        const labelInfo: LabelInfo = {
+        const costInput: CostInput = {
             key: label.key,
             size: label.size,
             ownerSegment: label.ownerSegment,
@@ -735,7 +735,7 @@ export function getAutoLabelPlacements(
             candidate,
             cost: getCandidateCost(
                 candidate.rect,
-                labelInfo,
+                costInput,
                 idealRect,
                 obstacles,
                 graphInfo,
