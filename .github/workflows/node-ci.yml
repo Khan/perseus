@@ -119,6 +119,13 @@ jobs:
                   changed-files: ${{ steps.changed.outputs.files }}
                   files: "rstest.config.mts,package.json,pnpm-lock.yaml,config/test/"
 
+            - id: claude-plugin-files
+              uses: Khan/actions@069171ef7dea82ab80a8e499c4217d9b812f6af4 # filter-files-v3
+              name: Files the Claude plugin is built from
+              with:
+                  changed-files: ${{ steps.changed.outputs.files }}
+                  files: "packages/perseus-claude-plugin/,packages/perseus/,packages/perseus-core/,packages/perseus-linter/,packages/perseus-score/,config/claude-plugin/,utils/stamp-claude-plugin-version.ts,utils/stamp-claude-plugin-node.ts"
+
             - parallel:
                   - name: Check formatting
                     run: pnpm prettier --check .
@@ -160,6 +167,10 @@ jobs:
                   - name: Build docs
                     if: steps.js-files.outputs.filtered != '[]'
                     run: pnpm build:docs
+
+                  - name: Build Claude plugin
+                    if: steps.claude-plugin-files.outputs.filtered != '[]'
+                    run: packages/perseus-claude-plugin/build.sh
 
                   - name: Unit tests
                     uses: Khan/actions@8b8506a789a5c2a4a90bd8da8b6801db6931ee2d # full-or-limited-v0
@@ -224,6 +235,9 @@ jobs:
 
                   - name: Build docs
                     run: pnpm build:docs
+
+                  - name: Build Claude plugin
+                    run: packages/perseus-claude-plugin/build.sh
 
                   - name: Test
                     run: pnpm test

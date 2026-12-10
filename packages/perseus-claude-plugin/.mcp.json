@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "perseus-preview": {
+        "command": "${CLAUDE_PLUGIN_ROOT}/launch.sh"
+    }
+  }
+}
