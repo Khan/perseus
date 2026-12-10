@@ -14,10 +14,10 @@ import {
 import type {
     AutoLabelGraphInfo,
     Candidate,
-    CostInput,
     LabelPlacement,
     LabelSize,
     LabelToPlace,
+    LabelToPlacePx,
     Obstacles,
     PointObstacle,
     PointObstacleInput,
@@ -84,8 +84,7 @@ function fitOffsetWithinGraph(
 }
 
 function getCandidates(
-    label: LabelToPlace,
-    pointPx: [number, number],
+    label: LabelToPlacePx,
     referencePx: [number, number],
     graphInfo: AutoLabelGraphInfo,
     ownerSegmentPx: SegmentObstacle | undefined,
@@ -97,7 +96,7 @@ function getCandidates(
     // it needs to.
     const candidateRadiusScales = [1, 1.5, 2, 3];
 
-    const {size} = label;
+    const {size, anchorPx: pointPx} = label;
     const toCandidate = (offsetPx: [number, number]): Candidate => {
         // Run every candidate through the bounds check, so a position that
         // would hang off an edge is moved to the point's other side first.
@@ -445,7 +444,7 @@ function rectToBox(rect: Rect): Box {
  */
 function getCandidateCost(
     candidateRect: Rect,
-    label: CostInput,
+    label: LabelToPlacePx,
     idealRect: Rect,
     obstacles: Obstacles,
     graphSizePx: GraphDimensions,
@@ -713,10 +712,15 @@ export function getAutoLabelPlacements(
     const placedLabels: Array<{rect: Rect; size: LabelSize}> = [];
 
     for (const label of sortedLabels) {
-        const pointPx = pointToPixel(label.anchorCoord, graphInfo);
+        const labelToPlacePx: LabelToPlacePx = {
+            key: label.key,
+            size: label.size,
+            ownerSegment: label.ownerSegment,
+            anchorPx: pointToPixel(label.anchorCoord, graphInfo),
+        };
+
         const candidates = getCandidates(
-            label,
-            pointPx,
+            labelToPlacePx,
             referencePx,
             graphInfo,
             label.labelsTheLine && label.ownerSegment
@@ -724,13 +728,6 @@ export function getAutoLabelPlacements(
                 : undefined,
         );
         const idealRect = candidates[0].rect;
-
-        const costInput: CostInput = {
-            key: label.key,
-            size: label.size,
-            ownerSegment: label.ownerSegment,
-            anchorPx: pointPx,
-        };
         const obstacles: Obstacles = {
             placedLabels,
             points: pointObstacles,
@@ -742,7 +739,7 @@ export function getAutoLabelPlacements(
             candidate,
             cost: getCandidateCost(
                 candidate.rect,
-                costInput,
+                labelToPlacePx,
                 idealRect,
                 obstacles,
                 graphInfo,

@@ -128,11 +128,10 @@ export type Candidate = {
 };
 
 /**
- * What `getCandidateCost` reads about the label it is costing: a
- * `LabelToPlace` narrowed to the fields the calculation uses, with its anchor
- * already converted to pixels.
+ * A `LabelToPlace` in pixel space: its anchor converted, and narrowed to the
+ * fields placement reads once the coordinate conversion is done.
  */
-export type CostInput = {
+export type LabelToPlacePx = {
     /** Identifies this label, so it can skip the point it names. */
     key: string;
     /** The rendered size, or an assumed one before measurement. */
