@@ -404,7 +404,7 @@ function getYTickZoneWidth(graphInfo: AutoLabelGraphInfo): number {
 }
 
 /**
- * Whether the graph is showing labelled ticks along the given axis. Ticks only
+ * Whether the graph is showing labeled ticks along the given axis. Ticks only
  * render when the markings include axes, and then only for the axes
  * `showAxisTicks` enables.
  */
@@ -417,7 +417,12 @@ function hasTickLabels(
     return marksAxes && !!showAxisTicks?.[axis];
 }
 
-/** How much room a label demands around itself, as half its diagonal. */
+/**
+ * How much room a label demands around itself, as half its diagonal.
+ * Large labels need more clearance than small ones to better help differentiate
+ * them from other labels and obstacles. Using the diagonal as a singular
+ * measure of size representation.
+ */
 function labelClearance(size: LabelSize): number {
     return Math.hypot(size.width, size.height) / 2;
 }
