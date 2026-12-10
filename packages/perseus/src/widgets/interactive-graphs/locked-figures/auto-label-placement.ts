@@ -32,14 +32,14 @@ import type {GraphDimensions} from "../types";
  * Distance, in pixels, from a point's center to the nearest corner of its
  * label.
  */
-const labelOffsetPx = 10;
+const LABEL_OFFSET_PX = 10;
 
 /**
  * Adjusts a label's offset so the label stays within the graph, moving it to
  * the other side of its point depending upon which graph edge is breached.
  *
  * Growing the box back from its existing corner isn't enough: that corner
- * sits only `labelOffsetPx` from its point, so the box would cover the point
+ * sits only `LABEL_OFFSET_PX` from its point, so the box would cover the point
  * itself. Mirroring the offset instead puts the label on the opposite side
  * with the same gap, which keeps it clear of the point and still on the
  * ideal line through it.
@@ -92,7 +92,7 @@ function getCandidates(
 ): Candidate[] {
     // Fractions along a segment to try when a label can't sit at its midpoint.
     const slidePositions = [0.3, 0.7];
-    // Multiples of `labelOffsetPx` to try when the ideal position is blocked.
+    // Multiples of `LABEL_OFFSET_PX` to try when the ideal position is blocked.
     // Each step trades proximity for room, so a label only travels as far as
     // it needs to.
     const candidateRadiusScales = [1, 1.5, 2, 3];
@@ -166,7 +166,7 @@ function getCandidates(
     }
 
     for (const scale of candidateRadiusScales) {
-        const distance = labelOffsetPx * scale;
+        const distance = LABEL_OFFSET_PX * scale;
 
         for (const dx of [-1, 0, 1]) {
             for (const dy of [-1, 0, 1]) {
@@ -212,11 +212,14 @@ function getLabelOffsetInPixels(
     const distance = Math.hypot(dx, dy);
     if (distance === 0) {
         // Pixel y grows downward, so a negative offset places the label above.
-        const diagonal = labelOffsetPx / Math.SQRT2;
+        const diagonal = LABEL_OFFSET_PX / Math.SQRT2;
         return [diagonal, -diagonal];
     }
 
-    return [(dx / distance) * labelOffsetPx, (dy / distance) * labelOffsetPx];
+    return [
+        (dx / distance) * LABEL_OFFSET_PX,
+        (dy / distance) * LABEL_OFFSET_PX,
+    ];
 }
 
 /**
@@ -269,7 +272,7 @@ function getPerpendicularCandidate(
         a[Y] + dy * positionAlongSegment,
     ];
 
-    const distance = labelOffsetPx + strokeWidth / 2;
+    const distance = LABEL_OFFSET_PX + strokeWidth / 2;
     const offsetPx = vec.scale(perpendicularTo([a, b]), side * distance);
 
     const fittedOffset = fitOffsetWithinGraph(
@@ -468,7 +471,7 @@ function getCandidateCost(
     const weightOutOfBounds = 100;
 
     const {anchorPx} = label;
-    const normalizeArea = labelOffsetPx * labelOffsetPx;
+    const normalizeArea = LABEL_OFFSET_PX * LABEL_OFFSET_PX;
     const ownClearance = labelClearance(label.size);
 
     const centerOf = (r: Rect): vec.Vector2 => [
@@ -476,7 +479,8 @@ function getCandidateCost(
         (r.top + r.bottom) / 2,
     ];
     const deviation =
-        vec.dist(centerOf(candidateRect), centerOf(idealRect)) / labelOffsetPx;
+        vec.dist(centerOf(candidateRect), centerOf(idealRect)) /
+        LABEL_OFFSET_PX;
 
     // The shared geometry in `math/` works in boxes, so convert once here.
     const candidateBox = rectToBox(candidateRect);
@@ -522,7 +526,7 @@ function getCandidateCost(
         // The point has intruded into the label's clearance. Penalize by
         // penetration depth rather than area: depth pushes the label out
         // along the shortest way clear.
-        return penalty - gap / labelOffsetPx;
+        return penalty - gap / LABEL_OFFSET_PX;
     }, 0);
 
     const tickPenalty = obstacles.tickZones.reduce(
@@ -553,13 +557,13 @@ function getCandidateCost(
                   candidateBox,
               );
         const required = besideOwnLine
-            ? labelOffsetPx + segment.strokeWidth / 2
+            ? LABEL_OFFSET_PX + segment.strokeWidth / 2
             : ownClearance + segment.strokeWidth / 2;
 
         if (distance >= required) {
             return penalty;
         }
-        return penalty + (required - distance) / labelOffsetPx;
+        return penalty + (required - distance) / LABEL_OFFSET_PX;
     }, 0);
 
     // The graph's own bounds, in pixels. Both intervals run from 0 because the
@@ -588,7 +592,7 @@ function getCandidateCost(
  * How far a label's box sits from a drawn line, skipping the stretch of that
  * line running through the point the label names.
  *
- * A label is placed `labelOffsetPx` from its own anchor, and that anchor lies
+ * A label is placed `LABEL_OFFSET_PX` from its own anchor, and that anchor lies
  * on the line — so measuring against the whole line returns that same gap
  * rather than the distance to any stroke the label has to avoid. Skipping the
  * stretch around the anchor makes the measurement reach the rest of the line.
@@ -608,12 +612,12 @@ function strokeDistanceIgnoringAnchor(
     const fromA = vec.dist(anchorPx, a);
     const fromB = vec.dist(anchorPx, b);
 
-    const anchorIsAtAnEnd = Math.min(fromA, fromB) <= labelOffsetPx;
-    if (length === 0 || labelOffsetPx >= length || !anchorIsAtAnEnd) {
+    const anchorIsAtAnEnd = Math.min(fromA, fromB) <= LABEL_OFFSET_PX;
+    if (length === 0 || LABEL_OFFSET_PX >= length || !anchorIsAtAnEnd) {
         return segmentToBoxDistance([a, b], box);
     }
 
-    const trimFraction = labelOffsetPx / length;
+    const trimFraction = LABEL_OFFSET_PX / length;
     const trimmedSegment: Segment =
         fromA <= fromB
             ? [vec.lerp(a, b, trimFraction), b]
