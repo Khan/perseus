@@ -1,5 +1,17 @@
 # @khanacademy/perseus-editor
 
+## 47.0.2
+
+### Patch Changes
+
+-   [#4653](https://github.com/Khan/perseus/pull/4653) [`6683dc9`](https://github.com/Khan/perseus/commit/6683dc973a4d11309bfffd2a67264119801cfd76) Thanks [@jeremywiebe](https://github.com/jeremywiebe)! - Update ownership text to the Perseus team
+
+-   [#4605](https://github.com/Khan/perseus/pull/4605) [`f11db58`](https://github.com/Khan/perseus/commit/f11db58d1db0103183d0b8d2e3a26044d72dff4d) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Add Blank settings to FITB editor
+
+-   Updated dependencies [[`13ec09e`](https://github.com/Khan/perseus/commit/13ec09efc1bc97e0f97b7afd497a55dd897917fc), [`cb93eb9`](https://github.com/Khan/perseus/commit/cb93eb9a09c9cba7c0ebe6226725da4b953e1129), [`629b72c`](https://github.com/Khan/perseus/commit/629b72cd4e57a9d1966a4328e00916cd24c1b6a2)]:
+    -   @khanacademy/perseus@96.0.2
+    -   @khanacademy/perseus-linter@8.4.1
+
 ## 47.0.1
 
 ### Patch Changes
