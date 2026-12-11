@@ -1,5 +1,27 @@
 # @khanacademy/perseus-linter
 
+## 8.4.0
+
+### Minor Changes
+
+-   [#4647](https://github.com/Khan/perseus/pull/4647) [`b41ce6e`](https://github.com/Khan/perseus/commit/b41ce6e359168784c324e47cb213caca3963cadf) Thanks [@handeyeco](https://github.com/handeyeco)! - Add lint rule to prevent Sorter from having duplicate cards
+
+## 8.3.4
+
+### Patch Changes
+
+-   Updated dependencies [[`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5), [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa)]:
+    -   @khanacademy/perseus-core@44.0.0
+    -   @khanacademy/kmath@3.1.14
+
+## 8.3.3
+
+### Patch Changes
+
+-   Updated dependencies [[`3af6d9d`](https://github.com/Khan/perseus/commit/3af6d9d0013f308a995b56bacc652b7dac96e95c)]:
+    -   @khanacademy/perseus-core@43.0.2
+    -   @khanacademy/kmath@3.1.13
+
 ## 8.3.2
 
 ### Patch Changes

@@ -1,5 +1,54 @@
 # @khanacademy/perseus
 
+## 96.0.1
+
+### Patch Changes
+
+-   Updated dependencies [[`b41ce6e`](https://github.com/Khan/perseus/commit/b41ce6e359168784c324e47cb213caca3963cadf)]:
+    -   @khanacademy/perseus-linter@8.4.0
+
+## 96.0.0
+
+### Major Changes
+
+-   [#4576](https://github.com/Khan/perseus/pull/4576) [`cf1b0e6`](https://github.com/Khan/perseus/commit/cf1b0e660de04493e3059b5a78d613b441395128) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove old Sorter widget from the codebase
+
+### Patch Changes
+
+-   [#4577](https://github.com/Khan/perseus/pull/4577) [`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove dnd-widget-sorter feature flag
+
+-   [#4580](https://github.com/Khan/perseus/pull/4580) [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove `padding` from Sorter schema
+
+-   [#4579](https://github.com/Khan/perseus/pull/4579) [`ca34d1b`](https://github.com/Khan/perseus/commit/ca34d1b1213ea79238d95bead2159f4bddce44fd) Thanks [@handeyeco](https://github.com/handeyeco)! - Move Sorter files from sorter/new/ to sorter/
+
+-   Updated dependencies [[`c58b240`](https://github.com/Khan/perseus/commit/c58b2406462355f730c6455d4b978a48a8ccf0a5), [`580ec32`](https://github.com/Khan/perseus/commit/580ec3204c0b00068c6a43ddcd27a2481b8d7cfa)]:
+    -   @khanacademy/perseus-core@44.0.0
+    -   @khanacademy/keypad-context@6.0.21
+    -   @khanacademy/kmath@3.1.14
+    -   @khanacademy/math-input@30.2.11
+    -   @khanacademy/perseus-linter@8.3.4
+    -   @khanacademy/perseus-score@10.0.6
+
+## 95.1.3
+
+### Patch Changes
+
+-   [#4644](https://github.com/Khan/perseus/pull/4644) [`629e220`](https://github.com/Khan/perseus/commit/629e2205f1a8bd718d7145cd3ae2a1b4cdef4dd6) Thanks [@benchristel](https://github.com/benchristel)! - Deleted unused `#answercontent`, `.no-select`, `.perseus-input-size-normal`, and `.perseus-input-size-small` selectors.
+
+-   [#4634](https://github.com/Khan/perseus/pull/4634) [`b0f7c27`](https://github.com/Khan/perseus/commit/b0f7c27448e42dce9f4399da3739c17d1bb7214b) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - Separates out linter warnings so that they're not causing a re-build of widgets in the preview
+
+-   [#4624](https://github.com/Khan/perseus/pull/4624) [`60b75a6`](https://github.com/Khan/perseus/commit/60b75a6f191f5af1dcf4e8b34b839615886f852d) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved editor-specific CSS from `perseus` to `perseus-editor`.
+
+-   [#4628](https://github.com/Khan/perseus/pull/4628) [`1acf0bd`](https://github.com/Khan/perseus/commit/1acf0bd46126519a555c04dc365929f6117d5777) Thanks [@benchristel](https://github.com/benchristel)! - Internal: Moved editor-only styles to CSS modules in the perseus-editor package.
+
+-   Updated dependencies [[`3af6d9d`](https://github.com/Khan/perseus/commit/3af6d9d0013f308a995b56bacc652b7dac96e95c)]:
+    -   @khanacademy/perseus-core@43.0.2
+    -   @khanacademy/keypad-context@6.0.20
+    -   @khanacademy/kmath@3.1.13
+    -   @khanacademy/math-input@30.2.10
+    -   @khanacademy/perseus-linter@8.3.3
+    -   @khanacademy/perseus-score@10.0.5
+
 ## 95.1.2
 
 ### Patch Changes
