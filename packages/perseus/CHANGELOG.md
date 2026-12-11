@@ -1,5 +1,18 @@
 # @khanacademy/perseus
 
+## 96.0.2
+
+### Patch Changes
+
+-   [#4583](https://github.com/Khan/perseus/pull/4583) [`13ec09e`](https://github.com/Khan/perseus/commit/13ec09efc1bc97e0f97b7afd497a55dd897917fc) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Add transition animations to FITB widget
+
+-   [#4565](https://github.com/Khan/perseus/pull/4565) [`cb93eb9`](https://github.com/Khan/perseus/commit/cb93eb9a09c9cba7c0ebe6226725da4b953e1129) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Make the blanks the size of the widest tile- [#4565](https://github.com/Khan/perseus/issues/4565)
+
+-   [#4655](https://github.com/Khan/perseus/pull/4655) [`629b72c`](https://github.com/Khan/perseus/commit/629b72cd4e57a9d1966a4328e00916cd24c1b6a2) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove lint rule regarding duplicate Sorter cards
+
+-   Updated dependencies [[`629b72c`](https://github.com/Khan/perseus/commit/629b72cd4e57a9d1966a4328e00916cd24c1b6a2)]:
+    -   @khanacademy/perseus-linter@8.4.1
+
 ## 96.0.1
 
 ### Patch Changes
