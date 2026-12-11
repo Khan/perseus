@@ -124,8 +124,18 @@ function TileWidthMeasurer(props: Props): React.ReactElement {
 }
 
 /**
- * Whether two tile lists would produce identical hidden copies, and so the same
- * measured width.
+ * Returns true if two lists of tiles would look exactly the same on screen.
+ *
+ * The memo check below uses this to decide whether TileWidthMeasurer can
+ * skip re-rendering its invisible tiles. Two lists count as "the same" when
+ * they have the same tiles in the same order, and each tile has the same id
+ * and the same fields that affect how it looks (content, label and image
+ * height). The arrays themselves can be different objects.
+ *
+ * Returning true does NOT mean the measured width won't change. A tile that
+ * is already on the page can still get wider later, for example when its
+ * math finishes typesetting or its image finishes loading. That doesn't
+ * need a re-render: the ResizeObserver notices the new size and reports it.
  */
 function tilesRenderSame(
     a: Array<PerseusAnswerTile>,
