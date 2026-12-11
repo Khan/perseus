@@ -6,7 +6,7 @@ import {PerseusDndProvider} from "../../components/drag-and-drop/perseus-dnd-pro
 import {useTileMoveActions} from "../../components/drag-and-drop/use-tile-move-actions";
 import {usePerseusI18n} from "../../components/i18n-context";
 import Renderer from "../../renderer";
-import {BlankContext} from "../blank/blank-context";
+import {BlankProvider} from "../blank/blank-provider";
 
 import styles from "./fill-in-the-blank.module.css";
 import {getMaxUses, TileBank} from "./tile-bank";
@@ -106,7 +106,10 @@ const FillInTheBlankWidget = forwardRef<Widget, FillInTheBlankProps>(
         return (
             <div className={styles.fillInTheBlank}>
                 <PerseusDndProvider onDragEnd={handleDragEnd}>
-                    <BlankContext.Provider value={{renderPlacedTile}}>
+                    <BlankProvider
+                        tiles={tiles}
+                        renderPlacedTile={renderPlacedTile}
+                    >
                         <div className={styles.answerZone}>
                             <Renderer
                                 content={content}
@@ -114,7 +117,7 @@ const FillInTheBlankWidget = forwardRef<Widget, FillInTheBlankProps>(
                                 strings={i18nStrings}
                             />
                         </div>
-                    </BlankContext.Provider>
+                    </BlankProvider>
                     <TileBank
                         tiles={tiles}
                         placements={placements}

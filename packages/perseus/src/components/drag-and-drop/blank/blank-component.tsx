@@ -24,9 +24,8 @@ export interface BlankComponentProps {
     /**
      * Minimum width of the empty slot. The FITB spec sizes an empty blank
      * to the widest answer tile so the slot's size does not reveal the
-     * answer; the widget computes that width and passes it here. Defaults
-     * to the design's 65px minimum. A placed tile still grows the blank
-     * beyond this.
+     * answer; the widget computes that width and passes it here. A placed
+     * tile still grows the blank beyond this.
      */
     minWidth?: number;
     /**
@@ -80,15 +79,17 @@ export function BlankComponent(props: BlankComponentProps): React.ReactElement {
     // that tile drags away.
     const showsPlacedTile = isFilled && !isTileDraggingOut;
 
-    // The width is a CSS variable, set filled or not: the rules choose
-    // when to consume it. A filled blank in "hug" mode does not, and
-    // narrow-mode rules override it.
+    // minWidth is only known at runtime, so it has to be set inline. An
+    // inline `min-width` would override every stylesheet rule, though,
+    // and some rules must win over it. So the width goes in a CSS
+    // variable instead, and the stylesheet decides when to use it.
+    // Unset, the stylesheet falls back to the 64px default.
     const minWidthStyle: React.CSSProperties | undefined =
         minWidth != null
             ? {
                   // @ts-expect-error TS2353: CSSProperties has no keys
                   // for CSS custom properties.
-                  "--blank-min-inline-size": `${minWidth}px`,
+                  "--blank-min-width": `${minWidth}px`,
               }
             : undefined;
 

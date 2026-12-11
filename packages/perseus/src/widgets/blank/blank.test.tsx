@@ -74,6 +74,42 @@ describe("Blank Widget", function () {
         expect(screen.getByText("tile in blank 1")).toBeInTheDocument();
     });
 
+    it("uses the context's minWidth as the blank's minimum width", () => {
+        // Arrange, Act
+        renderQuestionWithContext(basicBlankQuestion, {
+            renderPlacedTile: () => null,
+            minWidth: 120,
+        });
+
+        // Assert
+        // The blank passes its width to its stylesheet as this CSS
+        // variable, which the stylesheet uses as `min-width`. jsdom
+        // doesn't apply the stylesheet, so the variable is what we can
+        // check.
+        expect(
+            screen
+                .getByTestId("blank-widget")
+                .style.getPropertyValue("--blank-min-width"),
+        ).toBe("120px");
+    });
+
+    it("leaves the default minimum width when the context's minWidth is undefined", () => {
+        // Arrange, Act
+        renderQuestionWithContext(basicBlankQuestion, {
+            renderPlacedTile: () => null,
+            minWidth: undefined,
+        });
+
+        // Assert
+        // With the CSS variable unset, the stylesheet's fallback minimum
+        // width (64px) applies.
+        expect(
+            screen
+                .getByTestId("blank-widget")
+                .style.getPropertyValue("--blank-min-width"),
+        ).toBe("");
+    });
+
     it("throws when rendered without a BlankContext provider", () => {
         // Arrange
         rs.spyOn(console, "error").mockImplementation(() => {});

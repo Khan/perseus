@@ -5,10 +5,12 @@ import {
     generateFillInTheBlankWidget,
     generateTestPerseusRenderer,
 } from "@khanacademy/perseus-core";
+import {rs} from "@rstest/core";
 import {screen, within} from "@testing-library/react";
 import {userEvent} from "@testing-library/user-event";
 
 import {renderQuestion} from "../../__testutils__/render-question";
+import {stubTileMeasurement} from "../../components/drag-and-drop/__testutils__/stub-tile-measurement";
 import {ApiOptions} from "../../perseus-api";
 import {registerAllWidgetsForTesting} from "../../util/register-all-widgets-for-testing";
 import * as Widgets from "../../widgets";
@@ -103,6 +105,28 @@ describe("Fill in the Blank Widget", () => {
 
         // Assert
         expect(screen.getAllByTestId("blank-widget")).toHaveLength(2);
+    });
+
+    // TODO(PER-4814): Consider moving to Playwright or Chromatic
+    it("sizes every empty blank to the widest tile's measured width", () => {
+        // Arrange
+        const {reportTileWidth} = stubTileMeasurement();
+        renderFillInTheBlank({...twoBlanks, tiles: drumTiles});
+
+        // Act
+        reportTileWidth(150);
+
+        // Assert
+        // Each blank hands its width to its stylesheet as the
+        // --blank-min-width CSS variable (see BlankComponent). jsdom
+        // doesn't apply stylesheets, so the variable is what we can check.
+        const blanks = screen.getAllByTestId("blank-widget");
+        expect(blanks).toHaveLength(2);
+        for (const blank of blanks) {
+            expect(blank.style.getPropertyValue("--blank-min-width")).toBe(
+                "150px",
+            );
+        }
     });
 
     it("renders every unplaced tile in the choice bank", () => {
