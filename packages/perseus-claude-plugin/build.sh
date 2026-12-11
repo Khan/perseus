@@ -18,4 +18,10 @@ cp -R .claude-plugin skills "$PLUGIN_DIR"
 ../../utils/stamp-claude-plugin-version.ts \
     "$PLUGIN_DIR/.claude-plugin/plugin.json" "$VERSION"
 
+cp launch.sh .mcp.json "$PLUGIN_DIR"
+../../utils/stamp-claude-plugin-node.ts \
+    node-version.json "$PLUGIN_DIR/launch.sh"
+
+pnpm exec vite build --config ../../config/claude-plugin/vite.config.mts
+
 (cd "$PLUGIN_DIR" && zip -rq "../$ZIP_NAME" . -x "*.DS_Store")
