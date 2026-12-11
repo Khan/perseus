@@ -125,7 +125,7 @@ catalogs:
         "@khanacademy/wonder-blocks-layout": 5.0.0
         "@khanacademy/wonder-blocks-link": 11.0.0
         "@khanacademy/wonder-blocks-modal": 9.0.0
-        "@khanacademy/wonder-blocks-popover": 8.0.0
+        "@khanacademy/wonder-blocks-popover": 0.0.0-PR3390-20261211203121
         "@khanacademy/wonder-blocks-progress-spinner": 4.0.0
         "@khanacademy/wonder-blocks-switch": 4.0.0
         "@khanacademy/wonder-blocks-tabs": 2.0.0

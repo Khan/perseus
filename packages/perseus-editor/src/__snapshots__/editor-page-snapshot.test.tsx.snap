@@ -2042,12 +2042,12 @@ table: [[☃ table 1]]
                                       </span>
                                     </span>
                                     <button
-                                      aria-controls=":ru:"
                                       aria-expanded="false"
+                                      aria-haspopup="dialog"
                                       aria-label="open math keypad"
                                       class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
                                       data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-                                      data-wb-floating-reference=":r10:"
+                                      data-wb-floating-reference=":r11:"
                                       id=":ru:-anchor"
                                       role="button"
                                       style="position: relative;"
@@ -2096,7 +2096,7 @@ table: [[☃ table 1]]
                                         aria-invalid="false"
                                         checked=""
                                         class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-checked-08f85a66"
-                                        id=":r11:"
+                                        id=":r12:"
                                         type="checkbox"
                                       />
                                       <span
@@ -2109,7 +2109,7 @@ table: [[☃ table 1]]
                                     class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7"
                                   >
                                     <label
-                                      for=":r11:"
+                                      for=":r12:"
                                     >
                                       Answer expression must have the same form.
                                       <span
@@ -2143,7 +2143,7 @@ table: [[☃ table 1]]
                                         aria-checked="false"
                                         aria-invalid="false"
                                         class="wb-checkbox-core-input-08f85a66"
-                                        id=":r12:"
+                                        id=":r13:"
                                         type="checkbox"
                                       />
                                     </div>
@@ -2152,7 +2152,7 @@ table: [[☃ table 1]]
                                     class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7"
                                   >
                                     <label
-                                      for=":r12:"
+                                      for=":r13:"
                                     >
                                       Answer expression must be fully expanded and simplified.
                                       <span
@@ -2499,7 +2499,7 @@ table: [[☃ table 1]]
                     >
                       <div
                         class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                        id=":r15:-labeled-field"
+                        id=":r16:-labeled-field"
                         style="padding-block-end: 24px;"
                       >
                         <div
@@ -2507,8 +2507,8 @@ table: [[☃ table 1]]
                         >
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                            for=":r15:-labeled-field-field"
-                            id=":r15:-labeled-field-label"
+                            for=":r16:-labeled-field-field"
+                            id=":r16:-labeled-field-label"
                           >
                             Question
                           </label>
@@ -2522,7 +2522,7 @@ table: [[☃ table 1]]
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f"
-                            id=":r15:-labeled-field-field"
+                            id=":r16:-labeled-field-field"
                             style="min-block-size: calc((2 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
                           >
                             What do you think?
@@ -2532,12 +2532,12 @@ table: [[☃ table 1]]
                           aria-atomic="true"
                           aria-live="assertive"
                           class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                          id=":r15:-labeled-field-error"
+                          id=":r16:-labeled-field-error"
                         />
                       </div>
                       <div
                         class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                        id=":r17:-labeled-field"
+                        id=":r18:-labeled-field"
                         style="padding-block-end: 24px;"
                       >
                         <div
@@ -2545,8 +2545,8 @@ table: [[☃ table 1]]
                         >
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                            for=":r17:-labeled-field-field"
-                            id=":r17:-labeled-field-label"
+                            for=":r18:-labeled-field-field"
+                            id=":r18:-labeled-field-label"
                           >
                             Placeholder
                           </label>
@@ -2560,7 +2560,7 @@ table: [[☃ table 1]]
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f"
-                            id=":r17:-labeled-field-field"
+                            id=":r18:-labeled-field-field"
                             style="min-block-size: calc((2 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
                           >
                             Please provide response here
@@ -2570,12 +2570,12 @@ table: [[☃ table 1]]
                           aria-atomic="true"
                           aria-live="assertive"
                           class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                          id=":r17:-labeled-field-error"
+                          id=":r18:-labeled-field-error"
                         />
                       </div>
                       <div
                         class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                        id=":r19:-labeled-field"
+                        id=":r1a:-labeled-field"
                         style="padding-block-end: 24px;"
                       >
                         <div
@@ -2583,8 +2583,8 @@ table: [[☃ table 1]]
                         >
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                            for=":r19:-labeled-field-field"
-                            id=":r19:-labeled-field-label"
+                            for=":r1a:-labeled-field-field"
+                            id=":r1a:-labeled-field-label"
                           >
                             Allow unlimited characters
                           </label>
@@ -2607,7 +2607,7 @@ table: [[☃ table 1]]
                                   aria-checked="false"
                                   aria-invalid="false"
                                   class="wb-checkbox-core-input-08f85a66"
-                                  id=":r19:-labeled-field-field"
+                                  id=":r1a:-labeled-field-field"
                                   type="checkbox"
                                 />
                               </div>
@@ -2618,12 +2618,12 @@ table: [[☃ table 1]]
                           aria-atomic="true"
                           aria-live="assertive"
                           class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                          id=":r19:-labeled-field-error"
+                          id=":r1a:-labeled-field-error"
                         />
                       </div>
                       <div
                         class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                        id=":r1b:-labeled-field"
+                        id=":r1c:-labeled-field"
                         style="padding-block-end: 24px;"
                       >
                         <div
@@ -2631,8 +2631,8 @@ table: [[☃ table 1]]
                         >
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                            for=":r1b:-labeled-field-field"
-                            id=":r1b:-labeled-field-label"
+                            for=":r1c:-labeled-field-field"
+                            id=":r1c:-labeled-field-label"
                           >
                             Character limit
                           </label>
@@ -2643,7 +2643,7 @@ table: [[☃ table 1]]
                           aria-invalid="false"
                           aria-required="false"
                           class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                          id=":r1b:-labeled-field-field"
+                          id=":r1c:-labeled-field-field"
                           min="1"
                           type="number"
                           value="500"
@@ -2652,7 +2652,7 @@ table: [[☃ table 1]]
                           aria-atomic="true"
                           aria-live="assertive"
                           class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                          id=":r1b:-labeled-field-error"
+                          id=":r1c:-labeled-field-error"
                         />
                       </div>
                       <div
@@ -2991,7 +2991,7 @@ table: [[☃ table 1]]
                                     <input
                                       aria-disabled="true"
                                       class="wb-switch-hidden-e6326c9d"
-                                      id=":r1e:"
+                                      id=":r1f:"
                                       role="switch"
                                       type="checkbox"
                                     />
@@ -3006,7 +3006,7 @@ table: [[☃ table 1]]
                                   />
                                   <label
                                     class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                                    for=":r1e:"
+                                    for=":r1f:"
                                   >
                                     Static
                                   </label>
@@ -3099,13 +3099,13 @@ table: [[☃ table 1]]
                                         class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43"
                                       >
                                         <button
-                                          aria-controls=":r1g:"
+                                          aria-controls=":r1h:"
                                           aria-expanded="false"
                                           aria-haspopup="listbox"
                                           aria-invalid="false"
                                           aria-required="false"
                                           class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                                          id=":r1h:"
+                                          id=":r1i:"
                                           role="combobox"
                                           type="button"
                                         >
@@ -3238,19 +3238,19 @@ table: [[☃ table 1]]
                                         <div
                                           class="wb-view-default-002e642c wb-accordion-section-root-f5b714b2 wb-accordion-section-wrapper-f5b714b2 wb-accordion-section-wrapperWithAnimation-f5b714b2 wb-accordion-section-rounded-f5b714b2 wb-accordion-section-firstSection-f5b714b2 wb-accordion-section-lastSection-f5b714b2"
                                           data-expanded="true"
-                                          id=":r1j:"
+                                          id=":r1k:"
                                           style="background-color: var(--wb-semanticColor-core-background-instructive-subtle); margin-block-start: 8px;"
                                         >
                                           <h2
                                             class="wb-text-text-e9beb3a5 wb-text-header-e9beb3a5 wb-heading-heading-83bddb1f wb-heading-mediumBold-83bddb1f wb-accordion-section-header-heading-6b3e0e94"
                                           >
                                             <button
-                                              aria-controls=":r1l:"
+                                              aria-controls=":r1m:"
                                               aria-disabled="false"
                                               aria-expanded="true"
                                               class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e wb-accordion-section-header-headerWrapper-6b3e0e94 wb-accordion-section-header-headerWrapperWithAnimation-6b3e0e94 wb-accordion-section-header-roundedTop-6b3e0e94"
                                               data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-                                              id=":r1k:"
+                                              id=":r1l:"
                                               style="padding: 12px; padding-inline-end: 0px; height: 48px; position: relative;"
                                               type="button"
                                             >
@@ -3270,9 +3270,9 @@ table: [[☃ table 1]]
                                             </button>
                                           </h2>
                                           <div
-                                            aria-labelledby=":r1k:"
+                                            aria-labelledby=":r1l:"
                                             class="wb-view-default-002e642c wb-accordion-section-contentWrapper-f5b714b2 wb-accordion-section-contentWrapperExpanded-f5b714b2"
-                                            id=":r1l:"
+                                            id=":r1m:"
                                             role="region"
                                           >
                                             <div
@@ -3844,56 +3844,6 @@ table: [[☃ table 1]]
                                       aria-invalid="false"
                                       class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-disabled-08f85a66"
                                       disabled=""
-                                      id=":r1m:"
-                                      type="checkbox"
-                                    />
-                                  </div>
-                                </div>
-                                <div
-                                  class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7 wb-choice-internal-disabledLabel-4617ffe7"
-                                >
-                                  <label
-                                    for=":r1m:"
-                                  >
-                                    <div
-                                      class="wb-view-default-002e642c"
-                                      style="flex-direction: row;"
-                                    >
-                                      Show calculator
-                                       
-                                      <span
-                                        class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
-                                        style="margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
-                                        tabindex="0"
-                                      />
-                                    </div>
-                                  </label>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div
-                            class="wb-view-default-002e642c"
-                          >
-                            <div
-                              class="wb-view-default-002e642c wb-choice-internal-root-4617ffe7"
-                            >
-                              <div
-                                class="wb-view-default-002e642c wb-choice-internal-wrapper-4617ffe7"
-                                tabindex="-1"
-                              >
-                                <div
-                                  class="wb-view-default-002e642c wb-choice-internal-choiceWrapper-4617ffe7"
-                                >
-                                  <div
-                                    class="wb-view-default-002e642c wb-checkbox-core-root-08f85a66 wb-checkbox-core-wrapper-08f85a66"
-                                    data-testid="wb-checkbox-wrapper"
-                                  >
-                                    <input
-                                      aria-checked="false"
-                                      aria-invalid="false"
-                                      class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-disabled-08f85a66"
-                                      disabled=""
                                       id=":r1n:"
                                       type="checkbox"
                                     />
@@ -3909,7 +3859,7 @@ table: [[☃ table 1]]
                                       class="wb-view-default-002e642c"
                                       style="flex-direction: row;"
                                     >
-                                      Show financial calculator
+                                      Show calculator
                                        
                                       <span
                                         class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
@@ -3954,6 +3904,56 @@ table: [[☃ table 1]]
                                 >
                                   <label
                                     for=":r1o:"
+                                  >
+                                    <div
+                                      class="wb-view-default-002e642c"
+                                      style="flex-direction: row;"
+                                    >
+                                      Show financial calculator
+                                       
+                                      <span
+                                        class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
+                                        style="margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
+                                        tabindex="0"
+                                      />
+                                    </div>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            class="wb-view-default-002e642c"
+                          >
+                            <div
+                              class="wb-view-default-002e642c wb-choice-internal-root-4617ffe7"
+                            >
+                              <div
+                                class="wb-view-default-002e642c wb-choice-internal-wrapper-4617ffe7"
+                                tabindex="-1"
+                              >
+                                <div
+                                  class="wb-view-default-002e642c wb-choice-internal-choiceWrapper-4617ffe7"
+                                >
+                                  <div
+                                    class="wb-view-default-002e642c wb-checkbox-core-root-08f85a66 wb-checkbox-core-wrapper-08f85a66"
+                                    data-testid="wb-checkbox-wrapper"
+                                  >
+                                    <input
+                                      aria-checked="false"
+                                      aria-invalid="false"
+                                      class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-disabled-08f85a66"
+                                      disabled=""
+                                      id=":r1p:"
+                                      type="checkbox"
+                                    />
+                                  </div>
+                                </div>
+                                <div
+                                  class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7 wb-choice-internal-disabledLabel-4617ffe7"
+                                >
+                                  <label
+                                    for=":r1p:"
                                   >
                                     <div
                                       class="wb-view-default-002e642c"
@@ -4266,7 +4266,7 @@ table: [[☃ table 1]]
                                       <input
                                         aria-disabled="true"
                                         class="wb-switch-hidden-e6326c9d"
-                                        id=":r1q:"
+                                        id=":r1r:"
                                         role="switch"
                                         type="checkbox"
                                       />
@@ -4281,7 +4281,7 @@ table: [[☃ table 1]]
                                     />
                                     <label
                                       class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                                      for=":r1q:"
+                                      for=":r1r:"
                                     >
                                       Static
                                     </label>
@@ -4374,13 +4374,13 @@ table: [[☃ table 1]]
                                           class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43"
                                         >
                                           <button
-                                            aria-controls=":r1s:"
+                                            aria-controls=":r1t:"
                                             aria-expanded="false"
                                             aria-haspopup="listbox"
                                             aria-invalid="false"
                                             aria-required="false"
                                             class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                                            id=":r1t:"
+                                            id=":r1u:"
                                             role="combobox"
                                             type="button"
                                           >
@@ -4513,19 +4513,19 @@ table: [[☃ table 1]]
                                           <div
                                             class="wb-view-default-002e642c wb-accordion-section-root-f5b714b2 wb-accordion-section-wrapper-f5b714b2 wb-accordion-section-wrapperWithAnimation-f5b714b2 wb-accordion-section-rounded-f5b714b2 wb-accordion-section-firstSection-f5b714b2 wb-accordion-section-lastSection-f5b714b2"
                                             data-expanded="true"
-                                            id=":r1v:"
+                                            id=":r20:"
                                             style="background-color: var(--wb-semanticColor-core-background-instructive-subtle); margin-block-start: 8px;"
                                           >
                                             <h2
                                               class="wb-text-text-e9beb3a5 wb-text-header-e9beb3a5 wb-heading-heading-83bddb1f wb-heading-mediumBold-83bddb1f wb-accordion-section-header-heading-6b3e0e94"
                                             >
                                               <button
-                                                aria-controls=":r21:"
+                                                aria-controls=":r22:"
                                                 aria-disabled="false"
                                                 aria-expanded="true"
                                                 class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e wb-accordion-section-header-headerWrapper-6b3e0e94 wb-accordion-section-header-headerWrapperWithAnimation-6b3e0e94 wb-accordion-section-header-roundedTop-6b3e0e94"
                                                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-                                                id=":r20:"
+                                                id=":r21:"
                                                 style="padding: 12px; padding-inline-end: 0px; height: 48px; position: relative;"
                                                 type="button"
                                               >
@@ -4545,9 +4545,9 @@ table: [[☃ table 1]]
                                               </button>
                                             </h2>
                                             <div
-                                              aria-labelledby=":r20:"
+                                              aria-labelledby=":r21:"
                                               class="wb-view-default-002e642c wb-accordion-section-contentWrapper-f5b714b2 wb-accordion-section-contentWrapperExpanded-f5b714b2"
-                                              id=":r21:"
+                                              id=":r22:"
                                               role="region"
                                             >
                                               <div
@@ -4942,56 +4942,6 @@ table: [[☃ table 1]]
                                         aria-invalid="false"
                                         class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-disabled-08f85a66"
                                         disabled=""
-                                        id=":r22:"
-                                        type="checkbox"
-                                      />
-                                    </div>
-                                  </div>
-                                  <div
-                                    class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7 wb-choice-internal-disabledLabel-4617ffe7"
-                                  >
-                                    <label
-                                      for=":r22:"
-                                    >
-                                      <div
-                                        class="wb-view-default-002e642c"
-                                        style="flex-direction: row;"
-                                      >
-                                        Show calculator
-                                         
-                                        <span
-                                          class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
-                                          style="margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
-                                          tabindex="0"
-                                        />
-                                      </div>
-                                    </label>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <div
-                              class="wb-view-default-002e642c"
-                            >
-                              <div
-                                class="wb-view-default-002e642c wb-choice-internal-root-4617ffe7"
-                              >
-                                <div
-                                  class="wb-view-default-002e642c wb-choice-internal-wrapper-4617ffe7"
-                                  tabindex="-1"
-                                >
-                                  <div
-                                    class="wb-view-default-002e642c wb-choice-internal-choiceWrapper-4617ffe7"
-                                  >
-                                    <div
-                                      class="wb-view-default-002e642c wb-checkbox-core-root-08f85a66 wb-checkbox-core-wrapper-08f85a66"
-                                      data-testid="wb-checkbox-wrapper"
-                                    >
-                                      <input
-                                        aria-checked="false"
-                                        aria-invalid="false"
-                                        class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-disabled-08f85a66"
-                                        disabled=""
                                         id=":r23:"
                                         type="checkbox"
                                       />
@@ -5007,7 +4957,7 @@ table: [[☃ table 1]]
                                         class="wb-view-default-002e642c"
                                         style="flex-direction: row;"
                                       >
-                                        Show financial calculator
+                                        Show calculator
                                          
                                         <span
                                           class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
@@ -5052,6 +5002,56 @@ table: [[☃ table 1]]
                                   >
                                     <label
                                       for=":r24:"
+                                    >
+                                      <div
+                                        class="wb-view-default-002e642c"
+                                        style="flex-direction: row;"
+                                      >
+                                        Show financial calculator
+                                         
+                                        <span
+                                          class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
+                                          style="margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
+                                          tabindex="0"
+                                        />
+                                      </div>
+                                    </label>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                              class="wb-view-default-002e642c"
+                            >
+                              <div
+                                class="wb-view-default-002e642c wb-choice-internal-root-4617ffe7"
+                              >
+                                <div
+                                  class="wb-view-default-002e642c wb-choice-internal-wrapper-4617ffe7"
+                                  tabindex="-1"
+                                >
+                                  <div
+                                    class="wb-view-default-002e642c wb-choice-internal-choiceWrapper-4617ffe7"
+                                  >
+                                    <div
+                                      class="wb-view-default-002e642c wb-checkbox-core-root-08f85a66 wb-checkbox-core-wrapper-08f85a66"
+                                      data-testid="wb-checkbox-wrapper"
+                                    >
+                                      <input
+                                        aria-checked="false"
+                                        aria-invalid="false"
+                                        class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-disabled-08f85a66"
+                                        disabled=""
+                                        id=":r25:"
+                                        type="checkbox"
+                                      />
+                                    </div>
+                                  </div>
+                                  <div
+                                    class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7 wb-choice-internal-disabledLabel-4617ffe7"
+                                  >
+                                    <label
+                                      for=":r25:"
                                     >
                                       <div
                                         class="wb-view-default-002e642c"
@@ -5133,7 +5133,7 @@ table: [[☃ table 1]]
                           <input
                             aria-disabled="true"
                             class="wb-switch-hidden-e6326c9d"
-                            id=":r25:"
+                            id=":r26:"
                             role="switch"
                             type="checkbox"
                           />
@@ -5148,7 +5148,7 @@ table: [[☃ table 1]]
                         />
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                          for=":r25:"
+                          for=":r26:"
                         >
                           Static
                         </label>
@@ -5408,7 +5408,7 @@ table: [[☃ table 1]]
                                       aria-checked="false"
                                       aria-invalid="false"
                                       class="wb-checkbox-core-input-08f85a66"
-                                      id=":r27:"
+                                      id=":r28:"
                                       type="checkbox"
                                     />
                                   </div>
@@ -5417,7 +5417,7 @@ table: [[☃ table 1]]
                                   class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7"
                                 >
                                   <label
-                                    for=":r27:"
+                                    for=":r28:"
                                   >
                                     Show tooltips
                                   </label>
@@ -5663,7 +5663,7 @@ table: [[☃ table 1]]
                         class="wb-view-default-002e642c mafs-graph-container"
                       >
                         <div
-                          aria-describedby="interactive-graph-interactive-elements-description-:r28:"
+                          aria-describedby="interactive-graph-interactive-elements-description-:r29:"
                           class="wb-view-default-002e642c mafs-graph"
                           role="figure"
                           style="position: relative; padding-block-start: 25px; padding-inline-end: 25px; padding-block-end: 0; padding-inline-start: 0; box-sizing: content-box; margin-inline-start: 20px; margin-block-end: 30px; pointer-events: none; user-select: none; width: 288px; height: 288px;"
@@ -5671,14 +5671,14 @@ table: [[☃ table 1]]
                         >
                           <div
                             class="wb-view-default-002e642c mafs-sr-only"
-                            id="instructions-:r28:"
+                            id="instructions-:r29:"
                             tabindex="-1"
                           >
                             Enable Forms or Focus mode and use the Tab key to move through the interactive elements in the graph. When an interactive element has focus, use Arrow keys to move it.
                           </div>
                           <div
                             class="wb-view-default-002e642c mafs-sr-only"
-                            id="interactive-graph-interactive-elements-description-:r28:"
+                            id="interactive-graph-interactive-elements-description-:r29:"
                             tabindex="-1"
                           >
                             Interactive elements: A line on a coordinate plane. The line has two points, point 1 at 0 comma 0 and point 2 at 1 comma 1.
@@ -6747,11 +6747,11 @@ table: [[☃ table 1]]
                                   width="288"
                                 >
                                   <g
-                                    aria-describedby=":r29:-points :r29:-intercept :r29:-slope"
+                                    aria-describedby=":r2a:-points :r2a:-intercept :r2a:-slope"
                                     aria-label="A line on a coordinate plane."
                                   >
                                     <g
-                                      aria-describedby=":r29:-intercept :r29:-slope"
+                                      aria-describedby=":r2a:-intercept :r2a:-slope"
                                       aria-disabled="true"
                                       aria-label="Point 1 at 0 comma 0."
                                       class="movable-point__focusable-handle"
@@ -6760,7 +6760,7 @@ table: [[☃ table 1]]
                                       tabindex="-1"
                                     />
                                     <g
-                                      aria-describedby=":r29:-intercept :r29:-slope"
+                                      aria-describedby=":r2a:-intercept :r2a:-slope"
                                       aria-disabled="true"
                                       aria-label="Line going through point 0 comma 0 and point 1 comma 1."
                                       class="movable-line"
@@ -6857,7 +6857,7 @@ table: [[☃ table 1]]
                                       </g>
                                     </g>
                                     <g
-                                      aria-describedby=":r29:-intercept :r29:-slope"
+                                      aria-describedby=":r2a:-intercept :r2a:-slope"
                                       aria-disabled="true"
                                       aria-label="Point 2 at 1 comma 1."
                                       class="movable-point__focusable-handle"
@@ -6926,7 +6926,7 @@ table: [[☃ table 1]]
                                     <foreignobject>
                                       <span
                                         aria-hidden="true"
-                                        id=":r29:-points"
+                                        id=":r2a:-points"
                                       >
                                         The line has two points, point 1 at 0 comma 0 and point 2 at 1 comma 1.
                                       </span>
@@ -6934,7 +6934,7 @@ table: [[☃ table 1]]
                                     <foreignobject>
                                       <span
                                         aria-hidden="true"
-                                        id=":r29:-intercept"
+                                        id=":r2a:-intercept"
                                       >
                                         The line crosses the X and Y axes at the graph's origin.
                                       </span>
@@ -6942,7 +6942,7 @@ table: [[☃ table 1]]
                                     <foreignobject>
                                       <span
                                         aria-hidden="true"
-                                        id=":r29:-slope"
+                                        id=":r2a:-slope"
                                       >
                                         Its slope increases from left to right.
                                       </span>
@@ -7241,7 +7241,7 @@ table: [[☃ table 1]]
                                     <input
                                       aria-disabled="true"
                                       class="wb-switch-hidden-e6326c9d"
-                                      id=":r2a:"
+                                      id=":r2b:"
                                       role="switch"
                                       type="checkbox"
                                     />
@@ -7256,7 +7256,7 @@ table: [[☃ table 1]]
                                   />
                                   <label
                                     class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                                    for=":r2a:"
+                                    for=":r2b:"
                                   >
                                     Static
                                   </label>
@@ -7349,13 +7349,13 @@ table: [[☃ table 1]]
                                         class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43"
                                       >
                                         <button
-                                          aria-controls=":r2c:"
+                                          aria-controls=":r2d:"
                                           aria-expanded="false"
                                           aria-haspopup="listbox"
                                           aria-invalid="false"
                                           aria-required="false"
                                           class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                                          id=":r2d:"
+                                          id=":r2e:"
                                           role="combobox"
                                           type="button"
                                         >
@@ -7488,19 +7488,19 @@ table: [[☃ table 1]]
                                         <div
                                           class="wb-view-default-002e642c wb-accordion-section-root-f5b714b2 wb-accordion-section-wrapper-f5b714b2 wb-accordion-section-wrapperWithAnimation-f5b714b2 wb-accordion-section-rounded-f5b714b2 wb-accordion-section-firstSection-f5b714b2 wb-accordion-section-lastSection-f5b714b2"
                                           data-expanded="true"
-                                          id=":r2f:"
+                                          id=":r2g:"
                                           style="background-color: var(--wb-semanticColor-core-background-instructive-subtle); margin-block-start: 8px;"
                                         >
                                           <h2
                                             class="wb-text-text-e9beb3a5 wb-text-header-e9beb3a5 wb-heading-heading-83bddb1f wb-heading-mediumBold-83bddb1f wb-accordion-section-header-heading-6b3e0e94"
                                           >
                                             <button
-                                              aria-controls=":r2h:"
+                                              aria-controls=":r2i:"
                                               aria-disabled="false"
                                               aria-expanded="true"
                                               class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e wb-accordion-section-header-headerWrapper-6b3e0e94 wb-accordion-section-header-headerWrapperWithAnimation-6b3e0e94 wb-accordion-section-header-roundedTop-6b3e0e94"
                                               data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-                                              id=":r2g:"
+                                              id=":r2h:"
                                               style="padding: 12px; padding-inline-end: 0px; height: 48px; position: relative;"
                                               type="button"
                                             >
@@ -7520,9 +7520,9 @@ table: [[☃ table 1]]
                                             </button>
                                           </h2>
                                           <div
-                                            aria-labelledby=":r2g:"
+                                            aria-labelledby=":r2h:"
                                             class="wb-view-default-002e642c wb-accordion-section-contentWrapper-f5b714b2 wb-accordion-section-contentWrapperExpanded-f5b714b2"
-                                            id=":r2h:"
+                                            id=":r2i:"
                                             role="region"
                                           >
                                             <div
@@ -7913,7 +7913,7 @@ table: [[☃ table 1]]
                   >
                     <div
                       class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                      id=":r2j:-labeled-field"
+                      id=":r2k:-labeled-field"
                       style="margin-block-end: var(--wb-sizing-size_080);"
                     >
                       <div
@@ -7921,8 +7921,8 @@ table: [[☃ table 1]]
                       >
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithDescription-074ab1f5"
-                          for=":r2j:-labeled-field-field"
-                          id=":r2j:-labeled-field-label"
+                          for=":r2k:-labeled-field-field"
+                          id=":r2k:-labeled-field-label"
                           style="padding-block-end: 0;"
                         >
                           Image URL
@@ -7930,18 +7930,18 @@ table: [[☃ table 1]]
                       </div>
                       <p
                         class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-labeled-field-helperText-074ab1f5 wb-labeled-field-spacingBelowHelperText-074ab1f5"
-                        id=":r2j:-labeled-field-description"
+                        id=":r2k:-labeled-field-description"
                         style="padding-block-start: 0; padding-block-end: var(--wb-sizing-size_040);"
                       >
                         Paste an image or graphie image URL.
                       </p>
                       <input
-                        aria-describedby=":r2j:-labeled-field-description"
+                        aria-describedby=":r2k:-labeled-field-description"
                         aria-disabled="false"
                         aria-invalid="false"
                         aria-required="false"
                         class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                        id=":r2j:-labeled-field-field"
+                        id=":r2k:-labeled-field-field"
                         type="text"
                         value="https://ka-perseus-images.s3.amazonaws.com/sample-diagram.png"
                       />
@@ -7949,12 +7949,12 @@ table: [[☃ table 1]]
                         aria-atomic="true"
                         aria-live="assertive"
                         class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                        id=":r2j:-labeled-field-error"
+                        id=":r2k:-labeled-field-error"
                       />
                     </div>
                     <div
                       class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                      id=":r2l:-labeled-field"
+                      id=":r2m:-labeled-field"
                       style="margin-block-end: var(--wb-sizing-size_080);"
                     >
                       <div
@@ -7962,8 +7962,8 @@ table: [[☃ table 1]]
                       >
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                          for=":r2l:-labeled-field-field"
-                          id=":r2l:-labeled-field-label"
+                          for=":r2m:-labeled-field-field"
+                          id=":r2m:-labeled-field-label"
                           style="padding-block-end: var(--wb-sizing-size_040);"
                         >
                           Preview
@@ -7982,7 +7982,7 @@ table: [[☃ table 1]]
                             <input
                               aria-disabled="true"
                               class="wb-switch-hidden-e6326c9d"
-                              id=":r2m:"
+                              id=":r2n:"
                               role="switch"
                               type="checkbox"
                             />
@@ -7997,7 +7997,7 @@ table: [[☃ table 1]]
                           />
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                            for=":r2m:"
+                            for=":r2n:"
                           >
                             Show in Dark Mode
                           </label>
@@ -8015,7 +8015,7 @@ table: [[☃ table 1]]
                               <input
                                 aria-disabled="true"
                                 class="wb-switch-hidden-e6326c9d"
-                                id=":r2o:"
+                                id=":r2p:"
                                 role="switch"
                                 type="checkbox"
                               />
@@ -8030,7 +8030,7 @@ table: [[☃ table 1]]
                             />
                             <label
                               class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                              for=":r2o:"
+                              for=":r2p:"
                             >
                               Suppress Dark Mode Filter
                             </label>
@@ -8079,7 +8079,7 @@ table: [[☃ table 1]]
                         aria-atomic="true"
                         aria-live="assertive"
                         class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                        id=":r2l:-labeled-field-error"
+                        id=":r2m:-labeled-field-error"
                       />
                     </div>
                     <div
@@ -8118,7 +8118,7 @@ table: [[☃ table 1]]
                       />
                       <div
                         class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                        id=":r2q:-labeled-field"
+                        id=":r2r:-labeled-field"
                         style="margin-block-end: var(--wb-sizing-size_080);"
                       >
                         <div
@@ -8126,8 +8126,8 @@ table: [[☃ table 1]]
                         >
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithDescription-074ab1f5 wb-labeled-field-disabledLabel-074ab1f5"
-                            for=":r2q:-labeled-field-field"
-                            id=":r2q:-labeled-field-label"
+                            for=":r2r:-labeled-field-field"
+                            id=":r2r:-labeled-field-label"
                             style="padding-block-end: var(--wb-sizing-size_040);"
                           >
                             Scale
@@ -8135,17 +8135,17 @@ table: [[☃ table 1]]
                         </div>
                         <p
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-labeled-field-helperText-074ab1f5 wb-labeled-field-spacingBelowHelperText-074ab1f5 wb-labeled-field-disabledHelperText-074ab1f5"
-                          id=":r2q:-labeled-field-description"
+                          id=":r2r:-labeled-field-description"
                         >
                           Use 1 to display image at original size.
                         </p>
                         <input
-                          aria-describedby=":r2q:-labeled-field-description"
+                          aria-describedby=":r2r:-labeled-field-description"
                           aria-disabled="true"
                           aria-invalid="false"
                           aria-required="false"
                           class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9 wb-text-field-disabled-aed91fe9"
-                          id=":r2q:-labeled-field-field"
+                          id=":r2r:-labeled-field-field"
                           min="0"
                           readonly=""
                           type="number"
@@ -8155,7 +8155,7 @@ table: [[☃ table 1]]
                           aria-atomic="true"
                           aria-live="assertive"
                           class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                          id=":r2q:-labeled-field-error"
+                          id=":r2r:-labeled-field-error"
                         />
                       </div>
                       <div
@@ -8163,7 +8163,7 @@ table: [[☃ table 1]]
                       >
                         <div
                           class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                          id=":r2s:-labeled-field"
+                          id=":r2t:-labeled-field"
                           style="margin-block-end: var(--wb-sizing-size_080);"
                         >
                           <div
@@ -8171,8 +8171,8 @@ table: [[☃ table 1]]
                           >
                             <label
                               class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5 wb-labeled-field-disabledLabel-074ab1f5"
-                              for=":r2s:-labeled-field-field"
-                              id=":r2s:-labeled-field-label"
+                              for=":r2t:-labeled-field-field"
+                              id=":r2t:-labeled-field-label"
                               style="padding-block-end: var(--wb-sizing-size_040);"
                             >
                               Scaled Width
@@ -8184,7 +8184,7 @@ table: [[☃ table 1]]
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9 wb-text-field-disabled-aed91fe9"
-                            id=":r2s:-labeled-field-field"
+                            id=":r2t:-labeled-field-field"
                             min="0"
                             readonly=""
                             type="number"
@@ -8194,7 +8194,7 @@ table: [[☃ table 1]]
                             aria-atomic="true"
                             aria-live="assertive"
                             class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                            id=":r2s:-labeled-field-error"
+                            id=":r2t:-labeled-field-error"
                           />
                         </div>
                         <span
@@ -8204,7 +8204,7 @@ table: [[☃ table 1]]
                         </span>
                         <div
                           class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                          id=":r2u:-labeled-field"
+                          id=":r2v:-labeled-field"
                           style="margin-block-end: var(--wb-sizing-size_080);"
                         >
                           <div
@@ -8212,8 +8212,8 @@ table: [[☃ table 1]]
                           >
                             <label
                               class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5 wb-labeled-field-disabledLabel-074ab1f5"
-                              for=":r2u:-labeled-field-field"
-                              id=":r2u:-labeled-field-label"
+                              for=":r2v:-labeled-field-field"
+                              id=":r2v:-labeled-field-label"
                               style="padding-block-end: var(--wb-sizing-size_040);"
                             >
                               Scaled Height
@@ -8225,7 +8225,7 @@ table: [[☃ table 1]]
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9 wb-text-field-disabled-aed91fe9"
-                            id=":r2u:-labeled-field-field"
+                            id=":r2v:-labeled-field-field"
                             min="0"
                             readonly=""
                             type="number"
@@ -8235,7 +8235,7 @@ table: [[☃ table 1]]
                             aria-atomic="true"
                             aria-live="assertive"
                             class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                            id=":r2u:-labeled-field-error"
+                            id=":r2v:-labeled-field-error"
                           />
                         </div>
                       </div>
@@ -8256,7 +8256,7 @@ table: [[☃ table 1]]
                             <input
                               aria-disabled="true"
                               class="wb-switch-hidden-e6326c9d"
-                              id=":r30:"
+                              id=":r31:"
                               role="switch"
                               type="checkbox"
                             />
@@ -8271,7 +8271,7 @@ table: [[☃ table 1]]
                           />
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                            for=":r30:"
+                            for=":r31:"
                           >
                             Decorative
                           </label>
@@ -8285,7 +8285,7 @@ table: [[☃ table 1]]
                     </div>
                     <div
                       class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                      id=":r32:-labeled-field"
+                      id=":r33:-labeled-field"
                       style="margin-block-end: var(--wb-sizing-size_080);"
                     >
                       <div
@@ -8293,8 +8293,8 @@ table: [[☃ table 1]]
                       >
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5 wb-labeled-field-disabledLabel-074ab1f5"
-                          for=":r32:-labeled-field-field"
-                          id=":r32:-labeled-field-label"
+                          for=":r33:-labeled-field-field"
+                          id=":r33:-labeled-field-label"
                           style="padding-block-end: var(--wb-sizing-size_040);"
                         >
                           Title
@@ -8310,7 +8310,7 @@ table: [[☃ table 1]]
                           aria-invalid="false"
                           aria-required="false"
                           class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f wb-text-area-autoResize-fe3cd78f"
-                          id=":r32:-labeled-field-field"
+                          id=":r33:-labeled-field-field"
                           readonly=""
                           style="min-block-size: calc((2 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin))); height: calc(0px + 1px + 1px); max-height: calc((6 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
                         />
@@ -8319,7 +8319,7 @@ table: [[☃ table 1]]
                         aria-atomic="true"
                         aria-live="assertive"
                         class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                        id=":r32:-labeled-field-error"
+                        id=":r33:-labeled-field-error"
                       />
                     </div>
                     <div
@@ -8327,7 +8327,7 @@ table: [[☃ table 1]]
                     >
                       <div
                         class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                        id=":r34:-labeled-field"
+                        id=":r35:-labeled-field"
                         style="margin-block-end: var(--wb-sizing-size_080);"
                       >
                         <div
@@ -8335,8 +8335,8 @@ table: [[☃ table 1]]
                         >
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithDescription-074ab1f5 wb-labeled-field-disabledLabel-074ab1f5"
-                            for=":r34:-labeled-field-field"
-                            id=":r34:-labeled-field-label"
+                            for=":r35:-labeled-field-field"
+                            id=":r35:-labeled-field-label"
                             style="padding-block-end: 0;"
                           >
                             Alt text
@@ -8344,7 +8344,7 @@ table: [[☃ table 1]]
                         </div>
                         <p
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-labeled-field-helperText-074ab1f5 wb-labeled-field-spacingBelowHelperText-074ab1f5 wb-labeled-field-disabledHelperText-074ab1f5"
-                          id=":r34:-labeled-field-description"
+                          id=":r35:-labeled-field-description"
                           style="padding-block-start: 0; padding-block-end: var(--wb-sizing-size_040);"
                         >
                           Summarize the image using up to 125 characters.
@@ -8354,12 +8354,12 @@ table: [[☃ table 1]]
                           style="width: 100%;"
                         >
                           <textarea
-                            aria-describedby=":r34:-labeled-field-description"
+                            aria-describedby=":r35:-labeled-field-description"
                             aria-disabled="true"
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f wb-text-area-autoResize-fe3cd78f"
-                            id=":r34:-labeled-field-field"
+                            id=":r35:-labeled-field-field"
                             readonly=""
                             style="min-block-size: calc((2 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin))); height: calc(0px + 1px + 1px); max-height: calc((6 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
                           />
@@ -8368,7 +8368,7 @@ table: [[☃ table 1]]
                           aria-atomic="true"
                           aria-live="assertive"
                           class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                          id=":r34:-labeled-field-error"
+                          id=":r35:-labeled-field-error"
                         />
                       </div>
                       <span
@@ -8381,7 +8381,7 @@ table: [[☃ table 1]]
                     </div>
                     <div
                       class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                      id=":r36:-labeled-field"
+                      id=":r37:-labeled-field"
                       style="margin-block-end: var(--wb-sizing-size_080);"
                     >
                       <div
@@ -8389,8 +8389,8 @@ table: [[☃ table 1]]
                       >
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5 wb-labeled-field-disabledLabel-074ab1f5"
-                          for=":r36:-labeled-field-field"
-                          id=":r36:-labeled-field-label"
+                          for=":r37:-labeled-field-field"
+                          id=":r37:-labeled-field-label"
                           style="padding-block-end: var(--wb-sizing-size_040);"
                         >
                           Long description
@@ -8406,7 +8406,7 @@ table: [[☃ table 1]]
                           aria-invalid="false"
                           aria-required="false"
                           class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f wb-text-area-autoResize-fe3cd78f"
-                          id=":r36:-labeled-field-field"
+                          id=":r37:-labeled-field-field"
                           readonly=""
                           style="min-block-size: calc((2 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin))); height: calc(0px + 1px + 1px); max-height: calc((6 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
                         />
@@ -8415,12 +8415,12 @@ table: [[☃ table 1]]
                         aria-atomic="true"
                         aria-live="assertive"
                         class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                        id=":r36:-labeled-field-error"
+                        id=":r37:-labeled-field-error"
                       />
                     </div>
                     <div
                       class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                      id=":r38:-labeled-field"
+                      id=":r39:-labeled-field"
                       style="margin-block-end: var(--wb-sizing-size_080);"
                     >
                       <div
@@ -8428,8 +8428,8 @@ table: [[☃ table 1]]
                       >
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5 wb-labeled-field-disabledLabel-074ab1f5"
-                          for=":r38:-labeled-field-field"
-                          id=":r38:-labeled-field-label"
+                          for=":r39:-labeled-field-field"
+                          id=":r39:-labeled-field-label"
                           style="padding-block-end: var(--wb-sizing-size_040);"
                         >
                           Caption
@@ -8445,7 +8445,7 @@ table: [[☃ table 1]]
                           aria-invalid="false"
                           aria-required="false"
                           class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f wb-text-area-autoResize-fe3cd78f"
-                          id=":r38:-labeled-field-field"
+                          id=":r39:-labeled-field-field"
                           readonly=""
                           style="min-block-size: calc((2 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin))); height: calc(0px + 1px + 1px); max-height: calc((6 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
                         />
@@ -8454,7 +8454,7 @@ table: [[☃ table 1]]
                         aria-atomic="true"
                         aria-live="assertive"
                         class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                        id=":r38:-labeled-field-error"
+                        id=":r39:-labeled-field-error"
                       />
                     </div>
                   </div>
@@ -8511,7 +8511,7 @@ table: [[☃ table 1]]
                           <input
                             aria-disabled="true"
                             class="wb-switch-hidden-e6326c9d"
-                            id=":r3a:"
+                            id=":r3b:"
                             role="switch"
                             type="checkbox"
                           />
@@ -8526,7 +8526,7 @@ table: [[☃ table 1]]
                         />
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                          for=":r3a:"
+                          for=":r3b:"
                         >
                           Static
                         </label>
@@ -8619,13 +8619,13 @@ table: [[☃ table 1]]
                               class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43"
                             >
                               <button
-                                aria-controls=":r3c:"
+                                aria-controls=":r3d:"
                                 aria-expanded="false"
                                 aria-haspopup="listbox"
                                 aria-invalid="false"
                                 aria-required="false"
                                 class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                                id=":r3d:"
+                                id=":r3e:"
                                 role="combobox"
                                 type="button"
                               >
@@ -8758,19 +8758,19 @@ table: [[☃ table 1]]
                               <div
                                 class="wb-view-default-002e642c wb-accordion-section-root-f5b714b2 wb-accordion-section-wrapper-f5b714b2 wb-accordion-section-wrapperWithAnimation-f5b714b2 wb-accordion-section-rounded-f5b714b2 wb-accordion-section-firstSection-f5b714b2 wb-accordion-section-lastSection-f5b714b2"
                                 data-expanded="true"
-                                id=":r3f:"
+                                id=":r3g:"
                                 style="background-color: var(--wb-semanticColor-core-background-instructive-subtle); margin-block-start: 8px;"
                               >
                                 <h2
                                   class="wb-text-text-e9beb3a5 wb-text-header-e9beb3a5 wb-heading-heading-83bddb1f wb-heading-mediumBold-83bddb1f wb-accordion-section-header-heading-6b3e0e94"
                                 >
                                   <button
-                                    aria-controls=":r3h:"
+                                    aria-controls=":r3i:"
                                     aria-disabled="false"
                                     aria-expanded="true"
                                     class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e wb-accordion-section-header-headerWrapper-6b3e0e94 wb-accordion-section-header-headerWrapperWithAnimation-6b3e0e94 wb-accordion-section-header-roundedTop-6b3e0e94"
                                     data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-                                    id=":r3g:"
+                                    id=":r3h:"
                                     style="padding: 12px; padding-inline-end: 0px; height: 48px; position: relative;"
                                     type="button"
                                   >
@@ -8790,9 +8790,9 @@ table: [[☃ table 1]]
                                   </button>
                                 </h2>
                                 <div
-                                  aria-labelledby=":r3g:"
+                                  aria-labelledby=":r3h:"
                                   class="wb-view-default-002e642c wb-accordion-section-contentWrapper-f5b714b2 wb-accordion-section-contentWrapperExpanded-f5b714b2"
-                                  id=":r3h:"
+                                  id=":r3i:"
                                   role="region"
                                 >
                                   <div
@@ -9452,7 +9452,7 @@ table: [[☃ table 1]]
                                           aria-checked="false"
                                           aria-invalid="false"
                                           class="wb-checkbox-core-input-08f85a66"
-                                          id=":r3i:"
+                                          id=":r3j:"
                                           type="checkbox"
                                         />
                                       </div>
@@ -9461,7 +9461,7 @@ table: [[☃ table 1]]
                                       class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7"
                                     >
                                       <label
-                                        for=":r3i:"
+                                        for=":r3j:"
                                       >
                                         Show tooltips
                                       </label>
@@ -9963,7 +9963,7 @@ table: [[☃ table 1]]
                           <input
                             aria-disabled="true"
                             class="wb-switch-hidden-e6326c9d"
-                            id=":r3j:"
+                            id=":r3k:"
                             role="switch"
                             type="checkbox"
                           />
@@ -9978,7 +9978,7 @@ table: [[☃ table 1]]
                         />
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                          for=":r3j:"
+                          for=":r3k:"
                         >
                           Static
                         </label>
@@ -9993,7 +9993,7 @@ table: [[☃ table 1]]
                           <input
                             aria-disabled="true"
                             class="wb-switch-hidden-e6326c9d"
-                            id=":r3l:"
+                            id=":r3m:"
                             role="switch"
                             type="checkbox"
                           />
@@ -10008,7 +10008,7 @@ table: [[☃ table 1]]
                         />
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                          for=":r3l:"
+                          for=":r3m:"
                         >
                           Interactive but ungraded
                         </label>
@@ -10038,14 +10038,14 @@ table: [[☃ table 1]]
                             class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43 single-select-short"
                           >
                             <button
-                              aria-controls=":r3o:"
+                              aria-controls=":r3p:"
                               aria-disabled="true"
                               aria-expanded="false"
                               aria-haspopup="listbox"
                               aria-invalid="false"
                               aria-required="false"
                               class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34 wb-select-opener-disabled-1732ec34"
-                              id=":r3p:"
+                              id=":r3q:"
                               role="combobox"
                               type="button"
                             >
@@ -10107,7 +10107,7 @@ table: [[☃ table 1]]
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9 wb-text-field-disabled-aed91fe9"
-                            id=":r3r:"
+                            id=":r3s:"
                             readonly=""
                             style="margin-block-start: var(--wb-sizing-size_040);"
                             type="text"
@@ -10116,7 +10116,7 @@ table: [[☃ table 1]]
                         </label>
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
-                          for=":r3q:-description-textarea"
+                          for=":r3r:-description-textarea"
                         >
                           Description
                         </label>
@@ -10129,7 +10129,7 @@ table: [[☃ table 1]]
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f wb-text-area-autoResize-fe3cd78f"
-                            id=":r3q:-description-textarea"
+                            id=":r3r:-description-textarea"
                             readonly=""
                             style="min-block-size: calc((2 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin))); height: calc(0px + 1px + 1px); max-height: calc((6 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
                           />
@@ -10155,7 +10155,7 @@ table: [[☃ table 1]]
                       </button>
                       <div
                         class="wb-view-default-002e642c"
-                        id=":r3n:"
+                        id=":r3o:"
                       >
                         <div
                           class="wb-view-default-002e642c"
@@ -10177,7 +10177,7 @@ table: [[☃ table 1]]
                           class="wb-view-default-002e642c mafs-graph-container"
                         >
                           <div
-                            aria-describedby="interactive-graph-interactive-elements-description-:r3t:"
+                            aria-describedby="interactive-graph-interactive-elements-description-:r3u:"
                             class="wb-view-default-002e642c mafs-graph"
                             role="figure"
                             style="position: relative; padding-block-start: 25px; padding-inline-end: 25px; padding-block-end: 0; padding-inline-start: 0; box-sizing: content-box; margin-inline-start: 20px; margin-block-end: 30px; pointer-events: none; user-select: none; width: 288px; height: 288px;"
@@ -10185,14 +10185,14 @@ table: [[☃ table 1]]
                           >
                             <div
                               class="wb-view-default-002e642c mafs-sr-only"
-                              id="instructions-:r3t:"
+                              id="instructions-:r3u:"
                               tabindex="-1"
                             >
                               Enable Forms or Focus mode and use the Tab key to move through the interactive elements in the graph. When an interactive element has focus, use Arrow keys to move it.
                             </div>
                             <div
                               class="wb-view-default-002e642c mafs-sr-only"
-                              id="interactive-graph-interactive-elements-description-:r3t:"
+                              id="interactive-graph-interactive-elements-description-:r3u:"
                               tabindex="-1"
                             >
                               Interactive elements: A line on a coordinate plane. The line has two points, point 1 at 0 comma 1 and point 2 at 1 comma 3.
@@ -11273,11 +11273,11 @@ table: [[☃ table 1]]
                                     width="288"
                                   >
                                     <g
-                                      aria-describedby=":r3u:-points :r3u:-intercept :r3u:-slope"
+                                      aria-describedby=":r3v:-points :r3v:-intercept :r3v:-slope"
                                       aria-label="A line on a coordinate plane."
                                     >
                                       <g
-                                        aria-describedby=":r3u:-intercept :r3u:-slope"
+                                        aria-describedby=":r3v:-intercept :r3v:-slope"
                                         aria-disabled="true"
                                         aria-label="Point 1 at 0 comma 1."
                                         class="movable-point__focusable-handle"
@@ -11286,7 +11286,7 @@ table: [[☃ table 1]]
                                         tabindex="-1"
                                       />
                                       <g
-                                        aria-describedby=":r3u:-intercept :r3u:-slope"
+                                        aria-describedby=":r3v:-intercept :r3v:-slope"
                                         aria-disabled="true"
                                         aria-label="Line going through point 0 comma 1 and point 1 comma 3."
                                         class="movable-line"
@@ -11383,7 +11383,7 @@ table: [[☃ table 1]]
                                         </g>
                                       </g>
                                       <g
-                                        aria-describedby=":r3u:-intercept :r3u:-slope"
+                                        aria-describedby=":r3v:-intercept :r3v:-slope"
                                         aria-disabled="true"
                                         aria-label="Point 2 at 1 comma 3."
                                         class="movable-point__focusable-handle"
@@ -11452,7 +11452,7 @@ table: [[☃ table 1]]
                                       <foreignobject>
                                         <span
                                           aria-hidden="true"
-                                          id=":r3u:-points"
+                                          id=":r3v:-points"
                                         >
                                           The line has two points, point 1 at 0 comma 1 and point 2 at 1 comma 3.
                                         </span>
@@ -11460,7 +11460,7 @@ table: [[☃ table 1]]
                                       <foreignobject>
                                         <span
                                           aria-hidden="true"
-                                          id=":r3u:-intercept"
+                                          id=":r3v:-intercept"
                                         >
                                           The line crosses the X-axis at -0.5 comma 0 and the Y-axis at 0 comma 1.
                                         </span>
@@ -11468,7 +11468,7 @@ table: [[☃ table 1]]
                                       <foreignobject>
                                         <span
                                           aria-hidden="true"
-                                          id=":r3u:-slope"
+                                          id=":r3v:-slope"
                                         >
                                           Its slope increases from left to right.
                                         </span>
@@ -11514,7 +11514,7 @@ table: [[☃ table 1]]
                             <input
                               aria-disabled="true"
                               class="wb-switch-hidden-e6326c9d"
-                              id=":r3v:"
+                              id=":r40:"
                               role="switch"
                               type="checkbox"
                             />
@@ -11529,7 +11529,7 @@ table: [[☃ table 1]]
                           />
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                            for=":r3v:"
+                            for=":r40:"
                           >
                             Show point labels
                           </label>
@@ -11589,7 +11589,7 @@ table: [[☃ table 1]]
                                 aria-invalid="false"
                                 aria-required="false"
                                 class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                                id=":r41:"
+                                id=":r42:"
                                 type="number"
                                 value="0"
                               />
@@ -11607,7 +11607,7 @@ table: [[☃ table 1]]
                                 aria-invalid="false"
                                 aria-required="false"
                                 class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                                id=":r42:"
+                                id=":r43:"
                                 type="number"
                                 value="1"
                               />
@@ -11630,7 +11630,7 @@ table: [[☃ table 1]]
                                 aria-label="Point 1 name"
                                 aria-required="false"
                                 class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                                id=":r43:"
+                                id=":r44:"
                                 placeholder="1"
                                 type="text"
                                 value=""
@@ -11662,7 +11662,7 @@ table: [[☃ table 1]]
                                 aria-invalid="false"
                                 aria-required="false"
                                 class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                                id=":r44:"
+                                id=":r45:"
                                 type="number"
                                 value="1"
                               />
@@ -11680,7 +11680,7 @@ table: [[☃ table 1]]
                                 aria-invalid="false"
                                 aria-required="false"
                                 class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                                id=":r45:"
+                                id=":r46:"
                                 type="number"
                                 value="3"
                               />
@@ -11703,7 +11703,7 @@ table: [[☃ table 1]]
                                 aria-label="Point 2 name"
                                 aria-required="false"
                                 class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                                id=":r46:"
+                                id=":r47:"
                                 placeholder="2"
                                 type="text"
                                 value=""
@@ -11767,7 +11767,7 @@ table: [[☃ table 1]]
                           <input
                             aria-disabled="true"
                             class="wb-switch-hidden-e6326c9d"
-                            id=":r47:"
+                            id=":r48:"
                             role="switch"
                             type="checkbox"
                           />
@@ -11777,7 +11777,7 @@ table: [[☃ table 1]]
                         </div>
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-smallMedium-07441052"
-                          for=":r47:"
+                          for=":r48:"
                         >
                           Show HTML roles/tags
                         </label>
@@ -12238,7 +12238,7 @@ table: [[☃ table 1]]
                               >
                                 <label
                                   class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-smallMedium-07441052"
-                                  for=":r49:"
+                                  for=":r4a:"
                                 >
                                   x min
                                 </label>
@@ -12254,7 +12254,7 @@ table: [[☃ table 1]]
                                     aria-disabled="true"
                                     checked=""
                                     class="wb-switch-hidden-e6326c9d"
-                                    id=":r49:"
+                                    id=":r4a:"
                                     role="switch"
                                     type="checkbox"
                                   />
@@ -12273,7 +12273,7 @@ table: [[☃ table 1]]
                               >
                                 <label
                                   class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-smallMedium-07441052"
-                                  for=":r4b:"
+                                  for=":r4c:"
                                 >
                                   y min
                                 </label>
@@ -12289,7 +12289,7 @@ table: [[☃ table 1]]
                                     aria-disabled="true"
                                     checked=""
                                     class="wb-switch-hidden-e6326c9d"
-                                    id=":r4b:"
+                                    id=":r4c:"
                                     role="switch"
                                     type="checkbox"
                                   />
@@ -12313,7 +12313,7 @@ table: [[☃ table 1]]
                               >
                                 <label
                                   class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-smallMedium-07441052"
-                                  for=":r4d:"
+                                  for=":r4e:"
                                 >
                                   x max
                                 </label>
@@ -12329,7 +12329,7 @@ table: [[☃ table 1]]
                                     aria-disabled="true"
                                     checked=""
                                     class="wb-switch-hidden-e6326c9d"
-                                    id=":r4d:"
+                                    id=":r4e:"
                                     role="switch"
                                     type="checkbox"
                                   />
@@ -12348,7 +12348,7 @@ table: [[☃ table 1]]
                               >
                                 <label
                                   class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-smallMedium-07441052"
-                                  for=":r4f:"
+                                  for=":r4g:"
                                 >
                                   y max
                                 </label>
@@ -12364,7 +12364,7 @@ table: [[☃ table 1]]
                                     aria-disabled="true"
                                     checked=""
                                     class="wb-switch-hidden-e6326c9d"
-                                    id=":r4f:"
+                                    id=":r4g:"
                                     role="switch"
                                     type="checkbox"
                                   />
@@ -12393,7 +12393,7 @@ table: [[☃ table 1]]
                               >
                                 <label
                                   class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-smallMedium-07441052"
-                                  for=":r4h:"
+                                  for=":r4i:"
                                 >
                                   x-axis
                                 </label>
@@ -12409,7 +12409,7 @@ table: [[☃ table 1]]
                                     aria-disabled="true"
                                     checked=""
                                     class="wb-switch-hidden-e6326c9d"
-                                    id=":r4h:"
+                                    id=":r4i:"
                                     role="switch"
                                     type="checkbox"
                                   />
@@ -12428,7 +12428,7 @@ table: [[☃ table 1]]
                               >
                                 <label
                                   class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-smallMedium-07441052"
-                                  for=":r4j:"
+                                  for=":r4k:"
                                 >
                                   y-axis
                                 </label>
@@ -12444,7 +12444,7 @@ table: [[☃ table 1]]
                                     aria-disabled="true"
                                     checked=""
                                     class="wb-switch-hidden-e6326c9d"
-                                    id=":r4j:"
+                                    id=":r4k:"
                                     role="switch"
                                     type="checkbox"
                                   />
@@ -12672,7 +12672,7 @@ table: [[☃ table 1]]
                                       aria-invalid="false"
                                       class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-disabled-08f85a66"
                                       disabled=""
-                                      id=":r4l:"
+                                      id=":r4m:"
                                       type="checkbox"
                                     />
                                   </div>
@@ -12681,7 +12681,7 @@ table: [[☃ table 1]]
                                   class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7 wb-choice-internal-disabledLabel-4617ffe7"
                                 >
                                   <label
-                                    for=":r4l:"
+                                    for=":r4m:"
                                   >
                                     Show tooltips
                                   </label>
@@ -12741,7 +12741,7 @@ table: [[☃ table 1]]
                                       aria-invalid="false"
                                       class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-disabled-08f85a66"
                                       disabled=""
-                                      id=":r4m:"
+                                      id=":r4n:"
                                       type="checkbox"
                                     />
                                   </div>
@@ -12750,7 +12750,7 @@ table: [[☃ table 1]]
                                   class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7 wb-choice-internal-disabledLabel-4617ffe7"
                                 >
                                   <label
-                                    for=":r4m:"
+                                    for=":r4n:"
                                   >
                                     Show protractor
                                   </label>
@@ -12791,19 +12791,19 @@ table: [[☃ table 1]]
                           <div
                             class="wb-view-default-002e642c wb-accordion-section-root-f5b714b2 wb-accordion-section-wrapper-f5b714b2 wb-accordion-section-rounded-f5b714b2 wb-accordion-section-firstSection-f5b714b2 wb-accordion-section-lastSection-f5b714b2"
                             data-expanded="true"
-                            id=":r4o:"
+                            id=":r4p:"
                             style="background-color: var(--wb-semanticColor-core-background-instructive-subtle); margin-block-start: 8px;"
                           >
                             <h2
                               class="wb-text-text-e9beb3a5 wb-text-header-e9beb3a5 wb-heading-heading-83bddb1f wb-heading-mediumBold-83bddb1f wb-accordion-section-header-heading-6b3e0e94"
                             >
                               <button
-                                aria-controls=":r4q:"
+                                aria-controls=":r4r:"
                                 aria-disabled="false"
                                 aria-expanded="true"
                                 class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e wb-accordion-section-header-headerWrapper-6b3e0e94 wb-accordion-section-header-roundedTop-6b3e0e94"
                                 data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-                                id=":r4p:"
+                                id=":r4q:"
                                 style="padding: 12px; padding-inline-end: 0px; height: 48px; position: relative;"
                                 type="button"
                               >
@@ -12832,9 +12832,9 @@ table: [[☃ table 1]]
                               </button>
                             </h2>
                             <div
-                              aria-labelledby=":r4p:"
+                              aria-labelledby=":r4q:"
                               class="wb-view-default-002e642c wb-accordion-section-contentWrapper-f5b714b2 wb-accordion-section-contentWrapperExpanded-f5b714b2"
-                              id=":r4q:"
+                              id=":r4r:"
                               role="region"
                             >
                               <div
@@ -12855,7 +12855,7 @@ table: [[☃ table 1]]
                                       aria-invalid="false"
                                       aria-required="false"
                                       class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9 wb-text-field-disabled-aed91fe9"
-                                      id=":r4r:"
+                                      id=":r4s:"
                                       readonly=""
                                       type="number"
                                       value="5"
@@ -12872,7 +12872,7 @@ table: [[☃ table 1]]
                                       aria-invalid="false"
                                       aria-required="false"
                                       class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9 wb-text-field-disabled-aed91fe9"
-                                      id=":r4s:"
+                                      id=":r4t:"
                                       readonly=""
                                       type="number"
                                       value="5"
@@ -12890,14 +12890,14 @@ table: [[☃ table 1]]
                                       class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43"
                                     >
                                       <button
-                                        aria-controls=":r4t:"
+                                        aria-controls=":r4u:"
                                         aria-disabled="true"
                                         aria-expanded="false"
                                         aria-haspopup="listbox"
                                         aria-invalid="false"
                                         aria-required="false"
                                         class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34 wb-select-opener-disabled-1732ec34"
-                                        id=":r4u:"
+                                        id=":r4v:"
                                         role="combobox"
                                         type="button"
                                       >
@@ -12925,7 +12925,7 @@ table: [[☃ table 1]]
                                     <input
                                       aria-disabled="true"
                                       class="wb-switch-hidden-e6326c9d"
-                                      id=":r4v:"
+                                      id=":r50:"
                                       role="switch"
                                       type="checkbox"
                                     />
@@ -12940,7 +12940,7 @@ table: [[☃ table 1]]
                                   />
                                   <label
                                     class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                                    for=":r4v:"
+                                    for=":r50:"
                                   >
                                     open point
                                   </label>
@@ -12956,7 +12956,7 @@ table: [[☃ table 1]]
                                   >
                                     <label
                                       class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                                      for="aria-label-:r51:"
+                                      for="aria-label-:r52:"
                                     >
                                       Aria label
                                     </label>
@@ -12984,7 +12984,7 @@ table: [[☃ table 1]]
                                       aria-invalid="false"
                                       aria-required="false"
                                       class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f wb-text-area-autoResize-fe3cd78f"
-                                      id="aria-label-:r51:"
+                                      id="aria-label-:r52:"
                                       placeholder="Ex. Point at (x, y)"
                                       readonly=""
                                       style="min-block-size: calc((1 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin))); height: calc(0px + 1px + 1px); max-height: calc((6 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
@@ -13130,13 +13130,13 @@ table: [[☃ table 1]]
                               class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43 add-element-select"
                             >
                               <button
-                                aria-controls=":r54:"
+                                aria-controls=":r55:"
                                 aria-disabled="true"
                                 aria-expanded="false"
                                 aria-haspopup="menu"
                                 class="wb-add-style-button-16c4ff50 wb-button-unstyled-reset-5fbe9227 wb-button-button-7a2e6e6f wb-button-tertiary-7a2e6e6f wb-button-progressive-7a2e6e6f"
                                 data-kind="tertiary"
-                                id=":r53:"
+                                id=":r54:"
                                 tabindex="0"
                                 type="button"
                               >
@@ -13225,7 +13225,7 @@ table: [[☃ table 1]]
                           <input
                             aria-disabled="true"
                             class="wb-switch-hidden-e6326c9d"
-                            id=":r55:"
+                            id=":r56:"
                             role="switch"
                             type="checkbox"
                           />
@@ -13240,7 +13240,7 @@ table: [[☃ table 1]]
                         />
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                          for=":r55:"
+                          for=":r56:"
                         >
                           Static
                         </label>
@@ -13311,7 +13311,7 @@ table: [[☃ table 1]]
                             <input
                               aria-disabled="true"
                               class="wb-switch-hidden-e6326c9d"
-                              id=":r57:"
+                              id=":r58:"
                               role="switch"
                               type="checkbox"
                             />
@@ -13326,7 +13326,7 @@ table: [[☃ table 1]]
                           />
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                            for=":r57:"
+                            for=":r58:"
                           >
                             Show in Dark Mode
                           </label>
@@ -13344,7 +13344,7 @@ table: [[☃ table 1]]
                               <input
                                 aria-disabled="true"
                                 class="wb-switch-hidden-e6326c9d"
-                                id=":r59:"
+                                id=":r5a:"
                                 role="switch"
                                 type="checkbox"
                               />
@@ -13359,7 +13359,7 @@ table: [[☃ table 1]]
                             />
                             <label
                               class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                              for=":r59:"
+                              for=":r5a:"
                             >
                               Suppress Dark Mode Filter
                             </label>
@@ -13771,7 +13771,7 @@ table: [[☃ table 1]]
                                   aria-checked="false"
                                   aria-invalid="false"
                                   class="wb-checkbox-core-input-08f85a66"
-                                  id=":r5b:"
+                                  id=":r5c:"
                                   type="checkbox"
                                 />
                               </div>
@@ -13780,7 +13780,7 @@ table: [[☃ table 1]]
                               class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7"
                             >
                               <label
-                                for=":r5b:"
+                                for=":r5c:"
                               >
                                 Order of the matched pairs matters:
                               </label>
@@ -13813,7 +13813,7 @@ table: [[☃ table 1]]
                                   aria-invalid="false"
                                   checked=""
                                   class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-checked-08f85a66"
-                                  id=":r5c:"
+                                  id=":r5d:"
                                   type="checkbox"
                                 />
                                 <span
@@ -13826,7 +13826,7 @@ table: [[☃ table 1]]
                               class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7"
                             >
                               <label
-                                for=":r5c:"
+                                for=":r5d:"
                               >
                                 Padding:
                               </label>
@@ -13894,7 +13894,7 @@ table: [[☃ table 1]]
                           <input
                             aria-disabled="true"
                             class="wb-switch-hidden-e6326c9d"
-                            id=":r5d:"
+                            id=":r5e:"
                             role="switch"
                             type="checkbox"
                           />
@@ -13909,7 +13909,7 @@ table: [[☃ table 1]]
                         />
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                          for=":r5d:"
+                          for=":r5e:"
                         >
                           Static
                         </label>
@@ -14197,7 +14197,7 @@ table: [[☃ table 1]]
                                     aria-checked="false"
                                     aria-invalid="false"
                                     class="wb-checkbox-core-input-08f85a66"
-                                    id=":r5j:"
+                                    id=":r5k:"
                                     type="checkbox"
                                   />
                                 </div>
@@ -14206,7 +14206,7 @@ table: [[☃ table 1]]
                                 class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7"
                               >
                                 <label
-                                  for=":r5j:"
+                                  for=":r5k:"
                                 >
                                   Show ruler
                                 </label>
@@ -14236,7 +14236,7 @@ table: [[☃ table 1]]
                                     aria-invalid="false"
                                     checked=""
                                     class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-checked-08f85a66"
-                                    id=":r5k:"
+                                    id=":r5l:"
                                     type="checkbox"
                                   />
                                   <span
@@ -14249,7 +14249,7 @@ table: [[☃ table 1]]
                                 class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7"
                               >
                                 <label
-                                  for=":r5k:"
+                                  for=":r5l:"
                                 >
                                   Show protractor
                                 </label>
@@ -14313,7 +14313,7 @@ table: [[☃ table 1]]
                           <input
                             aria-disabled="true"
                             class="wb-switch-hidden-e6326c9d"
-                            id=":r5l:"
+                            id=":r5m:"
                             role="switch"
                             type="checkbox"
                           />
@@ -14328,7 +14328,7 @@ table: [[☃ table 1]]
                         />
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                          for=":r5l:"
+                          for=":r5m:"
                         >
                           Static
                         </label>
@@ -14351,14 +14351,14 @@ table: [[☃ table 1]]
                           style="display: inline;"
                         >
                           <button
-                            aria-controls=":r5n:"
+                            aria-controls=":r5o:"
                             aria-expanded="false"
                             aria-haspopup="listbox"
                             aria-invalid="false"
                             aria-label="Select relationship"
                             aria-required="true"
                             class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                            id=":r5o:"
+                            id=":r5p:"
                             role="combobox"
                             type="button"
                           >
@@ -14534,7 +14534,7 @@ table: [[☃ table 1]]
                                     aria-checked="false"
                                     aria-invalid="false"
                                     class="wb-checkbox-core-input-08f85a66"
-                                    id=":r5p:"
+                                    id=":r5q:"
                                     type="checkbox"
                                   />
                                 </div>
@@ -14543,7 +14543,7 @@ table: [[☃ table 1]]
                                 class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7"
                               >
                                 <label
-                                  for=":r5p:"
+                                  for=":r5q:"
                                 >
                                   Show tick controller
                                 </label>
@@ -14573,7 +14573,7 @@ table: [[☃ table 1]]
                                     aria-invalid="false"
                                     checked=""
                                     class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-checked-08f85a66"
-                                    id=":r5q:"
+                                    id=":r5r:"
                                     type="checkbox"
                                   />
                                   <span
@@ -14586,7 +14586,7 @@ table: [[☃ table 1]]
                                 class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7"
                               >
                                 <label
-                                  for=":r5q:"
+                                  for=":r5r:"
                                 >
                                   Show label ticks
                                 </label>
@@ -14616,7 +14616,7 @@ table: [[☃ table 1]]
                                   aria-checked="false"
                                   aria-invalid="false"
                                   class="wb-checkbox-core-input-08f85a66"
-                                  id=":r5r:"
+                                  id=":r5s:"
                                   type="checkbox"
                                 />
                               </div>
@@ -14625,7 +14625,7 @@ table: [[☃ table 1]]
                               class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7"
                             >
                               <label
-                                for=":r5r:"
+                                for=":r5s:"
                               >
                                 Show tooltips
                               </label>
@@ -14737,7 +14737,7 @@ table: [[☃ table 1]]
                           <input
                             aria-disabled="true"
                             class="wb-switch-hidden-e6326c9d"
-                            id=":r5s:"
+                            id=":r5t:"
                             role="switch"
                             type="checkbox"
                           />
@@ -14752,7 +14752,7 @@ table: [[☃ table 1]]
                         />
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                          for=":r5s:"
+                          for=":r5t:"
                         >
                           Static
                         </label>
@@ -14845,13 +14845,13 @@ table: [[☃ table 1]]
                               class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43"
                             >
                               <button
-                                aria-controls=":r5u:"
+                                aria-controls=":r5v:"
                                 aria-expanded="false"
                                 aria-haspopup="listbox"
                                 aria-invalid="false"
                                 aria-required="false"
                                 class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                                id=":r5v:"
+                                id=":r60:"
                                 role="combobox"
                                 type="button"
                               >
@@ -14984,19 +14984,19 @@ table: [[☃ table 1]]
                               <div
                                 class="wb-view-default-002e642c wb-accordion-section-root-f5b714b2 wb-accordion-section-wrapper-f5b714b2 wb-accordion-section-wrapperWithAnimation-f5b714b2 wb-accordion-section-rounded-f5b714b2 wb-accordion-section-firstSection-f5b714b2 wb-accordion-section-lastSection-f5b714b2"
                                 data-expanded="true"
-                                id=":r61:"
+                                id=":r62:"
                                 style="background-color: var(--wb-semanticColor-core-background-instructive-subtle); margin-block-start: 8px;"
                               >
                                 <h2
                                   class="wb-text-text-e9beb3a5 wb-text-header-e9beb3a5 wb-heading-heading-83bddb1f wb-heading-mediumBold-83bddb1f wb-accordion-section-header-heading-6b3e0e94"
                                 >
                                   <button
-                                    aria-controls=":r63:"
+                                    aria-controls=":r64:"
                                     aria-disabled="false"
                                     aria-expanded="true"
                                     class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e wb-accordion-section-header-headerWrapper-6b3e0e94 wb-accordion-section-header-headerWrapperWithAnimation-6b3e0e94 wb-accordion-section-header-roundedTop-6b3e0e94"
                                     data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-                                    id=":r62:"
+                                    id=":r63:"
                                     style="padding: 12px; padding-inline-end: 0px; height: 48px; position: relative;"
                                     type="button"
                                   >
@@ -15016,9 +15016,9 @@ table: [[☃ table 1]]
                                   </button>
                                 </h2>
                                 <div
-                                  aria-labelledby=":r62:"
+                                  aria-labelledby=":r63:"
                                   class="wb-view-default-002e642c wb-accordion-section-contentWrapper-f5b714b2 wb-accordion-section-contentWrapperExpanded-f5b714b2"
-                                  id=":r63:"
+                                  id=":r64:"
                                   role="region"
                                 >
                                   <div
@@ -15479,13 +15479,13 @@ table: [[☃ table 1]]
                             style="display: inline-block;"
                           >
                             <button
-                              aria-controls=":r64:"
+                              aria-controls=":r65:"
                               aria-expanded="false"
                               aria-haspopup="listbox"
                               aria-invalid="false"
                               aria-required="false"
                               class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                              id=":r65:"
+                              id=":r66:"
                               role="combobox"
                               type="button"
                             >
@@ -15518,13 +15518,13 @@ table: [[☃ table 1]]
                             style="display: inline-block;"
                           >
                             <button
-                              aria-controls=":r66:"
+                              aria-controls=":r67:"
                               aria-expanded="false"
                               aria-haspopup="listbox"
                               aria-invalid="false"
                               aria-required="false"
                               class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                              id=":r67:"
+                              id=":r68:"
                               role="combobox"
                               type="button"
                             >
@@ -15602,7 +15602,7 @@ table: [[☃ table 1]]
                           <input
                             aria-disabled="true"
                             class="wb-switch-hidden-e6326c9d"
-                            id=":r68:"
+                            id=":r69:"
                             role="switch"
                             type="checkbox"
                           />
@@ -15617,7 +15617,7 @@ table: [[☃ table 1]]
                         />
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                          for=":r68:"
+                          for=":r69:"
                         >
                           Static
                         </label>
@@ -16129,7 +16129,7 @@ table: [[☃ table 1]]
                               aria-disabled="true"
                               checked=""
                               class="wb-switch-hidden-e6326c9d"
-                              id=":r6a:"
+                              id=":r6b:"
                               role="switch"
                               type="checkbox"
                             />
@@ -16144,7 +16144,7 @@ table: [[☃ table 1]]
                           />
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                            for=":r6a:"
+                            for=":r6b:"
                           >
                             Randomize order
                           </label>
@@ -16159,7 +16159,7 @@ table: [[☃ table 1]]
                             <input
                               aria-disabled="true"
                               class="wb-switch-hidden-e6326c9d"
-                              id=":r6c:"
+                              id=":r6d:"
                               role="switch"
                               type="checkbox"
                             />
@@ -16174,7 +16174,7 @@ table: [[☃ table 1]]
                           />
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-                            for=":r6c:"
+                            for=":r6d:"
                           >
                             Multiple selections
                           </label>
@@ -16244,7 +16244,7 @@ table: [[☃ table 1]]
                         </fieldset>
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-smallBold-07441052"
-                          for=":r6f:-content-textarea"
+                          for=":r6g:-content-textarea"
                           style="margin-block-end: var(--wb-sizing-size_040);"
                         >
                           Content
@@ -16258,7 +16258,7 @@ table: [[☃ table 1]]
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f wb-text-area-autoResize-fe3cd78f"
-                            id=":r6f:-content-textarea"
+                            id=":r6g:-content-textarea"
                             placeholder="Type a choice here..."
                             readonly=""
                             style="min-block-size: calc((2 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin))); height: calc(0px + 1px + 1px); max-height: calc((6 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
@@ -16289,7 +16289,7 @@ table: [[☃ table 1]]
                         </button>
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-smallBold-07441052"
-                          for=":r6e:-rationale-textarea"
+                          for=":r6f:-rationale-textarea"
                           style="margin-block-start: var(--wb-sizing-size_040); margin-block-end: var(--wb-sizing-size_040);"
                         >
                           Rationale
@@ -16303,7 +16303,7 @@ table: [[☃ table 1]]
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f wb-text-area-autoResize-fe3cd78f"
-                            id=":r6e:-rationale-textarea"
+                            id=":r6f:-rationale-textarea"
                             placeholder="Why is this choice correct?"
                             readonly=""
                             style="min-block-size: calc((2 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin))); height: calc(0px + 1px + 1px); max-height: calc((6 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
@@ -16452,7 +16452,7 @@ table: [[☃ table 1]]
                         </fieldset>
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-smallBold-07441052"
-                          for=":r6j:-content-textarea"
+                          for=":r6k:-content-textarea"
                           style="margin-block-end: var(--wb-sizing-size_040);"
                         >
                           Content
@@ -16466,7 +16466,7 @@ table: [[☃ table 1]]
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f wb-text-area-autoResize-fe3cd78f"
-                            id=":r6j:-content-textarea"
+                            id=":r6k:-content-textarea"
                             placeholder="Type a choice here..."
                             readonly=""
                             style="min-block-size: calc((2 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin))); height: calc(0px + 1px + 1px); max-height: calc((6 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
@@ -16497,7 +16497,7 @@ table: [[☃ table 1]]
                         </button>
                         <label
                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-smallBold-07441052"
-                          for=":r6i:-rationale-textarea"
+                          for=":r6j:-rationale-textarea"
                           style="margin-block-start: var(--wb-sizing-size_040); margin-block-end: var(--wb-sizing-size_040);"
                         >
                           Rationale
@@ -16511,7 +16511,7 @@ table: [[☃ table 1]]
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-text-area-textarea-fe3cd78f wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-area-default-fe3cd78f wb-text-area-disabled-fe3cd78f wb-text-area-autoResize-fe3cd78f"
-                            id=":r6i:-rationale-textarea"
+                            id=":r6j:-rationale-textarea"
                             placeholder="Why is this choice incorrect?"
                             readonly=""
                             style="min-block-size: calc((2 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin))); height: calc(0px + 1px + 1px); max-height: calc((6 * var(--wb-font-body-lineHeight-medium)) + (2 * var(--wb-c-form-field-layout-paddingBlock)) + (2 * var(--wb-border-width-thin)));"
@@ -16706,7 +16706,7 @@ table: [[☃ table 1]]
                               aria-label="Card 1"
                               aria-required="false"
                               class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                              id=":r6m:"
+                              id=":r6n:"
                               style="flex-grow: 1;"
                               type="text"
                               value="1"
@@ -16757,7 +16757,7 @@ table: [[☃ table 1]]
                               aria-label="Card 2"
                               aria-required="false"
                               class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                              id=":r6n:"
+                              id=":r6o:"
                               style="flex-grow: 1;"
                               type="text"
                               value="2"
@@ -16808,7 +16808,7 @@ table: [[☃ table 1]]
                               aria-label="Card 3"
                               aria-required="false"
                               class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                              id=":r6o:"
+                              id=":r6p:"
                               style="flex-grow: 1;"
                               type="text"
                               value="3"
@@ -16859,7 +16859,7 @@ table: [[☃ table 1]]
                               aria-label="Card 4"
                               aria-required="false"
                               class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                              id=":r6p:"
+                              id=":r6q:"
                               style="flex-grow: 1;"
                               type="text"
                               value="4"
@@ -16910,7 +16910,7 @@ table: [[☃ table 1]]
                               aria-label="Card 5"
                               aria-required="false"
                               class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                              id=":r6q:"
+                              id=":r6r:"
                               style="flex-grow: 1;"
                               type="text"
                               value="5"
@@ -16976,21 +16976,21 @@ table: [[☃ table 1]]
                       </div>
                       <div
                         class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                        id=":r6r:-labeled-field"
+                        id=":r6s:-labeled-field"
                       >
                         <div
                           class="wb-view-default-002e642c wb-labeled-field-labelContainer-074ab1f5"
                         >
                           <label
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                            for=":r6r:-labeled-field-field"
-                            id=":r6r:-labeled-field-label"
+                            for=":r6s:-labeled-field-field"
+                            id=":r6s:-labeled-field-label"
                           >
                             Layout
                           </label>
                           <div
                             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-labeled-field-helperText-074ab1f5 wb-labeled-field-contextLabel-074ab1f5"
-                            id=":r6r:-labeled-field-context-label"
+                            id=":r6s:-labeled-field-context-label"
                             style="margin-inline-end: auto;"
                           >
                             <span
@@ -17004,14 +17004,14 @@ table: [[☃ table 1]]
                           class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43"
                         >
                           <button
-                            aria-controls=":r6s:"
-                            aria-describedby=":r6r:-labeled-field-context-label"
+                            aria-controls=":r6t:"
+                            aria-describedby=":r6s:-labeled-field-context-label"
                             aria-expanded="false"
                             aria-haspopup="listbox"
                             aria-invalid="false"
                             aria-required="false"
                             class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                            id=":r6r:-labeled-field-field"
+                            id=":r6s:-labeled-field-field"
                             role="combobox"
                             type="button"
                           >
@@ -17031,7 +17031,7 @@ table: [[☃ table 1]]
                           aria-atomic="true"
                           aria-live="assertive"
                           class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                          id=":r6r:-labeled-field-error"
+                          id=":r6s:-labeled-field-error"
                         />
                       </div>
                       <div
@@ -17040,19 +17040,19 @@ table: [[☃ table 1]]
                         <div
                           class="wb-view-default-002e642c wb-accordion-section-root-f5b714b2 wb-accordion-section-wrapper-f5b714b2 wb-accordion-section-rounded-f5b714b2 wb-accordion-section-firstSection-f5b714b2 wb-accordion-section-lastSection-f5b714b2"
                           data-expanded="true"
-                          id=":r6u:"
+                          id=":r6v:"
                           style="background-color: var(--wb-semanticColor-core-background-instructive-subtle); margin-block-start: 8px;"
                         >
                           <h2
                             class="wb-text-text-e9beb3a5 wb-text-header-e9beb3a5 wb-heading-heading-83bddb1f wb-heading-mediumBold-83bddb1f wb-accordion-section-header-heading-6b3e0e94"
                           >
                             <button
-                              aria-controls=":r70:"
+                              aria-controls=":r71:"
                               aria-disabled="false"
                               aria-expanded="true"
                               class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e wb-accordion-section-header-headerWrapper-6b3e0e94 wb-accordion-section-header-roundedTop-6b3e0e94"
                               data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-                              id=":r6v:"
+                              id=":r70:"
                               style="padding: 12px; padding-inline-end: 0px; height: 48px; position: relative;"
                               type="button"
                             >
@@ -17072,9 +17072,9 @@ table: [[☃ table 1]]
                             </button>
                           </h2>
                           <div
-                            aria-labelledby=":r6v:"
+                            aria-labelledby=":r70:"
                             class="wb-view-default-002e642c wb-accordion-section-contentWrapper-f5b714b2 wb-accordion-section-contentWrapperExpanded-f5b714b2"
-                            id=":r70:"
+                            id=":r71:"
                             role="region"
                           >
                             <div
@@ -17092,21 +17092,21 @@ table: [[☃ table 1]]
                                   >
                                     <div
                                       class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                                      id=":r71:-labeled-field"
+                                      id=":r72:-labeled-field"
                                     >
                                       <div
                                         class="wb-view-default-002e642c wb-labeled-field-labelContainer-074ab1f5"
                                       >
                                         <label
                                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                                          for=":r71:-labeled-field-field"
-                                          id=":r71:-labeled-field-label"
+                                          for=":r72:-labeled-field-field"
+                                          id=":r72:-labeled-field-label"
                                         >
                                           Start label
                                         </label>
                                         <div
                                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-labeled-field-helperText-074ab1f5 wb-labeled-field-contextLabel-074ab1f5"
-                                          id=":r71:-labeled-field-context-label"
+                                          id=":r72:-labeled-field-context-label"
                                           style="margin-inline-end: auto;"
                                         >
                                           <span
@@ -17117,12 +17117,12 @@ table: [[☃ table 1]]
                                         </div>
                                       </div>
                                       <input
-                                        aria-describedby=":r71:-labeled-field-context-label"
+                                        aria-describedby=":r72:-labeled-field-context-label"
                                         aria-disabled="false"
                                         aria-invalid="false"
                                         aria-required="false"
                                         class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                                        id=":r71:-labeled-field-field"
+                                        id=":r72:-labeled-field-field"
                                         type="text"
                                         value=""
                                       />
@@ -17130,20 +17130,20 @@ table: [[☃ table 1]]
                                         aria-atomic="true"
                                         aria-live="assertive"
                                         class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                                        id=":r71:-labeled-field-error"
+                                        id=":r72:-labeled-field-error"
                                       />
                                     </div>
                                     <div
                                       class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                                      id=":r73:-labeled-field"
+                                      id=":r74:-labeled-field"
                                     >
                                       <div
                                         class="wb-view-default-002e642c wb-labeled-field-labelContainer-074ab1f5"
                                       >
                                         <label
                                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                                          for=":r73:-labeled-field-field"
-                                          id=":r73:-labeled-field-label"
+                                          for=":r74:-labeled-field-field"
+                                          id=":r74:-labeled-field-label"
                                         >
                                           Start cap
                                         </label>
@@ -17152,14 +17152,14 @@ table: [[☃ table 1]]
                                         class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43"
                                       >
                                         <button
-                                          aria-controls=":r74:"
+                                          aria-controls=":r75:"
                                           aria-describedby=""
                                           aria-expanded="false"
                                           aria-haspopup="listbox"
                                           aria-invalid="false"
                                           aria-required="false"
                                           class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                                          id=":r73:-labeled-field-field"
+                                          id=":r74:-labeled-field-field"
                                           role="combobox"
                                           type="button"
                                         >
@@ -17179,7 +17179,7 @@ table: [[☃ table 1]]
                                         aria-atomic="true"
                                         aria-live="assertive"
                                         class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                                        id=":r73:-labeled-field-error"
+                                        id=":r74:-labeled-field-error"
                                       />
                                     </div>
                                   </div>
@@ -17188,21 +17188,21 @@ table: [[☃ table 1]]
                                   >
                                     <div
                                       class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                                      id=":r76:-labeled-field"
+                                      id=":r77:-labeled-field"
                                     >
                                       <div
                                         class="wb-view-default-002e642c wb-labeled-field-labelContainer-074ab1f5"
                                       >
                                         <label
                                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                                          for=":r76:-labeled-field-field"
-                                          id=":r76:-labeled-field-label"
+                                          for=":r77:-labeled-field-field"
+                                          id=":r77:-labeled-field-label"
                                         >
                                           End label
                                         </label>
                                         <div
                                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-labeled-field-helperText-074ab1f5 wb-labeled-field-contextLabel-074ab1f5"
-                                          id=":r76:-labeled-field-context-label"
+                                          id=":r77:-labeled-field-context-label"
                                           style="margin-inline-end: auto;"
                                         >
                                           <span
@@ -17213,12 +17213,12 @@ table: [[☃ table 1]]
                                         </div>
                                       </div>
                                       <input
-                                        aria-describedby=":r76:-labeled-field-context-label"
+                                        aria-describedby=":r77:-labeled-field-context-label"
                                         aria-disabled="false"
                                         aria-invalid="false"
                                         aria-required="false"
                                         class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                                        id=":r76:-labeled-field-field"
+                                        id=":r77:-labeled-field-field"
                                         type="text"
                                         value=""
                                       />
@@ -17226,20 +17226,20 @@ table: [[☃ table 1]]
                                         aria-atomic="true"
                                         aria-live="assertive"
                                         class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                                        id=":r76:-labeled-field-error"
+                                        id=":r77:-labeled-field-error"
                                       />
                                     </div>
                                     <div
                                       class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                                      id=":r78:-labeled-field"
+                                      id=":r79:-labeled-field"
                                     >
                                       <div
                                         class="wb-view-default-002e642c wb-labeled-field-labelContainer-074ab1f5"
                                       >
                                         <label
                                           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                                          for=":r78:-labeled-field-field"
-                                          id=":r78:-labeled-field-label"
+                                          for=":r79:-labeled-field-field"
+                                          id=":r79:-labeled-field-label"
                                         >
                                           End cap
                                         </label>
@@ -17248,14 +17248,14 @@ table: [[☃ table 1]]
                                         class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43"
                                       >
                                         <button
-                                          aria-controls=":r79:"
+                                          aria-controls=":r7a:"
                                           aria-describedby=""
                                           aria-expanded="false"
                                           aria-haspopup="listbox"
                                           aria-invalid="false"
                                           aria-required="false"
                                           class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                                          id=":r78:-labeled-field-field"
+                                          id=":r79:-labeled-field-field"
                                           role="combobox"
                                           type="button"
                                         >
@@ -17275,22 +17275,22 @@ table: [[☃ table 1]]
                                         aria-atomic="true"
                                         aria-live="assertive"
                                         class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                                        id=":r78:-labeled-field-error"
+                                        id=":r79:-labeled-field-error"
                                       />
                                     </div>
                                   </div>
                                 </div>
                                 <div
                                   class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                                  id=":r7b:-labeled-field"
+                                  id=":r7c:-labeled-field"
                                 >
                                   <div
                                     class="wb-view-default-002e642c wb-labeled-field-labelContainer-074ab1f5"
                                   >
                                     <label
                                       class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                                      for=":r7b:-labeled-field-field"
-                                      id=":r7b:-labeled-field-label"
+                                      for=":r7c:-labeled-field-field"
+                                      id=":r7c:-labeled-field-label"
                                     >
                                       Position
                                     </label>
@@ -17299,14 +17299,14 @@ table: [[☃ table 1]]
                                     class="wb-view-default-002e642c wb-dropdown-core-menuWrapper-a2b0ee43"
                                   >
                                     <button
-                                      aria-controls=":r7c:"
+                                      aria-controls=":r7d:"
                                       aria-describedby=""
                                       aria-expanded="false"
                                       aria-haspopup="listbox"
                                       aria-invalid="false"
                                       aria-required="false"
                                       class="wb-add-style-button-16c4ff50 wb-select-opener-opener-1732ec34"
-                                      id=":r7b:-labeled-field-field"
+                                      id=":r7c:-labeled-field-field"
                                       role="combobox"
                                       type="button"
                                     >
@@ -17326,26 +17326,26 @@ table: [[☃ table 1]]
                                     aria-atomic="true"
                                     aria-live="assertive"
                                     class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                                    id=":r7b:-labeled-field-error"
+                                    id=":r7c:-labeled-field-error"
                                   />
                                 </div>
                                 <div
                                   class="wb-view-default-002e642c wb-labeled-field-root-074ab1f5"
-                                  id=":r7e:-labeled-field"
+                                  id=":r7f:-labeled-field"
                                 >
                                   <div
                                     class="wb-view-default-002e642c wb-labeled-field-labelContainer-074ab1f5"
                                   >
                                     <label
                                       class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-labeled-field-label-074ab1f5 wb-labeled-field-labelWithNoDescription-074ab1f5"
-                                      for=":r7e:-labeled-field-field"
-                                      id=":r7e:-labeled-field-label"
+                                      for=":r7f:-labeled-field-field"
+                                      id=":r7f:-labeled-field-label"
                                     >
                                       Description
                                     </label>
                                     <div
                                       class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-labeled-field-helperText-074ab1f5 wb-labeled-field-contextLabel-074ab1f5"
-                                      id=":r7e:-labeled-field-context-label"
+                                      id=":r7f:-labeled-field-context-label"
                                       style="margin-inline-end: auto;"
                                     >
                                       Required
@@ -17358,12 +17358,12 @@ table: [[☃ table 1]]
                                     </div>
                                   </div>
                                   <input
-                                    aria-describedby=":r7e:-labeled-field-context-label"
+                                    aria-describedby=":r7f:-labeled-field-context-label"
                                     aria-disabled="false"
                                     aria-invalid="false"
                                     aria-required="true"
                                     class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                                    id=":r7e:-labeled-field-field"
+                                    id=":r7f:-labeled-field-field"
                                     type="text"
                                     value=""
                                   />
@@ -17371,7 +17371,7 @@ table: [[☃ table 1]]
                                     aria-atomic="true"
                                     aria-live="assertive"
                                     class="wb-view-default-002e642c wb-labeled-field-helperTextWithIcon-074ab1f5"
-                                    id=":r7e:-labeled-field-error"
+                                    id=":r7f:-labeled-field-error"
                                   />
                                 </div>
                               </div>
@@ -17647,56 +17647,6 @@ table: [[☃ table 1]]
                           aria-invalid="false"
                           class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-disabled-08f85a66"
                           disabled=""
-                          id=":r7g:"
-                          type="checkbox"
-                        />
-                      </div>
-                    </div>
-                    <div
-                      class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7 wb-choice-internal-disabledLabel-4617ffe7"
-                    >
-                      <label
-                        for=":r7g:"
-                      >
-                        <div
-                          class="wb-view-default-002e642c"
-                          style="flex-direction: row;"
-                        >
-                          Show calculator
-                           
-                          <span
-                            class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
-                            style="margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
-                            tabindex="0"
-                          />
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div
-                class="wb-view-default-002e642c"
-              >
-                <div
-                  class="wb-view-default-002e642c wb-choice-internal-root-4617ffe7"
-                >
-                  <div
-                    class="wb-view-default-002e642c wb-choice-internal-wrapper-4617ffe7"
-                    tabindex="-1"
-                  >
-                    <div
-                      class="wb-view-default-002e642c wb-choice-internal-choiceWrapper-4617ffe7"
-                    >
-                      <div
-                        class="wb-view-default-002e642c wb-checkbox-core-root-08f85a66 wb-checkbox-core-wrapper-08f85a66"
-                        data-testid="wb-checkbox-wrapper"
-                      >
-                        <input
-                          aria-checked="false"
-                          aria-invalid="false"
-                          class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-disabled-08f85a66"
-                          disabled=""
                           id=":r7h:"
                           type="checkbox"
                         />
@@ -17712,7 +17662,7 @@ table: [[☃ table 1]]
                           class="wb-view-default-002e642c"
                           style="flex-direction: row;"
                         >
-                          Show financial calculator
+                          Show calculator
                            
                           <span
                             class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
@@ -17757,6 +17707,56 @@ table: [[☃ table 1]]
                     >
                       <label
                         for=":r7i:"
+                      >
+                        <div
+                          class="wb-view-default-002e642c"
+                          style="flex-direction: row;"
+                        >
+                          Show financial calculator
+                           
+                          <span
+                            class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
+                            style="margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
+                            tabindex="0"
+                          />
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="wb-view-default-002e642c"
+              >
+                <div
+                  class="wb-view-default-002e642c wb-choice-internal-root-4617ffe7"
+                >
+                  <div
+                    class="wb-view-default-002e642c wb-choice-internal-wrapper-4617ffe7"
+                    tabindex="-1"
+                  >
+                    <div
+                      class="wb-view-default-002e642c wb-choice-internal-choiceWrapper-4617ffe7"
+                    >
+                      <div
+                        class="wb-view-default-002e642c wb-checkbox-core-root-08f85a66 wb-checkbox-core-wrapper-08f85a66"
+                        data-testid="wb-checkbox-wrapper"
+                      >
+                        <input
+                          aria-checked="false"
+                          aria-invalid="false"
+                          class="wb-checkbox-core-input-08f85a66 wb-checkbox-core-disabled-08f85a66"
+                          disabled=""
+                          id=":r7j:"
+                          type="checkbox"
+                        />
+                      </div>
+                    </div>
+                    <div
+                      class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumSemi-07441052 wb-choice-internal-label-4617ffe7 wb-choice-internal-disabledLabel-4617ffe7"
+                    >
+                      <label
+                        for=":r7j:"
                       >
                         <div
                           class="wb-view-default-002e642c"

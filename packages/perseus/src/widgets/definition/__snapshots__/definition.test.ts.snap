@@ -30,12 +30,12 @@ exports[`Definition widget > should have a default snapshot > first render 1`] =
             class="perseus-widget-container perseus-widget__definition widget-inline"
           >
             <button
-              aria-controls=":r0:"
               aria-expanded="false"
+              aria-haspopup="dialog"
               aria-label="Definition of: the Pequots"
               class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
               data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-              data-wb-floating-reference=":r2:"
+              data-wb-floating-reference=":r3:"
               id=":r0:-anchor"
               style="position: relative;"
               type="button"
@@ -86,14 +86,15 @@ exports[`Definition widget > should have an open state snapshot > open state 1`]
             class="perseus-widget-container perseus-widget__definition widget-inline"
           >
             <button
-              aria-controls=":r6:"
+              aria-controls=":r8:"
               aria-expanded="true"
+              aria-haspopup="dialog"
               aria-label="Definition of: the Pequots"
               class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e"
               data-floating-ui-inert=""
               data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-              data-wb-floating-reference=":r8:"
-              id=":r6:-anchor"
+              data-wb-floating-reference=":rb:"
+              id=":r8:-anchor"
               style="position: relative;"
               type="button"
             >
@@ -117,7 +118,7 @@ exports[`Definition widget > should have an open state snapshot > open state 1`]
               tabindex="0"
             />
             <span
-              aria-owns=":r9:"
+              aria-owns=":rc:"
               data-floating-ui-inert=""
               style="clip-path: inset(50%); position: fixed; top: 0px; left: 0px;"
             />
