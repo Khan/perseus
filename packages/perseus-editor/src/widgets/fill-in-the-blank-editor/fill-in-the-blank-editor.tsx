@@ -1,5 +1,8 @@
 import {ApiOptions} from "@khanacademy/perseus";
-import {isFeatureOn} from "@khanacademy/perseus-core";
+import {
+    getWidgetIdsFromContentByType,
+    isFeatureOn,
+} from "@khanacademy/perseus-core";
 import Button from "@khanacademy/wonder-blocks-button";
 import {Heading} from "@khanacademy/wonder-blocks-typography";
 import plusIcon from "@phosphor-icons/core/bold/plus-bold.svg";
@@ -7,6 +10,7 @@ import * as React from "react";
 
 import Editor from "../../editor";
 
+import {BlankEditor} from "./blank-editor";
 import {ChoiceSettings} from "./choice-settings";
 import styles from "./fill-in-the-blank-editor.module.css";
 
@@ -28,8 +32,6 @@ interface Props extends PerseusFillInTheBlankWidgetOptions {
 /**
  * An editor for a Fill in the Blank widget, where the learner drags answer
  * tiles from a choice bank into blanks in a passage.
- *
- * Choosing each blank's answer is not built yet (LEMS-4371).
  */
 export default function FillInTheBlankEditor({
     content,
@@ -45,11 +47,25 @@ export default function FillInTheBlankEditor({
     }
 
     const editingDisabled = apiOptions?.editingDisabled ?? false;
+    // The blanks in the order the learner reads them. A blank can stay in
+    // `widgets` after its placeholder is deleted from `content`; those are
+    // left out.
+    const blankIds = getWidgetIdsFromContentByType("blank", content, widgets);
 
     function handleChange(
         changes: Partial<PerseusFillInTheBlankWidgetOptions>,
     ) {
         onChange({content, widgets, tiles, randomize, ...changes});
+    }
+
+    function handleCorrectIdChange(blankId: string, correctId: string) {
+        const blank = widgets[blankId];
+        handleChange({
+            widgets: {
+                ...widgets,
+                [blankId]: {...blank, options: {...blank.options, correctId}},
+            },
+        });
     }
 
     function handleTileChange(
@@ -78,7 +94,22 @@ export default function FillInTheBlankEditor({
     }
 
     function handleRemoveTile(tileId: string) {
-        handleChange({tiles: tiles.filter((tile) => tile.id !== tileId)});
+        // Unset the answer of every blank that pointed at the removed tile,
+        // so no blank is left naming a tile that doesn't exist.
+        const newWidgets = {...widgets};
+        for (const id of blankIds) {
+            const blank = widgets[id];
+            if (blank.options.correctId === tileId) {
+                newWidgets[id] = {
+                    ...blank,
+                    options: {...blank.options, correctId: ""},
+                };
+            }
+        }
+        handleChange({
+            tiles: tiles.filter((tile) => tile.id !== tileId),
+            widgets: newWidgets,
+        });
     }
 
     return (
@@ -111,6 +142,36 @@ export default function FillInTheBlankEditor({
                     })
                 }
             />
+
+            <section className={styles.section}>
+                <Heading size="medium" tag="h3">
+                    Blanks
+                </Heading>
+                {blankIds.length > 0 ? (
+                    <ul className={`${styles.list} ${styles.blankList}`}>
+                        {blankIds.map((blankId, index) => (
+                            <li key={blankId} className={styles.listItem}>
+                                <BlankEditor
+                                    index={index}
+                                    correctId={
+                                        widgets[blankId].options.correctId
+                                    }
+                                    tiles={tiles}
+                                    editingDisabled={editingDisabled}
+                                    onCorrectIdChange={(correctId) =>
+                                        handleCorrectIdChange(
+                                            blankId,
+                                            correctId,
+                                        )
+                                    }
+                                />
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p>No blanks yet.</p>
+                )}
+            </section>
 
             <section className={styles.section}>
                 <Heading size="medium" tag="h3">

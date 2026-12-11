@@ -29,7 +29,7 @@
     margin: var(--wb-sizing-size_020);
 }
 
-.choice-fields {
+.settings-fields {
     display: flex;
     flex-direction: column;
     gap: var(--wb-sizing-size_120);
@@ -40,4 +40,22 @@
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
+}
+
+.blank-list {
+    gap: var(--wb-sizing-size_100);
+}
+
+/* Sized and spaced like widget editor titles so it's obvious that the
+ * the options are for a Blank WIDGET. */
+.blank-title {
+    display: block;
+    padding-block: var(--wb-sizing-size_040);
+    padding-inline: var(--wb-sizing-size_040) var(--wb-sizing-size_100);
+    font-size: var(--wb-font-body-size-medium);
+}
+
+.blank-content {
+    padding: var(--wb-sizing-size_080) var(--wb-sizing-size_100)
+        var(--wb-sizing-size_100);
 }
