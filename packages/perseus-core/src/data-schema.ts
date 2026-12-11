@@ -28,10 +28,6 @@
  *      the new format _as well as_ the old format.
  */
 
-// TODO(LEMS-3080): Don't import KeypadKey here; data-schema.ts is supposed to
-// be independent of everything else.
-import type {KeypadKey} from "./keypad";
-
 export type Coord = [x: number, y: number];
 export type Interval = [min: number, max: number];
 export type Vector2 = Coord; // Same name as Mafs
@@ -658,6 +654,72 @@ export type LegacyButtonSets = Array<
     | "scientific"
 >;
 
+/**
+ * Keys that an expression widget can add to the keypad's Extras page: the
+ * variables and constants its answers use. The keypad's other keys
+ * (operators, digits, navigation) are always present, so they never appear in
+ * content.
+ */
+export const PerseusExpressionExtraKeys = [
+    "PI",
+    "THETA",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+] as const;
+
+export type PerseusExpressionExtraKey =
+    (typeof PerseusExpressionExtraKeys)[number];
+
 /** Options for the expression widget. Accepts a math expression answer. */
 export type PerseusExpressionWidgetOptions = {
     /** The expression forms the answer may come in */
@@ -671,7 +733,7 @@ export type PerseusExpressionWidgetOptions = {
      * What extra keys need to be displayed on the keypad so that the question
      * can be answerable without a keyboard (ie mobile)
      */
-    extraKeys?: KeypadKey[];
+    extraKeys?: PerseusExpressionExtraKey[];
     /** Visible label associated with the MathQuill field */
     visibleLabel?: string;
     /** Aria label for screen readers attached to MathQuill field */
