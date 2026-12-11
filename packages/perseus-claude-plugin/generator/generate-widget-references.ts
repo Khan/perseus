@@ -3,6 +3,9 @@
  * Generates the plugin's per-widget schema references into the given output
  * directory. It writes nothing yet.
  */
-import {parseArgs} from "./parse-args";
+import {parseArgs} from "node:util";
 
-parseArgs(process.argv.slice(2));
+const {positionals} = parseArgs({allowPositionals: true, strict: true});
+if (positionals.length !== 1) {
+    throw new Error("Usage: generate-widget-references.ts <output-dir>");
+}
