@@ -58,7 +58,6 @@ export function BlankEditor({
             header={<span className={styles.blankTitle}>{header}</span>}
             // Nested under the editor's "Blanks" heading (an h3).
             tag="h4"
-            caretPosition="start"
             expanded={expanded}
             onToggle={setExpanded}
             style={accordionStyles.container}
