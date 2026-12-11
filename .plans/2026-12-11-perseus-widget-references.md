@@ -25,7 +25,6 @@ PR.
 
 - [x] **1. Package setup and wiring**
     - [x] Generator CLI in `generator/`, which only checks its arguments
-    - [x] Unit test for the CLI's arguments
     - [x] `build.sh` runs the generator
     - [x] PR CI runs `build.sh`
     - [x] knip checks `generator/`
@@ -35,6 +34,7 @@ PR.
     - [ ] Map each name to its declaration: type alias, interface, `const`
     - [ ] Fail on any import in `data-schema.ts`
     - [ ] Fail on duplicate names
+    - [ ] Add `generator/**/*.test.ts` to knip's entries for the plugin
     - [ ] Add `@khanacademy/perseus-core` to the plugin's dependencies once
           the generator first depends on it, so Changesets bumps the plugin
           when core changes
