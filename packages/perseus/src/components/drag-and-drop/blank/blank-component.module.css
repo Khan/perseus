@@ -84,6 +84,23 @@
     background: var(--wb-semanticColor-core-background-instructive-subtle);
 }
 
+/* Don't show the outline if the blank has a tile in it, since the padding
+ * causes it to have an awkward gap between the outline and the tile.
+ * The outline is moved to the child instead (below) to get the spacing
+ * right. */
+.container.filled.dropTarget {
+    outline: none;
+    background: transparent;
+}
+
+/* Move the outline to the dropTarget child so that it hugs the tile when
+ * occupied. */
+.container.filled.dropTarget > * {
+    outline: var(--wb-border-width-medium) dashed
+        var(--wb-semanticColor-core-border-instructive-default);
+    outline-offset: var(--wb-sizing-size_020);
+}
+
 /* Narrow mode: the blank fills the line. The named container only
    exists inside FITB's answer zone, so other widgets are unaffected. */
 @container fitb-answer-zone (width < 504px) {
