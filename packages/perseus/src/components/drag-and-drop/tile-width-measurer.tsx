@@ -18,8 +18,8 @@ type Props = {
      * example, while the widget sits inside a `display: none` ancestor
      * (such as a collapsed section), where every box has zero width.
      *
-     * Pass a stable function, such as a `useState` setter. See the note on
-     * `setColumnRef` below for why.
+     * Pass a stable function, such as a `useState` setter. A new function
+     * restarts the ResizeObserver.
      *
      * Any state you set in this callback renders before the browser
      * paints, so the user never sees a stale width.
@@ -60,68 +60,53 @@ type Props = {
 function TileWidthMeasurer(props: Props): React.ReactElement {
     const {tiles, onWidthChange} = props;
 
-    // We set up the ResizeObserver in a "callback ref" rather than in a
-    // useEffect. React calls this function with the column's DOM element
-    // when the column mounts, and with null when it unmounts. That gives us
-    // the exact moment to start and stop observing.
-    //
-    // Because this callback depends on onWidthChange, a new onWidthChange
-    // produces a new callback. React then calls the old one with null
-    // (which disconnects the old observer) and the new one with the
-    // element (which creates a fresh observer). That's correct, but
-    // wasteful, which is why callers should pass a stable onWidthChange.
-    const observerRef = React.useRef<ResizeObserver | null>(null);
-    const setColumnRef = React.useCallback(
-        (element: HTMLElement | null) => {
-            // Stop watching whatever we were watching before.
-            observerRef.current?.disconnect();
-            observerRef.current = null;
+    const columnRef = React.useRef<HTMLDivElement>(null);
 
-            // The column unmounted. Nothing more to do.
-            if (element == null) {
-                return;
-            }
+    // A layout effect, so observation starts before the first paint.
+    // It re-runs, with a fresh observer, if onWidthChange changes, which
+    // is why callers should pass a stable onWidthChange.
+    React.useLayoutEffect(() => {
+        const column = columnRef.current;
+        if (column == null) {
+            return;
+        }
 
-            // Note: a ResizeObserver always fires once right after
-            // observe() is called. That first call delivers the initial
-            // width, so there's no separate "measure on mount" step.
-            observerRef.current = new ResizeObserver((entries) => {
-                // We only observe one element (the column), but the browser
-                // may batch several size changes into one callback. The last
-                // entry holds the most recent size.
-                const entry = entries[entries.length - 1];
-                // "inlineSize" is the width in horizontal writing modes.
-                const width = entry?.borderBoxSize[0]?.inlineSize ?? 0;
+        // Note: a ResizeObserver always fires once right after observe()
+        // is called. That first call delivers the initial width, so
+        // there's no separate "measure on mount" step.
+        const observer = new ResizeObserver((entries) => {
+            // We only observe one element (the column), but the browser
+            // may batch several size changes into one callback. The last
+            // entry holds the most recent size.
+            const entry = entries[entries.length - 1];
+            // "inlineSize" is the width in horizontal writing modes.
+            const width = entry?.borderBoxSize[0]?.inlineSize ?? 0;
 
-                // A width of 0 means the widget is hidden (see the
-                // onWidthChange docs), so report undefined.
-                // Otherwise round up to a whole pixel:
-                // rounding down could make a blank a fraction of a pixel
-                // too narrow for its tile.
-                const nextWidth = width > 0 ? Math.ceil(width) : undefined;
+            // A width of 0 means the widget is hidden (see the
+            // onWidthChange docs), so report undefined.
+            // Otherwise round up to a whole pixel:
+            // rounding down could make a blank a fraction of a pixel
+            // too narrow for its tile.
+            const nextWidth = width > 0 ? Math.ceil(width) : undefined;
 
-                // Why flushSync: the browser runs ResizeObserver callbacks
-                // after it has laid out the page but before it paints it.
-                // Normally React would hold the state update set here and
-                // render it later, after the browser has already painted.
-                // The user would then see one frame with the blanks at
-                // their old width, then a visible jump to the new width.
-                // flushSync makes React render the update immediately, so
-                // the very first paint already shows the correct width.
-                flushSync(() => onWidthChange(nextWidth));
-            });
-            observerRef.current.observe(element, {box: "border-box"});
-        },
-        [onWidthChange],
-    );
+            // Why flushSync: the browser runs ResizeObserver callbacks
+            // after it has laid out the page but before it paints it.
+            // Normally React would hold the state update set here and
+            // render it later, after the browser has already painted.
+            // The user would then see one frame with the blanks at
+            // their old width, then a visible jump to the new width.
+            // flushSync makes React render the update immediately, so
+            // the very first paint already shows the correct width.
+            flushSync(() => onWidthChange(nextWidth));
+        });
+        observer.observe(column, {box: "border-box"});
+
+        return () => observer.disconnect();
+    }, [onWidthChange]);
 
     return (
         <PerseusDndProvider>
-            <div
-                aria-hidden="true"
-                className={styles.column}
-                ref={setColumnRef}
-            >
+            <div aria-hidden="true" className={styles.column} ref={columnRef}>
                 {tiles.map((tile) => (
                     <AnswerTile
                         key={tile.id}
