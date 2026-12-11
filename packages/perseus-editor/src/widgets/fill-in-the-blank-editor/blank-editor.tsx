@@ -1,8 +1,9 @@
+import {AccordionSection} from "@khanacademy/wonder-blocks-accordion";
 import {OptionItem, SingleSelect} from "@khanacademy/wonder-blocks-dropdown";
 import {LabeledField} from "@khanacademy/wonder-blocks-labeled-field";
+import {border, semanticColor} from "@khanacademy/wonder-blocks-tokens";
+import {StyleSheet} from "aphrodite";
 import * as React from "react";
-
-import ToggleableCaret from "../../components/toggleable-caret";
 
 import styles from "./fill-in-the-blank-editor.module.css";
 
@@ -37,10 +38,6 @@ export function BlankEditor({
     // Start collapsed so a long list of blanks stays scannable, except for a
     // blank that still needs an answer.
     const [expanded, setExpanded] = React.useState(selectedValue === "");
-    // Used to identify the header in the `aria-labelledby`
-    const headerId = React.useId();
-    // Used to identify the panel in the `aria-controls`
-    const panelId = React.useId();
 
     // Named by position, like the renderer's blank labels.
     const blankName = `Blank ${index + 1}`;
@@ -50,64 +47,67 @@ export function BlankEditor({
             : `${blankName}: ${getChoiceName(tiles[correctIndex], correctIndex)}`;
 
     return (
-        // Make the Blank settings look like the settings of any other widget.
-        <div className="perseus-widget-editor">
-            <div
-                className={
-                    "perseus-widget-editor-title " +
-                    (expanded ? "open" : "closed")
-                }
-            >
-                {/* Nested under the editor's "Blanks" heading (an h3). */}
-                <h4 className={styles.blankTitle}>
-                    <button
-                        type="button"
-                        id={headerId}
-                        className={styles.blankToggle}
-                        aria-expanded={expanded}
-                        aria-controls={panelId}
-                        onClick={() => setExpanded(!expanded)}
-                    >
-                        <ToggleableCaret isExpanded={expanded} />
-                        <span>{header}</span>
-                    </button>
-                </h4>
-            </div>
-            {expanded && (
-                <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={headerId}
-                    className={
-                        "perseus-widget-editor-content " + styles.blankContent
+        // Styled to look like the title bar and settings of any other widget.
+        <AccordionSection
+            // A string header would get WB's large heading typography, so
+            // pass an element to size the text like the widget titles.
+            header={<span className={styles.blankTitle}>{header}</span>}
+            // Nested under the editor's "Blanks" heading (an h3).
+            tag="h4"
+            caretPosition="start"
+            expanded={expanded}
+            onToggle={setExpanded}
+            style={accordionStyles.container}
+            headerStyle={[
+                accordionStyles.header,
+                !expanded && accordionStyles.headerCollapsed,
+            ]}
+        >
+            <div className={styles.blankContent}>
+                <LabeledField
+                    label="Correct answer"
+                    description={
+                        tiles.length === 0
+                            ? "Add a choice below first."
+                            : undefined
                     }
-                >
-                    <LabeledField
-                        label="Correct answer"
-                        description={
-                            tiles.length === 0
-                                ? "Add a choice below first."
-                                : undefined
-                        }
-                        field={
-                            <SingleSelect
-                                placeholder="Select a choice"
-                                selectedValue={selectedValue}
-                                onChange={onCorrectIdChange}
-                                disabled={editingDisabled || tiles.length === 0}
-                            >
-                                {tiles.map((tile, index) => (
-                                    <OptionItem
-                                        key={tile.id}
-                                        value={tile.id}
-                                        label={getChoiceName(tile, index)}
-                                    />
-                                ))}
-                            </SingleSelect>
-                        }
-                    />
-                </div>
-            )}
-        </div>
+                    field={
+                        <SingleSelect
+                            placeholder="Select a choice"
+                            selectedValue={selectedValue}
+                            onChange={onCorrectIdChange}
+                            disabled={editingDisabled || tiles.length === 0}
+                        >
+                            {tiles.map((tile, index) => (
+                                <OptionItem
+                                    key={tile.id}
+                                    value={tile.id}
+                                    label={getChoiceName(tile, index)}
+                                />
+                            ))}
+                        </SingleSelect>
+                    }
+                />
+            </div>
+        </AccordionSection>
     );
 }
+
+// TODO(PER-3686): Use CSS modules after Wonder Blocks styles
+// are moved to a different layer.
+const accordionStyles = StyleSheet.create({
+    container: {
+        borderRadius: border.radius.radius_040,
+    },
+    header: {
+        backgroundColor: semanticColor.core.background.neutral.subtle,
+        borderStartStartRadius: border.radius.radius_040,
+        borderStartEndRadius: border.radius.radius_040,
+        borderEndStartRadius: 0,
+        borderEndEndRadius: 0,
+    },
+    headerCollapsed: {
+        borderEndStartRadius: border.radius.radius_040,
+        borderEndEndRadius: border.radius.radius_040,
+    },
+});

@@ -46,38 +46,16 @@
     gap: var(--wb-sizing-size_100);
 }
 
-/* Undo heading styles so the title matches other widget editors' titles. */
+/* Sized and spaced like widget editor titles so it's obvious that the
+ * the options are for a Blank WIDGET. */
 .blank-title {
-    margin: 0;
-    font: inherit;
-}
-
-.blank-toggle {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.25em;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-}
-
-/* The widget title CSS grows every first child; keep the caret its size. */
-.blank-toggle > :first-child {
-    flex-grow: 0;
-}
-
-.blank-toggle:focus-visible {
-    outline: var(--wb-border-width-medium) solid
-        var(--wb-semanticColor-focus-outer);
-    outline-offset: var(--wb-sizing-size_020);
+    display: block;
+    padding-block: var(--wb-sizing-size_040);
+    padding-inline: var(--wb-sizing-size_040) var(--wb-sizing-size_100);
+    font-size: var(--wb-font-body-size-medium);
 }
 
 .blank-content {
-    padding-block-start: var(--wb-sizing-size_080);
+    padding: var(--wb-sizing-size_080) var(--wb-sizing-size_100)
+        var(--wb-sizing-size_100);
 }
