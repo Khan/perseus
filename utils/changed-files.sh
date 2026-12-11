@@ -5,7 +5,7 @@ set -e
 # to by the first item from this list that is non-empty:
 #   1. $UPSTREAM
 #   2. the target of an in-progress rebase
-#   3. the current branch's upstream
+#   3. the point where HEAD forked from the current branch's upstream
 #   4. the point where HEAD forked from main
 
 if [ -z "${UPSTREAM}" ]; then
@@ -17,7 +17,9 @@ if [ -z "${UPSTREAM}" ]; then
     if [ -f "$onto" ]; then
         UPSTREAM="$(cat "$onto")"
     elif git rev-parse --abbrev-ref '@{u}' > /dev/null 2>&1; then
-        UPSTREAM="@{u}"
+        # Use the fork point, not the upstream's tip, so files changed
+        # upstream since the branch forked aren't listed.
+        UPSTREAM="$(git merge-base HEAD '@{u}')"
     else
         UPSTREAM="$(git merge-base HEAD main)"
     fi
