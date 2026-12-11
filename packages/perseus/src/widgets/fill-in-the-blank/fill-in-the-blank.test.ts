@@ -6,10 +6,11 @@ import {
     generateTestPerseusRenderer,
 } from "@khanacademy/perseus-core";
 import {rs} from "@rstest/core";
-import {act, screen, within} from "@testing-library/react";
+import {screen, within} from "@testing-library/react";
 import {userEvent} from "@testing-library/user-event";
 
 import {renderQuestion} from "../../__testutils__/render-question";
+import {stubTileMeasurement} from "../../components/drag-and-drop/__testutils__/stub-tile-measurement";
 import {ApiOptions} from "../../perseus-api";
 import {registerAllWidgetsForTesting} from "../../util/register-all-widgets-for-testing";
 import * as Widgets from "../../widgets";
@@ -41,49 +42,6 @@ function generateDrumTiles(maxUses: number | "unlimited") {
     );
 }
 const drumTiles = generateDrumTiles(1);
-
-/**
- * Replaces ResizeObserver so a test can report the tile measurer's width.
- * jsdom has no layout, so it never fires ResizeObserver callbacks. Only
- * observers watching the measurer's column (the widget's one
- * aria-hidden element) are kept; dnd-kit's own observers never fire.
- *
- * Returns a function that reports the column at the given width.
- */
-function stubTileMeasurement(): (inlineSize: number) => void {
-    const columnCallbacks: Array<() => void> = [];
-    let reportedWidth = 0;
-
-    rs.spyOn(window, "ResizeObserver").mockImplementation(function (
-        callback: ResizeObserverCallback,
-    ) {
-        const observer: ResizeObserver = {
-            observe(target) {
-                if (target.getAttribute("aria-hidden") !== "true") {
-                    return;
-                }
-                columnCallbacks.push(() => {
-                    const entry = {
-                        borderBoxSize: [
-                            {inlineSize: reportedWidth, blockSize: 0},
-                        ],
-                    };
-                    // eslint-disable-next-line no-restricted-syntax -- The measurer reads only borderBoxSize; jsdom cannot build a real entry.
-                    const entries = [entry as unknown as ResizeObserverEntry];
-                    callback(entries, observer);
-                });
-            },
-            unobserve() {},
-            disconnect() {},
-        };
-        return observer;
-    });
-
-    return (inlineSize) => {
-        reportedWidth = inlineSize;
-        act(() => columnCallbacks.forEach((callback) => callback()));
-    };
-}
 
 /** Renders one FITB widget, optionally with blanks already filled. */
 function renderFillInTheBlank(
@@ -151,7 +109,7 @@ describe("Fill in the Blank Widget", () => {
 
     it("sizes every empty blank to the widest tile's measured width", () => {
         // Arrange
-        const reportTileWidth = stubTileMeasurement();
+        const {reportTileWidth} = stubTileMeasurement();
         renderFillInTheBlank({...twoBlanks, tiles: drumTiles});
 
         // Act
