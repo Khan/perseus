@@ -28,7 +28,8 @@ class FakeResizeObserver implements ResizeObserver {
         const entry = {
             borderBoxSize: [{inlineSize, blockSize: 0}],
         };
-        // eslint-disable-next-line no-restricted-syntax -- The measurer reads only borderBoxSize; jsdom cannot build a real entry.
+        // The measurer reads only borderBoxSize; jsdom cannot build a real entry.
+        // eslint-disable-next-line no-restricted-syntax
         this.callback([entry as unknown as ResizeObserverEntry], this);
     }
     observe(target: Element) {
