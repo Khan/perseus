@@ -38,15 +38,19 @@ describe("indexDeclarations", () => {
         const index = indexDeclarations(sourceFile);
 
         // Assert
-        expect(index.get("a")).toBe(index.get("b"));
+        expect([...index.keys()]).toEqual(["a", "b"]);
+        expect(index.get("a")?.getText(sourceFile)).toBe(
+            "export const a = 1, b = 2;",
+        );
+        expect(index.get("b")).toBe(index.get("a"));
     });
 
     it.each([
         ['import type {KeypadKey} from "./keypad";'],
         ['import {KeypadKeys} from "./keypad";'],
+        ['import keypad from "./keypad";'],
         ['export {KeypadKey} from "./keypad";'],
         ['export * from "./keypad";'],
-        ['import keypad = require("./keypad");'],
     ])("throws on an import or re-export: %s", (statement) => {
         // Arrange
         const sourceFile = parse(`type A = string;\n${statement}`);
@@ -69,22 +73,20 @@ describe("indexDeclarations", () => {
         const underTest = () => indexDeclarations(sourceFile);
 
         // Assert
-        expect(underTest).toThrow(
-            'data-schema.ts:2: "A" is declared more than once',
-        );
+        expect(underTest).toThrow('data-schema.ts:2: "A" is already declared');
     });
 
-    it("throws on an unsupported statement", () => {
+    it("leaves out statements that aren't declarations", () => {
         // Arrange
-        const sourceFile = parse("export function f() {}");
+        const sourceFile = parse(
+            "export function f() {}\nenum E {A}\ntype T = string;",
+        );
 
         // Act
-        const underTest = () => indexDeclarations(sourceFile);
+        const index = indexDeclarations(sourceFile);
 
         // Assert
-        expect(underTest).toThrow(
-            "data-schema.ts:1: unsupported statement (FunctionDeclaration)",
-        );
+        expect([...index.keys()]).toEqual(["T"]);
     });
 
     it("throws on a destructuring declaration", () => {
