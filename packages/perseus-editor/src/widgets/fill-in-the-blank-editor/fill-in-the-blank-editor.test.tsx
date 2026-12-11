@@ -364,7 +364,7 @@ describe("fill-in-the-blank-editor", () => {
             );
         });
 
-        it("names an empty choice by its position in a blank's select", async () => {
+        it("Uses the index to label an empty choice in a blank's select", async () => {
             // Arrange
             renderEditor(
                 optionsWithOneBlank({
@@ -377,7 +377,7 @@ describe("fill-in-the-blank-editor", () => {
                     ],
                 }),
             );
-            const blank = await openSettings("Blank 1: Choice 1");
+            const blank = await openSettings("Blank 1: Choice 1 [empty]");
 
             // Act
             await userEvent.click(
@@ -386,7 +386,7 @@ describe("fill-in-the-blank-editor", () => {
 
             // Assert
             expect(
-                screen.getByRole("option", {name: "Choice 1"}),
+                screen.getByRole("option", {name: "Choice 1 [empty]"}),
             ).toBeInTheDocument();
         });
 

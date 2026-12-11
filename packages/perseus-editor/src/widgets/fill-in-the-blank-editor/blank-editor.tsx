@@ -20,7 +20,11 @@ type Props = {
 };
 
 function getChoiceName(tile: PerseusFillInTheBlankTile, index: number) {
-    return tile.content.trim() || tile.label.trim() || `Choice ${index + 1}`;
+    return (
+        tile.content.trim() ||
+        tile.label.trim() ||
+        `Choice ${index + 1} [empty]`
+    );
 }
 
 export function BlankEditor({
