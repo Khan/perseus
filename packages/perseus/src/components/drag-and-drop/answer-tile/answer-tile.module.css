@@ -77,7 +77,12 @@
     }
 }
 
-/* At rest, no dragging or focus or hover */
+/* At rest, no dragging or focus or hover.
+ *
+ * A narrow tile (e.g. blank or one character) is padded up to the
+ * minimum width - without this adjustment the margin would make it wider at
+ * rest than on hover, and the line would reflow. Taking the margin off
+ * the minimum keeps the tile's outer width at least 64px either way. */
 .hides-menu-at-rest:not(
         .draggable:hover,
         .draggable:focus-within,
@@ -134,6 +139,18 @@
 .unused {
     color: var(--wb-semanticColor-core-foreground-disabled-strong);
     box-shadow: none;
+}
+
+/* Long-pressing a tile on mobile must not select its text (#4596), and
+ * TeX sets its own user-select, so it needs the override too (#4597). */
+.draggable,
+.draggable :global(.mathjax-selectable) {
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.draggable :global(.mathjax-selectable) {
+    pointer-events: none;
 }
 
 .fills-blank .content {
