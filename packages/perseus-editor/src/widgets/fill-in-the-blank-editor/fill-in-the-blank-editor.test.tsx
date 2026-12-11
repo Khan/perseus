@@ -326,7 +326,7 @@ describe("fill-in-the-blank-editor", () => {
             );
         });
 
-        it("disables a blank's select until there are choices to pick from", () => {
+        it("disables a blank's select when there are no choices to pick from", () => {
             // Arrange, Act
             renderEditor(optionsWithOneBlank({tiles: []}));
 
