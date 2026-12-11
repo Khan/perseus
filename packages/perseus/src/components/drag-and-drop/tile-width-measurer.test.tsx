@@ -17,6 +17,10 @@ const tiles: Array<PerseusAnswerTile> = [
 
 describe("TileWidthMeasurer", () => {
     beforeEach(() => {
+        // Each tile copy renders its content through a Renderer, which
+        // reads Perseus's dependencies. These tests render the measurer
+        // directly (not through renderQuestion) so nothing else sets
+        // them up.
         rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
             testDependencies,
         );
