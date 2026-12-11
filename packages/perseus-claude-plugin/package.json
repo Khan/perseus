@@ -5,5 +5,8 @@
     "description": "Write, check and preview Perseus items.",
     "dependencies": {
         "@modelcontextprotocol/server": "^2.5.0"
+    },
+    "devDependencies": {
+        "typescript": "catalog:toolDeps"
     }
 }

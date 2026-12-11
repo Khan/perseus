@@ -903,6 +903,10 @@ importers:
       '@modelcontextprotocol/server':
         specifier: ^2.5.0
         version: 2.5.0
+    devDependencies:
+      typescript:
+        specifier: catalog:toolDeps
+        version: 5.9.3
 
   packages/perseus-core:
     dependencies:
