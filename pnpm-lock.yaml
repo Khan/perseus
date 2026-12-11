@@ -904,6 +904,9 @@ importers:
         specifier: ^2.5.0
         version: 2.5.0
     devDependencies:
+      ancesdir:
+        specifier: catalog:toolDeps
+        version: 3.1.0
       typescript:
         specifier: catalog:toolDeps
         version: 5.9.3
