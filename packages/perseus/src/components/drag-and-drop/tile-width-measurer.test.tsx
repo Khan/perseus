@@ -93,7 +93,7 @@ describe("TileWidthMeasurer", () => {
         expect(onWidthChange).toHaveBeenLastCalledWith(121);
     });
 
-    it("reports no width while the column has zero width", () => {
+    it("reports undefined while the tiles are hidden", () => {
         // Arrange
         const onWidthChange = rs.fn();
         render(
@@ -101,9 +101,14 @@ describe("TileWidthMeasurer", () => {
         );
 
         // Act
+        // A column inside a hidden container (e.g. `display: none`)
+        // measures 0 wide.
         fireResize(0);
 
         // Assert
+        // TileWidthMeasurer calls `onWidthChange` with `undefined` when it
+        // measures 0 wide, since 0 means the tiles are hidden, not that
+        // they have no width.
         expect(onWidthChange).toHaveBeenLastCalledWith(undefined);
     });
 
