@@ -4,6 +4,7 @@
     "private": true,
     "description": "Write, check and preview Perseus items.",
     "devDependencies": {
+        "ancesdir": "catalog:toolDeps",
         "typescript": "catalog:toolDeps"
     }
 }

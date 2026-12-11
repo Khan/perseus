@@ -900,6 +900,9 @@ importers:
 
   packages/perseus-claude-plugin:
     devDependencies:
+      ancesdir:
+        specifier: catalog:toolDeps
+        version: 3.1.0
       typescript:
         specifier: catalog:toolDeps
         version: 5.9.3

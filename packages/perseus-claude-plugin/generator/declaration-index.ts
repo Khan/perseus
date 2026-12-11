@@ -18,9 +18,9 @@ export type DeclarationIndex = ReadonlyMap<string, IndexedDeclaration>;
  * Indexes the top-level declarations of a file that must stand alone, such as
  * `data-schema.ts`.
  *
- * Throws on any import or re-export, on a name declared twice, and on any
- * statement other than a type alias, an interface or a variable declaration,
- * so the generator never silently drops part of the schema.
+ * Throws on any import or re-export and on a name declared twice. Other
+ * statements, such as functions and enums, are left out of the index; a
+ * reference to one then fails to resolve when the generator looks it up.
  */
 export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
     const index = new Map<string, IndexedDeclaration>();
@@ -28,8 +28,8 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
     function add(name: string, statement: IndexedDeclaration) {
         if (index.has(name)) {
             throw new Error(
-                `${location(sourceFile, statement)}: "${name}" is declared ` +
-                    "more than once",
+                `${location(sourceFile, statement)}: "${name}" is already ` +
+                    "declared",
             );
         }
         index.set(name, statement);
@@ -63,11 +63,6 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
                 }
                 add(declaration.name.text, statement);
             }
-        } else {
-            throw new Error(
-                `${location(sourceFile, statement)}: unsupported statement ` +
-                    `(${ts.SyntaxKind[statement.kind]})`,
-            );
         }
     }
 
