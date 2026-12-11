@@ -165,4 +165,4 @@ const MemoizedTileWidthMeasurer = React.memo(
         tilesRenderSame(prev.tiles, next.tiles),
 );
 
-export {MemoizedTileWidthMeasurer as TileWidthMeasurer};
+export default MemoizedTileWidthMeasurer;

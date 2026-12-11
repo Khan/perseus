@@ -3,7 +3,7 @@ import {forwardRef, useImperativeHandle} from "react";
 
 import {AnswerTile} from "../../components/drag-and-drop/answer-tile";
 import {PerseusDndProvider} from "../../components/drag-and-drop/perseus-dnd-provider";
-import {TileWidthMeasurer} from "../../components/drag-and-drop/tile-width-measurer";
+import TileWidthMeasurer from "../../components/drag-and-drop/tile-width-measurer";
 import {useTileMoveActions} from "../../components/drag-and-drop/use-tile-move-actions";
 import {usePerseusI18n} from "../../components/i18n-context";
 import Renderer from "../../renderer";

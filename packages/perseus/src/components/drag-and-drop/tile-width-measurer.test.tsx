@@ -5,7 +5,7 @@ import * as React from "react";
 import * as Dependencies from "../../dependencies";
 import {testDependencies} from "../../testing/test-dependencies";
 
-import {TileWidthMeasurer} from "./tile-width-measurer";
+import TileWidthMeasurer from "./tile-width-measurer";
 
 import type {PerseusAnswerTile} from "@khanacademy/perseus-core";
 
