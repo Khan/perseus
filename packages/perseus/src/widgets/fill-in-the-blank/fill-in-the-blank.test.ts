@@ -107,6 +107,7 @@ describe("Fill in the Blank Widget", () => {
         expect(screen.getAllByTestId("blank-widget")).toHaveLength(2);
     });
 
+    // TODO(PER-4814): Consider moving to Playwright or Chromatic
     it("sizes every empty blank to the widest tile's measured width", () => {
         // Arrange
         const {reportTileWidth} = stubTileMeasurement();

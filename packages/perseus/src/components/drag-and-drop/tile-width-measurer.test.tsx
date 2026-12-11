@@ -26,6 +26,7 @@ describe("TileWidthMeasurer", () => {
         );
     });
 
+    // TODO(PER-4814): Consider moving to Playwright or Chromatic
     it("reports the column's width, rounded up", () => {
         // Arrange
         const {reportTileWidth} = stubTileMeasurement();
@@ -41,6 +42,7 @@ describe("TileWidthMeasurer", () => {
         expect(onWidthChange).toHaveBeenLastCalledWith(121);
     });
 
+    // TODO(PER-4814): Consider moving to Playwright or Chromatic
     it("reports undefined while the tiles are hidden", () => {
         // Arrange
         const {reportTileWidth} = stubTileMeasurement();
@@ -61,6 +63,7 @@ describe("TileWidthMeasurer", () => {
         expect(onWidthChange).toHaveBeenLastCalledWith(undefined);
     });
 
+    // TODO(PER-4814): Consider moving to Playwright or Chromatic
     it("reports the new width when the column resizes", () => {
         // Arrange
         const {reportTileWidth} = stubTileMeasurement();
