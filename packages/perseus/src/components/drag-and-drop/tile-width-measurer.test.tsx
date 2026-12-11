@@ -3,10 +3,7 @@ import {act, render, screen} from "@testing-library/react";
 import * as React from "react";
 
 import * as Dependencies from "../../dependencies";
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "../../testing/test-dependencies";
+import {testDependencies} from "../../testing/test-dependencies";
 
 import {TileWidthMeasurer} from "./tile-width-measurer";
 
@@ -75,9 +72,6 @@ describe("TileWidthMeasurer", () => {
         window.ResizeObserver = FakeResizeObserver;
         rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
             testDependencies,
-        );
-        rs.spyOn(Dependencies, "useDependencies").mockReturnValue(
-            testDependenciesV2,
         );
     });
 
