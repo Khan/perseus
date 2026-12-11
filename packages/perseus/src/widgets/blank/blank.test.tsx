@@ -28,7 +28,6 @@ function renderQuestionWithContext(
     question: PerseusRenderer,
     context: React.ContextType<typeof BlankContext> = {
         renderPlacedTile: () => null,
-        minWidth: undefined,
     },
 ) {
     renderQuestion(question, {wrapper: blankContextWrapper(context)});
@@ -69,7 +68,6 @@ describe("Blank Widget", function () {
         // Arrange, Act
         renderQuestionWithContext(basicBlankQuestion, {
             renderPlacedTile: (blankId) => `tile in ${blankId}`,
-            minWidth: undefined,
         });
 
         // Assert
@@ -84,12 +82,18 @@ describe("Blank Widget", function () {
         });
 
         // Assert
-        expect(screen.getByTestId("blank-widget").style.cssText).toContain(
-            "--blank-min-inline-size: 120px",
-        );
+        // The blank passes its width to its stylesheet as this CSS
+        // variable, which the stylesheet uses as `min-width`. jsdom
+        // doesn't apply the stylesheet, so the variable is what we can
+        // check.
+        expect(
+            screen
+                .getByTestId("blank-widget")
+                .style.getPropertyValue("--blank-min-inline-size"),
+        ).toBe("120px");
     });
 
-    it("sets no minimum width when the context's minWidth is undefined", () => {
+    it("leaves the default minimum width when the context's minWidth is undefined", () => {
         // Arrange, Act
         renderQuestionWithContext(basicBlankQuestion, {
             renderPlacedTile: () => null,
@@ -97,9 +101,13 @@ describe("Blank Widget", function () {
         });
 
         // Assert
-        expect(screen.getByTestId("blank-widget").style.cssText).not.toContain(
-            "--blank-min-inline-size",
-        );
+        // With the CSS variable unset, the stylesheet's fallback minimum
+        // width (64px) applies.
+        expect(
+            screen
+                .getByTestId("blank-widget")
+                .style.getPropertyValue("--blank-min-inline-size"),
+        ).toBe("");
     });
 
     it("throws when rendered without a BlankContext provider", () => {

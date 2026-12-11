@@ -3,11 +3,10 @@ import {forwardRef, useImperativeHandle} from "react";
 
 import {AnswerTile} from "../../components/drag-and-drop/answer-tile";
 import {PerseusDndProvider} from "../../components/drag-and-drop/perseus-dnd-provider";
-import {TileWidthMeasurer} from "../../components/drag-and-drop/tile-width-measurer";
 import {useTileMoveActions} from "../../components/drag-and-drop/use-tile-move-actions";
 import {usePerseusI18n} from "../../components/i18n-context";
 import Renderer from "../../renderer";
-import {BlankContext} from "../blank/blank-context";
+import {BlankProvider} from "../blank/blank-provider";
 
 import styles from "./fill-in-the-blank.module.css";
 import {getMaxUses, TileBank} from "./tile-bank";
@@ -55,8 +54,6 @@ const FillInTheBlankWidget = forwardRef<Widget, FillInTheBlankProps>(
             tiles,
             userInput,
         });
-
-        const [widestTileWidth, setWidestTileWidth] = React.useState<number>();
 
         const {
             handleMove,
@@ -109,8 +106,9 @@ const FillInTheBlankWidget = forwardRef<Widget, FillInTheBlankProps>(
         return (
             <div className={styles.fillInTheBlank}>
                 <PerseusDndProvider onDragEnd={handleDragEnd}>
-                    <BlankContext.Provider
-                        value={{renderPlacedTile, minWidth: widestTileWidth}}
+                    <BlankProvider
+                        tiles={tiles}
+                        renderPlacedTile={renderPlacedTile}
                     >
                         <div className={styles.answerZone}>
                             <Renderer
@@ -119,7 +117,7 @@ const FillInTheBlankWidget = forwardRef<Widget, FillInTheBlankProps>(
                                 strings={i18nStrings}
                             />
                         </div>
-                    </BlankContext.Provider>
+                    </BlankProvider>
                     <TileBank
                         tiles={tiles}
                         placements={placements}
@@ -129,10 +127,6 @@ const FillInTheBlankWidget = forwardRef<Widget, FillInTheBlankProps>(
                         firstMenuRef={firstBankMenuRef}
                     />
                 </PerseusDndProvider>
-                <TileWidthMeasurer
-                    tiles={tiles}
-                    onWidthChange={setWidestTileWidth}
-                />
             </div>
         );
     },

@@ -1,67 +1,14 @@
 import {rs} from "@rstest/core";
-import {act, render, screen} from "@testing-library/react";
+import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
 import * as Dependencies from "../../dependencies";
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "../../testing/test-dependencies";
+import {testDependencies} from "../../testing/test-dependencies";
 
-import {TileWidthMeasurer} from "./tile-width-measurer";
+import {stubTileMeasurement} from "./__testutils__/stub-tile-measurement";
+import TileWidthMeasurer from "./tile-width-measurer";
 
 import type {PerseusAnswerTile} from "@khanacademy/perseus-core";
-
-/**
- * jsdom has no layout, so it never fires ResizeObserver callbacks.
- * This fake records each observer and what it observes, so a test can
- * fire one itself.
- */
-class FakeResizeObserver implements ResizeObserver {
-    disconnected = false;
-    observed: Element[] = [];
-    constructor(private callback: ResizeObserverCallback) {
-        observers.push(this);
-    }
-    /** Reports the observed element at the given border-box width. */
-    fire(inlineSize: number) {
-        const entry = {
-            borderBoxSize: [{inlineSize, blockSize: 0}],
-        };
-        // eslint-disable-next-line no-restricted-syntax -- The measurer reads only borderBoxSize; jsdom cannot build a real entry.
-        this.callback([entry as unknown as ResizeObserverEntry], this);
-    }
-    observe(target: Element) {
-        this.observed.push(target);
-    }
-    unobserve() {}
-    disconnect() {
-        this.disconnected = true;
-    }
-}
-let observers: FakeResizeObserver[];
-const OriginalResizeObserver = window.ResizeObserver;
-
-/**
- * The measurer's live observers. dnd-kit also creates ResizeObservers, so
- * this keeps only those watching the measurer's aria-hidden column.
- */
-function measurerObservers(): FakeResizeObserver[] {
-    return observers.filter(
-        (observer) =>
-            !observer.disconnected &&
-            observer.observed.some(
-                (el) => el.getAttribute("aria-hidden") === "true",
-            ),
-    );
-}
-
-/** Fires the measurer's observers, as the browser does on a resize. */
-function fireResize(inlineSize: number) {
-    act(() => {
-        measurerObservers().forEach((observer) => observer.fire(inlineSize));
-    });
-}
 
 const tiles: Array<PerseusAnswerTile> = [
     {id: "tile-1", content: "Banana", label: "Banana"},
@@ -70,58 +17,57 @@ const tiles: Array<PerseusAnswerTile> = [
 
 describe("TileWidthMeasurer", () => {
     beforeEach(() => {
-        observers = [];
-        window.ResizeObserver = FakeResizeObserver;
         rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
             testDependencies,
         );
-        rs.spyOn(Dependencies, "useDependencies").mockReturnValue(
-            testDependenciesV2,
-        );
-    });
-
-    afterEach(() => {
-        window.ResizeObserver = OriginalResizeObserver;
     });
 
     it("reports the column's width, rounded up", () => {
         // Arrange
+        const {reportTileWidth} = stubTileMeasurement();
         const onWidthChange = rs.fn();
         render(
             <TileWidthMeasurer tiles={tiles} onWidthChange={onWidthChange} />,
         );
 
         // Act
-        fireResize(120.4);
+        reportTileWidth(120.4);
 
         // Assert
         expect(onWidthChange).toHaveBeenLastCalledWith(121);
     });
 
-    it("reports no width while the column has zero width", () => {
+    it("reports undefined while the tiles are hidden", () => {
         // Arrange
+        const {reportTileWidth} = stubTileMeasurement();
         const onWidthChange = rs.fn();
         render(
             <TileWidthMeasurer tiles={tiles} onWidthChange={onWidthChange} />,
         );
 
         // Act
-        fireResize(0);
+        // A column inside a hidden container (e.g. `display: none`)
+        // measures 0 wide.
+        reportTileWidth(0);
 
         // Assert
+        // TileWidthMeasurer calls `onWidthChange` with `undefined` when it
+        // measures 0 wide, since 0 means the tiles are hidden, not that
+        // they have no width.
         expect(onWidthChange).toHaveBeenLastCalledWith(undefined);
     });
 
     it("reports the new width when the column resizes", () => {
         // Arrange
+        const {reportTileWidth} = stubTileMeasurement();
         const onWidthChange = rs.fn();
         render(
             <TileWidthMeasurer tiles={tiles} onWidthChange={onWidthChange} />,
         );
-        fireResize(50);
+        reportTileWidth(50);
 
         // Act
-        fireResize(200);
+        reportTileWidth(200);
 
         // Assert
         expect(onWidthChange).toHaveBeenLastCalledWith(200);
@@ -129,6 +75,7 @@ describe("TileWidthMeasurer", () => {
 
     it("reports to the latest callback after a re-render", () => {
         // Arrange
+        const {reportTileWidth} = stubTileMeasurement();
         const firstCallback = rs.fn();
         const latestCallback = rs.fn();
         const {rerender} = render(
@@ -139,7 +86,7 @@ describe("TileWidthMeasurer", () => {
         );
 
         // Act
-        fireResize(80);
+        reportTileWidth(80);
 
         // Assert
         expect(latestCallback).toHaveBeenCalledWith(80);
@@ -148,6 +95,7 @@ describe("TileWidthMeasurer", () => {
 
     it("stops observing when it unmounts", () => {
         // Arrange
+        const {isObserving} = stubTileMeasurement();
         const {unmount} = render(
             <TileWidthMeasurer tiles={tiles} onWidthChange={rs.fn()} />,
         );
@@ -156,7 +104,7 @@ describe("TileWidthMeasurer", () => {
         unmount();
 
         // Assert
-        expect(measurerObservers()).toHaveLength(0);
+        expect(isObserving()).toBe(false);
     });
 
     it("hides the tile copies' menu buttons from assistive tech", () => {
