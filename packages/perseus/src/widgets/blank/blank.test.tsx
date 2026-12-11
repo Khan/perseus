@@ -89,7 +89,7 @@ describe("Blank Widget", function () {
         expect(
             screen
                 .getByTestId("blank-widget")
-                .style.getPropertyValue("--blank-min-inline-size"),
+                .style.getPropertyValue("--blank-min-width"),
         ).toBe("120px");
     });
 
@@ -106,7 +106,7 @@ describe("Blank Widget", function () {
         expect(
             screen
                 .getByTestId("blank-widget")
-                .style.getPropertyValue("--blank-min-inline-size"),
+                .style.getPropertyValue("--blank-min-width"),
         ).toBe("");
     });
 

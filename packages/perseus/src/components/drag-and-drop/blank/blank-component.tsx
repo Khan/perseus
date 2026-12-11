@@ -79,15 +79,17 @@ export function BlankComponent(props: BlankComponentProps): React.ReactElement {
     // that tile drags away.
     const showsPlacedTile = isFilled && !isTileDraggingOut;
 
-    // The width is a CSS variable, set filled or not: the rules choose
-    // when to consume it. A filled blank in "hug" mode does not, and
-    // narrow-mode rules override it.
+    // minWidth is only known at runtime, so it has to be set inline. An
+    // inline `min-width` would override every stylesheet rule, though,
+    // and some rules must win over it. So the width goes in a CSS
+    // variable instead, and the stylesheet decides when to use it.
+    // Unset, the stylesheet falls back to the 64px default.
     const minWidthStyle: React.CSSProperties | undefined =
         minWidth != null
             ? {
                   // @ts-expect-error TS2353: CSSProperties has no keys
                   // for CSS custom properties.
-                  "--blank-min-inline-size": `${minWidth}px`,
+                  "--blank-min-width": `${minWidth}px`,
               }
             : undefined;
 

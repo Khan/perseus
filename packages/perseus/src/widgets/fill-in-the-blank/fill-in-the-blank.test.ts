@@ -116,12 +116,15 @@ describe("Fill in the Blank Widget", () => {
         reportTileWidth(150);
 
         // Assert
+        // Each blank hands its width to its stylesheet as the
+        // --blank-min-width CSS variable (see BlankComponent). jsdom
+        // doesn't apply stylesheets, so the variable is what we can check.
         const blanks = screen.getAllByTestId("blank-widget");
         expect(blanks).toHaveLength(2);
         for (const blank of blanks) {
-            expect(
-                blank.style.getPropertyValue("--blank-min-inline-size"),
-            ).toBe("150px");
+            expect(blank.style.getPropertyValue("--blank-min-width")).toBe(
+                "150px",
+            );
         }
     });
 
