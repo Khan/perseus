@@ -111,6 +111,48 @@ describe("parseExpressionWidget", () => {
         );
     });
 
+    it("drops keypad-only keys from extraKeys", () => {
+        // Arrange
+        const widget = generateExpressionWidget({
+            version: {major: 2, minor: 0},
+        });
+        const rawWidget = {
+            ...widget,
+            options: {
+                ...widget.options,
+                extraKeys: ["x", "PLUS", "BACKSPACE", "NUM_1", "PI"],
+            },
+        };
+
+        // Act
+        const result = parse(rawWidget, parseExpressionWidget);
+
+        // Assert
+        expect(result).toEqual(
+            success({
+                ...widget,
+                options: {...widget.options, extraKeys: ["x", "PI"]},
+            }),
+        );
+    });
+
+    it("rejects an unknown key in extraKeys", () => {
+        // Arrange
+        const widget = generateExpressionWidget({
+            version: {major: 2, minor: 0},
+        });
+        const rawWidget = {
+            ...widget,
+            options: {...widget.options, extraKeys: ["NOT_A_KEY"]},
+        };
+
+        // Act
+        const result = parse(rawWidget, parseExpressionWidget);
+
+        // Assert
+        expect(result).toEqual(failure(expect.stringContaining('"NOT_A_KEY"')));
+    });
+
     it("rejects a widget with unrecognized version", () => {
         const widget = generateExpressionWidget({
             version: {

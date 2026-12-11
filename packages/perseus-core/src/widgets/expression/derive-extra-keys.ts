@@ -1,8 +1,16 @@
 import * as KAS from "@khanacademy/kas";
 
-import {type KeypadKey, KeypadKeys} from "../../keypad";
+import {
+    type PerseusExpressionExtraKey,
+    PerseusExpressionExtraKeys,
+    type PerseusExpressionWidgetOptions,
+} from "../../data-schema";
 
-import type {PerseusExpressionWidgetOptions} from "../../data-schema";
+const extraKeySet: ReadonlySet<string> = new Set(PerseusExpressionExtraKeys);
+
+function isExtraKey(key: string): key is PerseusExpressionExtraKey {
+    return extraKeySet.has(key);
+}
 
 /**
  * Scrape the answer forms for any variables or contants (like Pi)
@@ -10,22 +18,26 @@ import type {PerseusExpressionWidgetOptions} from "../../data-schema";
  */
 function deriveExtraKeys(
     widgetOptions: PerseusExpressionWidgetOptions,
-): KeypadKey[] {
+): PerseusExpressionExtraKey[] {
     if (widgetOptions.extraKeys) {
         return widgetOptions.extraKeys;
     }
 
     // If there are no extra symbols available, we include Pi anyway, so
     // that the "extra symbols" button doesn't appear empty.
-    const defaultKeys: KeypadKey[] = ["PI"];
+    const defaultKeys: PerseusExpressionExtraKey[] = ["PI"];
 
     if (widgetOptions.answerForms == null) {
         return defaultKeys;
     }
 
     // Extract any and all variables and constants from the answer forms.
-    const uniqueExtraVariables: Partial<Record<KeypadKey, boolean>> = {};
-    const uniqueExtraConstants: Partial<Record<KeypadKey, boolean>> = {};
+    const uniqueExtraVariables: Partial<
+        Record<PerseusExpressionExtraKey, boolean>
+    > = {};
+    const uniqueExtraConstants: Partial<
+        Record<PerseusExpressionExtraKey, boolean>
+    > = {};
     for (const answerForm of widgetOptions.answerForms) {
         const maybeExpr = KAS.parse(answerForm.value, widgetOptions);
         if (maybeExpr.parsed) {
@@ -38,19 +50,16 @@ function deriveExtraKeys(
                 symbol === "pi" || symbol === "theta";
             const toKey = (symbol: any) =>
                 isGreek(symbol) ? symbol.toUpperCase() : symbol;
-            const isKey = (key: string): key is KeypadKey =>
-                // eslint-disable-next-line no-restricted-syntax
-                KeypadKeys.includes(key as KeypadKey);
 
             for (const variable of expr.getVars()) {
                 const maybeKey = toKey(variable);
-                if (isKey(maybeKey)) {
+                if (isExtraKey(maybeKey)) {
                     uniqueExtraVariables[maybeKey] = true;
                 }
             }
             for (const constant of expr.getConsts()) {
                 const maybeKey = toKey(constant);
-                if (isKey(maybeKey)) {
+                if (isExtraKey(maybeKey)) {
                     uniqueExtraConstants[maybeKey] = true;
                 }
             }
@@ -60,12 +69,12 @@ function deriveExtraKeys(
     // eslint-disable-next-line no-restricted-syntax
     const extraVariables = Object.keys(
         uniqueExtraVariables,
-    ).sort() as ReadonlyArray<KeypadKey>;
+    ).sort() as ReadonlyArray<PerseusExpressionExtraKey>;
 
     // eslint-disable-next-line no-restricted-syntax
     const extraConstants = Object.keys(
         uniqueExtraConstants,
-    ).sort() as ReadonlyArray<KeypadKey>;
+    ).sort() as ReadonlyArray<PerseusExpressionExtraKey>;
 
     const extraKeys = [...extraVariables, ...extraConstants];
     // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
