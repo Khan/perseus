@@ -1,0 +1,108 @@
+# Per-widget schema references for the Perseus Claude plugin
+
+Issue: PER-4761
+
+Design doc: https://claude.ai/artifact/WCAc559axEuyduDCSzCfwR
+
+This plan tracks the PR stack that builds the generator. Each PR lands on
+`main` on its own and checks off its item here. Delete this file in the last
+PR.
+
+## Ground rules
+
+- The generator lives in `packages/perseus-claude-plugin/generator/`.
+  `build.sh` runs it and writes its output into
+  `dist/perseus-claude-plugin/skills/perseus-widgets/`. Output is never
+  committed.
+- Every PR is safe to land and release on its own. The hand-written
+  `skills/perseus-widgets/SKILL.md` only describes what the output contains
+  at that point.
+- The widget coverage test lists the widgets that aren't covered yet. Each
+  PR that adds coverage shrinks that list.
+- The generator uses the repo's own `typescript`.
+
+## PRs
+
+- [x] **1. Package setup and wiring**
+    - [x] Generator CLI in `generator/`, which only checks its arguments
+    - [x] Unit test for the CLI's arguments
+    - [x] `build.sh` runs the generator
+    - [x] PR CI runs `build.sh`
+    - [x] knip checks `generator/`
+    - [x] This plan file
+- [ ] **2. Declaration index and import guard**
+    - [ ] Parse `data-schema.ts` with `ts.createSourceFile` (no type checker)
+    - [ ] Map each name to its declaration: type alias, interface, `const`
+    - [ ] Fail on any import in `data-schema.ts`
+    - [ ] Fail on duplicate names
+    - [ ] Add `@khanacademy/perseus-core` to the plugin's dependencies once
+          the generator first depends on it, so Changesets bumps the plugin
+          when core changes
+- [ ] **3. Reach walk**
+    - [ ] Collect a root name's closure: type references, `typeof` queries,
+          `extends`
+    - [ ] Keep declarations in source order
+    - [ ] Fail on names that aren't a declaration, a type parameter or a
+          TypeScript built-in
+    - [ ] Tests on small fixtures
+- [ ] **4. Core `index.ts`**
+    - [ ] Emit core types from `PerseusItem`, `PerseusArticle`,
+          `PerseusRenderer`, `Hint`, `PerseusAnswerArea`, `WidgetOptions`
+    - [ ] Cut at `WidgetOptions.options`; describe `PerseusRenderer.widgets`
+          as widget ID → `WidgetOptions`
+    - [ ] Emit by slicing original source text
+    - [ ] Hand-written top-level `SKILL.md` points to `index.ts`
+    - [ ] Snapshot test of the core output
+- [ ] **5. Comments**
+    - [ ] Strip `//` comments
+    - [ ] Keep all JSDoc and every `@deprecated` field
+- [ ] **6. Widget options types**
+    - [ ] Read widget type → options type from `PerseusWidgetTypes`
+    - [ ] Emit `<widget>/index.ts` for widgets with no nested renderer
+    - [ ] Stub `<widget>/SKILL.md` pointing to its `index.ts`
+    - [ ] Coverage test, with the not-yet-covered widgets listed
+- [ ] **7. Stop at `PerseusRenderer`**
+    - [ ] Leave any field typed as (or containing) `PerseusRenderer` as that
+          name, pointing to core
+    - [ ] Find those fields by walking the types, with no hand-written list
+    - [ ] Cover the nested-renderer widgets
+- [ ] **8. User input types**
+    - [ ] Parse `validation.types.ts`; read `UserInputRegistry`
+    - [ ] Follow its imports from other files (e.g. `Relationship` from
+          `types.ts`)
+    - [ ] Top-level user input types (`UserInput`, `UserInputMap`) in core
+- [ ] **9. Version and alignments**
+    - [ ] Runtime pass: `registerCoreWidgets()`, then `getCurrentVersion`,
+          `getSupportedAlignments`, `getDefaultAlignment` per widget
+    - [ ] Write them into each widget's `SKILL.md`
+    - [ ] `SKILL.md` tells agents to always write `version`, even
+          `{major: 0, minor: 0}`
+- [ ] **10. Defaults**
+    - [ ] `getDefaultWidgetOptions` as a typed `defaultWidgetOptions` const in
+          each widget's `index.ts`
+- [ ] **11. JSON examples**
+    - [ ] Find each widget's generator in
+          `packages/perseus-core/src/utils/generators/` by naming convention:
+          `<widget>-widget-generator.ts` exporting `generate<Widget>Widget`
+    - [ ] Add `generateGrapherWidget` and `generateTableWidget` to fit the
+          convention
+    - [ ] Decide: add generators for `cs-program`, `iframe`, `interaction`
+          and `python-program`, or ship them without an example
+    - [ ] Stamp each example with `getCurrentVersion(type)`
+- [ ] **12. Deprecated, aliased and child-only widgets**
+    - [ ] Hand-written avoid-in-new-items list, based on `hidden: true` and
+          the deprecation wording in `packages/perseus`
+    - [ ] One-line avoid stub at the top of each listed widget's `SKILL.md`
+    - [ ] `input-number` is a one-line pointer to `numeric-input`
+    - [ ] `PerseusBlankWidgetOptions` JSDoc says `blank` is only valid inside
+          `fill-in-the-blank`
+    - [ ] Top-level `SKILL.md` tells agents never to write deprecated fields
+          in new items
+- [ ] **13. Docs and cleanup**
+    - [ ] `perseus-authoring` SKILL.md points to `perseus-widgets` and its
+          core `index.ts`
+    - [ ] `packages/perseus-claude-plugin/README.md`: how references are
+          generated and how to inspect them locally
+    - [ ] `data-schema.ts` header notes that the plugin's references are
+          generated from it
+    - [ ] Delete this plan
