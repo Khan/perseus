@@ -17,11 +17,16 @@ const tiles: Array<PerseusAnswerTile> = [
 
 describe("TileWidthMeasurer", () => {
     beforeEach(() => {
+        // Each tile copy renders its content through a Renderer, which
+        // reads Perseus's dependencies. These tests render the measurer
+        // directly (not through renderQuestion) so nothing else sets
+        // them up.
         rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
             testDependencies,
         );
     });
 
+    // TODO(PER-4814): Consider moving to Playwright or Chromatic
     it("reports the column's width, rounded up", () => {
         // Arrange
         const {reportTileWidth} = stubTileMeasurement();
@@ -37,6 +42,7 @@ describe("TileWidthMeasurer", () => {
         expect(onWidthChange).toHaveBeenLastCalledWith(121);
     });
 
+    // TODO(PER-4814): Consider moving to Playwright or Chromatic
     it("reports undefined while the tiles are hidden", () => {
         // Arrange
         const {reportTileWidth} = stubTileMeasurement();
@@ -57,6 +63,7 @@ describe("TileWidthMeasurer", () => {
         expect(onWidthChange).toHaveBeenLastCalledWith(undefined);
     });
 
+    // TODO(PER-4814): Consider moving to Playwright or Chromatic
     it("reports the new width when the column resizes", () => {
         // Arrange
         const {reportTileWidth} = stubTileMeasurement();
