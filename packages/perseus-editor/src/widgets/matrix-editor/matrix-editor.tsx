@@ -5,7 +5,7 @@ import _ from "underscore";
 
 import Editor from "../../editor";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusMatrixWidgetOptions} from "@khanacademy/perseus-core";
 import type {PropsFor} from "@khanacademy/wonder-blocks-core";
 
@@ -16,7 +16,7 @@ const Matrix = MatrixWidget.widget;
 // have to cap it at some point.
 const MAX_BOARD_SIZE = 6;
 
-type Props = WidgetEditorProps<PerseusMatrixWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusMatrixWidgetOptions>;
 
 class MatrixEditor extends React.Component<Props> {
     handleChange(changes: Partial<PerseusMatrixWidgetOptions>) {

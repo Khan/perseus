@@ -1,5 +1,266 @@
 // Rstest Snapshot v1
 
+exports[`parseAndMigratePerseusArticle > given graded-group-missing-images.ts > returns the same result as before 1`] = `
+[
+  {
+    "content": "## Understanding length
+
+Length describes how long something is from one end to the other. We use length to describe height, width, distance, and the size of everyday objects. Different measurement systems use different units, even though the idea of length remains simple.
+
+The metric system measures length in millimeters, centimeters, meters, and kilometers. These units scale by factors of $10$, so you can convert them easily. For example, a door that measures about $2\\text{ m}$ tall, which equals $200\\text{ cm}$ or $0.002\\text{ km}$.
+
+The customary system measures length in inches, feet, yards, and miles. Because these units don’t scale by tens, you convert them by multiplying or dividing by numbers like $12$ or $3$. For example, a door that measures about $7\\text{ ft}$ tall, which equals $84\\text{ in}$ or a little more than $2\\text{ yd}$.",
+    "images": {},
+    "widgets": {},
+  },
+  {
+    "content": "### Comparing the units
+
+These examples show what different length units look like in real life.
+
+| Unit | Example |
+|:-|:-|
+| $1$ millimeter ($\\text{mm}$) | thickness of a credit card, thickness of a grain of rice |
+| $1$ centimeter ($\\text{cm}$) | width of a thumb, length of a staple |
+| $1$ meter ($\\text{m}$) | guitar, baseball bat |
+| $1$ kilometer ($\\text{km}$) | distance of a long walk or run |
+| $1$ inch ($\\text{in}$) | paperclip, bottle cap diameter |
+| $1$ foot ($\\text{ft}$) | ruler, height of a small toddler’s step |
+| $1$ yard ($\\text{yd}$) | baseball bat, length of a large stride |
+| $1$ mile ($\\text{mi}$) | neighborhood distance, car travel distance |",
+    "images": {},
+    "widgets": {},
+  },
+  {
+    "content": "### Let's Practice!
+
+[[☃ graded-group-set 1]]",
+    "images": {},
+    "widgets": {
+      "graded-group-set 1": {
+        "alignment": undefined,
+        "graded": true,
+        "options": {
+          "gradedGroups": [
+            {
+              "content": "**About how long is a pencil?**
+
+[[☃ radio 1]]",
+              "images": {},
+              "title": "Measuring length",
+              "widgets": {
+                "radio 1": {
+                  "alignment": undefined,
+                  "graded": true,
+                  "options": {
+                    "choices": [
+                      {
+                        "content": "$8\\text{ mm}$",
+                        "correct": false,
+                        "id": "choice-0",
+                      },
+                      {
+                        "content": "$8\\text{ in}$",
+                        "correct": true,
+                        "id": "choice-1",
+                      },
+                      {
+                        "content": "$80\\text{ m}$",
+                        "correct": false,
+                        "id": "choice-2",
+                      },
+                      {
+                        "content": "$8\\text{ km}$",
+                        "correct": false,
+                        "id": "choice-3",
+                      },
+                    ],
+                    "countChoices": false,
+                    "deselectEnabled": false,
+                    "hasNoneOfTheAbove": false,
+                    "multipleSelect": false,
+                    "numCorrect": 1,
+                    "randomize": false,
+                  },
+                  "static": false,
+                  "type": "radio",
+                  "version": {
+                    "major": 3,
+                    "minor": 0,
+                  },
+                },
+              },
+            },
+            {
+              "content": "**About how tall is a classroom door?**
+
+[[☃ radio 1]]",
+              "images": {},
+              "title": "Measuring length",
+              "widgets": {
+                "radio 1": {
+                  "alignment": undefined,
+                  "graded": true,
+                  "options": {
+                    "choices": [
+                      {
+                        "content": "$2\\text{ m}$",
+                        "correct": true,
+                        "id": "choice-1",
+                      },
+                      {
+                        "content": "$2\\text{ cm}$",
+                        "correct": false,
+                        "id": "choice-0",
+                      },
+                      {
+                        "content": "$20\\text{ m}$",
+                        "correct": false,
+                        "id": "choice-2",
+                      },
+                      {
+                        "content": "$2\\text{ km}$",
+                        "correct": false,
+                        "id": "choice-3",
+                      },
+                    ],
+                    "countChoices": false,
+                    "deselectEnabled": false,
+                    "hasNoneOfTheAbove": false,
+                    "multipleSelect": false,
+                    "numCorrect": 1,
+                    "randomize": false,
+                  },
+                  "static": false,
+                  "type": "radio",
+                  "version": {
+                    "major": 3,
+                    "minor": 0,
+                  },
+                },
+              },
+            },
+            {
+              "content": "**About how tall is a water bottle?**
+
+[[☃ radio 1]]",
+              "images": {},
+              "title": "Measuring length",
+              "widgets": {
+                "radio 1": {
+                  "alignment": undefined,
+                  "graded": true,
+                  "options": {
+                    "choices": [
+                      {
+                        "content": "$1\\text{ mm}$",
+                        "correct": false,
+                        "id": "choice-1",
+                      },
+                      {
+                        "content": "$3\\text{ m}$",
+                        "correct": false,
+                        "id": "choice-2",
+                      },
+                      {
+                        "content": "$25\\text{ cm}$",
+                        "correct": true,
+                        "id": "choice-0",
+                      },
+                      {
+                        "content": "$3\\text{ km}$",
+                        "correct": false,
+                        "id": "choice-3",
+                      },
+                    ],
+                    "countChoices": false,
+                    "deselectEnabled": false,
+                    "hasNoneOfTheAbove": false,
+                    "multipleSelect": false,
+                    "numCorrect": 1,
+                    "randomize": false,
+                  },
+                  "static": false,
+                  "type": "radio",
+                  "version": {
+                    "major": 3,
+                    "minor": 0,
+                  },
+                },
+              },
+            },
+            {
+              "content": "**About how long is a football field?**
+
+[[☃ radio 1]]",
+              "images": {},
+              "title": "Measuring length",
+              "widgets": {
+                "radio 1": {
+                  "alignment": undefined,
+                  "graded": true,
+                  "options": {
+                    "choices": [
+                      {
+                        "content": "$100\\text{ in}$",
+                        "correct": false,
+                        "id": "choice-1",
+                      },
+                      {
+                        "content": "$1\\text{ m}$",
+                        "correct": false,
+                        "id": "choice-2",
+                      },
+                      {
+                        "content": "$100\\text{ yd}$",
+                        "correct": true,
+                        "id": "choice-0",
+                      },
+                      {
+                        "content": "$10\\text{ km}$",
+                        "correct": false,
+                        "id": "choice-3",
+                      },
+                    ],
+                    "countChoices": false,
+                    "deselectEnabled": false,
+                    "hasNoneOfTheAbove": false,
+                    "multipleSelect": false,
+                    "numCorrect": 1,
+                    "randomize": false,
+                  },
+                  "static": false,
+                  "type": "radio",
+                  "version": {
+                    "major": 3,
+                    "minor": 0,
+                  },
+                },
+              },
+            },
+          ],
+        },
+        "static": undefined,
+        "type": "graded-group-set",
+        "version": {
+          "major": 0,
+          "minor": 0,
+        },
+      },
+    },
+  },
+  {
+    "content": "### Summing it up
+
+- Length measures how long something is from end to end.
+- Millimeters, centimeters, inches, and feet are useful for very small lengths.
+- Meters, yards, kilometers, and miles are useful for larger distances.",
+    "images": {},
+    "widgets": {},
+  },
+]
+`;
+
 exports[`parseAndMigratePerseusArticle > given image-with-id-0.ts > returns the same result as before 1`] = `
 [
   {
@@ -12583,7 +12844,6 @@ Non-renewable source can be exhausted with continuous use",
             "$z$",
           ],
           "layout": "horizontal",
-          "padding": true,
           "variant": "scale",
         },
         "type": "sorter",
@@ -12731,7 +12991,6 @@ exports[`parseAndMigratePerseusItem > given label-image-missing-static.ts > retu
             "$z$",
           ],
           "layout": "horizontal",
-          "padding": true,
           "variant": "scale",
         },
         "static": false,
@@ -18996,7 +19255,6 @@ A free body diagram of the **box** is shown below.
             "$z$",
           ],
           "layout": "vertical",
-          "padding": true,
           "variant": "scale",
         },
         "static": false,
@@ -19184,7 +19442,6 @@ A free body diagram of the **box** is shown below.
             "$z$",
           ],
           "layout": "vertical",
-          "padding": true,
           "variant": "scale",
         },
         "static": false,
@@ -22219,7 +22476,6 @@ exports[`parseAndMigratePerseusItem > given simulator-widget.ts > returns the sa
             "$z$",
           ],
           "layout": "horizontal",
-          "padding": true,
           "variant": "scale",
         },
         "type": "sorter",
@@ -22277,7 +22533,6 @@ exports[`parseAndMigratePerseusItem > given simulator-widget.ts > returns the sa
             "$z$",
           ],
           "layout": "horizontal",
-          "padding": true,
           "variant": "scale",
         },
         "static": false,
@@ -22327,7 +22582,6 @@ exports[`parseAndMigratePerseusItem > given sorter-with-legend-and-variant.ts > 
             "startCap": "bar",
             "startLabel": "1944",
           },
-          "padding": true,
           "variant": "timeline",
         },
         "static": false,
@@ -22377,7 +22631,6 @@ exports[`parseAndMigratePerseusItem > given sorter-with-legend-and-variant.ts > 
             "startCap": "bar",
             "startLabel": "1944",
           },
-          "padding": true,
           "variant": "timeline",
         },
         "static": false,
@@ -22419,7 +22672,6 @@ exports[`parseAndMigratePerseusItem > given sorter-without-legend-and-variant.ts
             "Credit card",
           ],
           "layout": "horizontal",
-          "padding": true,
           "variant": "scale",
         },
         "static": false,
@@ -22461,7 +22713,6 @@ exports[`parseAndMigratePerseusItem > given sorter-without-legend-and-variant.ts
             "Student loan",
           ],
           "layout": "horizontal",
-          "padding": true,
           "variant": "scale",
         },
         "static": false,

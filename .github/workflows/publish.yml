@@ -257,6 +257,16 @@ jobs:
                   # See: https://docs.npmjs.com/generating-provenance-statements
                   NPM_CONFIG_PROVENANCE: true
 
+            # Runs after the Version Packages PR merges, when versions are
+            # final. Changesets versions the private plugin but doesn't publish
+            # it, so this releases it to GitHub Releases when its version has no
+            # release yet.
+            - name: Publish the Claude plugin to GitHub Releases
+              if: steps.changesets.outputs.hasChangesets == 'false'
+              run: utils/release-claude-plugin.sh
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
             # --- Annotate the Version Packages PR with the webapp-required verdict ---
             # These steps only do anything during Phase 1 (a version PR exists,
             # hasChangesets == true). On the Phase 2 publish run there is no

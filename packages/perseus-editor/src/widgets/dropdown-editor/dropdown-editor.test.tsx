@@ -28,7 +28,7 @@ describe("dropdown-editor", () => {
         render(
             <DropdownEditor
                 onChange={onChangeMock}
-                {...generateDropdownOptions({placeholder: ""})}
+                options={generateDropdownOptions({placeholder: ""})}
             />,
         );
 
@@ -46,7 +46,7 @@ describe("dropdown-editor", () => {
         render(
             <DropdownEditor
                 onChange={onChangeMock}
-                {...generateDropdownOptions({
+                options={generateDropdownOptions({
                     choices: [{content: "", correct: false}],
                 })}
             />,
@@ -67,7 +67,7 @@ describe("dropdown-editor", () => {
         render(
             <DropdownEditor
                 onChange={onChangeMock}
-                {...generateDropdownOptions({
+                options={generateDropdownOptions({
                     choices: [{content: "", correct: false}],
                 })}
             />,
@@ -92,7 +92,7 @@ describe("dropdown-editor", () => {
             <DropdownEditor
                 apiOptions={{editingDisabled: true}}
                 onChange={() => {}}
-                {...generateDropdownOptions()}
+                options={generateDropdownOptions()}
             />,
         );
 
