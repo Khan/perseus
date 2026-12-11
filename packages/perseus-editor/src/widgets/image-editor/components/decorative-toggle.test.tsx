@@ -1,10 +1,7 @@
-import {Dependencies} from "@khanacademy/perseus";
 import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
-
-import {testDependencies} from "../../../testing/test-dependencies";
 
 import DecorativeToggle from "./decorative-toggle";
 
@@ -26,9 +23,6 @@ describe("DecorativeToggle", () => {
     beforeEach(() => {
         userEvent = userEventForFakeTimers();
         mockOnChange = rs.fn();
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     afterEach(() => {

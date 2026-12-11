@@ -3,8 +3,6 @@ import {userEvent as userEventLib} from "@testing-library/user-event";
 import {Mafs, Polygon} from "mafs";
 import React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -133,12 +131,6 @@ describe.each<any>`
     ${"Unlimited (closed)"} | ${baseUnlimitedPolygonStateClosed}
     ${"Unlimited (open)"}   | ${baseUnlimitedPolygonStateOpen}
 `("$polygonType Polygon screen reader full graph", ({polygonState}) => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     test("Has description of interactive elements on graph", () => {
         // Arrange
         render(<MafsGraph {...baseMafsGraphProps} state={polygonState} />);
@@ -205,12 +197,6 @@ describe.each<any>`
 `(
     "$polygonType Polygon screen reader interactive elements",
     ({polygonState}) => {
-        beforeEach(() => {
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
-        });
-
         test.each<any>`
             markings   | expectedLabel
             ${"axes"}  | ${" Point 1 at 3 comma -2. Point 2 at 0 comma 4. Point 3 at -3 comma -2."}
@@ -312,12 +298,6 @@ describe.each<any>`
 );
 
 describe("Unlimited Polygon (open) screen reader", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     test("Empty graph does not have description of interactive elements on graph", () => {
         // Arrange
         render(
@@ -484,12 +464,6 @@ describe.each<any>`
     ${"Unlimited (closed)"} | ${baseUnlimitedPolygonStateClosed}
     ${"Unlimited (open)"}   | ${baseUnlimitedPolygonStateOpen}
 `("$polygonType Polygon pointLabels", ({polygonState}) => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("uses custom pointLabels in each point's accessible name", () => {
         // Arrange, Act
         render(
@@ -713,9 +687,6 @@ describe("Angle indicators", () => {
     ] satisfies vec.Vector2[];
 
     beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
         // Clear any previous calls to the mock
         rs.clearAllMocks();
     });

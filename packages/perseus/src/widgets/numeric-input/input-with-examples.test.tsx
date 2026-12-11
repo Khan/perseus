@@ -2,9 +2,6 @@ import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
-import * as Dependencies from "../../dependencies";
-import {testDependencies} from "../../testing/test-dependencies";
-
 import InputWithExamples from "./input-with-examples";
 
 import type {UserEvent} from "@testing-library/user-event";
@@ -16,10 +13,6 @@ describe("InputWithExamples", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     const defaultProps = {

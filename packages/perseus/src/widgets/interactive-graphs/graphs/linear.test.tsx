@@ -6,8 +6,6 @@ import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
 import {renderQuestion} from "../../../__testutils__/render-question";
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -31,12 +29,6 @@ const baseLinearState: InteractiveGraphState = {
 const overallGraphLabel = "A line on a coordinate plane.";
 
 describe("Linear graph screen reader", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     test("should have aria label and describedby for overall linear graph", () => {
         // Arrange
         render(<MafsGraph {...baseMafsGraphProps} state={baseLinearState} />);

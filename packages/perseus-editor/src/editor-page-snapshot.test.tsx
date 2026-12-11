@@ -30,9 +30,6 @@ describe("EditorPage", () => {
     });
 
     beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
         Dependencies.setDependencies(testDependencies);
     });
 

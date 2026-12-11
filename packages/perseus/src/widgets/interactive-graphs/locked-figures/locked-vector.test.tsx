@@ -2,8 +2,6 @@ import {generateIGLockedVector} from "@khanacademy/perseus-core";
 import {render} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -39,12 +37,6 @@ function renderLockedVector(vector: LockedVectorType) {
 }
 
 describe("LockedVector", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("logs no errors given coincident points", () => {
         // Arrange
         const errorSpy = rs

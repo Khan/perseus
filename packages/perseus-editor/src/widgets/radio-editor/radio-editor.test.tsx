@@ -1,11 +1,9 @@
-import {Dependencies, ApiOptions, Util} from "@khanacademy/perseus";
+import {ApiOptions, Util} from "@khanacademy/perseus";
 import {generateRadioOptions} from "@khanacademy/perseus-core";
 import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
 import {render, screen, waitFor} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
-
-import {testDependencies} from "../../testing/test-dependencies";
 
 import RadioEditor from "./radio-editor";
 import {
@@ -61,10 +59,6 @@ describe("radio-editor", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
 
         // Reset and setup UUID mock for each test
         mockedRandomUuid.mockReset();

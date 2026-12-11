@@ -1,10 +1,7 @@
-import {Dependencies} from "@khanacademy/perseus";
 import {generateMatcherOptions} from "@khanacademy/perseus-core";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
-
-import {testDependencies} from "../../testing/test-dependencies";
 
 import MatcherEditor from "./matcher-editor";
 
@@ -16,10 +13,6 @@ describe("matcher-editor", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("renders", async () => {

@@ -1,8 +1,6 @@
 import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -31,12 +29,6 @@ const baseTangentState: InteractiveGraphState = {
 };
 
 describe("Tangent graph screen reader", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("should have aria label and describedby for tangent graph", () => {
         // Arrange, Act
         render(<MafsGraph {...baseMafsGraphProps} state={baseTangentState} />);
@@ -107,12 +99,6 @@ describe("Tangent graph screen reader", () => {
 
 // TODO(LEMS-3995, post-PR-7): route the curve SR-tree summaries through buildPointAriaLabel once new locale string keys land.
 describe("Tangent graph pointLabels", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("uses custom pointLabels in each point's accessible name", () => {
         // Arrange, Act
         render(
@@ -201,12 +187,6 @@ describe("Tangent graph pointLabels", () => {
 });
 
 describe("Tangent graph asymptotes", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("renders a visible dashed line for each asymptote in view", () => {
         // Arrange, Act — points [0,0] and [2,2] give a period of 8, so the
         // nearest asymptotes sit at x = -4 and x = 4 (both within [-10, 10]).

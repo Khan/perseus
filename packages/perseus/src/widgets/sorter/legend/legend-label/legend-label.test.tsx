@@ -1,18 +1,9 @@
 import {isInaccessible, render, screen} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../../dependencies";
-import {testDependencies} from "../../../../testing/test-dependencies";
-
 import {LegendLabel} from "./legend-label";
 
 describe("LegendLabel", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("renders the label text", () => {
         // Arrange, Act
         render(<LegendLabel content="Lowest" />);

@@ -14,6 +14,7 @@ export default defineConfig({
     setupFiles: [
         "./config/test/rstest/setup.ts",
         "./config/test/modules/custom-matchers.ts",
+        "./config/test/rstest/perseus-dependencies.ts",
     ],
     restoreMocks: true,
     resetMocks: true,

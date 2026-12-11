@@ -5,10 +5,7 @@ import * as React from "react";
 
 import * as Dependencies from "../../../dependencies";
 import {mockImageLoading} from "../../../testing/image-loader-utils";
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "../../../testing/test-dependencies";
+import {testDependenciesV2} from "../../../testing/test-dependencies";
 import {PerseusDndProvider} from "../perseus-dnd-provider";
 
 import {AnswerTile} from "./answer-tile";
@@ -39,9 +36,6 @@ describe("AnswerTile", () => {
     beforeEach(() => {
         capturedManager = null;
         user = userEvent.setup({advanceTimers: rs.advanceTimersByTime});
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
         rs.spyOn(Dependencies, "useDependencies").mockReturnValue(
             testDependenciesV2,
         );

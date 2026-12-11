@@ -1,10 +1,7 @@
-import {Dependencies} from "@khanacademy/perseus";
 import {generateGradedGroupOptions} from "@khanacademy/perseus-core";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
-
-import {testDependencies} from "../../testing/test-dependencies";
 
 import GradedGroupEditor from "./graded-group-editor";
 
@@ -17,10 +14,6 @@ describe("GradedGroupEditor", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("should render", async () => {

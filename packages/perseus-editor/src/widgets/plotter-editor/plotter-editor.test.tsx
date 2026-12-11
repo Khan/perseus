@@ -1,19 +1,11 @@
-import {ApiOptions, Dependencies} from "@khanacademy/perseus";
+import {ApiOptions} from "@khanacademy/perseus";
 import {generatePlotterOptions} from "@khanacademy/perseus-core";
 import {act, render, screen} from "@testing-library/react";
 import * as React from "react";
 
-import {testDependencies} from "../../testing/test-dependencies";
-
 import PlotterEditor from "./plotter-editor";
 
 describe("PlotterEditor", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("renders the Picture field when picUrl is null", async () => {
         render(
             <PlotterEditor
