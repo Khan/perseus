@@ -6,10 +6,11 @@ exports[`Marker > component rendering > renders an empty marker 1`] = `
     <button
       aria-controls=":r0:"
       aria-expanded="true"
+      aria-haspopup="dialog"
       aria-label="Edit marker: Marker 1"
       data-floating-ui-inert=""
       data-style-before="content: ''; display: block; width: var(--wb-sizing-size_200); height: var(--wb-sizing-size_200); margin-inline-start: var(--wb-sizing-size_020); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_200);"
-      data-wb-floating-reference=":r2:"
+      data-wb-floating-reference=":r3:"
       id=":r0:-anchor"
       style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_280); height: var(--wb-sizing-size_280); transform: translate(-50%, -50%); cursor: pointer; background: linear-gradient(to bottom, rgba(33, 36, 44, 0.2), rgba(33, 36, 44, 0.5)); border: none; border-radius: var(--wb-sizing-size_280); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 50%; top: 50%;"
       type="button"
@@ -28,7 +29,7 @@ exports[`Marker > component rendering > renders an empty marker 1`] = `
       tabindex="0"
     />
     <span
-      aria-owns=":r3:"
+      aria-owns=":r4:"
       data-floating-ui-inert=""
       style="clip-path: inset(50%); position: fixed; top: 0px; left: 0px;"
     />
@@ -42,7 +43,7 @@ exports[`Marker > component rendering > renders an empty marker 1`] = `
   </div>
   <div
     data-floating-ui-portal=""
-    id=":r3:"
+    id=":r4:"
   >
     <span
       data-floating-ui-focus-guard=""
@@ -52,19 +53,19 @@ exports[`Marker > component rendering > renders an empty marker 1`] = `
       tabindex="0"
     />
     <div
+      aria-describedby=":r0:-content"
+      aria-labelledby=":r0:-title"
       class="wb-floating-floating-1d1144e4 wb-floating-constrained-1d1144e4 wb-floating-hidden-1d1144e4"
       data-floating-ui-focusable=""
       data-placement="top"
+      id=":r0:"
+      role="dialog"
       style="position: fixed; left: 0px; top: 0px; transform: translate(12px, 12px); max-inline-size: 0px; max-block-size: 0px;"
       tabindex="-1"
     >
       <div
-        aria-describedby=":r0:-content"
-        aria-labelledby=":r0:-title"
         class="wb-view-default-002e642c"
         data-placement="top"
-        id=":r0:"
-        role="dialog"
       >
         <div
           aria-labelledby=":r0:-title"
@@ -83,7 +84,7 @@ exports[`Marker > component rendering > renders an empty marker 1`] = `
                 aria-invalid="false"
                 aria-required="false"
                 class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                id=":r4:"
+                id=":r5:"
                 placeholder="ARIA label (for screen readers)"
                 type="text"
                 value="Marker 1"
@@ -96,7 +97,7 @@ exports[`Marker > component rendering > renders an empty marker 1`] = `
               aria-label="Answer choices"
               aria-multiselectable="true"
               class="wb-view-default-002e642c wb-listbox-root-1fcff703 wb-listbox-listbox-1fcff703"
-              id=":r5:"
+              id=":r6:"
               role="listbox"
               tabindex="0"
             />
@@ -127,7 +128,7 @@ exports[`Marker > component rendering > renders an empty marker 1`] = `
         width="22"
       >
         <path
-          clip-path="url(#:r6:)"
+          clip-path="url(#:r7:)"
           d="M0,0 H20 L10,10 Q10,10 10,10 Z"
           fill="none"
           stroke="var(--wb-semanticColor-core-border-neutral-subtle)"
@@ -138,7 +139,7 @@ exports[`Marker > component rendering > renders an empty marker 1`] = `
           stroke="var(--wb-semanticColor-core-background-base-default)"
         />
         <clippath
-          id=":r6:"
+          id=":r7:"
         >
           <rect
             height="20"
@@ -164,13 +165,14 @@ exports[`Marker > component rendering > renders with answers and choices 1`] = `
 <body>
   <div>
     <button
-      aria-controls=":r7:"
+      aria-controls=":r8:"
       aria-expanded="true"
+      aria-haspopup="dialog"
       aria-label="Edit marker: Marker 1"
       data-floating-ui-inert=""
       data-style-before="content: ''; display: block; width: var(--wb-sizing-size_200); height: var(--wb-sizing-size_200); margin-inline-start: var(--wb-sizing-size_020); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_200);"
-      data-wb-floating-reference=":r9:"
-      id=":r7:-anchor"
+      data-wb-floating-reference=":rb:"
+      id=":r8:-anchor"
       style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_280); height: var(--wb-sizing-size_280); transform: translate(-50%, -50%); cursor: pointer; background: var(--wb-semanticColor-core-background-instructive-default); border: none; border-radius: var(--wb-sizing-size_280); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 50%; top: 50%;"
       type="button"
     />
@@ -188,7 +190,7 @@ exports[`Marker > component rendering > renders with answers and choices 1`] = `
       tabindex="0"
     />
     <span
-      aria-owns=":ra:"
+      aria-owns=":rc:"
       data-floating-ui-inert=""
       style="clip-path: inset(50%); position: fixed; top: 0px; left: 0px;"
     />
@@ -202,7 +204,7 @@ exports[`Marker > component rendering > renders with answers and choices 1`] = `
   </div>
   <div
     data-floating-ui-portal=""
-    id=":ra:"
+    id=":rc:"
   >
     <span
       data-floating-ui-focus-guard=""
@@ -212,22 +214,22 @@ exports[`Marker > component rendering > renders with answers and choices 1`] = `
       tabindex="0"
     />
     <div
+      aria-describedby=":r8:-content"
+      aria-labelledby=":r8:-title"
       class="wb-floating-floating-1d1144e4 wb-floating-constrained-1d1144e4 wb-floating-hidden-1d1144e4"
       data-floating-ui-focusable=""
       data-placement="top"
+      id=":r8:"
+      role="dialog"
       style="position: fixed; left: 0px; top: 0px; transform: translate(12px, 12px); max-inline-size: 0px; max-block-size: 0px;"
       tabindex="-1"
     >
       <div
-        aria-describedby=":r7:-content"
-        aria-labelledby=":r7:-title"
         class="wb-view-default-002e642c"
         data-placement="top"
-        id=":r7:"
-        role="dialog"
       >
         <div
-          aria-labelledby=":r7:-title"
+          aria-labelledby=":r8:-title"
           class="wb-view-default-002e642c wb-scrollable-view-scrollableView-3bb17cf2 wb-popover-content-core-root-fc4cfe92"
           style="--wb-scrollable-view-fade-top-opacity: 0; --wb-scrollable-view-fade-bottom-opacity: 0;"
         >
@@ -243,7 +245,7 @@ exports[`Marker > component rendering > renders with answers and choices 1`] = `
                 aria-invalid="false"
                 aria-required="false"
                 class="wb-text-field-input-aed91fe9 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-text-field-default-aed91fe9"
-                id=":rb:"
+                id=":rd:"
                 placeholder="ARIA label (for screen readers)"
                 type="text"
                 value="Marker 1"
@@ -256,7 +258,7 @@ exports[`Marker > component rendering > renders with answers and choices 1`] = `
               aria-label="Answer choices"
               aria-multiselectable="true"
               class="wb-view-default-002e642c wb-listbox-root-1fcff703 wb-listbox-listbox-1fcff703"
-              id=":rc:"
+              id=":re:"
               role="listbox"
               tabindex="0"
             >
@@ -264,7 +266,7 @@ exports[`Marker > component rendering > renders with answers and choices 1`] = `
                 aria-disabled="false"
                 aria-selected="false"
                 class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e wb-cell-core-wrapper-e7bcfbd9 wb-cell-core-detail-e7bcfbd9 wb-cell-core-clickable-e7bcfbd9 wb-option-item-root-e4b75fee wb-option-item-optionItem-e4b75fee wb-option-item-listboxOptionItem-e4b75fee"
-                id=":rc:-option-0"
+                id=":re:-option-0"
                 role="option"
                 tabindex="-1"
                 type="button"
@@ -291,7 +293,7 @@ exports[`Marker > component rendering > renders with answers and choices 1`] = `
                 aria-disabled="false"
                 aria-selected="false"
                 class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e wb-cell-core-wrapper-e7bcfbd9 wb-cell-core-detail-e7bcfbd9 wb-cell-core-clickable-e7bcfbd9 wb-option-item-root-e4b75fee wb-option-item-optionItem-e4b75fee wb-option-item-listboxOptionItem-e4b75fee"
-                id=":rc:-option-1"
+                id=":re:-option-1"
                 role="option"
                 tabindex="-1"
                 type="button"
@@ -342,7 +344,7 @@ exports[`Marker > component rendering > renders with answers and choices 1`] = `
         width="22"
       >
         <path
-          clip-path="url(#:rd:)"
+          clip-path="url(#:rf:)"
           d="M0,0 H20 L10,10 Q10,10 10,10 Z"
           fill="none"
           stroke="var(--wb-semanticColor-core-border-neutral-subtle)"
@@ -353,7 +355,7 @@ exports[`Marker > component rendering > renders with answers and choices 1`] = `
           stroke="var(--wb-semanticColor-core-background-base-default)"
         />
         <clippath
-          id=":rd:"
+          id=":rf:"
         >
           <rect
             height="20"
