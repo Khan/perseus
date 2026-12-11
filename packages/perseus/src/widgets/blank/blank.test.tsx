@@ -28,7 +28,6 @@ function renderQuestionWithContext(
     question: PerseusRenderer,
     context: React.ContextType<typeof BlankContext> = {
         renderPlacedTile: () => null,
-        minWidth: undefined,
     },
 ) {
     renderQuestion(question, {wrapper: blankContextWrapper(context)});
@@ -69,7 +68,6 @@ describe("Blank Widget", function () {
         // Arrange, Act
         renderQuestionWithContext(basicBlankQuestion, {
             renderPlacedTile: (blankId) => `tile in ${blankId}`,
-            minWidth: undefined,
         });
 
         // Assert

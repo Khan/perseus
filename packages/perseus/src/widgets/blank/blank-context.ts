@@ -11,7 +11,7 @@ type BlankContextValue = {
      * Undefined while there is no measurement yet (or the tiles are
      * hidden). Blanks then fall back to their default minimum width.
      */
-    minWidth: number | undefined;
+    minWidth?: number;
 };
 
 /**

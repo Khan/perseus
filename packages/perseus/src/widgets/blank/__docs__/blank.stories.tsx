@@ -17,9 +17,7 @@ const meta: Meta = {
     tags: ["!dev"],
     decorators: [
         (Story) => (
-            <BlankContext.Provider
-                value={{renderPlacedTile: () => null, minWidth: undefined}}
-            >
+            <BlankContext.Provider value={{renderPlacedTile: () => null}}>
                 <Story />
             </BlankContext.Provider>
         ),
