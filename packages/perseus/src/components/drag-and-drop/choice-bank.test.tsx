@@ -2,10 +2,7 @@ import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
 import * as Dependencies from "../../dependencies";
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "../../testing/test-dependencies";
+import {testDependenciesV2} from "../../testing/test-dependencies";
 
 import {AnswerTile} from "./answer-tile";
 import {generateAnswerTileProps} from "./answer-tile/answer-tile.testdata";
@@ -13,9 +10,6 @@ import {ChoiceBank} from "./choice-bank";
 
 describe("ChoiceBank", () => {
     beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
         rs.spyOn(Dependencies, "useDependencies").mockReturnValue(
             testDependenciesV2,
         );

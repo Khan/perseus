@@ -1,9 +1,7 @@
-import {Dependencies, ApiOptions} from "@khanacademy/perseus";
+import {ApiOptions} from "@khanacademy/perseus";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
-
-import {testDependencies} from "../../testing/test-dependencies";
 
 import LabelImageEditor from "./label-image-editor";
 
@@ -44,10 +42,6 @@ describe("label-image-editor", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("should render", () => {

@@ -1,11 +1,9 @@
-import {Dependencies} from "@khanacademy/perseus";
 import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
 import {render, screen, within} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
 import {clone} from "../../../testing/object-utils";
-import {testDependencies} from "../../../testing/test-dependencies";
 
 import StartCoordsSettings from "./start-coords-settings";
 
@@ -26,10 +24,6 @@ describe("StartCoordSettings", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("clicking the heading toggles the settings", async () => {

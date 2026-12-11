@@ -1,4 +1,4 @@
-import {ApiOptions, Dependencies} from "@khanacademy/perseus";
+import {ApiOptions} from "@khanacademy/perseus";
 import {act, render, screen} from "@testing-library/react";
 import {
     userEvent as userEventLib,
@@ -8,10 +8,7 @@ import * as React from "react";
 
 import {comprehensiveQuestion} from "./__testdata__/all-widgets.testdata";
 import ArticleEditor from "./article-editor";
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "./testing/test-dependencies";
+import {testDependenciesV2} from "./testing/test-dependencies";
 import {registerAllWidgetsAndEditorsForTesting} from "./util/register-all-widgets-and-editors.testutils";
 
 describe("ArticleEditor", () => {
@@ -24,10 +21,6 @@ describe("ArticleEditor", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("should render", () => {

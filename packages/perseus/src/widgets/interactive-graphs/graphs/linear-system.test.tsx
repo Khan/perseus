@@ -1,8 +1,6 @@
 import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -32,12 +30,6 @@ const baseLinearSystemState: InteractiveGraphState = {
 const overallGraphLabel = "Two lines on a coordinate plane.";
 
 describe("Linear System graph screen reader", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     test("should have aria label and describedby for overall linear system graph", () => {
         // Arrange
         render(
@@ -250,12 +242,6 @@ describe("Linear System graph screen reader", () => {
 });
 
 describe("Linear System graph pointLabels", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("uses custom pointLabels for each endpoint across both lines", () => {
         // Arrange, Act
         render(

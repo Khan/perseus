@@ -3,8 +3,6 @@ import {userEvent as userEventLib} from "@testing-library/user-event";
 import {Mafs} from "mafs";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 import * as ReducerGraphConfig from "../reducer/use-graph-config";
@@ -65,9 +63,6 @@ describe("Circle graph", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("Shows hairlines when dragging and 'markings' are NOT set to 'none'", () => {
@@ -187,12 +182,6 @@ describe("Circle graph", () => {
 });
 
 describe("Circle graph screen reader", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("should have aria label for circle graph", async () => {
         // Arrange
         render(<MafsGraph {...baseMafsGraphProps} state={baseCircleState} />);
@@ -298,12 +287,6 @@ describe("Circle graph screen reader", () => {
 // overridden. The SR-tree summary is deferred to the post-PR-7 i18n work.
 // TODO(LEMS-3995, post-PR-7): route the circle SR-tree summary through buildPointAriaLabel once new locale string keys land.
 describe("Circle graph pointLabels", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("uses a custom pointLabels[0] for the radius point's accessible name", () => {
         // Arrange, Act
         render(

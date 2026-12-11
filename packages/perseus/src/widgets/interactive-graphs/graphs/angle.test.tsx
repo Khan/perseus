@@ -1,8 +1,6 @@
 import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -34,11 +32,6 @@ function closeTo(x: number) {
 }
 
 describe("Angle graph screen reader", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
     it("renders ARIA label for the interactive elements on an angle graph", () => {
         render(
             <MafsGraph
@@ -174,12 +167,6 @@ describe("Angle graph screen reader", () => {
 
 // TODO(LEMS-3995, post-PR-7): route the angle SR-tree summary through buildPointAriaLabel once new locale string keys land.
 describe("Angle graph pointLabels", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     // pointLabels is indexed by `coords`: [0]=ending side, [1]=vertex,
     // [2]=starting side. The MovablePoints are rendered in a different
     // DOM order (vertex first), but each assertion just queries by

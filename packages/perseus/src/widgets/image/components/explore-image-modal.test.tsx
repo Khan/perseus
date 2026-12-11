@@ -4,14 +4,10 @@ import {act, render, waitFor, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
 import {DependenciesContext} from "../../../dependencies";
 import {ApiOptions} from "../../../perseus-api";
 import {mockImageLoading} from "../../../testing/image-loader-utils";
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "../../../testing/test-dependencies";
+import {testDependenciesV2} from "../../../testing/test-dependencies";
 import {
     earthMoonImage,
     animatedGifLandscape,
@@ -72,9 +68,6 @@ describe("ExploreImageModal", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
 
         unmockImageLoading = mockImageLoading();
 

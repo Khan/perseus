@@ -1,8 +1,6 @@
 import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -49,12 +47,6 @@ const singleGraphOverallLabel = "A line segment on a coordinate plane.";
 const multipleGraphOverallLabel = "2 segments on a coordinate plane.";
 
 describe("Segment graph screen reader", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     test("should have aria label and describedby for overall single segment graph", () => {
         // Arrange
         render(
@@ -293,12 +285,6 @@ describe("Segment graph screen reader", () => {
 });
 
 describe("Segment graph pointLabels", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("uses custom pointLabels on a single-segment graph", () => {
         // Arrange, Act
         render(

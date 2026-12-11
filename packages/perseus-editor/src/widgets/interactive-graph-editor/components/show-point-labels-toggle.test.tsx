@@ -1,9 +1,6 @@
-import {Dependencies} from "@khanacademy/perseus";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
-
-import {testDependencies} from "../../../testing/test-dependencies";
 
 import ShowPointLabelsToggle from "./show-point-labels-toggle";
 
@@ -15,9 +12,6 @@ describe("ShowPointLabelsToggle", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("disables the toggle when pointLabels is undefined", () => {

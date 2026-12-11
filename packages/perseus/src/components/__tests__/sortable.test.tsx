@@ -6,12 +6,6 @@ import {testDependencies} from "../../testing/test-dependencies";
 import Sortable from "../sortable";
 
 describe("Sortable", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("should snapshot", () => {
         // Arrange and Act
         const {container} = render(
@@ -118,12 +112,6 @@ describe("Sortable", () => {
 });
 
 describe("moveOptionToIndex", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("rearranges items", () => {
         let sortable: Sortable | null = null;
 
@@ -220,12 +208,6 @@ describe("moveOptionToIndex", () => {
 });
 
 describe("Sortable.itemsFromProps", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("builds a sortable item", () => {
         // Arrange
         const props = {
@@ -297,12 +279,6 @@ describe("Sortable.itemsFromProps", () => {
 });
 
 describe("Sortable.clearItemMeasurements", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("resets items measurements", () => {
         const props = {
             options: ["a", "b", "c"],

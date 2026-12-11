@@ -1,9 +1,7 @@
-import {ApiOptions, Dependencies, Util} from "@khanacademy/perseus";
+import {ApiOptions, Util} from "@khanacademy/perseus";
 import {render, screen, waitFor, fireEvent} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
-
-import {testDependencies} from "../../../testing/test-dependencies";
 
 import InteractiveGraphSettings from "./interactive-graph-settings";
 
@@ -20,9 +18,6 @@ describe("InteractiveGraphSettings", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     test("common graph settings are shown, by default", async () => {

@@ -1,9 +1,4 @@
-import {
-    ApiOptions,
-    Dependencies,
-    DependenciesContext,
-    Util,
-} from "@khanacademy/perseus";
+import {ApiOptions, DependenciesContext, Util} from "@khanacademy/perseus";
 import {generateImageOptions} from "@khanacademy/perseus-core";
 import {act, render, screen, waitFor} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
@@ -12,10 +7,7 @@ import * as React from "react";
 import Editor from "../editor";
 import {getFeatureFlags} from "../testing/feature-flags-util";
 import {mockImageLoading} from "../testing/image-loader-utils";
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "../testing/test-dependencies";
+import {testDependenciesV2} from "../testing/test-dependencies";
 import * as clipboardUtil from "../util/clipboard";
 import {registerAllWidgetsAndEditorsForTesting} from "../util/register-all-widgets-and-editors.testutils";
 
@@ -58,10 +50,6 @@ describe("Editor", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("should delete widget if confirmed", async () => {

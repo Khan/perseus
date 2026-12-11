@@ -1,7 +1,6 @@
 import {screen, render} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../dependencies";
 import ErrorBoundary from "../error-boundary";
 import {testDependencies} from "../testing/test-dependencies";
 
@@ -15,9 +14,6 @@ describe("error boundary", () => {
         // an error.
         rs.spyOn(process.stderr, "write").mockImplementation(() => false);
         rs.spyOn(console, "error").mockImplementation(() => {});
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("should render children", () => {

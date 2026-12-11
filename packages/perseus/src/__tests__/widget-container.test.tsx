@@ -11,10 +11,7 @@ import * as React from "react";
 import {renderQuestion} from "../__testutils__/render-question";
 import * as Dependencies from "../dependencies";
 import {ApiOptions} from "../perseus-api";
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "../testing/test-dependencies";
+import {testDependenciesV2} from "../testing/test-dependencies";
 import {containerSizeClass} from "../util/sizing-utils";
 import WidgetContainer from "../widget-container";
 import {registerWidget} from "../widgets";
@@ -78,9 +75,6 @@ const getBaseProps = (
 describe("widget-container", () => {
     it("renders the unsupported-widget notice when the widget isn't registered", () => {
         // Arrange
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
 
         // Act
         render(
@@ -101,9 +95,6 @@ describe("widget-container", () => {
 
     it("should render the requested widget", () => {
         // Arrange
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
 
         registerWidget("explanation", Explanation);
 
@@ -133,9 +124,6 @@ describe("widget-container", () => {
 
     describe("container element by alignment", () => {
         beforeEach(() => {
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
             registerWidget("explanation", Explanation);
             registerWidget("image", Image);
             registerWidget("mock-widget", MockWidget);
@@ -331,9 +319,6 @@ describe("widget-container", () => {
         // Arrange
         rs.spyOn(window.navigator, "userAgent", "get").mockReturnValue(
             "userAgent",
-        );
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
         );
         rs.spyOn(console, "error").mockImplementation(() => {});
         rs.spyOn(process.stderr, "write").mockImplementation(() => false);
