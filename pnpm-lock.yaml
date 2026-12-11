@@ -898,6 +898,12 @@ importers:
         specifier: catalog:devDeps
         version: 1.4.4
 
+  packages/perseus-claude-plugin:
+    devDependencies:
+      typescript:
+        specifier: catalog:toolDeps
+        version: 5.9.3
+
   packages/perseus-core:
     dependencies:
       '@khanacademy/kas':
