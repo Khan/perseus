@@ -61,15 +61,6 @@ export function BlankComponent(props: BlankComponentProps): React.ReactElement {
     const {ref, isDropTarget} = useDroppable({id: blankId});
     const {source} = useDragOperation();
 
-    const elementRef = React.useRef<HTMLDivElement | null>(null);
-    const setRefs = React.useCallback(
-        (element: HTMLDivElement | null) => {
-            elementRef.current = element;
-            ref(element);
-        },
-        [ref],
-    );
-
     // A filled blank disappears visually: the design shows only the placed
     // tile (the Answer Blank has no filled variant in Figma). The element
     // stays in the DOM as the drop target so a swap can still land here.
@@ -111,7 +102,7 @@ export function BlankComponent(props: BlankComponentProps): React.ReactElement {
 
     return (
         <div
-            ref={setRefs}
+            ref={ref}
             className={slotClasses}
             style={minWidthStyle}
             // A styling hook for the surrounding layout. A widget that
