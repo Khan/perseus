@@ -36,13 +36,13 @@ PR.
     - [x] Fail on duplicate names
     - [x] Add `generator/**/*.test.ts` to knip's entries for the plugin
     - [x] Add `typescript` to the plugin's devDependencies
-- [ ] **3. Reach walk**
-    - [ ] Collect a root name's closure: type references, `typeof` queries,
+- [x] **3. Reach walk**
+    - [x] Collect a root name's closure: type references, `typeof` queries,
           `extends`
-    - [ ] Keep declarations in source order
-    - [ ] Fail on names that aren't a declaration, a type parameter or a
+    - [x] Keep declarations in source order
+    - [x] Fail on names that aren't a declaration, a type parameter or a
           TypeScript built-in
-    - [ ] Tests on small fixtures
+    - [x] Tests on small fixtures
 - [ ] **4. Core `index.ts`**
     - [ ] Emit core types from `PerseusItem`, `PerseusArticle`,
           `PerseusRenderer`, `Hint`, `PerseusAnswerArea`, `WidgetOptions`
