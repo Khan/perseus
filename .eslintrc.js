@@ -426,9 +426,28 @@ module.exports = {
             },
         },
         {
+            files: [
+                "native/perseus-native/**/*.ts",
+                "native/perseus-native/**/*.tsx",
+            ],
+            parserOptions: {
+                project: ["native/perseus-native/tsconfig.typecheck.json"],
+            },
+            rules: {
+                // React Native's styles don't have CSS's logical properties
+                // (borderBlockEndWidth and so on).
+                "@khanacademy/wonder-blocks/require-logical-properties-for-rtl":
+                    "off",
+            },
+        },
+        {
             // Expo, Metro, Babel and Jest load these config files with
             // require().
-            files: ["native/demo/*.js", "native/demo/scripts/*.js"],
+            files: [
+                "native/demo/*.js",
+                "native/demo/scripts/*.js",
+                "native/perseus-native/*.js",
+            ],
             rules: {
                 "@typescript-eslint/no-require-imports": "off",
                 "import/no-commonjs": "off",

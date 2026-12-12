@@ -9,6 +9,7 @@
         // they have their own tsconfig and type check
         // (`pnpm --filter @internal/perseus-native-demo typecheck`).
         "native/demo",
+        "native/perseus-native",
     ],
     "extends": "./tsconfig-common.json",
     "compilerOptions": {

@@ -17,6 +17,7 @@
         "@khanacademy/kas": "workspace:*",
         "@khanacademy/kmath": "workspace:*",
         "@khanacademy/perseus-core": "workspace:*",
+        "@khanacademy/perseus-native": "workspace:*",
         "@khanacademy/perseus-score": "workspace:*",
         "@khanacademy/perseus-tex": "workspace:*",
         "@khanacademy/perseus-utils": "workspace:*",

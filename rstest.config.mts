@@ -16,6 +16,7 @@ export default defineConfig({
         "**/dist/**",
         ".claude/**",
         "native/demo/**",
+        "native/perseus-native/**",
     ],
     setupFiles: [
         "./config/test/rstest/setup.ts",

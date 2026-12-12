@@ -1,0 +1,15 @@
+{
+    // The type check's config. It's apart from tsconfig.json because jest-expo
+    // turns tsconfig.json's paths into module mappings, and these are for
+    // types only.
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        // The rest of the repository uses React 18. Packages without React in
+        // their own node_modules, such as @math-blocks/react-common, would
+        // otherwise get React 18's types from the root.
+        "paths": {
+            "react": ["./node_modules/@types/react"],
+            "react/*": ["./node_modules/@types/react/*"]
+        }
+    }
+}

@@ -1,51 +1,20 @@
 import {getSampleItem} from "@internal/perseus-native-samples";
-import {initializeUserInput} from "@khanacademy/perseus-core";
-import {scorePerseusItem} from "@khanacademy/perseus-score";
+import {
+    Button,
+    ItemRenderer,
+    ItemStoreProvider,
+    createItemStore,
+    scoreItem,
+    Toggle,
+    useItemStore,
+    useItemStoreApi,
+} from "@khanacademy/perseus-native";
+import {MathScrollView} from "@math-blocks/react-native";
 import {Stack, useLocalSearchParams} from "expo-router";
 import * as React from "react";
-import {
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Switch,
-    Text,
-    TextInput,
-    View,
-} from "react-native";
-
-import {ContentPreview} from "../../src/content-preview";
+import {StyleSheet, Text, TextInput, View} from "react-native";
 
 import type {PerseusScore, UserInputMap} from "@khanacademy/perseus-core";
-
-function Toggle(props: {
-    label: string;
-    value: boolean;
-    onValueChange: (value: boolean) => void;
-}) {
-    return (
-        <View style={styles.toggle}>
-            <Switch
-                value={props.value}
-                onValueChange={props.onValueChange}
-                accessibilityLabel={props.label}
-            />
-            <Text style={styles.toggleLabel}>{props.label}</Text>
-        </View>
-    );
-}
-
-function Button(props: {label: string; onPress: () => void; testID?: string}) {
-    return (
-        <Pressable
-            onPress={props.onPress}
-            style={({pressed}) => [styles.button, pressed && styles.pressed]}
-            accessibilityRole="button"
-            testID={props.testID}
-        >
-            <Text style={styles.buttonText}>{props.label}</Text>
-        </Pressable>
-    );
-}
 
 /**
  * One sample item: the item, a Check button with the score from
@@ -57,73 +26,74 @@ export default function ItemScreen() {
     const params = useLocalSearchParams<{id: string[]}>();
     const id = Array.isArray(params.id) ? params.id.join("/") : params.id;
     const sample = getSampleItem(id);
-    const question = sample?.item.question;
-
-    const [userInput, setUserInput] = React.useState<UserInputMap>(() =>
-        initializeUserInput(question?.widgets, 0),
+    const store = React.useMemo(
+        () => (sample ? createItemStore(sample.item) : null),
+        [sample],
     );
-    const [userInputText, setUserInputText] = React.useState(() =>
-        JSON.stringify(userInput, null, 2),
-    );
-    const [inputError, setInputError] = React.useState<string | null>(null);
-    const [score, setScore] = React.useState<PerseusScore | null>(null);
-    const [reviewMode, setReviewMode] = React.useState(false);
-    const [showSolutions, setShowSolutions] = React.useState(false);
-    const [hintsShown, setHintsShown] = React.useState(0);
 
-    if (!sample || !question) {
+    if (!sample || !store) {
         return (
             <View style={styles.screen}>
                 <Text>{`There's no sample item called ${id}.`}</Text>
             </View>
         );
     }
+    return (
+        <ItemStoreProvider store={store}>
+            <Stack.Screen options={{title: sample.title}} />
+            <ItemScreenContent id={sample.id} />
+        </ItemStoreProvider>
+    );
+}
 
-    const hints = sample.item.hints ?? [];
+function ItemScreenContent({id}: {id: string}) {
+    const store = useItemStoreApi();
+    const hintCount = useItemStore((s) => s.item.hints.length);
+    const ui = useItemStore((s) => s.ui);
+    const [score, setScore] = React.useState<PerseusScore | null>(null);
 
-    function check() {
-        setScore(scorePerseusItem(question!, userInput, "en"));
-    }
-
-    function applyUserInputText(text: string) {
-        setUserInputText(text);
-        try {
-            setUserInput(JSON.parse(text));
-            setInputError(null);
-            setScore(null);
-        } catch (e) {
-            setInputError(String(e));
-        }
-    }
-
-    function reset() {
-        const start = initializeUserInput(question!.widgets, 0);
-        setUserInput(start);
-        setUserInputText(JSON.stringify(start, null, 2));
-        setInputError(null);
-        setScore(null);
-    }
+    // Any change to the answer makes the last score stale.
+    React.useEffect(
+        () =>
+            store.subscribe((state, previous) => {
+                if (state.userInput !== previous.userInput) {
+                    setScore(null);
+                }
+            }),
+        [store],
+    );
 
     return (
-        <ScrollView
+        <MathScrollView
             style={styles.screen}
             contentContainerStyle={styles.content}
             testID="item-screen"
         >
-            <Stack.Screen options={{title: sample.title}} />
-            <Text style={styles.id}>{sample.id}</Text>
+            <Text style={styles.id}>{id}</Text>
 
             <View style={styles.card}>
-                <ContentPreview content={question.content} />
+                <ItemRenderer />
             </View>
 
             <View style={styles.row}>
-                <Button label="Check" onPress={check} testID="check" />
-                <Button label="Reset" onPress={reset} />
-                {hintsShown < hints.length && (
+                <Button
+                    label="Check"
+                    onPress={() => setScore(scoreItem(store))}
+                    testID="check"
+                />
+                <Button
+                    label="Reset"
+                    kind="secondary"
+                    onPress={() => {
+                        store.getState().reset();
+                        setScore(null);
+                    }}
+                />
+                {ui.hintsShown < hintCount && (
                     <Button
-                        label={`Show hint (${hintsShown + 1} of ${hints.length})`}
-                        onPress={() => setHintsShown(hintsShown + 1)}
+                        kind="secondary"
+                        label={`Show hint (${ui.hintsShown + 1} of ${hintCount})`}
+                        onPress={() => store.getState().showHint()}
                     />
                 )}
             </View>
@@ -137,45 +107,81 @@ export default function ItemScreen() {
                 </View>
             )}
 
-            {hints.slice(0, hintsShown).map((hint, i) => (
-                <View key={i} style={styles.card}>
-                    <Text style={styles.heading}>{`Hint ${i + 1}`}</Text>
-                    <ContentPreview content={hint.content} />
-                </View>
-            ))}
-
             <View style={styles.card}>
                 <Toggle
                     label="Review mode"
-                    value={reviewMode}
-                    onValueChange={setReviewMode}
+                    value={ui.reviewMode}
+                    onValueChange={(value) =>
+                        store.getState().setReviewMode(value)
+                    }
                 />
                 <Toggle
                     label="Show solutions"
-                    value={showSolutions}
-                    onValueChange={setShowSolutions}
+                    value={ui.showSolutions === "all"}
+                    onValueChange={(value) =>
+                        store
+                            .getState()
+                            .setShowSolutions(value ? "all" : "none")
+                    }
                 />
                 <Text style={styles.note}>
-                    Widgets aren't built yet, so these switches don't change
-                    anything. Edit the user input below to try scoring.
+                    Widgets that aren't ported yet show as dashed boxes. Edit
+                    the user input below to try scoring them.
                 </Text>
             </View>
 
-            <View style={styles.card}>
-                <Text style={styles.heading}>User input</Text>
-                <TextInput
-                    style={[styles.code, styles.editor]}
-                    multiline
-                    value={userInputText}
-                    onChangeText={applyUserInputText}
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                    accessibilityLabel="User input as JSON"
-                    testID="user-input"
-                />
-                {inputError && <Text style={styles.error}>{inputError}</Text>}
-            </View>
-        </ScrollView>
+            <UserInputEditor />
+        </MathScrollView>
+    );
+}
+
+/**
+ * The item's user input as JSON. It follows the store as widgets change
+ * it, and edits that parse are put in the store with `restore`.
+ */
+function UserInputEditor() {
+    const store = useItemStoreApi();
+    const userInput = useItemStore((s) => s.userInput);
+    const [text, setText] = React.useState(() =>
+        JSON.stringify(userInput, null, 2),
+    );
+    const [error, setError] = React.useState<string | null>(null);
+    const lastApplied = React.useRef<UserInputMap>(userInput);
+
+    // Follow changes that came from widgets, not from this editor.
+    if (userInput !== lastApplied.current) {
+        lastApplied.current = userInput;
+        setText(JSON.stringify(userInput, null, 2));
+        setError(null);
+    }
+
+    function onChangeText(value: string) {
+        setText(value);
+        try {
+            const parsed = JSON.parse(value);
+            lastApplied.current = parsed;
+            store.getState().restore(parsed);
+            setError(null);
+        } catch (e) {
+            setError(String(e));
+        }
+    }
+
+    return (
+        <View style={styles.card}>
+            <Text style={styles.heading}>User input</Text>
+            <TextInput
+                style={[styles.code, styles.editor]}
+                multiline
+                value={text}
+                onChangeText={onChangeText}
+                autoCapitalize="none"
+                autoCorrect={false}
+                accessibilityLabel="User input as JSON"
+                testID="user-input"
+            />
+            {error && <Text style={styles.error}>{error}</Text>}
+        </View>
     );
 }
 
@@ -191,24 +197,9 @@ const styles = StyleSheet.create({
         borderColor: "#d6d8da",
     },
     row: {flexDirection: "row", flexWrap: "wrap", gap: 8},
-    button: {
-        backgroundColor: "#1865f2",
-        borderRadius: 4,
-        paddingHorizontal: 16,
-        paddingVertical: 10,
-    },
-    pressed: {opacity: 0.7},
-    buttonText: {color: "white", fontWeight: "600"},
     heading: {fontWeight: "600", marginBlockEnd: 8, color: "#21242c"},
     code: {fontFamily: "monospace", fontSize: 12, color: "#21242c"},
     editor: {minHeight: 80, textAlignVertical: "top"},
     error: {color: "#d92916", marginBlockStart: 4},
-    toggle: {
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 8,
-        marginBlockEnd: 8,
-    },
-    toggleLabel: {color: "#21242c"},
     note: {color: "#5d5f66", fontSize: 12},
 });

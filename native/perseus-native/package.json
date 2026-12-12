@@ -1,0 +1,54 @@
+{
+    "name": "@khanacademy/perseus-native",
+    "description": "A React Native renderer for Perseus items, for iOS, Android and the web",
+    "private": true,
+    "main": "./src/index.ts",
+    "types": "./src/index.ts",
+    "scripts": {
+        "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+        "test": "jest"
+    },
+    "dependencies": {
+        "@khanacademy/perseus-core": "workspace:*",
+        "@khanacademy/perseus-score": "workspace:*",
+        "@khanacademy/perseus-tex": "workspace:*",
+        "@khanacademy/pure-markdown": "workspace:*",
+        "@math-blocks/editor": "^0.3.1",
+        "@math-blocks/tex": "^0.4.1",
+        "@math-blocks/typesetter": "^0.2.2",
+        "zustand": "^5.0.0"
+    },
+    "peerDependencies": {
+        "@math-blocks/opentype": "^0.3.1",
+        "@math-blocks/react-common": "^0.0.1",
+        "@math-blocks/react-native": "^0.1.0",
+        "@shopify/react-native-skia": "^2.14.0",
+        "react": "^19.0.0",
+        "react-native": ">=0.88.0"
+    },
+    "devDependencies": {
+        "@internal/perseus-native-samples": "workspace:*",
+        "@math-blocks/fonts": "^0.1.1",
+        "@math-blocks/opentype": "^0.3.1",
+        "@math-blocks/react-common": "^0.0.1",
+        "@math-blocks/react-native": "^0.1.0",
+        "@react-native/jest-preset": "0.88.2",
+        "@shopify/react-native-skia": "2.14.0",
+        "@testing-library/react-native": "^14.1.1",
+        "@types/jest": "^30.0.0",
+        "@types/node": "^20.19.43",
+        "@types/react": "~19.2.0",
+        "babel-preset-expo": "~58.0.29",
+        "expo": "~58.1.2",
+        "jest": "^30.0.0",
+        "jest-expo": "~58.0.16",
+        "react": "19.3.0",
+        "react-dom": "19.3.0",
+        "react-native": "0.88.2",
+        "react-native-gesture-handler": "~3.3.0",
+        "react-native-reanimated": "4.7.1",
+        "react-native-web": "~0.21.4",
+        "react-native-worklets": "0.13.0",
+        "typescript": "5.9.3"
+    }
+}

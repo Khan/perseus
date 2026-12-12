@@ -1,0 +1,305 @@
+import * as React from "react";
+import {Linking, StyleSheet, Text, View} from "react-native";
+
+import {TeXMath} from "../math/tex-math";
+import {colors} from "../ui/theme";
+
+import {ContentImage} from "./content-image";
+
+import type {ContentContext, MarkdownNode} from "./types";
+
+type TextFlags = {
+    readonly bold?: boolean;
+    readonly italic?: boolean;
+    readonly underline?: boolean;
+    readonly strike?: boolean;
+    readonly code?: boolean;
+    readonly href?: string;
+};
+
+/**
+ * Inline content is split into tokens: words, the spaces between them,
+ * pieces such as math and widgets, and line breaks.
+ */
+type Token =
+    | {readonly type: "word"; readonly text: string; readonly flags: TextFlags}
+    | {readonly type: "space"}
+    | {readonly type: "break"}
+    | {
+          readonly type: "piece";
+          readonly element: React.ReactNode;
+          /** A block piece, such as a radio widget, takes a line of its own. */
+          readonly block: boolean;
+      };
+
+function tokenize(
+    nodes: ReadonlyArray<MarkdownNode>,
+    flags: TextFlags,
+    context: ContentContext,
+    key: string,
+    out: Array<Token>,
+): void {
+    nodes.forEach((node, i) => {
+        const k = `${key}.${i}`;
+        switch (node.type) {
+            case "text":
+            case "unescapedDollar": {
+                const text: string =
+                    node.type === "text" ? String(node.content) : "$";
+                for (const part of text.split(/(\s+)/)) {
+                    if (part === "") {
+                        continue;
+                    }
+                    out.push(
+                        /^\s+$/.test(part)
+                            ? {type: "space"}
+                            : {type: "word", text: part, flags},
+                    );
+                }
+                break;
+            }
+            case "em":
+                tokenize(
+                    node.content,
+                    {...flags, italic: true},
+                    context,
+                    k,
+                    out,
+                );
+                break;
+            case "strong":
+                tokenize(node.content, {...flags, bold: true}, context, k, out);
+                break;
+            case "u":
+                tokenize(
+                    node.content,
+                    {...flags, underline: true},
+                    context,
+                    k,
+                    out,
+                );
+                break;
+            case "del":
+                tokenize(
+                    node.content,
+                    {...flags, strike: true},
+                    context,
+                    k,
+                    out,
+                );
+                break;
+            case "link":
+                tokenize(
+                    node.content,
+                    {...flags, href: node.target},
+                    context,
+                    k,
+                    out,
+                );
+                break;
+            case "inlineCode":
+                out.push({
+                    type: "word",
+                    text: String(node.content),
+                    flags: {...flags, code: true},
+                });
+                break;
+            case "math":
+                out.push({
+                    type: "piece",
+                    element: (
+                        <TeXMath
+                            key={k}
+                            tex={node.content}
+                            fontSize={context.fontSize * 1.1}
+                            color={context.color}
+                        />
+                    ),
+                    block: false,
+                });
+                break;
+            case "widget": {
+                const block = !context.isWidgetInline(node.widgetType);
+                out.push({
+                    type: "piece",
+                    element: (
+                        <React.Fragment key={k}>
+                            {context.renderWidget(node.id, node.widgetType)}
+                        </React.Fragment>
+                    ),
+                    block,
+                });
+                break;
+            }
+            case "image":
+                out.push({
+                    type: "piece",
+                    element: (
+                        <ContentImage
+                            key={k}
+                            url={node.target}
+                            alt={node.alt}
+                            title={node.title}
+                            sizes={context.images}
+                        />
+                    ),
+                    block: true,
+                });
+                break;
+            case "br":
+            case "newline":
+                out.push({type: "break"});
+                break;
+            case "lint":
+                tokenize([node.content], flags, context, k, out);
+                break;
+            case "deprecatedColumnSeparator":
+                break;
+            default:
+                out.push({
+                    type: "word",
+                    text: `[${node.type}]`,
+                    flags: {...flags, code: true},
+                });
+        }
+    });
+}
+
+function textStyle(flags: TextFlags, context: ContentContext) {
+    const underline = flags.underline === true || flags.href != null;
+    const strike = flags.strike === true;
+    const textDecorationLine =
+        underline && strike
+            ? "underline line-through"
+            : underline
+              ? "underline"
+              : strike
+                ? "line-through"
+                : "none";
+    return [
+        {
+            fontSize: context.fontSize,
+            lineHeight: context.lineHeight,
+            color: flags.href ? colors.blue : context.color,
+        },
+        flags.bold && styles.bold,
+        flags.italic && styles.italic,
+        flags.code && styles.code,
+        {textDecorationLine} as const,
+    ];
+}
+
+function Word({
+    text,
+    flags,
+    context,
+}: {
+    text: string;
+    flags: TextFlags;
+    context: ContentContext;
+}) {
+    const href = flags.href;
+    return (
+        <Text
+            style={textStyle(flags, context)}
+            role={href ? "link" : undefined}
+            onPress={href ? () => void Linking.openURL(href) : undefined}
+        >
+            {text}
+        </Text>
+    );
+}
+
+/**
+ * Lays out inline content (text, math, inline widgets) in lines that wrap.
+ *
+ * React Native's Text can't hold views that sit on its baseline on every
+ * platform, so each word is its own Text, in a row that wraps, with items
+ * aligned on their baselines. Words and math that aren't separated by a
+ * space (like "$x$," or "($5$)") stay together on one line, as the web
+ * renderer's `nowrap` around math does.
+ */
+export function InlineContent({
+    nodes,
+    context,
+    contentKey,
+}: {
+    nodes: ReadonlyArray<MarkdownNode>;
+    context: ContentContext;
+    contentKey: string;
+}) {
+    const tokens: Array<Token> = [];
+    tokenize(nodes, {}, context, contentKey, tokens);
+
+    const spaceWidth = context.fontSize * 0.27;
+    const lines: Array<React.ReactNode> = [];
+    let atom: Array<React.ReactNode> = [];
+    let atomCount = 0;
+
+    function endAtom(followedBySpace: boolean) {
+        if (atom.length === 0) {
+            return;
+        }
+        const style = [
+            styles.atom,
+            followedBySpace ? {marginRight: spaceWidth} : null,
+        ];
+        lines.push(
+            <View key={`atom${atomCount++}`} style={style}>
+                {atom}
+            </View>,
+        );
+        atom = [];
+    }
+
+    tokens.forEach((token, i) => {
+        switch (token.type) {
+            case "space":
+                endAtom(true);
+                break;
+            case "break":
+                endAtom(false);
+                lines.push(<View key={`br${i}`} style={styles.lineBreak} />);
+                break;
+            case "word":
+                atom.push(
+                    <Word
+                        key={i}
+                        text={token.text}
+                        flags={token.flags}
+                        context={context}
+                    />,
+                );
+                break;
+            case "piece":
+                if (token.block) {
+                    endAtom(false);
+                    lines.push(
+                        <View key={`block${i}`} style={styles.blockPiece}>
+                            {token.element}
+                        </View>,
+                    );
+                } else {
+                    atom.push(token.element);
+                }
+                break;
+        }
+    });
+    endAtom(false);
+
+    return <View style={styles.lines}>{lines}</View>;
+}
+
+const styles = StyleSheet.create({
+    lines: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        alignItems: "baseline",
+    },
+    atom: {flexDirection: "row", alignItems: "baseline"},
+    lineBreak: {width: "100%", height: 0},
+    blockPiece: {width: "100%"},
+    bold: {fontWeight: "bold"},
+    italic: {fontStyle: "italic"},
+    code: {fontFamily: "monospace", backgroundColor: colors.offWhite},
+});
