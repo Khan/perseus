@@ -1,4 +1,8 @@
 import {KhanMath, number as knumber} from "@khanacademy/kmath";
+import {
+    getNumberLineStartUserInput,
+    getNumberLineCorrectUserInput,
+} from "@khanacademy/perseus-core";
 import {useLatestRef, useOnMountEffect} from "@khanacademy/wonder-blocks-core";
 import {semanticColor, tokenValue} from "@khanacademy/wonder-blocks-tokens";
 import * as React from "react";
@@ -22,7 +26,6 @@ import {getPromptJSON as _getPromptJSON} from "../../widget-ai-utils/number-line
 import type {Widget, WidgetExports, WidgetProps} from "../../types";
 import type {NumberLinePromptJSON} from "../../widget-ai-utils/number-line/number-line-ai-utils";
 import type {
-    NumberLinePublicWidgetOptions,
     PerseusNumberLineUserInput,
     PerseusNumberLineWidgetOptions,
     Relationship,
@@ -736,59 +739,17 @@ function getUserInputFromSerializedState(
     };
 }
 
-function getStartNumDivisions(options: NumberLinePublicWidgetOptions) {
-    const width = options.range[1] - options.range[0];
-
-    let numDivisions;
-    if (options.numDivisions != null) {
-        numDivisions = options.numDivisions;
-    } else if (options.tickStep != null) {
-        numDivisions = width / options.tickStep;
-    } else {
-        numDivisions = undefined;
-    }
-
-    return numDivisions;
-}
-
 function getTickStep(range: [number, number], numDivisions: number) {
     const [min, max] = range;
     const width = max - min;
     return width / numDivisions;
 }
 
-function getCorrectUserInput(
-    options: PerseusNumberLineWidgetOptions,
-): PerseusNumberLineUserInput {
-    // The correct x is the initial position of the point
-    const numLinePosition =
-        options.correctX != null ? options.correctX : options.range[0];
-
-    return {
-        numDivisions: getStartNumDivisions(options),
-        numLinePosition,
-        rel: (options.isInequality && options.correctRel) || "eq",
-    };
-}
-
-function getStartUserInput(
-    options: NumberLinePublicWidgetOptions,
-): PerseusNumberLineUserInput {
-    const numLinePosition =
-        options.initialX != null ? options.initialX : options.range[0];
-
-    return {
-        numDivisions: getStartNumDivisions(options),
-        numLinePosition,
-        rel: options.isInequality ? "ge" : "eq",
-    };
-}
-
 export default {
     name: "number-line",
     displayName: "Number line",
     widget: NumberLine,
-    getCorrectUserInput,
-    getStartUserInput,
+    getCorrectUserInput: getNumberLineCorrectUserInput,
+    getStartUserInput: getNumberLineStartUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof NumberLine>;

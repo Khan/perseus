@@ -6,6 +6,10 @@
  * knowledge by directly interacting with the image.
  */
 
+import {
+    getLabelImageStartUserInput,
+    getLabelImageCorrectUserInput,
+} from "@khanacademy/perseus-core";
 import {scoreLabelImageMarker} from "@khanacademy/perseus-score";
 import Clickable from "@khanacademy/wonder-blocks-clickable";
 import {View} from "@khanacademy/wonder-blocks-core";
@@ -35,7 +39,6 @@ import type {
     InteractiveMarkerType,
     PerseusLabelImageWidgetOptions,
     PerseusLabelImageUserInput,
-    LabelImagePublicWidgetOptions,
     ShowSolutions,
     PerseusLabelImageUserInputMarker,
     PreferredPopoverDirection,
@@ -802,16 +805,6 @@ const LabelImageWithDependencies = React.forwardRef<
     return <LabelImage ref={ref} analytics={deps.analytics} {...props} />;
 });
 
-function getStartUserInput(
-    options: LabelImagePublicWidgetOptions,
-): PerseusLabelImageUserInput {
-    return {
-        markers: options.markers.map((m) => ({
-            label: m.label,
-        })),
-    };
-}
-
 /**
  * @deprecated and likely a very broken API
  * [LEMS-3185] do not trust serializedState
@@ -827,24 +820,13 @@ function getUserInputFromSerializedState(
     };
 }
 
-function getCorrectUserInput(
-    options: PerseusLabelImageWidgetOptions,
-): PerseusLabelImageUserInput {
-    return {
-        markers: options.markers.map((marker) => ({
-            label: marker.label,
-            selected: marker.answers,
-        })),
-    };
-}
-
 export default {
     name: "label-image",
     displayName: "Label Image",
     widget: LabelImageWithDependencies,
     isLintable: true,
-    getStartUserInput,
-    getCorrectUserInput,
+    getStartUserInput: getLabelImageStartUserInput,
+    getCorrectUserInput: getLabelImageCorrectUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof LabelImageWithDependencies>;
 

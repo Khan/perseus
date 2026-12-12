@@ -1,3 +1,4 @@
+import {getOrdererStartUserInput} from "@khanacademy/perseus-core";
 import $ from "jquery";
 import * as React from "react";
 import ReactDOM from "react-dom";
@@ -746,10 +747,6 @@ function getUserInputFromSerializedState(
     return {current: serializedState.current.map((e) => e.content)};
 }
 
-function getStartUserInput(): PerseusOrdererUserInput {
-    return {current: []};
-}
-
 const WrappedOrderer = withDependencies(Orderer);
 
 export default {
@@ -758,6 +755,6 @@ export default {
     hidden: true,
     widget: WrappedOrderer,
     isLintable: true,
-    getStartUserInput,
+    getStartUserInput: getOrdererStartUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof WrappedOrderer>;

@@ -1,4 +1,9 @@
-import {Errors, PerseusError} from "@khanacademy/perseus-core";
+import {
+    Errors,
+    getInteractiveGraphCorrectUserInput,
+    getInteractiveGraphStartUserInput,
+    PerseusError,
+} from "@khanacademy/perseus-core";
 import * as React from "react";
 
 import {PerseusI18nContext} from "../../components/i18n-context";
@@ -15,7 +20,6 @@ import type {UnsupportedWidgetPromptJSON} from "../../widget-ai-utils/unsupporte
 import type {
     PerseusGraphType,
     PerseusInteractiveGraphWidgetOptions,
-    InteractiveGraphPublicWidgetOptions,
     PerseusInteractiveGraphUserInput,
 } from "@khanacademy/perseus-core";
 
@@ -147,22 +151,12 @@ function getUserInputFromSerializedState(
     return serializedState.graph;
 }
 
-function getStartUserInput(options: InteractiveGraphPublicWidgetOptions) {
-    return options.graph;
-}
-
-function getCorrectUserInput(
-    options: PerseusInteractiveGraphWidgetOptions,
-): PerseusInteractiveGraphUserInput {
-    return options.correct;
-}
-
 export default {
     name: "interactive-graph",
     displayName: "Interactive graph",
     widget: InteractiveGraph,
-    getStartUserInput,
-    getCorrectUserInput,
+    getStartUserInput: getInteractiveGraphStartUserInput,
+    getCorrectUserInput: getInteractiveGraphCorrectUserInput,
     getUserInputFromSerializedState,
     supportsUngraded: true,
 } satisfies WidgetExports<typeof InteractiveGraph>;

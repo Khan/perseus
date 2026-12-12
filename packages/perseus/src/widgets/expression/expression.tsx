@@ -1,5 +1,9 @@
 import {KeypadContext} from "@khanacademy/keypad-context";
 import {KeypadInput} from "@khanacademy/math-input";
+import {
+    getExpressionStartUserInput,
+    getExpressionCorrectUserInput,
+} from "@khanacademy/perseus-core";
 import {View} from "@khanacademy/wonder-blocks-core";
 import {BodyText} from "@khanacademy/wonder-blocks-typography";
 import {StyleSheet} from "aphrodite";
@@ -376,10 +380,6 @@ function getUserInputFromSerializedState(
     return normalizeTex(serializedState.value);
 }
 
-function getStartUserInput(): PerseusExpressionUserInput {
-    return "";
-}
-
 function getOneCorrectAnswerFromRubric(
     rubric: PerseusExpressionWidgetOptions,
 ): string | null | undefined {
@@ -394,17 +394,6 @@ function getOneCorrectAnswerFromRubric(
     return correctAnswers[0].value;
 }
 
-function getCorrectUserInput(
-    options: PerseusExpressionWidgetOptions,
-): PerseusExpressionUserInput {
-    for (const form of options.answerForms) {
-        if (form.considered === "correct") {
-            return form.value;
-        }
-    }
-    return "";
-}
-
 export default {
     name: "expression",
     displayName: "Expression / Equation",
@@ -414,7 +403,7 @@ export default {
     isLintable: true,
 
     getOneCorrectAnswerFromRubric,
-    getStartUserInput,
-    getCorrectUserInput,
+    getStartUserInput: getExpressionStartUserInput,
+    getCorrectUserInput: getExpressionCorrectUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof Expression>;

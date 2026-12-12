@@ -1,3 +1,7 @@
+import {
+    getNumberLineStartUserInput,
+    getNumberLineCorrectUserInput,
+} from "./number-line-user-input";
 import {getNumberLinePublicWidgetOptions} from "./number-line-util";
 
 import type {NumberLinePublicWidgetOptions} from "./number-line-util";
@@ -37,6 +41,8 @@ const numberLineWidgetLogic: WidgetLogic<
     defaultWidgetOptions,
     getPublicWidgetOptions: getNumberLinePublicWidgetOptions,
     accessible: false,
+    getStartUserInput: getNumberLineStartUserInput,
+    getCorrectUserInput: getNumberLineCorrectUserInput,
 };
 
 export default numberLineWidgetLogic;

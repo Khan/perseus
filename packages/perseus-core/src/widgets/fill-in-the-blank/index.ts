@@ -1,3 +1,4 @@
+import {getFillInTheBlankStartUserInput} from "./fill-in-the-blank-user-input";
 import {getFillInTheBlankPublicWidgetOptions} from "./fill-in-the-blank-util";
 
 import type {FillInTheBlankPublicWidgetOptions} from "./fill-in-the-blank-util";
@@ -25,6 +26,7 @@ const fillInTheBlankWidgetLogic: WidgetLogic<
         ...props,
         ...traverseRenderer(props),
     }),
+    getStartUserInput: getFillInTheBlankStartUserInput,
 };
 
 export default fillInTheBlankWidgetLogic;

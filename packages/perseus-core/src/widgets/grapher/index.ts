@@ -1,3 +1,7 @@
+import {
+    getGrapherCorrectUserInput,
+    getGrapherStartUserInput,
+} from "./grapher-user-input";
 import {getGrapherPublicWidgetOptions} from "./grapher-util";
 
 import type {GrapherPublicWidgetOptions} from "./grapher-util";
@@ -39,6 +43,8 @@ const grapherWidgetLogic: WidgetLogic<
         !options.graph.backgroundImage.url &&
         options.availableTypes.length === 1 &&
         options.availableTypes[0] !== "quadratic",
+    getStartUserInput: getGrapherStartUserInput,
+    getCorrectUserInput: getGrapherCorrectUserInput,
 };
 
 export default grapherWidgetLogic;

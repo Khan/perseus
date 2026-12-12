@@ -1,3 +1,4 @@
+import {getCSProgramStartUserInput} from "./cs-program-user-input";
 import {getCSProgramPublicWidgetOptions} from "./cs-program-util";
 
 import type {PerseusCSProgramWidgetOptions} from "../../data-schema";
@@ -23,6 +24,7 @@ const csProgramWidgetLogic: WidgetLogic<
     supportedAlignments: ["block", "full-width"],
     getPublicWidgetOptions: getCSProgramPublicWidgetOptions,
     accessible: false,
+    getStartUserInput: getCSProgramStartUserInput,
 };
 
 export default csProgramWidgetLogic;

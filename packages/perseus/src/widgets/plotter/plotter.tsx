@@ -1,8 +1,9 @@
 /* eslint-disable max-lines */
 import {KhanMath} from "@khanacademy/kmath";
 import {
+    getPlotterCorrectUserInput,
+    getPlotterStartUserInput,
     type PerseusPlotterUserInput,
-    type PerseusPlotterWidgetOptions,
     type PlotterPublicWidgetOptions,
 } from "@khanacademy/perseus-core";
 import {
@@ -1204,18 +1205,6 @@ class Plotter extends React.Component<Props, State> implements Widget {
     }
 }
 
-function getStartUserInput(
-    options: PlotterPublicWidgetOptions,
-): PerseusPlotterUserInput {
-    return options.starting;
-}
-
-function getCorrectUserInput(
-    options: PerseusPlotterWidgetOptions,
-): PerseusPlotterUserInput {
-    return options.correct;
-}
-
 /**
  * @deprecated and likely a very broken API
  * [LEMS-3185] do not trust serializedState
@@ -1233,7 +1222,7 @@ export default {
     displayName: "Plotter",
     hidden: true,
     widget: WrappedPlotter,
-    getCorrectUserInput,
-    getStartUserInput,
+    getCorrectUserInput: getPlotterCorrectUserInput,
+    getStartUserInput: getPlotterStartUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof WrappedPlotter>;

@@ -1,3 +1,4 @@
+import {getFillInTheBlankStartUserInput} from "@khanacademy/perseus-core";
 import * as React from "react";
 import {forwardRef, useImperativeHandle} from "react";
 
@@ -132,15 +133,11 @@ const FillInTheBlankWidget = forwardRef<Widget, FillInTheBlankProps>(
     },
 );
 
-function getStartUserInput(): PerseusFillInTheBlankUserInput {
-    return {};
-}
-
 export default {
     name: "fill-in-the-blank",
     displayName: "Fill in the Blank",
     widget: FillInTheBlankWidget,
     isLintable: false,
     hidden: true,
-    getStartUserInput,
+    getStartUserInput: getFillInTheBlankStartUserInput,
 } satisfies WidgetExports<typeof FillInTheBlankWidget>;

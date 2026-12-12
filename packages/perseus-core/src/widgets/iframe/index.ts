@@ -1,3 +1,4 @@
+import {getIFrameStartUserInput} from "./iframe-user-input";
 import {getIFramePublicWidgetOptions} from "./iframe-util";
 
 import type {PerseusIFrameWidgetOptions} from "../../data-schema";
@@ -20,6 +21,7 @@ const iframeWidgetLogic: WidgetLogic<
     defaultWidgetOptions,
     getPublicWidgetOptions: getIFramePublicWidgetOptions,
     accessible: false,
+    getStartUserInput: getIFrameStartUserInput,
 };
 
 export default iframeWidgetLogic;

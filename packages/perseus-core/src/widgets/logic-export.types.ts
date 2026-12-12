@@ -83,4 +83,25 @@ export type WidgetLogic<TWidgetOptions, TPublicWidgetOptions = never> = {
      * be shared with the client.
      */
     getPublicWidgetOptions?: (options: TWidgetOptions) => TPublicWidgetOptions;
+
+    /**
+     * The user input a widget starts with, before the learner interacts with
+     * it. Some widgets use it to store their shuffled state, which is why
+     * it's given the problem number (the shuffle's seed).
+     *
+     * It's given the public widget options when there are some, since it
+     * runs on the client.
+     */
+    getStartUserInput?: (
+        options: [TPublicWidgetOptions] extends [never]
+            ? TWidgetOptions
+            : TPublicWidgetOptions,
+        problemNum: number,
+    ) => unknown;
+
+    /**
+     * The correct user input for a widget, used as the start state of static
+     * widgets (which show the answer and can't be changed).
+     */
+    getCorrectUserInput?: (options: TWidgetOptions) => unknown;
 };

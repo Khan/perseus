@@ -1,3 +1,4 @@
+import {getRadioStartUserInput} from "./radio-user-input";
 import {getRadioPublicWidgetOptions} from "./radio-util";
 
 import type {RadioPublicWidgetOptions} from "./radio-util";
@@ -29,6 +30,7 @@ const radioWidgetLogic: WidgetLogic<
     defaultWidgetOptions: defaultWidgetOptions,
     getPublicWidgetOptions: getRadioPublicWidgetOptions,
     accessible: true,
+    getStartUserInput: getRadioStartUserInput,
 };
 
 export default radioWidgetLogic;

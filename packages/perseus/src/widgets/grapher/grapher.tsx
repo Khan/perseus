@@ -8,6 +8,8 @@ import {
     convertGrapherUserInputToInteractiveGraph,
     convertInteractiveGraphUserInputToGrapher,
     deepClone,
+    getGrapherCorrectUserInput,
+    getGrapherStartUserInput,
     GrapherUtil,
 } from "@khanacademy/perseus-core";
 import {semanticColor, tokenValue} from "@khanacademy/wonder-blocks-tokens";
@@ -29,8 +31,6 @@ import {getPromptJSON as _getPromptJSON} from "../../widget-ai-utils/grapher/gra
 import InteractiveGraph from "../interactive-graphs/interactive-graph";
 
 import {
-    DEFAULT_GRAPHER_PROPS,
-    chooseType,
     defaultPlotProps,
     getGridAndSnapSteps,
     maybePointsFromNormalized,
@@ -50,7 +50,6 @@ import type {GrapherPromptJSON} from "../../widget-ai-utils/grapher/grapher-ai-u
 import type {
     PerseusGrapherWidgetOptions,
     PerseusGrapherUserInput,
-    GrapherPublicWidgetOptions,
     GrapherFunctionType,
     FunctionTypeMappingKeys,
     Interval,
@@ -672,31 +671,6 @@ function getUserInputFromSerializedState(
     return serializedState.plot;
 }
 
-function getStartUserInput(
-    options: GrapherPublicWidgetOptions,
-): PerseusGrapherUserInput {
-    // If there's only one type, the graph type is deterministic
-    if (options.availableTypes.length === 1) {
-        const graph = options.graph;
-        const type = chooseType(options.availableTypes);
-        if (type) {
-            return defaultPlotProps(type, graph);
-        }
-    }
-
-    return DEFAULT_GRAPHER_PROPS.plot;
-}
-
-function getCorrectUserInput(
-    options: PerseusGrapherWidgetOptions,
-): PerseusGrapherUserInput {
-    invariant(
-        options.correct,
-        "getCorrectUserInput should only be called for static widgets",
-    );
-    return options.correct;
-}
-
 const WrappedGrapher = withDependencies(Grapher);
 
 export default {
@@ -705,6 +679,6 @@ export default {
     hidden: true,
     widget: WrappedGrapher,
     getUserInputFromSerializedState,
-    getStartUserInput,
-    getCorrectUserInput,
+    getStartUserInput: getGrapherStartUserInput,
+    getCorrectUserInput: getGrapherCorrectUserInput,
 } satisfies WidgetExports<typeof WrappedGrapher>;

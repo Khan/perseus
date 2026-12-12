@@ -7,6 +7,7 @@
  *  but could also be used for embedding viz's hosted elsewhere.
  */
 
+import {getIFrameStartUserInput} from "@khanacademy/perseus-core";
 import React, {forwardRef, useEffect, useImperativeHandle} from "react";
 
 import {usePerseusI18n} from "../../components/i18n-context";
@@ -161,19 +162,12 @@ function getUserInputFromSerializedState(
     return {status: serializedState.status, message: serializedState.message};
 }
 
-function getStartUserInput(): PerseusIFrameUserInput {
-    return {
-        status: "incomplete",
-        message: null,
-    };
-}
-
 export default {
     name: "iframe",
     displayName: "Iframe (deprecated)",
     widget: Iframe,
     // Let's not expose it to all content creators yet
     hidden: true,
-    getStartUserInput,
+    getStartUserInput: getIFrameStartUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof Iframe>;

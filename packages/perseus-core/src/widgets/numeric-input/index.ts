@@ -1,3 +1,7 @@
+import {
+    getNumericInputStartUserInput,
+    getNumericInputCorrectUserInput,
+} from "./numeric-input-user-input";
 import {getNumericInputPublicWidgetOptions} from "./numeric-input-util";
 
 import type {NumericInputPublicWidgetOptions} from "./numeric-input-util";
@@ -32,6 +36,8 @@ const numericInputWidgetLogic: WidgetLogic<
     supportedAlignments: ["inline-block"],
     getPublicWidgetOptions: getNumericInputPublicWidgetOptions,
     accessible: true,
+    getStartUserInput: getNumericInputStartUserInput,
+    getCorrectUserInput: getNumericInputCorrectUserInput,
 };
 
 export default numericInputWidgetLogic;

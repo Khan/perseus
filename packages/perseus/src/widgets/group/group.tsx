@@ -7,16 +7,14 @@
  * learner-facing, but new content cannot be made with Group.
  */
 
+import {getGroupStartUserInput} from "@khanacademy/perseus-core";
 import classNames from "classnames";
 import * as React from "react";
 
 import {PerseusI18nContext} from "../../components/i18n-context";
 import {ApiOptions} from "../../perseus-api";
 import Renderer from "../../renderer";
-import {
-    sharedInitializeUserInput,
-    deriveUserInputFromSerializedState,
-} from "../../user-input-manager";
+import {deriveUserInputFromSerializedState} from "../../user-input-manager";
 import {getPromptJSON as _getPromptJSON} from "../../widget-ai-utils/group/group-ai-utils";
 
 import type {
@@ -30,7 +28,6 @@ import type {GroupPromptJSON} from "../../widget-ai-utils/group/group-ai-utils";
 import type {
     PerseusGroupUserInput,
     PerseusGroupWidgetOptions,
-    PerseusRenderer,
 } from "@khanacademy/perseus-core";
 
 type Props = WidgetProps<PerseusGroupWidgetOptions, PerseusGroupUserInput>;
@@ -122,13 +119,6 @@ class Group extends React.Component<Props> implements Widget {
     }
 }
 
-function getStartUserInput(
-    options: PerseusRenderer,
-    problemNum: number,
-): PerseusGroupUserInput {
-    return sharedInitializeUserInput(options.widgets, problemNum);
-}
-
 function getUserInputFromSerializedState(
     serializedState: unknown,
     widgetOptions: PerseusGroupWidgetOptions,
@@ -145,6 +135,6 @@ export default {
     widget: Group,
     hidden: true,
     isLintable: true,
-    getStartUserInput,
+    getStartUserInput: getGroupStartUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof Group>;

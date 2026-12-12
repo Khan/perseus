@@ -44,7 +44,9 @@ import type {
     Alignment,
     PerseusWidget,
     PerseusWidgetOptions,
+    PerseusWidgetsMap,
 } from "../data-schema";
+import type {UserInputMap} from "../validation.types";
 
 const widgets = new Registry<WidgetLogic<any, any>>("Core widget registry");
 
@@ -73,6 +75,66 @@ export const getPublicWidgetOptionsFunction = (
 export function getDefaultWidgetOptions(type: string) {
     const widgetLogic = widgets.get(type);
     return widgetLogic?.defaultWidgetOptions || {};
+}
+
+/**
+ * Returns the user input that a widget starts with, or undefined when the
+ * widget has no user input (e.g. image, explanation).
+ */
+export function getStartUserInput(
+    type: string,
+    options: unknown,
+    problemNum: number,
+): unknown {
+    return widgets.get(type)?.getStartUserInput?.(options, problemNum);
+}
+
+/**
+ * Returns the correct user input for a widget, or undefined when the widget
+ * can't give one.
+ */
+export function getCorrectUserInput(type: string, options: unknown): unknown {
+    return widgets.get(type)?.getCorrectUserInput?.(options);
+}
+
+/**
+ * Initialize the starting UserInput state for all the widgets in a renderer:
+ * - for static widgets, that's the correct UserInput
+ * - some widgets just like having something to start with
+ * - some widgets use initial UserInput state as the "shuffled state"
+ *   (which is why we need problemNum since it's the seed)
+ *
+ * This is the renderer-independent version of the web renderer's
+ * `sharedInitializeUserInput`, so that other renderers (such as the React
+ * Native one) start from exactly the same state.
+ */
+export function initializeUserInput(
+    widgetOptions: PerseusWidgetsMap | undefined,
+    problemNum: number,
+): UserInputMap {
+    const startUserInput: UserInputMap = {};
+
+    if (!widgetOptions) {
+        return startUserInput;
+    }
+
+    Object.entries(widgetOptions).forEach(([id, widgetInfo]) => {
+        const logic = widgets.get(widgetInfo.type);
+        if (widgetInfo.static && logic?.getCorrectUserInput) {
+            // eslint-disable-next-line no-restricted-syntax -- the registry is untyped
+            startUserInput[id] = logic.getCorrectUserInput(
+                widgetInfo.options,
+            ) as any;
+        } else if (logic?.getStartUserInput) {
+            // eslint-disable-next-line no-restricted-syntax -- the registry is untyped
+            startUserInput[id] = logic.getStartUserInput(
+                widgetInfo.options,
+                problemNum ?? 0,
+            ) as any;
+        }
+    });
+
+    return startUserInput;
 }
 
 export function isAccessible(

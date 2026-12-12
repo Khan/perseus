@@ -1,3 +1,4 @@
+import {getOrdererStartUserInput} from "./orderer-user-input";
 import {
     getOrdererPublicWidgetOptions,
     mergeCards,
@@ -29,6 +30,7 @@ const ordererWidgetLogic: WidgetLogic<
     defaultWidgetOptions,
     getPublicWidgetOptions: getOrdererPublicWidgetOptions,
     accessible: false,
+    getStartUserInput: getOrdererStartUserInput,
 };
 
 export default ordererWidgetLogic;

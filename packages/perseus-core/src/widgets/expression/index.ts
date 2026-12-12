@@ -1,3 +1,7 @@
+import {
+    getExpressionStartUserInput,
+    getExpressionCorrectUserInput,
+} from "./expression-user-input";
 import {getExpressionPublicWidgetOptions} from "./expression-util";
 
 import type {ExpressionPublicWidgetOptions} from "./expression-util";
@@ -23,6 +27,8 @@ const expressionWidgetLogic: WidgetLogic<
     supportedAlignments: ["inline-block"],
     getPublicWidgetOptions: getExpressionPublicWidgetOptions,
     accessible: true,
+    getStartUserInput: getExpressionStartUserInput,
+    getCorrectUserInput: getExpressionCorrectUserInput,
 };
 
 export default expressionWidgetLogic;

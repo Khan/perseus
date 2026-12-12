@@ -5,6 +5,7 @@
  * is "short answer" type questions.
  */
 
+import {getFreeResponseStartUserInput} from "@khanacademy/perseus-core";
 import {announceMessage} from "@khanacademy/wonder-blocks-announcer";
 import {View} from "@khanacademy/wonder-blocks-core";
 import {TextArea} from "@khanacademy/wonder-blocks-form";
@@ -122,12 +123,6 @@ export const FreeResponse = forwardRef<Widget, Props>(function FreeResponse(
     );
 });
 
-function getStartUserInput(): PerseusFreeResponseUserInput {
-    return {
-        currentValue: "",
-    };
-}
-
 // eslint-disable-next-line no-restricted-syntax
 export default {
     name: "free-response",
@@ -138,8 +133,8 @@ export default {
     // FreeResponse doesn't serialize user input,
     // so just bring up the default user input when restoring
     // (which we likely never should/will for FreeResponse)
-    getUserInputFromSerializedState: getStartUserInput,
-    getStartUserInput,
+    getUserInputFromSerializedState: getFreeResponseStartUserInput,
+    getStartUserInput: getFreeResponseStartUserInput,
 } as WidgetExports<typeof FreeResponse>;
 
 const styles = StyleSheet.create({

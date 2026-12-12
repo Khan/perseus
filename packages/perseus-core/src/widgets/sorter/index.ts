@@ -1,3 +1,4 @@
+import {getSorterStartUserInput} from "./sorter-user-input";
 import {getSorterPublicWidgetOptions} from "./sorter-util";
 
 import type {SorterPublicWidgetOptions} from "./sorter-util";
@@ -18,6 +19,7 @@ const sorterWidgetLogic: WidgetLogic<
     defaultWidgetOptions,
     getPublicWidgetOptions: getSorterPublicWidgetOptions,
     accessible: false,
+    getStartUserInput: getSorterStartUserInput,
 };
 
 export default sorterWidgetLogic;

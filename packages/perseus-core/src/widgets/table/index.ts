@@ -1,3 +1,4 @@
+import {getTableStartUserInput} from "./table-user-input";
 import {getTablePublicWidgetOptions} from "./table-util";
 
 import type {TablePublicWidgetOptions} from "./table-util";
@@ -28,6 +29,7 @@ const tableWidgetLogic: WidgetLogic<
     defaultWidgetOptions,
     getPublicWidgetOptions: getTablePublicWidgetOptions,
     accessible: true,
+    getStartUserInput: getTableStartUserInput,
 };
 
 export default tableWidgetLogic;

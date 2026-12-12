@@ -1,3 +1,4 @@
+import {getGroupStartUserInput} from "./group-user-input";
 import {getGroupPublicWidgetOptions} from "./group-util";
 
 import type {GroupPublicWidgetOptions} from "./group-util";
@@ -23,6 +24,7 @@ const groupWidgetLogic: WidgetLogic<
     accessible: false,
     traverseChildWidgets: traverseChildWidgets,
     getPublicWidgetOptions: getGroupPublicWidgetOptions,
+    getStartUserInput: getGroupStartUserInput,
 };
 
 export default groupWidgetLogic;

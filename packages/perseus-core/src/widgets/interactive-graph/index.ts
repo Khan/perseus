@@ -1,4 +1,8 @@
 import accessible from "./accessible";
+import {
+    getInteractiveGraphStartUserInput,
+    getInteractiveGraphCorrectUserInput,
+} from "./interactive-graph-user-input";
 import {getInteractiveGraphPublicWidgetOptions} from "./interactive-graph-util";
 
 import type {InteractiveGraphPublicWidgetOptions} from "./interactive-graph-util";
@@ -43,6 +47,8 @@ const interactiveGraphWidgetLogic: WidgetLogic<
     defaultWidgetOptions,
     getPublicWidgetOptions: getInteractiveGraphPublicWidgetOptions,
     accessible,
+    getStartUserInput: getInteractiveGraphStartUserInput,
+    getCorrectUserInput: getInteractiveGraphCorrectUserInput,
 };
 
 export default interactiveGraphWidgetLogic;

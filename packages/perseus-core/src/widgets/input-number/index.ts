@@ -1,3 +1,8 @@
+import {
+    getNumericInputCorrectUserInput,
+    getNumericInputStartUserInput,
+} from "../numeric-input/numeric-input-user-input";
+
 import {getInputNumberPublicWidgetOptions} from "./input-number-util";
 
 import type {InputNumberPublicWidgetOptions} from "./input-number-util";
@@ -26,6 +31,9 @@ const inputNumberWidgetLogic: WidgetLogic<
     InputNumberPublicWidgetOptions
 > = {
     name: "input-number",
+    // Input number was replaced by numeric input, and shares its user input.
+    getStartUserInput: getNumericInputStartUserInput,
+    getCorrectUserInput: getNumericInputCorrectUserInput,
     version: {major: 1, minor: 0},
     defaultWidgetOptions,
     supportedAlignments: ["inline-block"],

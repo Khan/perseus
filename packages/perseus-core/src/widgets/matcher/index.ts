@@ -1,3 +1,4 @@
+import {getMatcherStartUserInput} from "./matcher-user-input";
 import {getMatcherPublicWidgetOptions} from "./matcher-util";
 
 import type {MatcherPublicWidgetOptions} from "./matcher-util";
@@ -20,6 +21,7 @@ const matcherWidgetLogic: WidgetLogic<
     defaultWidgetOptions,
     getPublicWidgetOptions: getMatcherPublicWidgetOptions,
     accessible: false,
+    getStartUserInput: getMatcherStartUserInput,
 };
 
 export default matcherWidgetLogic;

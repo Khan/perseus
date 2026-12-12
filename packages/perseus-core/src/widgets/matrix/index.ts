@@ -1,3 +1,7 @@
+import {
+    getMatrixStartUserInput,
+    getMatrixCorrectUserInput,
+} from "./matrix-user-input";
 import {getMatrixPublicWidgetOptions} from "./matrix-util";
 
 import type {MatrixPublicWidgetOptions} from "./matrix-util";
@@ -19,6 +23,8 @@ const matrixWidgetLogic: WidgetLogic<
     defaultWidgetOptions,
     getPublicWidgetOptions: getMatrixPublicWidgetOptions,
     accessible: false,
+    getStartUserInput: getMatrixStartUserInput,
+    getCorrectUserInput: getMatrixCorrectUserInput,
 };
 
 export default matrixWidgetLogic;

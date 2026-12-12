@@ -1,3 +1,4 @@
+import {getFreeResponseStartUserInput} from "./free-response-user-input";
 import {getFreeResponsePublicWidgetOptions} from "./free-response-util";
 
 import type {FreeResponsePublicWidgetOptions} from "./free-response-util";
@@ -25,6 +26,7 @@ const freeResponseWidgetLogic: WidgetLogic<
     name: "free-response",
     defaultWidgetOptions,
     getPublicWidgetOptions: getFreeResponsePublicWidgetOptions,
+    getStartUserInput: getFreeResponseStartUserInput,
 };
 
 export default freeResponseWidgetLogic;

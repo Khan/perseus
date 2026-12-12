@@ -2,6 +2,7 @@
  * This widget is for embedding Khan Academy CS programs.
  */
 
+import {getCSProgramStartUserInput} from "@khanacademy/perseus-core";
 import {StyleSheet, css} from "aphrodite";
 import React, {forwardRef, useEffect, useImperativeHandle} from "react";
 
@@ -203,18 +204,11 @@ function getUserInputFromSerializedState(
     return {status: serializedState.status, message: serializedState.message};
 }
 
-function getStartUserInput(): PerseusCSProgramUserInput {
-    return {
-        status: "incomplete",
-        message: null,
-    };
-}
-
 export default {
     name: "cs-program",
     displayName: "CS Program",
     widget: CSProgram,
     hidden: true,
-    getStartUserInput,
+    getStartUserInput: getCSProgramStartUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof CSProgram>;

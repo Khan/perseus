@@ -1,4 +1,8 @@
 import {
+    getLabelImageStartUserInput,
+    getLabelImageCorrectUserInput,
+} from "./label-image-user-input";
+import {
     getLabelImagePublicWidgetOptions,
     isLabelImageAccessible,
 } from "./label-image-util";
@@ -28,6 +32,8 @@ const labelImageWidgetLogic: WidgetLogic<
     // Function determining if a label image is accessible.
     // Label Images is inaccessible if it does not have alt text for the image.
     accessible: isLabelImageAccessible,
+    getStartUserInput: getLabelImageStartUserInput,
+    getCorrectUserInput: getLabelImageCorrectUserInput,
 };
 
 export default labelImageWidgetLogic;

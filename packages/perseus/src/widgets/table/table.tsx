@@ -1,4 +1,4 @@
-import {deepClone} from "@khanacademy/perseus-core";
+import {deepClone, getTableStartUserInput} from "@khanacademy/perseus-core";
 import React, {forwardRef, useImperativeHandle, useRef} from "react";
 import ReactDOM from "react-dom";
 import invariant from "tiny-invariant";
@@ -6,7 +6,6 @@ import invariant from "tiny-invariant";
 import {usePerseusI18n} from "../../components/i18n-context";
 import SimpleKeypadInput from "../../components/simple-keypad-input";
 import Renderer from "../../renderer";
-import Util from "../../util";
 
 import type {FocusPath, Widget, WidgetExports, WidgetProps} from "../../types";
 import type {
@@ -213,15 +212,6 @@ const Table = forwardRef<Widget, Props>(function Table(props, ref) {
     );
 });
 
-function getStartUserInput(
-    options: PerseusTableWidgetOptions,
-): PerseusTableUserInput {
-    // Remove answers before passing to widget
-    const rows = options.rows;
-    const columns = options.columns;
-    return Util.stringArrayOfSize2D({rows, columns});
-}
-
 // TODO(LEMS-3185): remove serializedState
 /**
  * @deprecated - do not use in new code.
@@ -238,6 +228,6 @@ export default {
     widget: Table,
     hidden: true,
     isLintable: true,
-    getStartUserInput,
+    getStartUserInput: getTableStartUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof Table>;

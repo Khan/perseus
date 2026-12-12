@@ -1,3 +1,7 @@
+import {
+    getDropdownStartUserInput,
+    getDropdownCorrectUserInput,
+} from "@khanacademy/perseus-core";
 import {View} from "@khanacademy/wonder-blocks-core";
 import {OptionItem, SingleSelect} from "@khanacademy/wonder-blocks-dropdown";
 import {BodyText} from "@khanacademy/wonder-blocks-typography";
@@ -220,23 +224,11 @@ function getUserInputFromSerializedState(
     return {value: serializedState.selected};
 }
 
-function getStartUserInput(): PerseusDropdownUserInput {
-    return {
-        value: 0,
-    };
-}
-
-function getCorrectUserInput(
-    options: PerseusDropdownWidgetOptions,
-): PerseusDropdownUserInput {
-    return {value: options.choices.findIndex((c) => c.correct) + 1};
-}
-
 export default {
     name: "dropdown",
     displayName: "Drop down",
     widget: Dropdown,
-    getStartUserInput,
-    getCorrectUserInput,
+    getStartUserInput: getDropdownStartUserInput,
+    getCorrectUserInput: getDropdownCorrectUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof Dropdown>;

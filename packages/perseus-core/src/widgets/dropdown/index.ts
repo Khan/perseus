@@ -1,3 +1,7 @@
+import {
+    getDropdownStartUserInput,
+    getDropdownCorrectUserInput,
+} from "./dropdown-user-input";
 import {getDropdownPublicWidgetOptions} from "./dropdown-util";
 
 import type {DropdownPublicWidgetOptions} from "./dropdown-util";
@@ -23,6 +27,8 @@ const dropdownWidgetLogic: WidgetLogic<
     supportedAlignments: ["inline-block"],
     getPublicWidgetOptions: getDropdownPublicWidgetOptions,
     accessible: true,
+    getStartUserInput: getDropdownStartUserInput,
+    getCorrectUserInput: getDropdownCorrectUserInput,
 };
 
 export default dropdownWidgetLogic;

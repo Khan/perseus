@@ -1,4 +1,8 @@
-import {getMatrixSize} from "@khanacademy/perseus-core";
+import {
+    getMatrixCorrectUserInput,
+    getMatrixSize,
+    getMatrixStartUserInput,
+} from "@khanacademy/perseus-core";
 import {border} from "@khanacademy/wonder-blocks-tokens";
 import {StyleSheet} from "aphrodite";
 import classNames from "classnames";
@@ -25,7 +29,6 @@ import type {MatrixPromptJSON} from "../../widget-ai-utils/matrix/matrix-ai-util
 import type {
     MatrixPublicWidgetOptions,
     PerseusMatrixUserInput,
-    PerseusMatrixWidgetOptions,
 } from "@khanacademy/perseus-core";
 
 const {assert} = InteractiveUtil;
@@ -470,18 +473,6 @@ class Matrix extends React.Component<Props, State> implements Widget {
     }
 }
 
-function getStartUserInput(): PerseusMatrixUserInput {
-    return {answers: [[]]};
-}
-
-function getCorrectUserInput(
-    options: PerseusMatrixWidgetOptions,
-): PerseusMatrixUserInput {
-    return {
-        answers: options.answers.map((row) => row.map((num) => String(num))),
-    };
-}
-
 /**
  * @deprecated and likely a very broken API
  * [LEMS-3185] do not trust serializedState
@@ -500,7 +491,7 @@ export default {
     hidden: true,
     widget: WrappedMatrix,
     isLintable: true,
-    getStartUserInput,
-    getCorrectUserInput,
+    getStartUserInput: getMatrixStartUserInput,
+    getCorrectUserInput: getMatrixCorrectUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof WrappedMatrix>;

@@ -186,6 +186,61 @@ export type * from "./widgets/logic-export.types";
 
 /** @hidden */
 export * as CoreWidgetRegistry from "./widgets/core-widget-registry";
+export {initializeUserInput} from "./widgets/core-widget-registry";
+
+// Each widget's start and correct user input, shared by every renderer.
+export {
+    getGrapherStartUserInput,
+    getGrapherCorrectUserInput,
+} from "./widgets/grapher/grapher-user-input";
+export {
+    getCategorizerStartUserInput,
+    getCategorizerCorrectUserInput,
+} from "./widgets/categorizer/categorizer-user-input";
+export {getCSProgramStartUserInput} from "./widgets/cs-program/cs-program-user-input";
+export {
+    getDropdownStartUserInput,
+    getDropdownCorrectUserInput,
+} from "./widgets/dropdown/dropdown-user-input";
+export {
+    getExpressionStartUserInput,
+    getExpressionCorrectUserInput,
+} from "./widgets/expression/expression-user-input";
+export {getFillInTheBlankStartUserInput} from "./widgets/fill-in-the-blank/fill-in-the-blank-user-input";
+export {getFreeResponseStartUserInput} from "./widgets/free-response/free-response-user-input";
+export {getGroupStartUserInput} from "./widgets/group/group-user-input";
+export {getIFrameStartUserInput} from "./widgets/iframe/iframe-user-input";
+export {
+    getInteractiveGraphStartUserInput,
+    getInteractiveGraphCorrectUserInput,
+} from "./widgets/interactive-graph/interactive-graph-user-input";
+export {
+    getLabelImageStartUserInput,
+    getLabelImageCorrectUserInput,
+} from "./widgets/label-image/label-image-user-input";
+export {getMatcherStartUserInput} from "./widgets/matcher/matcher-user-input";
+export {
+    getMatrixStartUserInput,
+    getMatrixCorrectUserInput,
+} from "./widgets/matrix/matrix-user-input";
+export {
+    getNumberLineStartUserInput,
+    getNumberLineCorrectUserInput,
+} from "./widgets/number-line/number-line-user-input";
+export {
+    getNumericInputStartUserInput,
+    getNumericInputCorrectUserInput,
+    findCommonFractions,
+    findPrecision,
+} from "./widgets/numeric-input/numeric-input-user-input";
+export {getOrdererStartUserInput} from "./widgets/orderer/orderer-user-input";
+export {
+    getPlotterStartUserInput,
+    getPlotterCorrectUserInput,
+} from "./widgets/plotter/plotter-user-input";
+export {getRadioStartUserInput} from "./widgets/radio/radio-user-input";
+export {getSorterStartUserInput} from "./widgets/sorter/sorter-user-input";
+export {getTableStartUserInput} from "./widgets/table/table-user-input";
 
 /** @hidden */
 export {

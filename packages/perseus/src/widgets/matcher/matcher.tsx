@@ -1,4 +1,4 @@
-import {shuffleMatcher} from "@khanacademy/perseus-core";
+import {getMatcherStartUserInput} from "@khanacademy/perseus-core";
 import {useOnMountEffect} from "@khanacademy/wonder-blocks-core";
 import {CircularSpinner} from "@khanacademy/wonder-blocks-progress-spinner";
 import {isTruthy} from "@khanacademy/wonder-stuff-core";
@@ -18,7 +18,6 @@ import type {MatcherPromptJSON} from "../../widget-ai-utils/matcher/matcher-ai-u
 import type {
     PerseusMatcherWidgetOptions,
     PerseusMatcherUserInput,
-    MatcherPublicWidgetOptions,
 } from "@khanacademy/perseus-core";
 
 const HACKY_CSS_CLASSNAME = "perseus-widget-matcher";
@@ -192,15 +191,6 @@ const Matcher = forwardRef<MatcherHandle, Props>(function Matcher(props, ref) {
     );
 });
 
-function getStartUserInput(
-    options: MatcherPublicWidgetOptions,
-    problemNum: number,
-): PerseusMatcherUserInput {
-    const shuffled = shuffleMatcher(options, problemNum);
-
-    return shuffled;
-}
-
 /**
  * @deprecated and likely a very broken API
  * [LEMS-3185] do not trust serializedState
@@ -220,7 +210,7 @@ export default {
     hidden: true,
     widget: Matcher,
     isLintable: true,
-    getStartUserInput,
+    getStartUserInput: getMatcherStartUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof Matcher>;
 

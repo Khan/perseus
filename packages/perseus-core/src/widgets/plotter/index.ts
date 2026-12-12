@@ -1,3 +1,7 @@
+import {
+    getPlotterStartUserInput,
+    getPlotterCorrectUserInput,
+} from "./plotter-user-input";
 import {getPlotterPublicWidgetOptions} from "./plotter-util";
 
 import type {PlotterPublicWidgetOptions} from "./plotter-util";
@@ -31,6 +35,8 @@ const plotterWidgetLogic: WidgetLogic<
     defaultWidgetOptions,
     getPublicWidgetOptions: getPlotterPublicWidgetOptions,
     accessible: false,
+    getStartUserInput: getPlotterStartUserInput,
+    getCorrectUserInput: getPlotterCorrectUserInput,
 };
 
 export default plotterWidgetLogic;

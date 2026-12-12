@@ -1,24 +1,9 @@
-import {shuffleSorter} from "@khanacademy/perseus-core";
+import {getSorterStartUserInput} from "@khanacademy/perseus-core";
 
 import Sorter from "./sorter";
 
 import type {WidgetExports} from "../../types";
-import type {
-    SorterPublicWidgetOptions,
-    PerseusSorterUserInput,
-} from "@khanacademy/perseus-core";
-
-function getStartUserInput(
-    options: SorterPublicWidgetOptions,
-    problemNum: number,
-): PerseusSorterUserInput {
-    const shuffled = shuffleSorter(options, problemNum);
-
-    return {
-        options: shuffled,
-        changed: false,
-    };
-}
+import type {PerseusSorterUserInput} from "@khanacademy/perseus-core";
 
 /**
  * @deprecated and likely a very broken API
@@ -38,6 +23,6 @@ export default {
     displayName: "Sorter",
     widget: Sorter,
     isLintable: true,
-    getStartUserInput,
+    getStartUserInput: getSorterStartUserInput,
     getUserInputFromSerializedState,
 } satisfies WidgetExports<typeof Sorter>;

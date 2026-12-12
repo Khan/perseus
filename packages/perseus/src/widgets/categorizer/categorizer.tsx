@@ -1,4 +1,8 @@
-import {shuffle} from "@khanacademy/perseus-core";
+import {
+    getCategorizerCorrectUserInput,
+    getCategorizerStartUserInput,
+    shuffle,
+} from "@khanacademy/perseus-core";
 import {useOnMountEffect} from "@khanacademy/wonder-blocks-core";
 import {border, semanticColor, sizing} from "@khanacademy/wonder-blocks-tokens";
 import {css, StyleSheet} from "aphrodite";
@@ -299,28 +303,12 @@ function getUserInputFromSerializedState(
     return {values: serializedState.values};
 }
 
-/**
- * you need this along with _getAllWidgetsStartProps
- * to generate userInput for static widgets
- */
-function getCorrectUserInput(
-    options: PerseusCategorizerWidgetOptions,
-): PerseusCategorizerUserInput {
-    return {values: options.values};
-}
-
-function getStartUserInput(): PerseusCategorizerUserInput {
-    return {
-        values: [],
-    };
-}
-
 export default {
     name: "categorizer",
     displayName: "Categorizer",
     widget: Categorizer,
     getUserInputFromSerializedState,
-    getCorrectUserInput,
-    getStartUserInput,
+    getCorrectUserInput: getCategorizerCorrectUserInput,
+    getStartUserInput: getCategorizerStartUserInput,
     isLintable: true,
 } satisfies WidgetExports<typeof Categorizer, PerseusCategorizerUserInput>;

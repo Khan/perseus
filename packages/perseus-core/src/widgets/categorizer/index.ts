@@ -1,3 +1,7 @@
+import {
+    getCategorizerStartUserInput,
+    getCategorizerCorrectUserInput,
+} from "./categorizer-user-input";
 import {getCategorizerPublicWidgetOptions} from "./categorizer-util";
 
 import type {CategorizerPublicWidgetOptions} from "./categorizer-util";
@@ -19,6 +23,8 @@ const categorizerWidgetLogic: WidgetLogic<
     defaultWidgetOptions,
     getPublicWidgetOptions: getCategorizerPublicWidgetOptions,
     accessible: false,
+    getStartUserInput: getCategorizerStartUserInput,
+    getCorrectUserInput: getCategorizerCorrectUserInput,
 };
 
 export default categorizerWidgetLogic;
