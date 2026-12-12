@@ -4,6 +4,7 @@ import * as React from "react";
 import {View} from "react-native";
 
 import {Block} from "./content/block-content";
+import {OverlayHost} from "./ui/overlay";
 import {colors, typography} from "./ui/theme";
 import {WidgetSlot} from "./widget-slot";
 import {isWidgetInline} from "./widgets/registry";
@@ -104,16 +105,18 @@ export const Renderer = React.memo(function Renderer({
     );
 
     return (
-        <View>
-            {tree.map((node, i) => (
-                <Block
-                    key={i}
-                    node={node}
-                    context={context}
-                    contentKey={String(i)}
-                    tight={tightEnd && i === tree.length - 1}
-                />
-            ))}
-        </View>
+        <OverlayHost>
+            <View>
+                {tree.map((node, i) => (
+                    <Block
+                        key={i}
+                        node={node}
+                        context={context}
+                        contentKey={String(i)}
+                        tight={tightEnd && i === tree.length - 1}
+                    />
+                ))}
+            </View>
+        </OverlayHost>
     );
 });
