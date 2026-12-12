@@ -246,4 +246,135 @@ export const scenarios: ReadonlyArray<Scenario> = [
         expectedEmptyWidgets: [],
         expectedScore: {type: "points", earned: 1, total: 1},
     },
+    {
+        id: "label-image/text/all-correct",
+        description: "Labelling every dot correctly scores full points",
+        itemId: "label-image/text",
+        steps: [
+            {
+                widgetId: "label-image 1",
+                action: {
+                    type: "select-marker-answers",
+                    markerIndex: 0,
+                    answers: ["SUVs"],
+                },
+                expectedUserInput: {
+                    markers: [
+                        {
+                            label: "The fourth unlabeled bar line.",
+                            selected: ["SUVs"],
+                        },
+                        {label: "The third unlabeled bar line."},
+                        {label: "The second unlabeled bar line."},
+                        {label: "The first unlabeled bar line."},
+                    ],
+                },
+            },
+            {
+                widgetId: "label-image 1",
+                action: {
+                    type: "select-marker-answers",
+                    markerIndex: 1,
+                    answers: ["Trucks"],
+                },
+                expectedUserInput: {
+                    markers: [
+                        {
+                            label: "The fourth unlabeled bar line.",
+                            selected: ["SUVs"],
+                        },
+                        {
+                            label: "The third unlabeled bar line.",
+                            selected: ["Trucks"],
+                        },
+                        {label: "The second unlabeled bar line."},
+                        {label: "The first unlabeled bar line."},
+                    ],
+                },
+            },
+            {
+                widgetId: "label-image 1",
+                action: {
+                    type: "select-marker-answers",
+                    markerIndex: 2,
+                    answers: ["Cars"],
+                },
+                expectedUserInput: {
+                    markers: [
+                        {
+                            label: "The fourth unlabeled bar line.",
+                            selected: ["SUVs"],
+                        },
+                        {
+                            label: "The third unlabeled bar line.",
+                            selected: ["Trucks"],
+                        },
+                        {
+                            label: "The second unlabeled bar line.",
+                            selected: ["Cars"],
+                        },
+                        {label: "The first unlabeled bar line."},
+                    ],
+                },
+            },
+            {
+                widgetId: "label-image 1",
+                action: {
+                    type: "select-marker-answers",
+                    markerIndex: 3,
+                    answers: ["Vans"],
+                },
+                expectedUserInput: {
+                    markers: [
+                        {
+                            label: "The fourth unlabeled bar line.",
+                            selected: ["SUVs"],
+                        },
+                        {
+                            label: "The third unlabeled bar line.",
+                            selected: ["Trucks"],
+                        },
+                        {
+                            label: "The second unlabeled bar line.",
+                            selected: ["Cars"],
+                        },
+                        {
+                            label: "The first unlabeled bar line.",
+                            selected: ["Vans"],
+                        },
+                    ],
+                },
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "label-image/text/partly-labelled",
+        description: "Leaving dots unlabelled leaves the widget empty",
+        itemId: "label-image/text",
+        steps: [
+            {
+                widgetId: "label-image 1",
+                action: {
+                    type: "select-marker-answers",
+                    markerIndex: 0,
+                    answers: ["Trucks"],
+                },
+                expectedUserInput: {
+                    markers: [
+                        {
+                            label: "The fourth unlabeled bar line.",
+                            selected: ["Trucks"],
+                        },
+                        {label: "The third unlabeled bar line."},
+                        {label: "The second unlabeled bar line."},
+                        {label: "The first unlabeled bar line."},
+                    ],
+                },
+            },
+        ],
+        expectedEmptyWidgets: ["label-image 1"],
+        expectedScore: {type: "invalid"},
+    },
 ];

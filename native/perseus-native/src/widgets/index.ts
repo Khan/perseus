@@ -1,6 +1,7 @@
 import {explanationWidget} from "./explanation/explanation";
 import {expressionWidget} from "./expression/expression";
 import {imageWidget} from "./image/image";
+import {labelImageWidget} from "./label-image/label-image";
 import {numericInputWidget} from "./numeric-input/numeric-input";
 import {radioWidget} from "./radio/radio";
 import {registerWidget} from "./registry";
@@ -12,4 +13,5 @@ export function registerAllWidgets(): void {
     registerWidget(numericInputWidget);
     registerWidget(imageWidget);
     registerWidget(explanationWidget);
+    registerWidget(labelImageWidget);
 }

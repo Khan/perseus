@@ -35,4 +35,9 @@ export const strings = {
     imageExploreButton: "Explore image",
     imageExploreButtonAriaLabel: "Explore image and description",
     imageDescriptionLabel: "Description",
+    tapSingle: "Tap each dot on the image to select an answer.",
+    tapMultiple: "Tap each dot on the image to select all answers that apply.",
+    choices: "Choices:",
+    correctExcited: "Correct!",
+    hideAnswersToggleLabel: "Hide answer choices",
 } as const;
