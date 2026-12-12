@@ -226,7 +226,7 @@ export const Line = {
 type EllipseProps = {
     readonly center: vec.Vector2;
     readonly radius: vec.Vector2;
-    /** Radians. mafs turns the ellipse clockwise on screen by this. */
+    /** Radians, counterclockwise, as mafs's. */
     readonly angle?: number;
     readonly strokeStyle?: StrokeStyle;
     readonly strokeOpacity?: number;
@@ -249,8 +249,6 @@ export function Ellipse({
     svgEllipseProps,
 }: EllipseProps) {
     const viewport = useViewport();
-    // The scene's angle is counterclockwise in the graph; mafs's turns the
-    // other way on screen, so its sign flips.
     const node = ellipse(
         viewport,
         "ellipse",
@@ -263,7 +261,7 @@ export function Ellipse({
             fill: color,
             fillOpacity,
         },
-        -angle,
+        angle,
     );
     return (
         <SvgNode
