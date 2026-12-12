@@ -29,15 +29,13 @@ PR.
     - [x] PR CI runs `build.sh`
     - [x] knip checks `generator/`
     - [x] This plan file
-- [ ] **2. Declaration index and import guard**
-    - [ ] Parse `data-schema.ts` with `ts.createSourceFile` (no type checker)
-    - [ ] Map each name to its declaration: type alias, interface, `const`
-    - [ ] Fail on any import in `data-schema.ts`
-    - [ ] Fail on duplicate names
-    - [ ] Add `generator/**/*.test.ts` to knip's entries for the plugin
-    - [ ] Add `@khanacademy/perseus-core` to the plugin's dependencies once
-          the generator first depends on it, so Changesets bumps the plugin
-          when core changes
+- [x] **2. Declaration index and import guard**
+    - [x] Parse `data-schema.ts` with `ts.createSourceFile` (no type checker)
+    - [x] Map each name to its declaration: type alias, interface, `const`
+    - [x] Fail on any import in `data-schema.ts`
+    - [x] Fail on duplicate names
+    - [x] Add `generator/**/*.test.ts` to knip's entries for the plugin
+    - [x] Add `typescript` to the plugin's devDependencies
 - [ ] **3. Reach walk**
     - [ ] Collect a root name's closure: type references, `typeof` queries,
           `extends`
@@ -74,6 +72,9 @@ PR.
 - [ ] **9. Version and alignments**
     - [ ] Runtime pass: `registerCoreWidgets()`, then `getCurrentVersion`,
           `getSupportedAlignments`, `getDefaultAlignment` per widget
+    - [ ] Add `@khanacademy/perseus-core` to the plugin's dependencies once
+          the generator first depends on it, so Changesets bumps the plugin
+          when core changes
     - [ ] Write them into each widget's `SKILL.md`
     - [ ] `SKILL.md` tells agents to always write `version`, even
           `{major: 0, minor: 0}`
