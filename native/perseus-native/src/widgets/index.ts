@@ -2,6 +2,8 @@ import {definitionWidget} from "./definition/definition";
 import {dropdownWidget} from "./dropdown/dropdown";
 import {explanationWidget} from "./explanation/explanation";
 import {expressionWidget} from "./expression/expression";
+import {gradedGroupWidget} from "./graded-group/graded-group";
+import {gradedGroupSetWidget} from "./graded-group-set/graded-group-set";
 import {imageWidget} from "./image/image";
 import {labelImageWidget} from "./label-image/label-image";
 import {numericInputWidget} from "./numeric-input/numeric-input";
@@ -18,4 +20,6 @@ export function registerAllWidgets(): void {
     registerWidget(labelImageWidget);
     registerWidget(dropdownWidget);
     registerWidget(definitionWidget);
+    registerWidget(gradedGroupWidget);
+    registerWidget(gradedGroupSetWidget);
 }

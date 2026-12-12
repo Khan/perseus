@@ -8,7 +8,7 @@ import {
 } from "react-native";
 
 import {Renderer} from "../../renderer";
-import {useItemStore, useWidgetInput} from "../../store/hooks";
+import {useItemStore, useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
 import {colors, spacing, typography} from "../../ui/theme";
 
@@ -43,9 +43,8 @@ function Radio({
 }: NativeWidgetProps<PerseusRadioWidgetOptions>) {
     const {input, setInput} = useWidgetInput<PerseusRadioUserInput>(widgetId);
     const problemNum = useItemStore((s) => s.problemNum);
-    const reviewMode = useItemStore(
-        (s) => s.ui.reviewMode || s.ui.showSolutions === "all",
-    );
+    const mode = useWidgetMode();
+    const reviewMode = mode.readOnly || mode.showSolutions === "all";
     const showAnswers = reviewMode || isStatic;
     const multipleSelect = options.multipleSelect === true;
 

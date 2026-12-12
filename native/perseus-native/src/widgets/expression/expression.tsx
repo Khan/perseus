@@ -2,7 +2,7 @@ import {MathInput} from "@math-blocks/react-native";
 import * as React from "react";
 import {StyleSheet, Text, View} from "react-native";
 
-import {useItemStore, useWidgetInput} from "../../store/hooks";
+import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {colors, spacing, typography} from "../../ui/theme";
 
 import {inputFromMath, mathFromInput} from "./expression-input";
@@ -25,7 +25,7 @@ function Expression({
     isStatic,
 }: NativeWidgetProps<PerseusExpressionWidgetOptions>) {
     const {input, setInput} = useWidgetInput<string>(widgetId);
-    const reviewMode = useItemStore((s) => s.ui.reviewMode);
+    const {readOnly} = useWidgetMode();
 
     // The answer the editor's math stands for, and that math.
     const [editor, setEditor] = React.useState(() => ({
@@ -54,7 +54,7 @@ function Expression({
             <MathInput
                 math={editor.math}
                 onChange={onChange}
-                disabled={isStatic || reviewMode}
+                disabled={isStatic || readOnly}
                 fontSize={typography.fontSize}
                 aria-label={label}
                 testID={`expression-${widgetId}`}

@@ -41,5 +41,54 @@ export const strings = {
     correctExcited: "Correct!",
     hideAnswersToggleLabel: "Hide answer choices",
     selectAnAnswer: "Select an answer",
+    check: "Check",
+    keepTrying: "Keep trying",
+    nextQuestion: "Next question",
+    explain: "Explain",
+    hideExplanation: "Hide explanation",
+    invalidMessagePrefix: "We couldn't check your answer.",
+    defaultInvalidMessage:
+        "It looks like you left something blank or " +
+        "entered in an invalid answer.",
     definitionIdentifier: (word: string) => `Definition of: ${word}`,
 } as const;
+
+/**
+ * What perseus-score's error codes say to the user, as web Perseus's
+ * `mapErrorToString` has it. A code that isn't here shows as it is.
+ */
+const ERROR_MESSAGES: Record<string, string> = {
+    APPROXIMATED_PI_ERROR:
+        "Your answer is close, but you may have approximated pi. Enter " +
+        "your answer as a multiple of pi, like <code>12\\ \\text{pi}</code> " +
+        "or <code>2/3\\ \\text{pi}</code>",
+    CHOOSE_CORRECT_NUM_ERROR: "Please choose the correct number of answers.",
+    EMPTY_RESPONSE_ERROR:
+        "There are still more parts of this question to answer.",
+    EXTRA_SYMBOLS_ERROR:
+        "We could not understand your answer. Please check your answer " +
+        "for extra text or symbols.",
+    FILL_ALL_CELLS_ERROR: "Make sure you fill in all cells in the matrix.",
+    INVALID_CHOICE_SELECTION: "Invalid choice selection",
+    INVALID_SELECTION_ERROR: "Select an answer for every row.",
+    MISSING_PERCENT_ERROR:
+        "Your answer is almost correct, but it is missing a " +
+        "<code>\\%</code> at the end.",
+    MULTIPLICATION_SIGN_ERROR:
+        "I'm a computer. I only understand multiplication if you use an " +
+        "asterisk (*) as the multiplication sign.",
+    NEEDS_TO_BE_SIMPLIFIED_ERROR:
+        "Your answer is almost correct, but it needs to be simplified.",
+    NOT_NONE_ABOVE_ERROR:
+        "'None of the above' may not be selected when other answers are " +
+        "selected.",
+    USER_INPUT_EMPTY: "Your answer is empty.",
+    USER_INPUT_TOO_LONG: "Please shorten your response.",
+    WRONG_CASE_ERROR:
+        "Your answer includes use of a variable with the wrong case.",
+    WRONG_LETTER_ERROR: "Your answer includes a wrong variable letter.",
+};
+
+export function errorMessage(code: string): string {
+    return ERROR_MESSAGES[code] ?? code;
+}

@@ -1,9 +1,10 @@
 import * as React from "react";
 import {useStore} from "zustand";
 
-import {getWidgetInput} from "./item-store";
+import {createItemStore, getWidgetInput} from "./item-store";
 
 import type {ItemState, ItemStore, WidgetPath} from "./item-store";
+import type {PerseusRenderer, ShowSolutions} from "@khanacademy/perseus-core";
 
 const ItemStoreContext = React.createContext<ItemStore | null>(null);
 
@@ -97,4 +98,68 @@ export function useWidgetInput<T>(widgetId: string): {
         [store, path],
     );
     return {input, ...actions};
+}
+
+/**
+ * Overrides of how the widgets inside are shown, for a part of the item:
+ * a graded group answered correctly locks its widgets and shows their
+ * solutions, whatever the rest of the item does.
+ */
+type WidgetModeOverride = {
+    readonly readOnly?: boolean;
+    readonly showSolutions?: ShowSolutions;
+};
+
+const WidgetModeContext = React.createContext<WidgetModeOverride>({});
+
+export function WidgetModeProvider({
+    readOnly,
+    showSolutions,
+    children,
+}: WidgetModeOverride & {children: React.ReactNode}) {
+    const parent = React.useContext(WidgetModeContext);
+    const value = React.useMemo(
+        () => ({
+            readOnly: readOnly || parent.readOnly,
+            showSolutions: showSolutions ?? parent.showSolutions,
+        }),
+        [readOnly, showSolutions, parent],
+    );
+    return (
+        <WidgetModeContext.Provider value={value}>
+            {children}
+        </WidgetModeContext.Provider>
+    );
+}
+
+/**
+ * How a widget is shown: read only (in review mode, or in a graded group
+ * answered correctly), and which solutions to show.
+ */
+export function useWidgetMode(): {
+    readOnly: boolean;
+    showSolutions: ShowSolutions;
+} {
+    const override = React.useContext(WidgetModeContext);
+    const reviewMode = useItemStore((s) => s.ui.reviewMode);
+    const showSolutions = useItemStore((s) => s.ui.showSolutions);
+    return {
+        readOnly: reviewMode || override.readOnly === true,
+        showSolutions: override.showSolutions ?? showSolutions,
+    };
+}
+
+/**
+ * A store of its own for content whose widgets keep their input apart from
+ * the item's, as on the web: an explanation's, or a graded group's hint.
+ * Their input is never scored.
+ */
+export function useContentStore(
+    content: PerseusRenderer,
+    problemNum = 0,
+): ItemStore {
+    return React.useMemo(
+        () => createItemStore({question: content, hints: []}, {problemNum}),
+        [content, problemNum],
+    );
 }

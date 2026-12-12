@@ -4,7 +4,7 @@ import {Pressable, StyleSheet, Text, View} from "react-native";
 
 import {ContentImage} from "../../content/content-image";
 import {Renderer} from "../../renderer";
-import {useItemStore, useWidgetInput} from "../../store/hooks";
+import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
 import {Sheet} from "../../ui/sheet";
 import {SheetChoices} from "../../ui/sheet-choices";
@@ -37,9 +37,8 @@ function LabelImage({
 }: NativeWidgetProps<PerseusLabelImageWidgetOptions>) {
     const {input, setInput} =
         useWidgetInput<PerseusLabelImageUserInput>(widgetId);
-    const showFeedback = useItemStore(
-        (s) => s.ui.reviewMode || s.ui.showSolutions === "all",
-    );
+    const mode = useWidgetMode();
+    const showFeedback = mode.readOnly || mode.showSolutions === "all";
     const [openMarker, setOpenMarker] = React.useState<number | null>(null);
     const [hideAnswers, setHideAnswers] = React.useState(false);
     const disabled = showFeedback || isStatic;

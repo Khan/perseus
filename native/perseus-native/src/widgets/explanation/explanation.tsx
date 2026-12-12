@@ -2,8 +2,7 @@ import * as React from "react";
 import {Pressable, StyleSheet, Text, View} from "react-native";
 
 import {Renderer} from "../../renderer";
-import {ItemStoreProvider} from "../../store/hooks";
-import {createItemStore} from "../../store/item-store";
+import {ItemStoreProvider, useContentStore} from "../../store/hooks";
 import {colors, spacing, typography} from "../../ui/theme";
 import * as WonderBlocks from "../../wonderblocks-rn";
 
@@ -21,21 +20,15 @@ function Explanation({
     options,
 }: NativeWidgetProps<PerseusExplanationWidgetOptions>) {
     const [expanded, setExpanded] = React.useState(false);
-    const store = React.useMemo(
-        () =>
-            createItemStore(
-                {
-                    question: {
-                        content: options.explanation,
-                        widgets: options.widgets,
-                        images: {},
-                    },
-                    hints: [],
-                },
-                {problemNum: 0},
-            ),
+    const content = React.useMemo(
+        () => ({
+            content: options.explanation,
+            widgets: options.widgets,
+            images: {},
+        }),
         [options.explanation, options.widgets],
     );
+    const store = useContentStore(content);
 
     return (
         <View style={styles.container}>

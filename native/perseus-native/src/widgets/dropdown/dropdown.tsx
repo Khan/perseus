@@ -2,7 +2,7 @@ import * as React from "react";
 import {Pressable, StyleSheet, Text, View} from "react-native";
 
 import {Renderer} from "../../renderer";
-import {useWidgetInput} from "../../store/hooks";
+import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
 import {Sheet} from "../../ui/sheet";
 import {SheetChoices} from "../../ui/sheet-choices";
@@ -30,6 +30,8 @@ function Dropdown({
 }: NativeWidgetProps<PerseusDropdownWidgetOptions>) {
     const {input, setInput} =
         useWidgetInput<PerseusDropdownUserInput>(widgetId);
+    const {readOnly} = useWidgetMode();
+    const disabled = isStatic || readOnly;
     const [open, setOpen] = React.useState(false);
     const value = input?.value ?? 0;
     const choices = options.choices.map((choice) => choice.content);
@@ -48,14 +50,14 @@ function Dropdown({
                 role="combobox"
                 aria-label={label}
                 aria-expanded={open}
-                aria-disabled={isStatic}
+                aria-disabled={disabled}
                 accessibilityValue={{text: chosen ?? ""}}
-                disabled={isStatic}
+                disabled={disabled}
                 onPress={() => setOpen(true)}
                 style={({pressed}) => [
                     styles.trigger,
                     pressed ? styles.pressed : null,
-                    isStatic ? styles.disabled : null,
+                    disabled ? styles.disabled : null,
                 ]}
             >
                 <View style={styles.value}>

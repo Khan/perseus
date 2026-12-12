@@ -8,7 +8,7 @@ import {
 } from "react-native";
 
 import {Renderer} from "../../renderer";
-import {useItemStore, useWidgetInput} from "../../store/hooks";
+import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
 import {colors, spacing, typography} from "../../ui/theme";
 
@@ -47,7 +47,7 @@ function NumericInput({
 }: NativeWidgetProps<PerseusNumericInputWidgetOptions>) {
     const {input, setInput} =
         useWidgetInput<PerseusNumericInputUserInput>(widgetId);
-    const reviewMode = useItemStore((s) => s.ui.reviewMode);
+    const {readOnly} = useWidgetMode();
     const [focused, setFocused] = React.useState(false);
     // How far left to move the examples box so it stays on screen.
     const [examplesShift, setExamplesShift] = React.useState(0);
@@ -59,7 +59,7 @@ function NumericInput({
     );
 
     const label = options.labelText || strings.yourAnswerLabel;
-    const editable = !isStatic && !reviewMode;
+    const editable = !isStatic && !readOnly;
     return (
         <View style={styles.container} ref={containerRef}>
             <TextInput
