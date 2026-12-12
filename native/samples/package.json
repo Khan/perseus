@@ -12,6 +12,9 @@
     },
     "dependencies": {
         "@khanacademy/perseus-core": "workspace:*",
-        "@khanacademy/perseus-score": "workspace:*"
+        "@khanacademy/perseus-score": "workspace:*",
+        "@khanacademy/perseus-tex": "workspace:*",
+        "@khanacademy/pure-markdown": "workspace:*",
+        "@math-blocks/tex": "^0.4.1"
     }
 }

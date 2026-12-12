@@ -1,0 +1,14 @@
+{
+    "extends": "expo/tsconfig.base",
+    "compilerOptions": {
+        "strict": true,
+        "noImplicitAny": false,
+        "skipLibCheck": true,
+        // Perseus's packages have generated parsers in JavaScript (kas), which
+        // TypeScript would otherwise infer wrong types from.
+        "allowJs": false,
+        "types": ["jest"]
+    },
+    "include": ["**/*.ts", "**/*.tsx"],
+    "exclude": ["node_modules", "dist"]
+}

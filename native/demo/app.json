@@ -1,0 +1,18 @@
+{
+    "expo": {
+        "name": "Perseus Native",
+        "slug": "perseus-native",
+        "scheme": "perseus-native",
+        "version": "0.0.1",
+        "orientation": "default",
+        "userInterfaceStyle": "automatic",
+        "web": {
+            "bundler": "metro",
+            "output": "single"
+        },
+        "plugins": ["expo-router"],
+        "experiments": {
+            "typedRoutes": false
+        }
+    }
+}

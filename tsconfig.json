@@ -5,6 +5,10 @@
         "**/dist",
         "coverage",
         "coverage-ts",
+        // The React Native packages use React 19 and React Native's types, so
+        // they have their own tsconfig and type check
+        // (`pnpm --filter @internal/perseus-native-demo typecheck`).
+        "native/demo",
     ],
     "extends": "./tsconfig-common.json",
     "compilerOptions": {

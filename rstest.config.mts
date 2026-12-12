@@ -10,7 +10,13 @@ export default defineConfig({
     include: ["**/*.test.{js,jsx,ts,tsx}"],
     // Skip in-repo git worktrees under .claude/, so their tests aren't found
     // twice.
-    exclude: ["**/node_modules/**", "**/dist/**", ".claude/**"],
+    // The React Native demo runs its tests in Jest, with Expo's preset.
+    exclude: [
+        "**/node_modules/**",
+        "**/dist/**",
+        ".claude/**",
+        "native/demo/**",
+    ],
     setupFiles: [
         "./config/test/rstest/setup.ts",
         "./config/test/modules/custom-matchers.ts",

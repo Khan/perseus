@@ -412,6 +412,31 @@ module.exports = {
             excludedFiles: ["*.d.ts"],
         },
         {
+            // The React Native demo has its own tsconfig, with React 19 and
+            // React Native's types (the root one excludes it).
+            files: ["native/demo/**/*.ts", "native/demo/**/*.tsx"],
+            parserOptions: {
+                project: ["native/demo/tsconfig.typecheck.json"],
+            },
+            rules: {
+                // React Native's styles don't have CSS's logical properties
+                // (borderBlockEndWidth and so on).
+                "@khanacademy/wonder-blocks/require-logical-properties-for-rtl":
+                    "off",
+            },
+        },
+        {
+            // Expo, Metro, Babel and Jest load these config files with
+            // require().
+            files: ["native/demo/*.js", "native/demo/scripts/*.js"],
+            rules: {
+                "@typescript-eslint/no-require-imports": "off",
+                "import/no-commonjs": "off",
+                // index.web.js requires the app entry for its side effects.
+                "import/no-unassigned-import": "off",
+            },
+        },
+        {
             // Rules from config/eslint-plugin only apply to learner-facing
             // code!
             files: [
