@@ -1,3 +1,4 @@
+import * as GraphLogic from "@khanacademy/perseus-graph-logic";
 import {announceMessage} from "@khanacademy/wonder-blocks-announcer";
 import {rs} from "@rstest/core";
 import {render, screen} from "@testing-library/react";
@@ -7,10 +8,6 @@ import React from "react";
 import * as Dependencies from "../../dependencies";
 import {testDependencies} from "../../testing/test-dependencies";
 
-import {initializeGraphState} from "./reducer/initialize-graph-state";
-import * as InteractiveGraphAction from "./reducer/interactive-graph-action";
-import {MOVE_POINT_IN_FIGURE} from "./reducer/interactive-graph-action";
-import * as GraphReducer from "./reducer/interactive-graph-reducer";
 import {StatefulMafsGraph} from "./stateful-mafs-graph";
 
 import type {StatefulMafsGraphProps} from "./stateful-mafs-graph";
@@ -136,14 +133,14 @@ describe("StatefulMafsGraph", () => {
     it("calls announceMessage when stateAnnouncement changes, not when undefined", async () => {
         // Arrange
         const props = getBaseStatefulMafsGraphProps();
-        const baseState = initializeGraphState(props);
+        const baseState = GraphLogic.initializeGraphState(props);
 
         // Spy before render so useReducer captures the mock. Returns a state
         // with stateAnnouncement only for point-move dispatches; all other
         // dispatches (range, snapStep, reinitialize) get the base state.
-        rs.spyOn(GraphReducer, "interactiveGraphReducer").mockImplementation(
+        rs.spyOn(GraphLogic, "interactiveGraphReducer").mockImplementation(
             (_state, action) =>
-                action.type === MOVE_POINT_IN_FIGURE
+                action.type === GraphLogic.MOVE_POINT_IN_FIGURE
                     ? {
                           ...baseState,
                           stateAnnouncement: {
@@ -291,10 +288,7 @@ describe("StatefulMafsGraph", () => {
     it("does not reinitialize when pointLabels has the same values but a new array reference", () => {
         // The editor rebuilds props every render: a fresh-but-equal
         // pointLabels array must not re-fire reinitialize.
-        const reinitializeSpy = rs.spyOn(
-            InteractiveGraphAction,
-            "reinitialize",
-        );
+        const reinitializeSpy = rs.spyOn(GraphLogic, "reinitialize");
         const baseProps: StatefulMafsGraphProps = {
             ...getBaseStatefulMafsGraphProps(),
             graph: {type: "point", numPoints: 1, coords: [[0, 0]]},
@@ -329,10 +323,7 @@ describe("StatefulMafsGraph", () => {
     });
 
     it("reinitializes when pointLabels values change", () => {
-        const reinitializeSpy = rs.spyOn(
-            InteractiveGraphAction,
-            "reinitialize",
-        );
+        const reinitializeSpy = rs.spyOn(GraphLogic, "reinitialize");
         const baseProps: StatefulMafsGraphProps = {
             ...getBaseStatefulMafsGraphProps(),
             graph: {type: "point", numPoints: 1, coords: [[0, 0]]},
@@ -369,10 +360,7 @@ describe("StatefulMafsGraph", () => {
     it("does not reinitialize when startCoords has the same values but a new array reference", () => {
         // Same as pointLabels: a fresh-but-equal startCoords array must not
         // re-fire reinitialize.
-        const reinitializeSpy = rs.spyOn(
-            InteractiveGraphAction,
-            "reinitialize",
-        );
+        const reinitializeSpy = rs.spyOn(GraphLogic, "reinitialize");
         const baseProps: StatefulMafsGraphProps = {
             ...getBaseStatefulMafsGraphProps(),
             graph: {type: "point", numPoints: 1, coords: [[0, 0]]},
@@ -397,10 +385,7 @@ describe("StatefulMafsGraph", () => {
     });
 
     it("reinitializes when startCoords values change", () => {
-        const reinitializeSpy = rs.spyOn(
-            InteractiveGraphAction,
-            "reinitialize",
-        );
+        const reinitializeSpy = rs.spyOn(GraphLogic, "reinitialize");
         const baseProps: StatefulMafsGraphProps = {
             ...getBaseStatefulMafsGraphProps(),
             graph: {type: "point", numPoints: 1, coords: [[0, 0]]},

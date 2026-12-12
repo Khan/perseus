@@ -1,10 +1,10 @@
+import {X, Y} from "@khanacademy/perseus-graph-logic";
 import {useDrag} from "@use-gesture/react";
 import {useTransformContext, vec} from "mafs";
 import * as React from "react";
 import invariant from "tiny-invariant";
 
 import {getCSSZoomFactor} from "../../../util/css-zoom-utils";
-import {X, Y} from "../math";
 import useGraphConfig from "../reducer/use-graph-config";
 
 import type {RefObject} from "react";

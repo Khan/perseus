@@ -1,8 +1,8 @@
+import {X, Y} from "@khanacademy/perseus-graph-logic";
 import {type vec} from "mafs";
 import * as React from "react";
 
 import {pathBuilder} from "../../../../util/svg";
-import {X, Y} from "../../math";
 import {useTransformVectorsToPixels} from "../use-transform";
 
 type Props = {

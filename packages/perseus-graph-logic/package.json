@@ -1,0 +1,31 @@
+{
+    "name": "@khanacademy/perseus-graph-logic",
+    "description": "The interactive graph widget's state, reducer, math and screen reader text, with no React or DOM",
+    "author": "Khan Academy",
+    "license": "MIT",
+    "version": "0.0.1",
+    "private": true,
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Khan/perseus.git",
+        "directory": "packages/perseus-graph-logic"
+    },
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "dependencies": {
+        "@khanacademy/kmath": "workspace:*",
+        "@khanacademy/perseus-core": "workspace:*",
+        "tiny-invariant": "catalog:prodDeps"
+    },
+    "devDependencies": {
+        "@khanacademy/wonder-stuff-core": "catalog:devDeps",
+        "underscore": "catalog:devDeps"
+    },
+    "peerDependencies": {
+        "@khanacademy/wonder-stuff-core": "catalog:peerDeps",
+        "underscore": "catalog:peerDeps"
+    },
+    "keywords": []
+}

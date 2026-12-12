@@ -1,4 +1,11 @@
 import {getDefaultFigureForType} from "@khanacademy/perseus-core";
+import {
+    actions,
+    DELETE_INTENT,
+    REMOVE_POINT,
+    interactiveGraphReducer,
+    calculateNestedSVGCoords,
+} from "@khanacademy/perseus-graph-logic";
 import {screen, render, act, fireEvent} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import {vec} from "mafs";
@@ -13,13 +20,6 @@ import {
 
 import {getBaseMafsGraphPropsForTests} from "./graph.testutils";
 import {MafsGraph} from "./mafs-graph";
-import {
-    actions,
-    DELETE_INTENT,
-    REMOVE_POINT,
-} from "./reducer/interactive-graph-action";
-import {interactiveGraphReducer} from "./reducer/interactive-graph-reducer";
-import {calculateNestedSVGCoords} from "./utils";
 
 import type {MafsGraphProps} from "./mafs-graph";
 import type {InteractiveGraphState} from "./types";

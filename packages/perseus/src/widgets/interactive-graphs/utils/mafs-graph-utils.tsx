@@ -1,10 +1,10 @@
-import {hasFocusVisible} from "../graphs/polygon";
-import {actions} from "../reducer/interactive-graph-action";
-import {isUnlimitedGraphState} from "../utils";
+import {actions, isUnlimitedGraphState} from "@khanacademy/perseus-graph-logic";
 
-import type {InteractiveGraphAction} from "../reducer/interactive-graph-action";
+import {hasFocusVisible} from "../graphs/polygon";
+
 import type {InteractiveGraphState} from "../types";
 import type {LockedFigure} from "@khanacademy/perseus-core";
+import type {InteractiveGraphAction} from "@khanacademy/perseus-graph-logic";
 import type * as React from "react";
 
 /**

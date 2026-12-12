@@ -1,3 +1,8 @@
+import {
+    getMovableLineKeyboardConstraint,
+    insetTipAlongRay,
+    trimRange,
+} from "@khanacademy/perseus-graph-logic";
 import {render} from "@testing-library/react";
 import {Mafs} from "mafs";
 import React from "react";
@@ -5,11 +10,6 @@ import React from "react";
 import * as UseDraggableModule from "../../use-draggable";
 
 import {MovableLine} from "./movable-line";
-import {
-    getMovableLineKeyboardConstraint,
-    insetTipAlongRay,
-    trimRange,
-} from "./util";
 
 import type {MockInstance} from "@rstest/core";
 import type {Interval, vec} from "mafs";

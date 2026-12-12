@@ -1,4 +1,19 @@
 import {angles, geometry, line} from "@khanacademy/kmath";
+import {
+    snap,
+    isInBound,
+    actions,
+    calculateAngleSnap,
+    calculateSideSnap,
+    bound,
+    TARGET_SIZE,
+    srFormatNumber,
+    describePolygonGraph,
+    getAngleFromPoints,
+    getArrayWithoutDuplicates,
+    getPolygonSideString,
+    getSideLengthsFromPoints,
+} from "@khanacademy/perseus-graph-logic";
 import {useTimeout} from "@khanacademy/wonder-blocks-timing";
 import {UnreachableCaseError} from "@khanacademy/wonder-stuff-core";
 import {Polygon, Polyline, vec} from "mafs";
@@ -10,32 +25,16 @@ import {
     type I18nContextType,
 } from "../../../components/i18n-context";
 import {getCSSZoomFactor} from "../../../util/css-zoom-utils";
-import {snap} from "../math";
-import {isInBound} from "../math/box";
-import {actions} from "../reducer/interactive-graph-action";
-import {
-    calculateAngleSnap,
-    calculateSideSnap,
-} from "../reducer/interactive-graph-reducer";
 import useGraphConfig from "../reducer/use-graph-config";
-import {bound, TARGET_SIZE} from "../utils";
 
 import {PolygonAngle} from "./components/angle-indicators";
-import {usePointAriaLabel} from "./components/build-point-aria-label";
 import {useHitbox} from "./components/hitbox";
 import {MovablePoint} from "./components/movable-point";
 import SRDescInSVG from "./components/sr-description-within-svg";
 import {TextLabel} from "./components/text-label";
-import {srFormatNumber} from "./strings/format-number";
-import {describePolygonGraph} from "./strings/polygon";
+import {usePointAriaLabel} from "./components/use-point-aria-label";
 import {useDraggable} from "./use-draggable";
 import {pixelsToVectors, useTransformVectorsToPixels} from "./use-transform";
-import {
-    getAngleFromPoints,
-    getArrayWithoutDuplicates,
-    getPolygonSideString,
-    getSideLengthsFromPoints,
-} from "./utils";
 
 import type {KeyboardMovementConstraint} from "./use-draggable";
 import type {Coord} from "../../../interactive2/types";

@@ -1,6 +1,5 @@
+import {X, Y} from "@khanacademy/perseus-graph-logic";
 import * as React from "react";
-
-import {X, Y} from "../../math";
 
 import type {vec} from "mafs";
 import type {SVGProps} from "react";

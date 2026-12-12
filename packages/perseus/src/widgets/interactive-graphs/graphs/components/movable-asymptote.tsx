@@ -1,7 +1,7 @@
+import {TARGET_SIZE} from "@khanacademy/perseus-graph-logic";
 import * as React from "react";
 
 import useGraphConfig from "../../reducer/use-graph-config";
-import {TARGET_SIZE} from "../../utils";
 import {useDraggable} from "../use-draggable";
 
 import {DashedAsymptoteLine} from "./dashed-asymptote-line";

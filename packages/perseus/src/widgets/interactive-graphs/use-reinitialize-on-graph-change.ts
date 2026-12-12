@@ -1,10 +1,9 @@
+import {reinitialize} from "@khanacademy/perseus-graph-logic";
 import {useLatestRef} from "@khanacademy/wonder-blocks-core";
 import {useEffect, useRef} from "react";
 
-import {reinitialize} from "./reducer/interactive-graph-action";
-
-import type {InteractiveGraphAction} from "./reducer/interactive-graph-action";
 import type {StatefulMafsGraphProps} from "./stateful-mafs-graph";
+import type {InteractiveGraphAction} from "@khanacademy/perseus-graph-logic";
 import type {Dispatch} from "react";
 
 /**

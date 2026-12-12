@@ -1,16 +1,19 @@
+import {
+    getAnnouncementText,
+    mafsStateToInteractiveGraph,
+    initializeGraphState,
+    changeRange,
+    changeSnapStep,
+    interactiveGraphReducer,
+    getGradableGraph,
+} from "@khanacademy/perseus-graph-logic";
 import {announceMessage} from "@khanacademy/wonder-blocks-announcer";
-import * as React from "react";
 import {useEffect, useImperativeHandle, useRef} from "react";
+import * as React from "react";
 
 import {usePerseusI18n} from "../../components/i18n-context";
 
-import {getAnnouncementText} from "./graphs/strings/announcement";
 import {MafsGraph} from "./mafs-graph";
-import {mafsStateToInteractiveGraph} from "./mafs-state-to-interactive-graph";
-import {initializeGraphState} from "./reducer/initialize-graph-state";
-import {changeRange, changeSnapStep} from "./reducer/interactive-graph-action";
-import {interactiveGraphReducer} from "./reducer/interactive-graph-reducer";
-import {getGradableGraph} from "./reducer/interactive-graph-state";
 import {useReinitializeOnGraphChange} from "./use-reinitialize-on-graph-change";
 
 import type {InteractiveGraphProps, InteractiveGraphState} from "./types";

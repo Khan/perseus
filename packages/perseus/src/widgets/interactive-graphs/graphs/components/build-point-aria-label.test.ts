@@ -1,6 +1,9 @@
-import {mockPerseusI18nContext} from "../../../../components/i18n-context";
+import {
+    buildPointAriaLabel,
+    resolvePointLabel,
+} from "@khanacademy/perseus-graph-logic";
 
-import {buildPointAriaLabel, resolvePointLabel} from "./build-point-aria-label";
+import {mockPerseusI18nContext} from "../../../../components/i18n-context";
 
 const {strings, locale} = mockPerseusI18nContext;
 

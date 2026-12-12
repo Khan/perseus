@@ -1,11 +1,16 @@
+import {
+    snap,
+    X,
+    Y,
+    actions,
+    getRadius,
+    describeCircleGraph,
+} from "@khanacademy/perseus-graph-logic";
 import {vec} from "mafs";
 import * as React from "react";
 import {useRef} from "react";
 
 import {usePerseusI18n} from "../../../components/i18n-context";
-import {snap, X, Y} from "../math";
-import {actions} from "../reducer/interactive-graph-action";
-import {getRadius} from "../reducer/interactive-graph-state";
 import useGraphConfig from "../reducer/use-graph-config";
 
 import {ClipToGraphBounds} from "./components/clip-to-graph-bounds";
@@ -13,7 +18,6 @@ import Hairlines from "./components/hairlines";
 import {useHitbox} from "./components/hitbox";
 import {MovablePoint} from "./components/movable-point";
 import SRDescInSVG from "./components/sr-description-within-svg";
-import {describeCircleGraph} from "./strings/circle";
 import {useDraggable} from "./use-draggable";
 import {
     useTransformDimensionsToPixels,

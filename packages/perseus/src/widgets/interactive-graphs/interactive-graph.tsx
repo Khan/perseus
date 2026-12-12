@@ -4,14 +4,13 @@ import {
     getInteractiveGraphStartUserInput,
     PerseusError,
 } from "@khanacademy/perseus-core";
+import {getEquationString} from "@khanacademy/perseus-graph-logic";
 import * as React from "react";
 
 import {PerseusI18nContext} from "../../components/i18n-context";
 import Util from "../../util";
 import {getInteractiveBoxFromSizeClass} from "../../util/sizing-utils";
 import {getPromptJSON} from "../../widget-ai-utils/interactive-graph/interactive-graph-ai-utils";
-
-import {getEquationString} from "./get-equation-string";
 
 import type {StatefulMafsGraphType} from "./stateful-mafs-graph";
 import type {WidgetExports, WidgetProps} from "../../types";

@@ -1,12 +1,11 @@
+import {actions, describeLinearGraph} from "@khanacademy/perseus-graph-logic";
 import * as React from "react";
 
 import {usePerseusI18n} from "../../../components/i18n-context";
-import {actions} from "../reducer/interactive-graph-action";
 
-import {usePointAriaLabel} from "./components/build-point-aria-label";
 import {MovableLine} from "./components/movable-line";
 import SRDescInSVG from "./components/sr-description-within-svg";
-import {describeLinearGraph} from "./strings/linear";
+import {usePointAriaLabel} from "./components/use-point-aria-label";
 
 import type {I18nContextType} from "../../../components/i18n-context";
 import type {

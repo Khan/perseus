@@ -1,6 +1,6 @@
-import {mockPerseusI18nContext} from "../../../../components/i18n-context";
+import {describeCircleGraph} from "@khanacademy/perseus-graph-logic";
 
-import {describeCircleGraph} from "./circle";
+import {mockPerseusI18nContext} from "../../../../components/i18n-context";
 
 import type {InteractiveGraphState} from "../../types";
 

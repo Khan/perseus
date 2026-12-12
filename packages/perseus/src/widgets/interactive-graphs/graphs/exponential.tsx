@@ -1,4 +1,14 @@
 import {coefficients as kmathCoefficients} from "@khanacademy/kmath";
+import {
+    X,
+    Y,
+    actions,
+    boundToEdgeAndSnapToGrid,
+    describeExponentialGraph,
+    getAsymptoteGraphKeyboardConstraint,
+    getAsymptoteHandleCoord,
+    skipAsymptoteKeyboardOverPoint,
+} from "@khanacademy/perseus-graph-logic";
 import {Plot} from "mafs";
 import * as React from "react";
 
@@ -6,22 +16,13 @@ import {
     usePerseusI18n,
     type I18nContextType,
 } from "../../../components/i18n-context";
-import {X, Y} from "../math";
-import {actions} from "../reducer/interactive-graph-action";
 import useGraphConfig from "../reducer/use-graph-config";
-import {boundToEdgeAndSnapToGrid} from "../utils";
 
 import {ClipToGraphBounds} from "./components/clip-to-graph-bounds";
 import {MovableAsymptote} from "./components/movable-asymptote";
 import {MovablePoint} from "./components/movable-point";
 import SRDescInSVG from "./components/sr-description-within-svg";
-import {describeExponentialGraph} from "./strings/exponential";
 import {useTransformVectorsToPixels} from "./use-transform";
-import {
-    getAsymptoteGraphKeyboardConstraint,
-    getAsymptoteHandleCoord,
-    skipAsymptoteKeyboardOverPoint,
-} from "./utils";
 
 import type {
     ExponentialGraphState,

@@ -1,6 +1,5 @@
 import {getDefaultFigureForType} from "@khanacademy/perseus-core";
-
-import {actions} from "../reducer/interactive-graph-action";
+import {actions} from "@khanacademy/perseus-graph-logic";
 
 import {
     describedByIds,

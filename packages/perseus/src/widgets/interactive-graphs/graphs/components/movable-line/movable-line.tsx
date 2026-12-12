@@ -1,10 +1,10 @@
+import {getMovableLineKeyboardConstraint} from "@khanacademy/perseus-graph-logic";
 import * as React from "react";
 
 import useGraphConfig from "../../../reducer/use-graph-config";
 import {useControlPoint} from "../use-control-point";
 
 import {Line} from "./line";
-import {getMovableLineKeyboardConstraint} from "./util";
 
 import type {vec} from "mafs";
 

@@ -1,3 +1,11 @@
+import {
+    X,
+    Y,
+    actions,
+    describeAbsoluteValueGraph,
+    srFormatNumber,
+    getAbsoluteValueCoefficients,
+} from "@khanacademy/perseus-graph-logic";
 import {Plot, vec} from "mafs";
 import * as React from "react";
 
@@ -5,18 +13,12 @@ import {
     usePerseusI18n,
     type I18nContextType,
 } from "../../../components/i18n-context";
-import {X, Y} from "../math/coordinates";
-import {actions} from "../reducer/interactive-graph-action";
 import useGraphConfig from "../reducer/use-graph-config";
 
 import {ClipToGraphBounds} from "./components/clip-to-graph-bounds";
 import {MovablePoint} from "./components/movable-point";
 import SRDescInSVG from "./components/sr-description-within-svg";
-import {describeAbsoluteValueGraph} from "./strings/absolute-value";
-import {srFormatNumber} from "./strings/format-number";
-import {getAbsoluteValueCoefficients} from "./utils";
 
-import type {AbsoluteValueCoefficients} from "./utils";
 import type {
     AbsoluteValueGraphState,
     Dispatch,
@@ -24,6 +26,7 @@ import type {
     MafsGraphProps,
 } from "../types";
 import type {Coord} from "@khanacademy/perseus-core";
+import type {AbsoluteValueCoefficients} from "@khanacademy/perseus-graph-logic";
 
 export function renderAbsoluteValueGraph(
     state: AbsoluteValueGraphState,

@@ -1,6 +1,6 @@
-import {mockStrings} from "../../../../strings";
+import {getAnnouncementText} from "@khanacademy/perseus-graph-logic";
 
-import {getAnnouncementText} from "./announcement";
+import {mockStrings} from "../../../../strings";
 
 describe("getAnnouncementText", () => {
     describe("move-point", () => {

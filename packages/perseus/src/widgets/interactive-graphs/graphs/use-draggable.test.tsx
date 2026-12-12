@@ -1,10 +1,9 @@
+import {snap} from "@khanacademy/perseus-graph-logic";
 import {render, screen, fireEvent} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import {Mafs, Transform} from "mafs";
 import * as React from "react";
 import {useRef} from "react";
-
-import {snap} from "../math";
 
 import {useDraggable} from "./use-draggable";
 

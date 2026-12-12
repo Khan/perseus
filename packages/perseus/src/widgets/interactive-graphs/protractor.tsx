@@ -1,4 +1,5 @@
 import {angles} from "@khanacademy/kmath";
+import {lerp, X, Y, bound, TARGET_SIZE} from "@khanacademy/perseus-graph-logic";
 import {useDrag} from "@use-gesture/react";
 import {vec} from "mafs";
 import * as React from "react";
@@ -9,9 +10,7 @@ import {pathBuilder} from "../../util/svg";
 
 import {useDraggable} from "./graphs/use-draggable";
 import {useTransformVectorsToPixels} from "./graphs/use-transform";
-import {lerp, X, Y} from "./math";
 import useGraphConfig from "./reducer/use-graph-config";
-import {bound, TARGET_SIZE} from "./utils";
 
 import type {RefObject} from "react";
 

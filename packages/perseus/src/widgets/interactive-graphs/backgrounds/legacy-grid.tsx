@@ -1,10 +1,10 @@
+import {X} from "@khanacademy/perseus-graph-logic";
 import {View} from "@khanacademy/wonder-blocks-core";
 import * as React from "react";
 
 import AssetContext from "../../../asset-context";
 import {SvgImage} from "../../../components";
 import {interactiveSizes} from "../../../styles/constants";
-import {X} from "../math";
 
 import type {PerseusImageBackground} from "@khanacademy/perseus-core";
 

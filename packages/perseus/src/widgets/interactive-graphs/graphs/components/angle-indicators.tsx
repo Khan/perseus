@@ -1,14 +1,14 @@
 import {angles, geometry} from "@khanacademy/kmath";
+import {
+    segmentsIntersect,
+    getIntersectionOfRayWithBox as getRangeIntersectionVertex,
+    calculateScaledRadius,
+} from "@khanacademy/perseus-graph-logic";
 import {semanticColor} from "@khanacademy/wonder-blocks-tokens";
 import {vec} from "mafs";
 import * as React from "react";
 
-import {segmentsIntersect} from "../../math";
 import useGraphConfig from "../../reducer/use-graph-config";
-import {
-    getIntersectionOfRayWithBox as getRangeIntersectionVertex,
-    calculateScaledRadius,
-} from "../utils";
 
 import {MafsCssTransformWrapper} from "./css-transform-wrapper";
 import {TextLabel} from "./text-label";

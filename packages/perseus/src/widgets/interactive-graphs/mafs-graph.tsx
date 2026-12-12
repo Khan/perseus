@@ -9,6 +9,18 @@
  * - Protractor
  * - Interactive Graph Elements
  */
+import {
+    fontSize,
+    fontSizeYAxisLabelMultiplier,
+    getGraphBottomMargin,
+    getLabelPosition,
+    getArrayWithoutDuplicates,
+    X,
+    Y,
+    actions,
+    isUnlimitedGraphState,
+    REMOVE_BUTTON_ID,
+} from "@khanacademy/perseus-graph-logic";
 import Button from "@khanacademy/wonder-blocks-button";
 import {useOnMountEffect, View} from "@khanacademy/wonder-blocks-core";
 import {boxShadow, semanticColor} from "@khanacademy/wonder-blocks-tokens";
@@ -26,12 +38,6 @@ import {AxisTicks} from "./backgrounds/axis-ticks";
 import {GraphBorder} from "./backgrounds/graph-border";
 import {Axes, Grid} from "./backgrounds/grid";
 import {LegacyGrid} from "./backgrounds/legacy-grid";
-import {
-    fontSize,
-    fontSizeYAxisLabelMultiplier,
-    getGraphBottomMargin,
-    getLabelPosition,
-} from "./backgrounds/utils";
 import GraphLockedLabelsLayer from "./graph-locked-labels-layer";
 import GraphLockedLayer from "./graph-locked-layer";
 import {renderAbsoluteValueGraph} from "./graphs/absolute-value";
@@ -52,13 +58,9 @@ import {renderRayGraph} from "./graphs/ray";
 import {renderSegmentGraph} from "./graphs/segment";
 import {renderSinusoidGraph} from "./graphs/sinusoid";
 import {renderTangentGraph} from "./graphs/tangent";
-import {getArrayWithoutDuplicates} from "./graphs/utils";
 import {renderVectorGraph} from "./graphs/vector";
-import {X, Y} from "./math";
 import {Protractor} from "./protractor";
-import {actions} from "./reducer/interactive-graph-action";
 import {GraphConfigContext} from "./reducer/use-graph-config";
-import {isUnlimitedGraphState, REMOVE_BUTTON_ID} from "./utils";
 import {
     describedByIds,
     getLockedFigureClipRuns,
@@ -67,7 +69,6 @@ import {
     handleKeyboardEvent,
 } from "./utils/mafs-graph-utils";
 
-import type {InteractiveGraphAction} from "./reducer/interactive-graph-action";
 import type {
     InteractiveGraphState,
     InteractiveGraphProps,
@@ -79,6 +80,7 @@ import type {
 import type {I18nContextType} from "../../components/i18n-context";
 import type {PerseusStrings} from "../../strings";
 import type {PerseusInteractiveGraphWidgetOptions} from "@khanacademy/perseus-core";
+import type {InteractiveGraphAction} from "@khanacademy/perseus-graph-logic";
 import type {vec} from "mafs";
 
 import "mafs/core.css";

@@ -1,6 +1,5 @@
+import {calculateNestedSVGCoords} from "@khanacademy/perseus-graph-logic";
 import * as React from "react";
-
-import {calculateNestedSVGCoords} from "../utils";
 
 import type {GraphRange, MarkingsType} from "@khanacademy/perseus-core";
 

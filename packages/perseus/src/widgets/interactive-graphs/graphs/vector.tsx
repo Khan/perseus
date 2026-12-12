@@ -1,14 +1,19 @@
 import {angles} from "@khanacademy/kmath";
+import {
+    snap,
+    X,
+    Y,
+    actions,
+    TARGET_SIZE,
+    describeVectorGraph,
+} from "@khanacademy/perseus-graph-logic";
 import {sizing} from "@khanacademy/wonder-blocks-tokens";
 import {vec} from "mafs";
 import * as React from "react";
 import {useRef, useState} from "react";
 
 import {usePerseusI18n} from "../../../components/i18n-context";
-import {snap, X, Y} from "../math";
-import {actions} from "../reducer/interactive-graph-action";
 import useGraphConfig from "../reducer/use-graph-config";
-import {TARGET_SIZE} from "../utils";
 
 import Hairlines from "./components/hairlines";
 import {useHitbox} from "./components/hitbox";
@@ -16,7 +21,6 @@ import {MovablePillHandle} from "./components/movable-pill-handle";
 import SRDescInSVG from "./components/sr-description-within-svg";
 import {SVGLine} from "./components/svg-line";
 import {useControlArrowhead} from "./components/use-control-arrowhead";
-import {describeVectorGraph} from "./strings/vector";
 import {useDraggable} from "./use-draggable";
 import {useTransformVectorsToPixels} from "./use-transform";
 

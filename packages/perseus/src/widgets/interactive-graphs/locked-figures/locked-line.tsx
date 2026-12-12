@@ -1,5 +1,10 @@
 import {angles} from "@khanacademy/kmath";
 import {lockedFigureColors} from "@khanacademy/perseus-core";
+import {
+    getIntersectionOfRayWithBox,
+    X,
+    Y,
+} from "@khanacademy/perseus-graph-logic";
 import {semanticColor, spacing} from "@khanacademy/wonder-blocks-tokens";
 import {Point, Line, vec} from "mafs";
 import * as React from "react";
@@ -7,8 +12,6 @@ import * as React from "react";
 import {Arrowhead} from "../graphs/components/arrowhead";
 import {Vector} from "../graphs/components/vector";
 import {useTransformVectorsToPixels} from "../graphs/use-transform";
-import {getIntersectionOfRayWithBox} from "../graphs/utils";
-import {X, Y} from "../math";
 
 import {dashedStrokeStyle, strokeWeights} from "./utils";
 

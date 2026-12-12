@@ -1,15 +1,17 @@
-import * as React from "react";
-
-import {useTransformVectorsToPixels} from "../graphs/use-transform";
-import {MAX, MIN, X, Y} from "../math";
-import useGraphConfig from "../reducer/use-graph-config";
-
 import {
+    MAX,
+    MIN,
+    X,
+    Y,
     countSignificantDecimals,
     divideByAndShowPi,
     generateTickLocations,
     shouldShowLabel,
-} from "./utils";
+} from "@khanacademy/perseus-graph-logic";
+import * as React from "react";
+
+import {useTransformVectorsToPixels} from "../graphs/use-transform";
+import useGraphConfig from "../reducer/use-graph-config";
 
 import type {Interval, vec} from "mafs";
 

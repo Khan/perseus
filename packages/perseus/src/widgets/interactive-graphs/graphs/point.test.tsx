@@ -1,3 +1,4 @@
+import {actions, ADD_POINT, MOVE_POINT} from "@khanacademy/perseus-graph-logic";
 import {act, fireEvent, render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import React from "react";
@@ -6,11 +7,6 @@ import * as Dependencies from "../../../dependencies";
 import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
-import {
-    actions,
-    ADD_POINT,
-    MOVE_POINT,
-} from "../reducer/interactive-graph-action";
 
 import type {MafsGraphProps} from "../mafs-graph";
 import type {InteractiveGraphState} from "../types";

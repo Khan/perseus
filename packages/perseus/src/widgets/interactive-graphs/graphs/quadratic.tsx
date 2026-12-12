@@ -1,17 +1,19 @@
+import {
+    actions,
+    resolvePointLabel,
+    getQuadraticPointString,
+    describeQuadraticGraph,
+    getQuadraticCoefficients,
+} from "@khanacademy/perseus-graph-logic";
 import {Plot, vec} from "mafs";
 import * as React from "react";
 
 import {usePerseusI18n} from "../../../components/i18n-context";
-import {actions} from "../reducer/interactive-graph-action";
 import useGraphConfig from "../reducer/use-graph-config";
 
-import {resolvePointLabel} from "./components/build-point-aria-label";
 import {ClipToGraphBounds} from "./components/clip-to-graph-bounds";
 import {MovablePoint} from "./components/movable-point";
 import SRDescInSVG from "./components/sr-description-within-svg";
-import {getQuadraticPointString} from "./strings/coord-quadrant";
-import {describeQuadraticGraph} from "./strings/quadratic";
-import {getQuadraticCoefficients} from "./utils";
 
 import type {I18nContextType} from "../../../components/i18n-context";
 import type {Coord} from "../../../interactive2/types";

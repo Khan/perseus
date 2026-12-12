@@ -1,10 +1,9 @@
+import {countSignificantDecimals, X, Y} from "@khanacademy/perseus-graph-logic";
 import Tooltip from "@khanacademy/wonder-blocks-tooltip";
 import * as React from "react";
 import {forwardRef} from "react";
 
 import {pathBuilder} from "../../../../util/svg";
-import {countSignificantDecimals} from "../../backgrounds/utils";
-import {X, Y} from "../../math";
 import useGraphConfig from "../../reducer/use-graph-config";
 import {useTransformVectorsToPixels} from "../use-transform";
 

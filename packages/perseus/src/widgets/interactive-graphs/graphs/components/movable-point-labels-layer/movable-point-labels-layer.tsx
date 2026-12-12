@@ -5,17 +5,17 @@
 // from the focusable handle's own aria-label (WCAG 2.5.3, "Label in
 // Name").
 
-import {font, semanticColor} from "@khanacademy/wonder-blocks-tokens";
-import * as React from "react";
-
-import LabelStrokeFilter from "../../../label-stroke-filter";
-import useGraphConfig from "../../../reducer/use-graph-config";
 import {
     getLabelAttach,
     getMovablePointLabels,
     type LabelAttach,
     type MovablePointLabel,
-} from "../../../utils/movable-point-labels";
+} from "@khanacademy/perseus-graph-logic";
+import {font, semanticColor} from "@khanacademy/wonder-blocks-tokens";
+import * as React from "react";
+
+import LabelStrokeFilter from "../../../label-stroke-filter";
+import useGraphConfig from "../../../reducer/use-graph-config";
 import {pointToPixel} from "../../use-transform";
 
 import type {InteractiveGraphState} from "../../../types";

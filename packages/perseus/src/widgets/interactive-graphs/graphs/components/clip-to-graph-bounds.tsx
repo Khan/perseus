@@ -1,7 +1,7 @@
+import {calculateNestedSVGCoords} from "@khanacademy/perseus-graph-logic";
 import * as React from "react";
 
 import useGraphConfig from "../../reducer/use-graph-config";
-import {calculateNestedSVGCoords} from "../../utils";
 
 type Insets = {top?: number; right?: number; bottom?: number; left?: number};
 

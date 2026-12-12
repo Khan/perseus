@@ -1,11 +1,11 @@
 import * as KAS from "@khanacademy/kas";
 import {lockedFigureColors} from "@khanacademy/perseus-core";
+import {clamp, X, Y} from "@khanacademy/perseus-graph-logic";
 import {Plot} from "mafs";
 import * as React from "react";
 import {useState, useEffect} from "react";
 
 import {expand, intervalSize} from "../../../util/interval";
-import {clamp, X, Y} from "../math";
 import useGraphConfig from "../reducer/use-graph-config";
 
 import {clampDomain, dashedStrokeStyle, strokeWeights} from "./utils";

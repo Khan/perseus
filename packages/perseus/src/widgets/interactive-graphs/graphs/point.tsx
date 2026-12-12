@@ -1,13 +1,12 @@
+import {actions, describePointGraph} from "@khanacademy/perseus-graph-logic";
 import {useTimeout} from "@khanacademy/wonder-blocks-timing";
 import * as React from "react";
 
 import {getCSSZoomFactor} from "../../../util/css-zoom-utils";
-import {actions} from "../reducer/interactive-graph-action";
 import useGraphConfig from "../reducer/use-graph-config";
 
-import {usePointAriaLabel} from "./components/build-point-aria-label";
 import {MovablePoint} from "./components/movable-point";
-import {describePointGraph} from "./strings/point";
+import {usePointAriaLabel} from "./components/use-point-aria-label";
 import {useTransformVectorsToPixels, pixelsToVectors} from "./use-transform";
 
 import type {I18nContextType} from "../../../components/i18n-context";

@@ -1,6 +1,6 @@
-import {mockPerseusI18nContext} from "../../../../components/i18n-context";
+import {describeVectorGraph} from "@khanacademy/perseus-graph-logic";
 
-import {describeVectorGraph} from "./vector";
+import {mockPerseusI18nContext} from "../../../../components/i18n-context";
 
 import type {InteractiveGraphState} from "../../types";
 

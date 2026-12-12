@@ -1,11 +1,13 @@
+import {
+    actions,
+    describeLinearSystemGraph,
+} from "@khanacademy/perseus-graph-logic";
 import * as React from "react";
 
 import {usePerseusI18n} from "../../../components/i18n-context";
-import {actions} from "../reducer/interactive-graph-action";
 
 import {MovableLine} from "./components/movable-line";
 import SRDescInSVG from "./components/sr-description-within-svg";
-import {describeLinearSystemGraph} from "./strings/linear-system";
 
 import type {I18nContextType} from "../../../components/i18n-context";
 import type {

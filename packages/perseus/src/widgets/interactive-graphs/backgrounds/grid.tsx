@@ -1,7 +1,6 @@
+import {X, Y} from "@khanacademy/perseus-graph-logic";
 import {Coordinates} from "mafs";
 import * as React from "react";
-
-import {X, Y} from "../math";
 
 import type {SizeClass} from "../../../util/sizing-utils";
 import type {GraphRange, MarkingsType} from "@khanacademy/perseus-core";

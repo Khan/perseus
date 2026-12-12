@@ -1,26 +1,28 @@
 import {angles} from "@khanacademy/kmath";
+import {
+    X,
+    Y,
+    findIntersectionOfRays,
+    actions,
+    trimRange,
+    describeAngleGraph,
+    srFormatNumber,
+    getIntersectionOfRayWithBox,
+} from "@khanacademy/perseus-graph-logic";
 import {vec} from "mafs";
 import * as React from "react";
 
 import {usePerseusI18n} from "../../../components/i18n-context";
-import {X, Y} from "../math";
-import {findIntersectionOfRays} from "../math/geometry";
-import {actions} from "../reducer/interactive-graph-action";
 import useGraphConfig from "../reducer/use-graph-config";
 
 import {Angle} from "./components/angle-indicators";
-import {trimRange} from "./components/movable-line/util";
 import {MovablePoint} from "./components/movable-point";
 import SRDescInSVG from "./components/sr-description-within-svg";
 import {SVGLine} from "./components/svg-line";
 import {Vector} from "./components/vector";
-import {describeAngleGraph} from "./strings/angle";
-import {srFormatNumber} from "./strings/format-number";
 import {useTransformVectorsToPixels} from "./use-transform";
-import {getIntersectionOfRayWithBox} from "./utils";
 
 import type {I18nContextType} from "../../../components/i18n-context";
-import type {Segment} from "../math/geometry";
 import type {
     AngleGraphState,
     Dispatch,
@@ -28,6 +30,7 @@ import type {
     MafsGraphProps,
 } from "../types";
 import type {CollinearTuple} from "@khanacademy/perseus-core";
+import type {Segment} from "@khanacademy/perseus-graph-logic";
 
 const {calculateAngleInDegrees, polar} = angles;
 

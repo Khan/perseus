@@ -40,6 +40,7 @@
         "@khanacademy/kmath": "workspace:*",
         "@khanacademy/math-input": "workspace:*",
         "@khanacademy/perseus-core": "workspace:*",
+        "@khanacademy/perseus-graph-logic": "workspace:*",
         "@khanacademy/perseus-linter": "workspace:*",
         "@khanacademy/perseus-score": "workspace:*",
         "@khanacademy/perseus-utils": "workspace:*",

@@ -1,17 +1,18 @@
+import {
+    snap,
+    TARGET_SIZE,
+    getIntersectionOfRayWithBox,
+    insetTipAlongRay,
+} from "@khanacademy/perseus-graph-logic";
 import {useRef, useState} from "react";
 import * as React from "react";
 
-import {snap} from "../../../math";
 import useGraphConfig from "../../../reducer/use-graph-config";
-import {TARGET_SIZE} from "../../../utils";
 import {useDraggable} from "../../use-draggable";
 import {useTransformVectorsToPixels} from "../../use-transform";
-import {getIntersectionOfRayWithBox} from "../../utils";
 import {useHitbox} from "../hitbox";
 import {SVGLine} from "../svg-line";
 import {Vector} from "../vector";
-
-import {insetTipAlongRay} from "./util";
 
 import type {vec} from "mafs";
 
