@@ -1,0 +1,20 @@
+{
+    "name": "@khanacademy/perseus-tex",
+    "description": "Normalizes the TeX in Perseus content for parsers other than MathJax",
+    "author": "Khan Academy",
+    "license": "MIT",
+    "version": "0.0.1",
+    "private": true,
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Khan/perseus.git",
+        "directory": "packages/perseus-tex"
+    },
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "dependencies": {},
+    "devDependencies": {},
+    "keywords": []
+}
