@@ -23,3 +23,9 @@ jest.mock("@shopify/react-native-skia", () =>
         globalThis.CanvasKit,
     ),
 );
+
+// Tests don't reach the network. A graphie's files fail to load, so it
+// shows its placeholder; tests that need them mock fetch themselves.
+globalThis.fetch = jest.fn(() =>
+    Promise.reject(new Error("No network in tests")),
+);
