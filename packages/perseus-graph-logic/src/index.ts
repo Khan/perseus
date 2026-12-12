@@ -4,6 +4,7 @@
 export * from "./backgrounds/utils";
 export * from "./coord";
 export * from "./get-equation-string";
+export * from "./grid-step";
 export * from "./graphs/components/build-point-aria-label";
 export * from "./graphs/components/movable-line/util";
 export * from "./graphs/strings/absolute-value";
@@ -26,6 +27,7 @@ export * from "./graphs/strings/tangent";
 export * from "./graphs/strings/vector";
 export * from "./graphs/transform";
 export * from "./graphs/utils";
+export * from "./english-strings";
 export * from "./i18n";
 export * from "./mafs-state-to-interactive-graph";
 export * from "./math/index";
