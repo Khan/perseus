@@ -1,0 +1,54 @@
+{
+    "question": {
+        "content": "During prophase, the chromosomes condense.\n\n[[☃ image 1]]\n\nWhat happens next?",
+        "widgets": {
+            "image 1": {
+                "type": "image",
+                "graded": false,
+                "alignment": "block",
+                "options": {
+                    "title": "",
+                    "caption": "*A diagram of prophase. During this stage of mitosis, chromosomes condense, the nuclear envelope breaks apart, and the mitotic spindle begins to form. Created with [Biorender.com](BioRender.com).*",
+                    "alt": "A diagram shows a single, circular cell.",
+                    "longDescription": "",
+                    "decorative": false,
+                    "backgroundImage": {
+                        "url": "https://cdn.kastatic.org/ka-content-images/4f38f705977774bcac3b5bed9f81b56710abc8b0.png",
+                        "width": 300,
+                        "height": 223
+                    },
+                    "scale": 1,
+                    "labels": [],
+                    "range": [
+                        [
+                            0,
+                            10
+                        ],
+                        [
+                            0,
+                            10
+                        ]
+                    ],
+                    "box": [
+                        400,
+                        400
+                    ]
+                },
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                }
+            }
+        },
+        "images": {}
+    },
+    "hints": [],
+    "answerArea": {
+        "calculator": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
+        "periodicTableWithKey": false
+    }
+}

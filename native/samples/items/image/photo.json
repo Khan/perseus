@@ -1,0 +1,54 @@
+{
+    "question": {
+        "content": "[[☃ image 1]]\n\n=====\n\nIn the apse, or semicircular recess, The Offer of the Casa Madre to Victory (L’Offerta della Casa Madre alla Vittoria) fresco recalls medieval apse decorative schemes with Christ surrounded by saints to whom the Church is dedicated. Santagata replaced Mary with a triumphant and wingless figure representing Victory, and he replaced saints with sentries. The charismatic wounded veteran Carlo Delcroix, who became the AMNIG president, is depicted presenting a model of the Casa Madre to Victory (not unlike the medieval patron Enrico Scrovegni, who offered the Arena chapel he commissioned to the Virgin Mary).",
+        "widgets": {
+            "image 1": {
+                "type": "image",
+                "graded": false,
+                "alignment": "block",
+                "options": {
+                    "title": "The Offer of the Casa Madre to Victory, 1932",
+                    "caption": "Carlo Delcroix presenting the Casa Madre (highlighted) to Victory. Antonio Giuseppe Santagata, The Offer of the Casa Madre to Victory, 1932, fresco (apse, assembly hall, Home for Wounded War Veterans, Rome, photo ©ANMIG)",
+                    "alt": "Carlo Delcroix presenting the Casa Madre (highlighted) to Victory. Antonio Giuseppe Santagata, The Offer of the Casa Madre to Victory, 1932, fresco (apse, assembly hall, Home for Wounded War Veterans, Rome, photo ©ANMIG)",
+                    "longDescription": "",
+                    "decorative": false,
+                    "backgroundImage": {
+                        "url": "https://cdn.kastatic.org/ka-perseus-images/01f44d5b73290da6bec97c75a5316fb05ab61f12.jpg",
+                        "width": 1698,
+                        "height": 955
+                    },
+                    "scale": 1,
+                    "labels": [],
+                    "range": [
+                        [
+                            0,
+                            10
+                        ],
+                        [
+                            0,
+                            10
+                        ]
+                    ],
+                    "box": [
+                        400,
+                        400
+                    ]
+                },
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                }
+            }
+        },
+        "images": {}
+    },
+    "hints": [],
+    "answerArea": {
+        "calculator": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
+        "periodicTableWithKey": false
+    }
+}

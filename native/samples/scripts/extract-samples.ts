@@ -20,7 +20,10 @@ import path from "node:path";
 
 import {
     CoreWidgetRegistry,
+    generateImageOptions,
+    generateImageWidget,
     generateTestPerseusItem,
+    generateTestPerseusRenderer,
     parseAndMigratePerseusItem,
 } from "@khanacademy/perseus-core";
 
@@ -31,6 +34,7 @@ import * as explanation from "../../../packages/perseus/src/widgets/explanation/
 import * as expression from "../../../packages/perseus/src/widgets/expression/expression.testdata";
 import * as gradedGroup from "../../../packages/perseus/src/widgets/graded-group/graded-group.testdata";
 import * as gradedGroupSet from "../../../packages/perseus/src/widgets/graded-group-set/graded-group-set.testdata";
+import * as imageData from "../../../packages/perseus/src/widgets/image/__testdata__/image.testdata";
 import * as image from "../../../packages/perseus/src/widgets/image/image.testdata";
 import * as interactiveGraph from "../../../packages/perseus/src/widgets/interactive-graphs/interactive-graph.testdata";
 import * as labelImage from "../../../packages/perseus/src/widgets/label-image/__tests__/label-image.testdata";
@@ -164,6 +168,50 @@ const samples: Sample[] = [
         name: "basic",
         title: "Image with caption",
         data: image.question,
+    },
+    {
+        group: "image",
+        name: "photo",
+        title: "Photo with title and caption",
+        data: image.questionWithZoom,
+    },
+    {
+        group: "image",
+        name: "long-description",
+        title: "Long description",
+        data: generateTestPerseusRenderer({
+            content: "[[☃ image 1]]",
+            widgets: {
+                "image 1": generateImageWidget({
+                    options: generateImageOptions({
+                        title: imageData.portraitImageTitle,
+                        caption: imageData.portraitImageCaption,
+                        alt: imageData.portraitImageTitle,
+                        longDescription: imageData.portraitImageLongDescription,
+                        backgroundImage: imageData.portraitImage,
+                    }),
+                }),
+            },
+        }),
+    },
+    {
+        group: "image",
+        name: "diagram",
+        title: "Diagram in a sentence",
+        data: generateTestPerseusRenderer({
+            content:
+                "During prophase, the chromosomes condense.\n\n" +
+                "[[☃ image 1]]\n\nWhat happens next?",
+            widgets: {
+                "image 1": generateImageWidget({
+                    options: generateImageOptions({
+                        caption: imageData.scienceImageCaption,
+                        alt: imageData.scienceImageAlt,
+                        backgroundImage: imageData.scienceImage,
+                    }),
+                }),
+            },
+        }),
     },
     {
         group: "explanation",
