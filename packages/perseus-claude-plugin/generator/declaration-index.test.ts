@@ -78,9 +78,11 @@ describe("indexDeclarations", () => {
 
     it("leaves out statements that aren't declarations", () => {
         // Arrange
-        const sourceFile = parse(
-            "export function f() {}\nenum E {A}\ntype T = string;",
-        );
+        const sourceFile = parse(`
+            export function f() {}
+            enum E {A}
+            type T = string;
+        `);
 
         // Act
         const index = indexDeclarations(sourceFile);
