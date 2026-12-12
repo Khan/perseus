@@ -73,7 +73,7 @@ function baseName(sourceFile: ts.SourceFile): string {
     return sourceFile.fileName.split("/").pop() ?? sourceFile.fileName;
 }
 
-function location(sourceFile: ts.SourceFile, node: ts.Node): string {
+export function location(sourceFile: ts.SourceFile, node: ts.Node): string {
     const {line} = sourceFile.getLineAndCharacterOfPosition(
         node.getStart(sourceFile),
     );
