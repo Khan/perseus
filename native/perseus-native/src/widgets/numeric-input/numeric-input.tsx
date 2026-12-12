@@ -10,6 +10,7 @@ import {
 import {Renderer} from "../../renderer";
 import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
+import {Overlay} from "../../ui/overlay";
 import {colors, spacing, typography} from "../../ui/theme";
 
 import {getNumericInputExamples} from "./numeric-input-examples";
@@ -61,7 +62,7 @@ function NumericInput({
     const label = options.labelText || strings.yourAnswerLabel;
     const editable = !isStatic && !readOnly;
     return (
-        <View style={styles.container} ref={containerRef}>
+        <View ref={containerRef}>
             <TextInput
                 testID={`numeric-input-${widgetId}`}
                 value={input?.currentValue ?? ""}
@@ -92,16 +93,20 @@ function NumericInput({
                 ]}
             />
             {focused && examples != null ? (
-                <View
-                    style={[styles.examples, {left: -examplesShift}]}
-                    aria-hidden
-                >
-                    <Renderer
-                        content={examples.content}
-                        fontSize={15}
-                        tightEnd
-                    />
-                </View>
+                // In the item's top layer, so the content after the input
+                // doesn't draw over it.
+                <Overlay anchor={containerRef}>
+                    <View
+                        style={[styles.examples, {left: -examplesShift}]}
+                        aria-hidden
+                    >
+                        <Renderer
+                            content={examples.content}
+                            fontSize={15}
+                            tightEnd
+                        />
+                    </View>
+                </Overlay>
             ) : null}
         </View>
     );
@@ -119,8 +124,6 @@ export const numericInputWidget: NativeWidget<PerseusNumericInputWidgetOptions> 
 const EXAMPLES_WIDTH = 280;
 
 const styles = StyleSheet.create({
-    // Above the content after it, so the examples box shows over it.
-    container: {zIndex: 10},
     input: {
         width: 128,
         minHeight: 40,
