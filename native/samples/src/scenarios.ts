@@ -264,6 +264,48 @@ export const scenarios: ReadonlyArray<Scenario> = [
         expectedScore: {type: "points", earned: 0, total: 1},
     },
     {
+        id: "sorter/basic/correct",
+        description: "Filling the blanks in the right order scores full points",
+        itemId: "sorter/basic",
+        steps: [
+            {
+                widgetId: "sorter 1",
+                action: {type: "sort-cards", order: [1, 3, 2, 4, 0]},
+                expectedUserInput: {
+                    options: ["First", "Second", "Third", "Fourth", "Fifth"],
+                    changed: true,
+                },
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "sorter/basic/wrong",
+        description: "Filling the blanks in the wrong order scores nothing",
+        itemId: "sorter/basic",
+        steps: [
+            {
+                widgetId: "sorter 1",
+                action: {type: "sort-cards", order: [0, 1, 2, 3, 4]},
+                expectedUserInput: {
+                    options: ["Fifth", "First", "Third", "Second", "Fourth"],
+                    changed: true,
+                },
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 0, total: 1},
+    },
+    {
+        id: "sorter/basic/untouched",
+        description: "Checking before filling the blanks is invalid",
+        itemId: "sorter/basic",
+        steps: [],
+        expectedEmptyWidgets: ["sorter 1"],
+        expectedScore: {type: "invalid"},
+    },
+    {
         id: "dropdown/basic/correct",
         description: "Picking the correct option scores full points",
         itemId: "dropdown/basic",

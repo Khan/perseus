@@ -11,6 +11,7 @@ import {numberLineWidget} from "./number-line/number-line";
 import {numericInputWidget} from "./numeric-input/numeric-input";
 import {radioWidget} from "./radio/radio";
 import {registerWidget} from "./registry";
+import {sorterWidget} from "./sorter/sorter";
 import {videoWidget} from "./video/video";
 
 /** Registers every widget Perseus Native has ported. */
@@ -28,4 +29,5 @@ export function registerAllWidgets(): void {
     registerWidget(videoWidget);
     registerWidget(categorizerWidget);
     registerWidget(numberLineWidget);
+    registerWidget(sorterWidget);
 }

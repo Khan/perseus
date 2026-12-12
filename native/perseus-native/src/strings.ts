@@ -59,6 +59,14 @@ export const strings = {
         "Please make sure the number of divisions is in the range " +
         `${divRangeString}.`,
     numberLinePoint: "Point on the number line",
+    blankLabel: (num: number) => `Blank ${num}`,
+    moveToTarget: (target: string) => `Move to ${target}`,
+    clear: "Clear",
+    choicesBank: "Choices",
+    movedToTarget: (tile: string, target: string) =>
+        `${tile} moved to ${target}.`,
+    returnedToChoices: (tile: string) => `${tile} returned to Choices.`,
+    sorterTooManyCards: "This sorter has too many cards to show.",
     definitionIdentifier: (word: string) => `Definition of: ${word}`,
 } as const;
 

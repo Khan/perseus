@@ -40,8 +40,11 @@ export type ScenarioWidgetAction =
     | {type: "move-number-line-point"; to: number}
     /** Change a number line's inequality. */
     | {type: "set-relation"; rel: "lt" | "gt" | "le" | "ge" | "eq"}
-    /** Move a sorter card from one position to another, as shown. */
-    | {type: "move-card"; from: number; to: number}
+    /**
+     * Fill a sorter's blanks: the card at `order[i]` in the start order
+     * goes into blank i.
+     */
+    | {type: "sort-cards"; order: number[]}
     /** Put a categorizer item in a category. */
     | {type: "categorize"; itemIndex: number; categoryIndex: number}
     /** Select answers for a label image marker. */
