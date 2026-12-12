@@ -9,6 +9,7 @@ import {labelImageWidget} from "./label-image/label-image";
 import {numericInputWidget} from "./numeric-input/numeric-input";
 import {radioWidget} from "./radio/radio";
 import {registerWidget} from "./registry";
+import {videoWidget} from "./video/video";
 
 /** Registers every widget Perseus Native has ported. */
 export function registerAllWidgets(): void {
@@ -22,4 +23,5 @@ export function registerAllWidgets(): void {
     registerWidget(definitionWidget);
     registerWidget(gradedGroupWidget);
     registerWidget(gradedGroupSetWidget);
+    registerWidget(videoWidget);
 }

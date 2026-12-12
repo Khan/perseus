@@ -29,3 +29,13 @@ jest.mock("@shopify/react-native-skia", () =>
 globalThis.fetch = jest.fn(() =>
     Promise.reject(new Error("No network in tests")),
 );
+
+// react-native-webview needs its native module. Tests render a plain view
+// with the web view's props in its place.
+jest.mock("react-native-webview", () => {
+    const React = require("react");
+    const {View} = require("react-native");
+    return {
+        WebView: (props) => <View {...props} />,
+    };
+});

@@ -25,7 +25,8 @@
         "@math-blocks/react-native": "^0.1.0",
         "@shopify/react-native-skia": "^2.14.0",
         "react": "^19.0.0",
-        "react-native": ">=0.88.0"
+        "react-native": ">=0.88.0",
+        "react-native-webview": "^14.0.0"
     },
     "devDependencies": {
         "@math-blocks/fonts": "^0.1.1",
@@ -48,6 +49,7 @@
         "react-native-gesture-handler": "~3.3.0",
         "react-native-reanimated": "4.7.1",
         "react-native-web": "~0.21.4",
+        "react-native-webview": "14.0.1",
         "react-native-worklets": "0.13.0",
         "typescript": "5.9.3"
     }

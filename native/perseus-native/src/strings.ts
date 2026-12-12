@@ -50,6 +50,7 @@ export const strings = {
     defaultInvalidMessage:
         "It looks like you left something blank or " +
         "entered in an invalid answer.",
+    videoWrapper: "Khan Academy video wrapper",
     definitionIdentifier: (word: string) => `Definition of: ${word}`,
 } as const;
 
