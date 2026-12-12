@@ -28,9 +28,13 @@ describe("scenarios", () => {
                 // Assert
                 scenario.steps.forEach((step, i) => {
                     if (step.expectedUserInput !== undefined) {
-                        expect(run.steps[i][step.widgetId]).toEqual(
-                            step.expectedUserInput,
-                        );
+                        // Compared as JSON, as input is saved: a hole in
+                        // an array (categorizer) is null there.
+                        expect(
+                            JSON.parse(
+                                JSON.stringify(run.steps[i][step.widgetId]),
+                            ),
+                        ).toEqual(step.expectedUserInput);
                     }
                 });
             });

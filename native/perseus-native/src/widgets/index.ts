@@ -1,3 +1,4 @@
+import {categorizerWidget} from "./categorizer/categorizer";
 import {definitionWidget} from "./definition/definition";
 import {dropdownWidget} from "./dropdown/dropdown";
 import {explanationWidget} from "./explanation/explanation";
@@ -24,4 +25,5 @@ export function registerAllWidgets(): void {
     registerWidget(gradedGroupWidget);
     registerWidget(gradedGroupSetWidget);
     registerWidget(videoWidget);
+    registerWidget(categorizerWidget);
 }

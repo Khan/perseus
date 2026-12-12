@@ -139,6 +139,41 @@ export const scenarios: ReadonlyArray<Scenario> = [
         expectedScore: {type: "invalid"},
     },
     {
+        id: "categorizer/basic/correct",
+        description: "Putting every item in its category scores full points",
+        itemId: "categorizer/basic",
+        steps: [
+            {
+                widgetId: "categorizer 1",
+                action: {type: "categorize", itemIndex: 1, categoryIndex: 3},
+                expectedUserInput: {values: [null, 3]},
+            },
+            {
+                widgetId: "categorizer 1",
+                action: {type: "categorize", itemIndex: 0, categoryIndex: 1},
+                expectedUserInput: {values: [1, 3]},
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "categorizer/basic/one-left",
+        description:
+            "Checking with an item left out is invalid, though the " +
+            "widget doesn't count as empty",
+        itemId: "categorizer/basic",
+        steps: [
+            {
+                widgetId: "categorizer 1",
+                action: {type: "categorize", itemIndex: 0, categoryIndex: 2},
+                expectedUserInput: {values: [2]},
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "invalid"},
+    },
+    {
         id: "dropdown/basic/correct",
         description: "Picking the correct option scores full points",
         itemId: "dropdown/basic",
