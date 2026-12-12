@@ -3,7 +3,7 @@ import {StyleSheet, Text, View} from "react-native";
 
 import {Renderer} from "./renderer";
 import {useItemStore} from "./store/hooks";
-import {colors, spacing} from "./ui/theme";
+import {colors, spacing, typography} from "./ui/theme";
 
 /**
  * Renders the item in the store around it: the question, then the hints
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     hintTitle: {
         color: colors.subtle,
         fontSize: 14,
-        fontWeight: "bold",
+        fontFamily: typography.fontFamily.bold,
         marginBottom: spacing.xxSmall,
     },
 });

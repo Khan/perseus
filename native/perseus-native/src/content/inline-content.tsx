@@ -2,7 +2,7 @@ import * as React from "react";
 import {Linking, StyleSheet, Text, View} from "react-native";
 
 import {TeXMath} from "../math/tex-math";
-import {colors} from "../ui/theme";
+import {colors, typography} from "../ui/theme";
 
 import {ContentImage} from "./content-image";
 
@@ -165,6 +165,14 @@ function tokenize(
     });
 }
 
+function fontFamilyFor(flags: TextFlags): string {
+    const {fontFamily} = typography;
+    if (flags.bold === true) {
+        return flags.italic === true ? fontFamily.boldItalic : fontFamily.bold;
+    }
+    return flags.italic === true ? fontFamily.italic : fontFamily.regular;
+}
+
 function textStyle(flags: TextFlags, context: ContentContext) {
     const underline = flags.underline === true || flags.href != null;
     const strike = flags.strike === true;
@@ -182,8 +190,7 @@ function textStyle(flags: TextFlags, context: ContentContext) {
             lineHeight: context.lineHeight,
             color: flags.href ? colors.blue : context.color,
         },
-        flags.bold && styles.bold,
-        flags.italic && styles.italic,
+        {fontFamily: fontFamilyFor(flags)},
         flags.code && styles.code,
         {textDecorationLine} as const,
     ];
@@ -299,7 +306,5 @@ const styles = StyleSheet.create({
     atom: {flexDirection: "row", alignItems: "baseline"},
     lineBreak: {width: "100%", height: 0},
     blockPiece: {width: "100%"},
-    bold: {fontWeight: "bold"},
-    italic: {fontStyle: "italic"},
     code: {fontFamily: "monospace", backgroundColor: colors.offWhite},
 });

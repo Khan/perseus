@@ -26,7 +26,10 @@ export type {
 } from "./store/item-store";
 export type {NativeWidget, NativeWidgetProps} from "./widgets/registry";
 export type {ImageSizes, MarkdownNode} from "./content/types";
-export {Button} from "./ui/button";
 export {Toggle} from "./ui/toggle";
 export {ChoiceIndicator} from "./ui/choice-indicator";
 export {Sheet} from "./ui/sheet";
+
+// Wonder Blocks components, copied from the mobile app.
+export * as WonderBlocks from "./wonderblocks-rn";
+export {ThemeSwitcherContext} from "./wonderblocks-rn/core/use-theme";

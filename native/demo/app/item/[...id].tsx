@@ -1,11 +1,11 @@
 import {getSampleItem} from "@internal/perseus-native-samples";
 import {
-    Button,
     ItemRenderer,
     ItemStoreProvider,
     createItemStore,
     scoreItem,
     Toggle,
+    WonderBlocks,
     useItemStore,
     useItemStoreApi,
 } from "@khanacademy/perseus-native";
@@ -76,13 +76,13 @@ function ItemScreenContent({id}: {id: string}) {
             </View>
 
             <View style={styles.row}>
-                <Button
-                    label="Check"
+                <WonderBlocks.Button
+                    title="Check"
                     onPress={() => setScore(scoreItem(store))}
                     testID="check"
                 />
-                <Button
-                    label="Reset"
+                <WonderBlocks.Button
+                    title="Reset"
                     kind="secondary"
                     onPress={() => {
                         store.getState().reset();
@@ -90,9 +90,9 @@ function ItemScreenContent({id}: {id: string}) {
                     }}
                 />
                 {ui.hintsShown < hintCount && (
-                    <Button
+                    <WonderBlocks.Button
                         kind="secondary"
-                        label={`Show hint (${ui.hintsShown + 1} of ${hintCount})`}
+                        title={`Show hint (${ui.hintsShown + 1} of ${hintCount})`}
                         onPress={() => store.getState().showHint()}
                     />
                 )}

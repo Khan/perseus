@@ -2,7 +2,7 @@ import * as React from "react";
 import {ScrollView, StyleSheet, Text, View} from "react-native";
 
 import {TeXMath} from "../math/tex-math";
-import {colors, spacing} from "../ui/theme";
+import {colors, spacing, typography} from "../ui/theme";
 
 import {InlineContent} from "./inline-content";
 import {Table} from "./table";
@@ -240,7 +240,11 @@ export function Block({
 const styles = StyleSheet.create({
     spaced: {marginBottom: spacing.medium},
     item: {flexDirection: "row", marginBottom: spacing.xxSmall},
-    bullet: {minWidth: 24, marginRight: spacing.xxSmall},
+    bullet: {
+        minWidth: 24,
+        marginRight: spacing.xxSmall,
+        fontFamily: typography.fontFamily.regular,
+    },
     itemContent: {flex: 1},
     codeBlock: {backgroundColor: colors.offWhite, padding: spacing.xSmall},
     code: {fontFamily: "monospace", fontSize: 14},

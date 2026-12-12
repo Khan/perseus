@@ -42,3 +42,7 @@ dist/
 storybook-static/
 vendor/
 __genfiles__/
+
+# Copied from Khan/mobile and kept close to it, so changes there can be
+# compared and brought over (see its README.md).
+native/perseus-native/src/wonderblocks-rn/

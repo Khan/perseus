@@ -1,7 +1,7 @@
 import * as React from "react";
 import {StyleSheet, Switch, Text, View} from "react-native";
 
-import {colors, spacing} from "./theme";
+import {colors, spacing, typography} from "./theme";
 
 type Props = {
     readonly label: string;
@@ -31,5 +31,9 @@ const styles = StyleSheet.create({
         gap: spacing.xSmall,
         minHeight: 44,
     },
-    label: {color: colors.text, fontSize: 16},
+    label: {
+        color: colors.text,
+        fontSize: 16,
+        fontFamily: typography.fontFamily.regular,
+    },
 });

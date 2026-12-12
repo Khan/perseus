@@ -19,6 +19,16 @@ export const colors = {
 } as const;
 
 export const typography = {
+    /**
+     * Lato, as in web Perseus and the mobile app. The host app loads it
+     * under these names; without it, text falls back to the system font.
+     */
+    fontFamily: {
+        regular: "Lato-Regular",
+        italic: "Lato-Italic",
+        bold: "Lato-Bold",
+        boldItalic: "Lato-BoldItalic",
+    },
     /** The size of body text, as in web Perseus on a phone. */
     fontSize: 18,
     lineHeight: 28,

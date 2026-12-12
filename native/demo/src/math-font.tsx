@@ -1,6 +1,8 @@
+import * as Lato from "@expo-google-fonts/lato";
 import stixTwoMath from "@math-blocks/fonts/native/stix-two-math";
 import {FontDataContext} from "@math-blocks/react-common";
 import {loadMathFont} from "@math-blocks/react-native/expo";
+import {useFonts} from "expo-font";
 import * as React from "react";
 import {ActivityIndicator, StyleSheet, Text, View} from "react-native";
 
@@ -15,12 +17,25 @@ const GLYPH_GROUPS = [
 ];
 
 /**
- * Loads the math font and provides it to math-blocks, showing a spinner
- * until it's ready.
+ * Lato, Khan Academy's text font, under the names Perseus Native's text and
+ * the Wonder Blocks components ask for.
+ */
+const TEXT_FONTS = {
+    "Lato-Regular": Lato.Lato_400Regular,
+    "Lato-Italic": Lato.Lato_400Regular_Italic,
+    "Lato-Bold": Lato.Lato_700Bold,
+    "Lato-BoldItalic": Lato.Lato_700Bold_Italic,
+    "Lato-Black": Lato.Lato_900Black,
+};
+
+/**
+ * Loads the text and math fonts and provides the math font to
+ * math-blocks, showing a spinner until they're ready.
  */
 export function MathFontProvider({children}: {children: React.ReactNode}) {
     const [fontData, setFontData] = React.useState<FontData | null>(null);
     const [error, setError] = React.useState<string | null>(null);
+    const [textFontsLoaded, textFontError] = useFonts(TEXT_FONTS);
 
     React.useEffect(() => {
         loadMathFont(stixTwoMath, GLYPH_GROUPS).then(setFontData, (e) =>
@@ -35,7 +50,14 @@ export function MathFontProvider({children}: {children: React.ReactNode}) {
             </View>
         );
     }
-    if (!fontData) {
+    if (textFontError) {
+        return (
+            <View style={styles.center}>
+                <Text>{`Couldn't load Lato: ${textFontError.message}`}</Text>
+            </View>
+        );
+    }
+    if (!fontData || !textFontsLoaded) {
         return (
             <View style={styles.center}>
                 <ActivityIndicator />
