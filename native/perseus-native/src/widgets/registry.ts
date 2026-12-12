@@ -1,4 +1,5 @@
 import type {WidgetPath} from "../store/item-store";
+import type {ScenarioWidgetAction} from "@internal/perseus-native-samples";
 import type * as React from "react";
 
 /** What every widget component gets. Input comes from `useWidgetInput`. */
@@ -18,6 +19,16 @@ export type NativeWidget<Options = any> = {
      * numeric input. Others take a line of their own.
      */
     readonly inline?: boolean;
+    /**
+     * Applies a scenario's action to the widget's input, as the widget's UI
+     * would, without rendering. Scenarios run through this headless, and
+     * the UI tests check the widget makes the same change.
+     */
+    readonly applyAction?: (
+        input: any,
+        action: ScenarioWidgetAction,
+        options: Options,
+    ) => unknown;
 };
 
 const widgets = new Map<string, NativeWidget>();

@@ -1,3 +1,5 @@
+import {registerAllWidgets} from "./widgets";
+
 export {ItemRenderer} from "./item-renderer";
 export {Renderer, parseContent} from "./renderer";
 export {TeXMath} from "./math/tex-math";
@@ -33,3 +35,9 @@ export {Sheet} from "./ui/sheet";
 // Wonder Blocks components, copied from the mobile app.
 export * as WonderBlocks from "./wonderblocks-rn";
 export {ThemeSwitcherContext} from "./wonderblocks-rn/core/use-theme";
+
+export {registerAllWidgets};
+
+registerAllWidgets();
+export {canRunScenario, runScenario} from "./scenarios/run-scenario";
+export type {ScenarioRun} from "./scenarios/run-scenario";

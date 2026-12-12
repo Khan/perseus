@@ -522,3 +522,4 @@ export {excludeDenylistKeys} from "./utils/widget-prop-denylist";
 import {registerCoreWidgets} from "./widgets/core-widget-registry";
 
 registerCoreWidgets();
+export {normalizeExpressionTex} from "./widgets/expression/normalize-expression-tex";

@@ -770,6 +770,9 @@ importers:
 
   native/perseus-native:
     dependencies:
+      '@internal/perseus-native-samples':
+        specifier: workspace:*
+        version: link:../samples
       '@khanacademy/perseus-core':
         specifier: workspace:*
         version: link:../../packages/perseus-core
@@ -795,9 +798,6 @@ importers:
         specifier: ^5.0.0
         version: 5.1.0(@types/react@19.2.18)(react@19.3.0)(use-sync-external-store@1.6.0(react@19.3.0))
     devDependencies:
-      '@internal/perseus-native-samples':
-        specifier: workspace:*
-        version: link:../samples
       '@math-blocks/fonts':
         specifier: ^0.1.1
         version: 0.1.1

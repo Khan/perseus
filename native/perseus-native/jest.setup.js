@@ -15,3 +15,11 @@ for (const name of [
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     globalThis[name];
 }
+
+// Skia's native module isn't in Jest. Its mock stands in for the API, so
+// modules that import Skia load; nothing is drawn.
+jest.mock("@shopify/react-native-skia", () =>
+    require("@shopify/react-native-skia/lib/module/mock").Mock(
+        globalThis.CanvasKit,
+    ),
+);

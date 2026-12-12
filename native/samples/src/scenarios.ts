@@ -59,6 +59,42 @@ export const scenarios: ReadonlyArray<Scenario> = [
         expectedScore: {type: "points", earned: 1, total: 1},
     },
     {
+        id: "expression/fraction/slash",
+        description: "5/8 with a slash scores the same as a fraction",
+        itemId: "expression/fraction",
+        steps: [
+            {
+                widgetId: "expression 1",
+                action: {type: "enter-math", tex: "5/8"},
+                expectedUserInput: "5/8",
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "expression/fraction/wrong",
+        description: "A wrong fraction scores no points",
+        itemId: "expression/fraction",
+        steps: [
+            {
+                widgetId: "expression 1",
+                action: {type: "enter-math", tex: "\\frac{1}{2}"},
+                expectedUserInput: "\\frac{1}{2}",
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 0, total: 1},
+    },
+    {
+        id: "expression/fraction/empty",
+        description: "Checking with nothing entered is invalid",
+        itemId: "expression/fraction",
+        steps: [],
+        expectedEmptyWidgets: ["expression 1"],
+        expectedScore: {type: "invalid"},
+    },
+    {
         id: "dropdown/basic/correct",
         description: "Picking the correct option scores full points",
         itemId: "dropdown/basic",

@@ -1,6 +1,10 @@
 module.exports = {
     preset: "jest-expo",
-    setupFiles: ["<rootDir>/jest.setup.js"],
+    testEnvironment: "<rootDir>/jest.environment.js",
+    setupFiles: [
+        "<rootDir>/jest.setup.js",
+        "react-native-gesture-handler/jestSetup.js",
+    ],
     // pnpm keeps packages under node_modules/.pnpm, so the packages that ship
     // untranspiled ESM are matched by name wherever they are.
     transformIgnorePatterns: [

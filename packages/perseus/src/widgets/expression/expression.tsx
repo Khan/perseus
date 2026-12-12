@@ -3,6 +3,7 @@ import {KeypadInput} from "@khanacademy/math-input";
 import {
     getExpressionStartUserInput,
     getExpressionCorrectUserInput,
+    normalizeExpressionTex,
 } from "@khanacademy/perseus-core";
 import {View} from "@khanacademy/wonder-blocks-core";
 import {BodyText} from "@khanacademy/wonder-blocks-typography";
@@ -32,30 +33,7 @@ import type {
     PerseusExpressionUserInput,
 } from "@khanacademy/perseus-core";
 
-// Map of international operator names to their English equivalents
-const englishOperators = {
-    arctg: "arctan",
-    cosec: "csc",
-    cossec: "csc",
-    cotg: "cot",
-    ctg: "cot",
-    sen: "sin",
-    tg: "tan",
-};
-
-const anglicizeOperators = (tex: string): string => {
-    // sen is used instead of sin in some languages, e.g. Portuguese.
-    // To ensure that answers in various languages are graded correctly, we
-    // convert operators to their Englishy forms.
-    return tex.replace(
-        /\\operatorname{([a-z]+)}/g,
-        (_, op) => `\\${englishOperators[op] ?? op} `,
-    );
-};
-
-const normalizeTex = (tex: string): string => {
-    return anglicizeOperators(tex);
-};
+const normalizeTex = normalizeExpressionTex;
 
 type Props = WidgetProps<
     PerseusExpressionWidgetOptions,
