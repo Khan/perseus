@@ -1,19 +1,16 @@
+import {isTileInBank, remainingUses} from "@khanacademy/perseus-core";
 import * as React from "react";
 
 import {AnswerTile} from "../../components/drag-and-drop/answer-tile";
 import {ChoiceBank} from "../../components/drag-and-drop/choice-bank";
 import {tempDndStrings as strings} from "../../components/drag-and-drop/temp-strings";
-import {
-    isTileInBank,
-    remainingUses,
-} from "../../components/drag-and-drop/tile-placements";
 
+import type {useTileMoveActions} from "../../components/drag-and-drop/use-tile-move-actions";
 import type {
     MaxUses,
+    PerseusFillInTheBlankTile,
     TilePlacements,
-} from "../../components/drag-and-drop/tile-placements";
-import type {useTileMoveActions} from "../../components/drag-and-drop/use-tile-move-actions";
-import type {PerseusFillInTheBlankTile} from "@khanacademy/perseus-core";
+} from "@khanacademy/perseus-core";
 
 type TileMoveActions = ReturnType<typeof useTileMoveActions>;
 

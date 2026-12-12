@@ -13,9 +13,9 @@ import styles from "./fill-in-the-blank.module.css";
 import {getMaxUses, TileBank} from "./tile-bank";
 import {useFITBTiles} from "./use-fitb-tiles";
 
-import type {TilePlacements} from "../../components/drag-and-drop/tile-placements";
 import type {WidgetExports, WidgetProps, Widget} from "../../types";
 import type {
+    TilePlacements,
     PerseusFillInTheBlankUserInput,
     PerseusFillInTheBlankWidgetOptions,
 } from "@khanacademy/perseus-core";

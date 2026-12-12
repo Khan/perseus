@@ -1,5 +1,6 @@
 import {
     exceedsCardLimit,
+    isTileInBank,
     SORTER_MAX_HORIZONTAL_CARDS,
 } from "@khanacademy/perseus-core";
 import {useOnMountEffect} from "@khanacademy/wonder-blocks-core";
@@ -12,7 +13,6 @@ import {BlankComponent} from "../../components/drag-and-drop/blank";
 import {ChoiceBank} from "../../components/drag-and-drop/choice-bank";
 import {PerseusDndProvider} from "../../components/drag-and-drop/perseus-dnd-provider";
 import {tempDndStrings} from "../../components/drag-and-drop/temp-strings";
-import {isTileInBank} from "../../components/drag-and-drop/tile-placements";
 import {useSpokenLabels} from "../../components/drag-and-drop/use-spoken-labels";
 import {useTileMoveActions} from "../../components/drag-and-drop/use-tile-move-actions";
 import UnsupportedWidgetMessage from "../../components/unsupported-widget-message";
@@ -25,13 +25,13 @@ import styles from "./sorter.module.css";
 import {useIsNarrow} from "./use-is-narrow";
 
 import type {MoveTarget} from "../../components/drag-and-drop/dnd-action-menu";
-import type {TilePlacements} from "../../components/drag-and-drop/tile-placements";
 import type {Widget, WidgetProps} from "../../types";
 import type {SorterPromptJSON} from "../../widget-ai-utils/sorter/sorter-ai-utils";
 import type {
     PerseusSorterWidgetOptions,
     PerseusSorterUserInput,
     SorterLegend,
+    TilePlacements,
 } from "@khanacademy/perseus-core";
 
 type Props = WidgetProps<PerseusSorterWidgetOptions, PerseusSorterUserInput>;

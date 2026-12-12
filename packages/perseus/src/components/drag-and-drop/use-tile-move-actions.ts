@@ -1,14 +1,14 @@
+import {clearBlank, placeTile} from "@khanacademy/perseus-core";
 import {announceMessage} from "@khanacademy/wonder-blocks-announcer";
 import * as React from "react";
 
 import {CHOICE_BANK_DROP_ID} from "./choice-bank";
 import {readTileDragData} from "./drag-ids";
 import {tempDndStrings as strings} from "./temp-strings";
-import {clearBlank, placeTile} from "./tile-placements";
 
 import type {TileDragData} from "./drag-ids";
-import type {MaxUses, TilePlacements} from "./tile-placements";
 import type {DragEndEvent} from "@dnd-kit/react";
+import type {MaxUses, TilePlacements} from "@khanacademy/perseus-core";
 
 /**
  * A focus request that waits for the placements update to render. The

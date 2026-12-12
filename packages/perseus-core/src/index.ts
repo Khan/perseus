@@ -157,6 +157,13 @@ export {
     enforceRadioChoiceOrdering,
     moveNoneOfTheAboveToEnd as moveRadioNoneOfTheAboveToEnd,
 } from "./widgets/radio/radio-choice-order";
+export {
+    clearBlank,
+    isTileInBank,
+    placeTile,
+    remainingUses,
+} from "./utils/tile-placements";
+export type {MaxUses, TilePlacements} from "./utils/tile-placements";
 export type {
     RadioChoiceWithOriginalIndex,
     ReversedChoicePairs,

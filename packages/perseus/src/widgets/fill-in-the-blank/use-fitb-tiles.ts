@@ -3,8 +3,8 @@ import {useMemo} from "react";
 
 import {tempDndStrings as strings} from "../../components/drag-and-drop/temp-strings";
 
-import type {TilePlacements} from "../../components/drag-and-drop/tile-placements";
 import type {
+    TilePlacements,
     PerseusFillInTheBlankUserInput,
     PerseusFillInTheBlankWidgetOptions,
 } from "@khanacademy/perseus-core";

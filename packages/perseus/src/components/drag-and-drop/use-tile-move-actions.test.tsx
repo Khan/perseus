@@ -5,8 +5,8 @@ import {act, renderHook} from "@testing-library/react";
 import {CHOICE_BANK_DROP_ID} from "./choice-bank";
 import {useTileMoveActions} from "./use-tile-move-actions";
 
-import type {MaxUses, TilePlacements} from "./tile-placements";
 import type {DragEndEvent} from "@dnd-kit/react";
+import type {MaxUses, TilePlacements} from "@khanacademy/perseus-core";
 
 rs.mock("@khanacademy/wonder-blocks-announcer", () => ({
     announceMessage: rs.fn(),
