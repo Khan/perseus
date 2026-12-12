@@ -1,0 +1,97 @@
+{
+    "question": {
+        "content": "We want to find the zeros of this polynomial:\n\n$p(x)=x(2x+5)(x+1)$\n\n**Plot all the zeros ($x$-intercepts) of the polynomial in the interactive graph.**\n\n[[☃ interactive-graph 1]]",
+        "images": {},
+        "widgets": {
+            "interactive-graph 1": {
+                "type": "interactive-graph",
+                "graded": true,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "block",
+                "options": {
+                    "labels": [
+                        "$x$",
+                        "$y$"
+                    ],
+                    "labelLocation": "onAxis",
+                    "lockedFigures": [],
+                    "range": [
+                        [
+                            -4,
+                            4
+                        ],
+                        [
+                            -4,
+                            4
+                        ]
+                    ],
+                    "step": [
+                        1,
+                        1
+                    ],
+                    "backgroundImage": {
+                        "url": "web+graphie://ka-perseus-graphie.s3.amazonaws.com/9e825947f778170369f22da5f87239cbf4c1ebe3",
+                        "height": 425,
+                        "width": 425
+                    },
+                    "markings": "none",
+                    "showAxisArrows": {
+                        "xMin": true,
+                        "xMax": true,
+                        "yMin": true,
+                        "yMax": true
+                    },
+                    "showAxisTicks": {
+                        "x": true,
+                        "y": true
+                    },
+                    "showTooltips": false,
+                    "showProtractor": false,
+                    "graph": {
+                        "type": "point",
+                        "numPoints": "unlimited"
+                    },
+                    "correct": {
+                        "type": "point",
+                        "numPoints": "unlimited",
+                        "coords": [
+                            [
+                                0,
+                                0
+                            ],
+                            [
+                                -2.5,
+                                0
+                            ],
+                            [
+                                -1,
+                                0
+                            ]
+                        ]
+                    },
+                    "gridStep": [
+                        0.5,
+                        0.5
+                    ],
+                    "snapStep": [
+                        0.5,
+                        0.5
+                    ]
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

@@ -1,0 +1,46 @@
+{
+    "question": {
+        "content": "Put the numbers in order, smallest first.\n\n[[☃ sorter 1]]",
+        "images": {},
+        "widgets": {
+            "sorter 1": {
+                "type": "sorter",
+                "options": {
+                    "correct": [
+                        "$1$",
+                        "$2$",
+                        "$3$",
+                        "$4$",
+                        "$5$",
+                        "$6$",
+                        "$7$",
+                        "$8$",
+                        "$9$",
+                        "$10$",
+                        "$11$",
+                        "$12$",
+                        "$13$",
+                        "$14$",
+                        "$15$",
+                        "$16$",
+                        "$17$",
+                        "$18$",
+                        "$19$",
+                        "$20$"
+                    ],
+                    "layout": "horizontal",
+                    "variant": "scale"
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

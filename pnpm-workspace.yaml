@@ -39,6 +39,9 @@
 minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
     - "@khanacademy/*"
+    # The React Native prototype (native/) follows math-blocks' releases as
+    # they come out.
+    - "@math-blocks/*"
 packages:
     - __docs__
     - config/build
@@ -47,6 +50,7 @@ packages:
     - data
     - dev
     - packages/*
+    - native/*
     - vendor/*
 overrides:
     # browserslist <= 4.28.6 is vulnerable to GHSA-73wf-gq98-2v4g (DoS /

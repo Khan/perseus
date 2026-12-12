@@ -1,0 +1,139 @@
+{
+    "question": {
+        "content": "#Section 1: Adding tenths less than one\n\n[[☃ graded-group-set 1]]\n\n\nBeautiful, let's move on to problems with whole numbers and tenths.",
+        "images": {},
+        "widgets": {
+            "graded-group-set 1": {
+                "type": "graded-group-set",
+                "graded": false,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "block",
+                "options": {
+                    "gradedGroups": [
+                        {
+                            "title": "Question 1",
+                            "content": "Select the correct answer.\n\n[[☃ radio 1]]\n\n",
+                            "widgets": {
+                                "radio 1": {
+                                    "type": "radio",
+                                    "graded": true,
+                                    "version": {
+                                        "major": 0,
+                                        "minor": 0
+                                    },
+                                    "static": false,
+                                    "alignment": "block",
+                                    "options": {
+                                        "choices": [
+                                            {
+                                                "content": "Incorrect",
+                                                "id": "radio-choice-0.25125078845967774",
+                                                "correct": false,
+                                                "rationale": "This is not the correct answer."
+                                            },
+                                            {
+                                                "content": "Incorrect",
+                                                "id": "radio-choice-0.2200915239839103",
+                                                "correct": false,
+                                                "rationale": "This is not the correct answer."
+                                            },
+                                            {
+                                                "content": "Correct",
+                                                "id": "radio-choice-0.9927371172855906",
+                                                "correct": true,
+                                                "rationale": "This is the correct answer."
+                                            },
+                                            {
+                                                "content": "Incorrect",
+                                                "id": "radio-choice-0.7761378291824386",
+                                                "correct": false,
+                                                "rationale": "This is not the correct answer."
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "images": {},
+                            "hint": {
+                                "content": "This is an example hint.",
+                                "images": {},
+                                "widgets": {}
+                            }
+                        },
+                        {
+                            "title": "Question 2",
+                            "content": "What are some ways to say hello?\n\n[[☃ radio 1]]",
+                            "widgets": {
+                                "radio 1": {
+                                    "type": "radio",
+                                    "graded": true,
+                                    "version": {
+                                        "major": 0,
+                                        "minor": 0
+                                    },
+                                    "static": false,
+                                    "alignment": "block",
+                                    "options": {
+                                        "choices": [
+                                            {
+                                                "content": "Hola",
+                                                "id": "radio-choice-0.1050260227459403",
+                                                "correct": true,
+                                                "rationale": "The Spanish-speaking countries typically say Hola."
+                                            },
+                                            {
+                                                "content": "Hey",
+                                                "id": "radio-choice-0.4137310635854661",
+                                                "correct": true,
+                                                "rationale": "This is used to attract someone's attention."
+                                            },
+                                            {
+                                                "content": "Hi",
+                                                "id": "radio-choice-0.43816888478491967",
+                                                "correct": true,
+                                                "rationale": "This is used as friendly greeting."
+                                            },
+                                            {
+                                                "content": "Goodbye",
+                                                "id": "radio-choice-0.3290783530099406",
+                                                "correct": false,
+                                                "rationale": "Some people like to say Goodbye."
+                                            },
+                                            {
+                                                "content": "None of these",
+                                                "id": "radio-choice-0.37255304832453673",
+                                                "correct": false,
+                                                "isNoneOfTheAbove": true
+                                            }
+                                        ],
+                                        "hasNoneOfTheAbove": true,
+                                        "multipleSelect": true
+                                    }
+                                }
+                            },
+                            "images": {},
+                            "hint": {
+                                "content": "This is an example hint.",
+                                "images": {},
+                                "widgets": {}
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

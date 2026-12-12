@@ -1,0 +1,136 @@
+{
+    "question": {
+        "content": "Line segment $\\overline{OG}$ is rotated $180^\\circ$ about the point $(-2,4)$.  \n\n**Draw the image of this rotation using the interactive graph.**\n\n*The direction of a rotation by a positive angle is counter-clockwise.* \n\n[[☃ interactive-graph 1]]\n\n",
+        "images": {},
+        "widgets": {
+            "interactive-graph 1": {
+                "type": "interactive-graph",
+                "graded": true,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "block",
+                "options": {
+                    "labels": [
+                        "$x$",
+                        "$y$"
+                    ],
+                    "labelLocation": "onAxis",
+                    "lockedFigures": [
+                        {
+                            "type": "point",
+                            "coord": [
+                                -2,
+                                4
+                            ],
+                            "color": "green",
+                            "filled": true,
+                            "labels": []
+                        },
+                        {
+                            "type": "line",
+                            "kind": "segment",
+                            "points": [
+                                {
+                                    "type": "point",
+                                    "coord": [
+                                        -6,
+                                        3
+                                    ],
+                                    "color": "blue",
+                                    "filled": true,
+                                    "labels": []
+                                },
+                                {
+                                    "type": "point",
+                                    "coord": [
+                                        3,
+                                        1
+                                    ],
+                                    "color": "blue",
+                                    "filled": true,
+                                    "labels": []
+                                }
+                            ],
+                            "color": "blue",
+                            "lineStyle": "solid",
+                            "showPoint1": false,
+                            "showPoint2": false,
+                            "weight": "medium",
+                            "labels": []
+                        }
+                    ],
+                    "range": [
+                        [
+                            -10,
+                            10
+                        ],
+                        [
+                            -10,
+                            10
+                        ]
+                    ],
+                    "step": [
+                        1,
+                        1
+                    ],
+                    "backgroundImage": {
+                        "url": null
+                    },
+                    "markings": "graph",
+                    "showAxisArrows": {
+                        "xMin": true,
+                        "xMax": true,
+                        "yMin": true,
+                        "yMax": true
+                    },
+                    "showAxisTicks": {
+                        "x": true,
+                        "y": true
+                    },
+                    "showTooltips": false,
+                    "showProtractor": false,
+                    "graph": {
+                        "type": "segment",
+                        "numSegments": 1
+                    },
+                    "correct": {
+                        "type": "segment",
+                        "numSegments": 1,
+                        "coords": [
+                            [
+                                [
+                                    -7,
+                                    7
+                                ],
+                                [
+                                    2,
+                                    5
+                                ]
+                            ]
+                        ]
+                    },
+                    "gridStep": [
+                        1,
+                        1
+                    ],
+                    "snapStep": [
+                        0.5,
+                        0.5
+                    ]
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

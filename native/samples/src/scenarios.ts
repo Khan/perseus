@@ -1,0 +1,98 @@
+import type {Scenario} from "./types";
+
+/**
+ * The behaviour scenarios. Each widget adds its own as it's built (step 3 of
+ * the plan); these first ones fix the format and are checked against
+ * perseus-score in scenarios.test.ts.
+ */
+export const scenarios: ReadonlyArray<Scenario> = [
+    {
+        id: "numeric-input/basic/correct",
+        description: "Typing the right number scores full points",
+        itemId: "numeric-input/basic",
+        steps: [
+            {
+                widgetId: "numeric-input 1",
+                action: {type: "type-text", text: "1252"},
+                expectedUserInput: {currentValue: "1252"},
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "numeric-input/basic/wrong",
+        description: "Typing a wrong number scores no points",
+        itemId: "numeric-input/basic",
+        steps: [
+            {
+                widgetId: "numeric-input 1",
+                action: {type: "type-text", text: "1250"},
+                expectedUserInput: {currentValue: "1250"},
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 0, total: 1},
+    },
+    {
+        id: "numeric-input/basic/empty",
+        description: "An empty answer is invalid",
+        itemId: "numeric-input/basic",
+        steps: [],
+        // Numeric input reports an empty answer through its score, not
+        // through emptyWidgetsFunctional.
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "invalid"},
+    },
+    {
+        id: "expression/fraction/equivalent",
+        description: "An equivalent fraction in TeX scores full points",
+        itemId: "expression/fraction",
+        steps: [
+            {
+                widgetId: "expression 1",
+                action: {type: "enter-math", tex: "\\frac{10}{16}"},
+                expectedUserInput: "\\frac{10}{16}",
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "dropdown/basic/correct",
+        description: "Picking the correct option scores full points",
+        itemId: "dropdown/basic",
+        steps: [
+            {
+                widgetId: "dropdown 1",
+                action: {type: "select-option", optionIndex: 2},
+                expectedUserInput: {value: 2},
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "radio/single-select/change-answer",
+        description: "Changing a single-select answer keeps only the last",
+        itemId: "radio/single-select",
+        steps: [
+            {
+                widgetId: "radio 1",
+                action: {type: "toggle-choice", choiceIndex: 1},
+                expectedUserInput: {
+                    selectedChoiceIds: ["radio-choice-0.5349340905739481"],
+                },
+            },
+            {
+                widgetId: "radio 1",
+                action: {type: "toggle-choice", choiceIndex: 2},
+                expectedUserInput: {
+                    selectedChoiceIds: ["radio-choice-0.21261682933322956"],
+                },
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+];

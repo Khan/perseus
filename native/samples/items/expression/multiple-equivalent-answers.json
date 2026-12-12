@@ -1,0 +1,56 @@
+{
+    "question": {
+        "content": "[[☃ expression 1]]",
+        "images": {},
+        "widgets": {
+            "expression 1": {
+                "type": "expression",
+                "graded": true,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "inline-block",
+                "options": {
+                    "answerForms": [
+                        {
+                            "value": "123-x",
+                            "form": false,
+                            "simplify": false,
+                            "considered": "correct"
+                        },
+                        {
+                            "value": "x-123",
+                            "form": false,
+                            "simplify": false,
+                            "considered": "correct"
+                        }
+                    ],
+                    "times": false,
+                    "buttonSets": [
+                        "basic"
+                    ],
+                    "functions": [
+                        "f",
+                        "g",
+                        "h"
+                    ],
+                    "buttonsVisible": "always",
+                    "extraKeys": [
+                        "x"
+                    ]
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

@@ -1,0 +1,56 @@
+{
+    "question": {
+        "content": "[[☃ radio 1]]",
+        "images": {},
+        "widgets": {
+            "radio 1": {
+                "type": "radio",
+                "graded": true,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "block",
+                "options": {
+                    "choices": [
+                        {
+                            "content": "Incorrect Choice 1",
+                            "id": "radio-choice-0.5280342771618636",
+                            "correct": false
+                        },
+                        {
+                            "content": "Incorrect Choice 2",
+                            "id": "radio-choice-0.4080072551432927",
+                            "correct": false
+                        },
+                        {
+                            "content": "Correct Choice",
+                            "id": "radio-choice-0.09699284636481731",
+                            "correct": true
+                        },
+                        {
+                            "content": "Incorrect Choice 3",
+                            "id": "radio-choice-0.4025919547854093",
+                            "correct": false
+                        }
+                    ],
+                    "randomize": true,
+                    "hasNoneOfTheAbove": false,
+                    "multipleSelect": false,
+                    "countChoices": false,
+                    "deselectEnabled": false
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

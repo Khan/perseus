@@ -1,0 +1,40 @@
+{
+    "question": {
+        "content": "The total number of boxes the forklift can carry is [[☃ dropdown 1]] $60$.",
+        "images": {},
+        "widgets": {
+            "dropdown 1": {
+                "type": "dropdown",
+                "graded": true,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "inline-block",
+                "options": {
+                    "placeholder": "greater/less than or equal to",
+                    "choices": [
+                        {
+                            "content": "greater than or equal to",
+                            "correct": false
+                        },
+                        {
+                            "content": "less than or equal to",
+                            "correct": true
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

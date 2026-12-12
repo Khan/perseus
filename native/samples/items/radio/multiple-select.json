@@ -1,0 +1,57 @@
+{
+    "question": {
+        "content": "**Select all input values for which $g(x)=2$.**\n\n[[☃ radio 1]]\n\n ![](web+graphie://ka-perseus-graphie.s3.amazonaws.com/4613e0d9c906b3053fb5523eed83d4f779fdf6bb)",
+        "images": {},
+        "widgets": {
+            "radio 1": {
+                "type": "radio",
+                "graded": true,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "block",
+                "options": {
+                    "choices": [
+                        {
+                            "content": "$x=-6$",
+                            "id": "radio-choice-0.981233475808277",
+                            "correct": false
+                        },
+                        {
+                            "content": "$x=4$",
+                            "id": "radio-choice-0.3419185256289401",
+                            "correct": false
+                        },
+                        {
+                            "content": "$x=7$",
+                            "id": "radio-choice-0.5227809145022424",
+                            "correct": false
+                        },
+                        {
+                            "content": "There is no such input value.",
+                            "id": "radio-choice-0.09371301796450471",
+                            "correct": true,
+                            "isNoneOfTheAbove": true
+                        }
+                    ],
+                    "randomize": false,
+                    "hasNoneOfTheAbove": true,
+                    "multipleSelect": true,
+                    "countChoices": false,
+                    "deselectEnabled": false
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

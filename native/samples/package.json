@@ -1,0 +1,17 @@
+{
+    "name": "@internal/perseus-native-samples",
+    "description": "Sample Perseus items and behaviour scenarios shared by web Perseus and the React Native renderer",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "scripts": {
+        "extract": "node --import @swc-node/register/esm-register scripts/extract-samples.ts",
+        "tex-coverage": "node --import @swc-node/register/esm-register scripts/tex-coverage.ts"
+    },
+    "dependencies": {
+        "@khanacademy/perseus-core": "workspace:*",
+        "@khanacademy/perseus-score": "workspace:*"
+    }
+}

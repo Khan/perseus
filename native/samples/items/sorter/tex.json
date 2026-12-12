@@ -1,0 +1,35 @@
+{
+    "question": {
+        "content": "**Arrange the following measurements in order from smallest to largest.**\n\n[[☃ sorter 1]]",
+        "images": {},
+        "widgets": {
+            "sorter 1": {
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "type": "sorter",
+                "graded": true,
+                "options": {
+                    "layout": "horizontal",
+                    "variant": "scale",
+                    "correct": [
+                        "$20000$ micrograms",
+                        "$15$ grams",
+                        "$0.05$ kilograms",
+                        "$100$ grams"
+                    ]
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

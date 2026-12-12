@@ -1,0 +1,33 @@
+{
+    "question": {
+        "content": "Here's the explanation\n[[☃ explanation 1]]\nDid you get that?",
+        "images": {},
+        "widgets": {
+            "explanation 1": {
+                "type": "explanation",
+                "graded": false,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "inline",
+                "options": {
+                    "showPrompt": "Explanation",
+                    "hidePrompt": "Hide explanation!",
+                    "explanation": "This is an explanation",
+                    "widgets": {}
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

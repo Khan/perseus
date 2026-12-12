@@ -1,0 +1,57 @@
+{
+    "question": {
+        "content": "[[☃ expression 1]]",
+        "images": {},
+        "widgets": {
+            "expression 1": {
+                "type": "expression",
+                "graded": true,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "inline-block",
+                "options": {
+                    "answerForms": [
+                        {
+                            "value": "8675309",
+                            "form": false,
+                            "simplify": false,
+                            "considered": "correct"
+                        }
+                    ],
+                    "times": true,
+                    "buttonSets": [
+                        "basic",
+                        "trig",
+                        "prealgebra",
+                        "logarithms"
+                    ],
+                    "functions": [
+                        "f",
+                        "g",
+                        "h"
+                    ],
+                    "visibleLabel": "Expression Kitchen Sink",
+                    "ariaLabel": "Expression Kitchen Sink",
+                    "buttonsVisible": "always",
+                    "extraKeys": [
+                        "x",
+                        "y",
+                        "z"
+                    ]
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

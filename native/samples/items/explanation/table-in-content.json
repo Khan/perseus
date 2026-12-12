@@ -1,0 +1,33 @@
+{
+    "question": {
+        "content": "An evaluation of the classes of Federation ships involved in the tachyon blockade during the Klingon Civil\n                War reveals wide range of starship types capable of engaging in complex tactical efforts.\n                \n\n[[☃ explanation 1]]",
+        "images": {},
+        "widgets": {
+            "explanation 1": {
+                "type": "explanation",
+                "graded": false,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "inline",
+                "options": {
+                    "showPrompt": "Starship class breakdown",
+                    "hidePrompt": "Hide starship table",
+                    "explanation": "Starship name | Vessel class |\n- | -\nUSS Ahwahnee | Cheyenne\nUSS Ajax | Apollo\nUSS Aries | Renaissance\nUSS Charleston | Excelsior\nUSS Enterprise-D | Galaxy\nUSS Excalibur | Ambassador\nUSS Goddard | Korolev\nUSS Hathaway | Constellation\nUSS Hood | Excelsior\nUSS Merrimack | Nebula\nUSS Sutherland | Nebula\nUSS Thomas Paine | New Orleans\nUSS Tian An Men | Miranda\nUSS Trieste | Merced",
+                    "widgets": {}
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

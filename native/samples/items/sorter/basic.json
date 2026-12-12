@@ -1,0 +1,36 @@
+{
+    "question": {
+        "content": "[[☃ sorter 1]]",
+        "images": {},
+        "widgets": {
+            "sorter 1": {
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "type": "sorter",
+                "graded": true,
+                "options": {
+                    "layout": "horizontal",
+                    "variant": "scale",
+                    "correct": [
+                        "First",
+                        "Second",
+                        "Third",
+                        "Fourth",
+                        "Fifth"
+                    ]
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

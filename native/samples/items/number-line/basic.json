@@ -1,0 +1,51 @@
+{
+    "question": {
+        "content": "$E=2.5$\n\n**Move the dot to $-E$ on the number line.**\n\n\n[[☃ number-line 1]]",
+        "images": {},
+        "widgets": {
+            "number-line 1": {
+                "graded": true,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "type": "number-line",
+                "options": {
+                    "labelRange": [
+                        null,
+                        null
+                    ],
+                    "initialX": null,
+                    "tickStep": 1,
+                    "labelStyle": "decimal",
+                    "labelTicks": true,
+                    "isInequality": false,
+                    "snapDivisions": 2,
+                    "range": [
+                        -4,
+                        4
+                    ],
+                    "correctRel": "eq",
+                    "numDivisions": null,
+                    "divisionRange": [
+                        1,
+                        10
+                    ],
+                    "correctX": -2.5,
+                    "isTickCtrl": false
+                },
+                "alignment": "block"
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

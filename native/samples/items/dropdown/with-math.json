@@ -1,0 +1,40 @@
+{
+    "question": {
+        "content": "If x equals 4, then [[☃ dropdown 1]] equals $10$.",
+        "images": {},
+        "widgets": {
+            "dropdown 1": {
+                "type": "dropdown",
+                "graded": true,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "inline-block",
+                "options": {
+                    "placeholder": "",
+                    "choices": [
+                        {
+                            "content": "$5\\sqrt{x}$",
+                            "correct": true
+                        },
+                        {
+                            "content": "$5x$",
+                            "correct": false
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

@@ -1,0 +1,45 @@
+{
+    "question": {
+        "content": "Read the excerpt and answer the question below. \n\nThe [[☃ definition 2]] and Council of the Massachusetts had much conference many days; and at last . . . . concluded a peace and friendship with [[☃ definition 1]], upon these conditions.",
+        "images": {},
+        "widgets": {
+            "definition 1": {
+                "type": "definition",
+                "graded": false,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "inline",
+                "options": {
+                    "togglePrompt": "the Pequots",
+                    "definition": "A Native American people in Connecticut; white settlers in New England, the Pequots, and their respective allies were at war from 1636-1638."
+                }
+            },
+            "definition 2": {
+                "type": "definition",
+                "graded": false,
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                },
+                "static": false,
+                "alignment": "inline",
+                "options": {
+                    "togglePrompt": "Governor",
+                    "definition": "A governor is an administrative leader and head of a polity or political region, ranking under the head of state and in some cases, such as governors-general, as the head of state's official representative."
+                }
+            }
+        }
+    },
+    "answerArea": {
+        "calculator": false,
+        "periodicTable": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTableWithKey": false
+    },
+    "hints": []
+}

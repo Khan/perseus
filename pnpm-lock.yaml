@@ -629,6 +629,15 @@ importers:
         specifier: workspace:*
         version: link:../packages/perseus-core
 
+  native/samples:
+    dependencies:
+      '@khanacademy/perseus-core':
+        specifier: workspace:*
+        version: link:../../packages/perseus-core
+      '@khanacademy/perseus-score':
+        specifier: workspace:*
+        version: link:../../packages/perseus-score
+
   packages/kas:
     dependencies:
       '@khanacademy/perseus-utils':
@@ -898,6 +907,8 @@ importers:
         specifier: catalog:devDeps
         version: 1.4.4
 
+  packages/perseus-claude-plugin: {}
+
   packages/perseus-core:
     dependencies:
       '@khanacademy/kas':
@@ -1096,6 +1107,8 @@ importers:
       underscore:
         specifier: catalog:devDeps
         version: 1.4.4
+
+  packages/perseus-tex: {}
 
   packages/perseus-utils:
     devDependencies:
