@@ -1,57 +1,58 @@
 {
     "question": {
         "content": "**Select all input values for which $g(x)=2$.**\n\n[[☃ radio 1]]\n\n ![](web+graphie://ka-perseus-graphie.s3.amazonaws.com/4613e0d9c906b3053fb5523eed83d4f779fdf6bb)",
-        "images": {},
         "widgets": {
             "radio 1": {
                 "type": "radio",
-                "graded": true,
-                "version": {
-                    "major": 0,
-                    "minor": 0
-                },
                 "static": false,
+                "graded": true,
                 "alignment": "block",
                 "options": {
+                    "numCorrect": 1,
+                    "hasNoneOfTheAbove": false,
+                    "countChoices": false,
+                    "randomize": false,
+                    "multipleSelect": true,
+                    "deselectEnabled": false,
                     "choices": [
                         {
                             "content": "$x=-6$",
-                            "id": "radio-choice-0.388584918808192",
-                            "correct": false
+                            "correct": false,
+                            "id": "radio-choice-0"
                         },
                         {
                             "content": "$x=4$",
-                            "id": "radio-choice-0.5480471786577255",
-                            "correct": false
+                            "correct": false,
+                            "id": "radio-choice-1"
                         },
                         {
                             "content": "$x=7$",
-                            "id": "radio-choice-0.46612322330474854",
-                            "correct": false
+                            "correct": false,
+                            "id": "radio-choice-2"
                         },
                         {
                             "content": "There is no such input value.",
-                            "id": "radio-choice-0.9943393093999475",
                             "correct": true,
-                            "isNoneOfTheAbove": true
+                            "isNoneOfTheAbove": true,
+                            "id": "radio-choice-3"
                         }
-                    ],
-                    "randomize": false,
-                    "hasNoneOfTheAbove": true,
-                    "multipleSelect": true,
-                    "countChoices": false,
-                    "deselectEnabled": false
+                    ]
+                },
+                "version": {
+                    "major": 3,
+                    "minor": 0
                 }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

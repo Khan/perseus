@@ -1,46 +1,46 @@
 {
     "question": {
         "content": "$2/2 + 5/2 =$ [[☃ numeric-input 1]] \n\n‎\n\n‎",
-        "images": {},
         "widgets": {
             "numeric-input 1": {
                 "type": "numeric-input",
-                "graded": true,
                 "static": false,
-                "version": {
-                    "major": 0,
-                    "minor": 0
-                },
+                "graded": true,
                 "alignment": "inline-block",
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 3.5,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "answerForms": [
                                 "improper"
                             ],
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "normal",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

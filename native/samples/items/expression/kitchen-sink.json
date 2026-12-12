@@ -1,16 +1,11 @@
 {
     "question": {
         "content": "[[☃ expression 1]]",
-        "images": {},
         "widgets": {
             "expression 1": {
                 "type": "expression",
-                "graded": true,
-                "version": {
-                    "major": 0,
-                    "minor": 0
-                },
                 "static": false,
+                "graded": true,
                 "alignment": "inline-block",
                 "options": {
                     "answerForms": [
@@ -21,37 +16,42 @@
                             "considered": "correct"
                         }
                     ],
+                    "functions": [
+                        "f",
+                        "g",
+                        "h"
+                    ],
                     "times": true,
+                    "visibleLabel": "Expression Kitchen Sink",
+                    "ariaLabel": "Expression Kitchen Sink",
                     "buttonSets": [
                         "basic",
                         "trig",
                         "prealgebra",
                         "logarithms"
                     ],
-                    "functions": [
-                        "f",
-                        "g",
-                        "h"
-                    ],
-                    "visibleLabel": "Expression Kitchen Sink",
-                    "ariaLabel": "Expression Kitchen Sink",
                     "buttonsVisible": "always",
                     "extraKeys": [
                         "x",
                         "y",
                         "z"
                     ]
+                },
+                "version": {
+                    "major": 2,
+                    "minor": 0
                 }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

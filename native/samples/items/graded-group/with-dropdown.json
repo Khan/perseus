@@ -1,29 +1,20 @@
 {
     "question": {
         "content": "[[☃ graded-group 1]]",
-        "images": {},
         "widgets": {
             "graded-group 1": {
                 "type": "graded-group",
                 "graded": false,
-                "version": {
-                    "major": 0,
-                    "minor": 0
-                },
-                "static": false,
                 "alignment": "block",
                 "options": {
                     "title": "Check your understanding!",
+                    "hint": null,
                     "content": "[[☃ dropdown 1]]",
                     "widgets": {
                         "dropdown 1": {
                             "type": "dropdown",
-                            "graded": true,
-                            "version": {
-                                "major": 0,
-                                "minor": 0
-                            },
                             "static": false,
+                            "graded": true,
                             "alignment": "inline-block",
                             "options": {
                                 "placeholder": "Select an answer",
@@ -41,22 +32,30 @@
                                         "correct": false
                                     }
                                 ]
+                            },
+                            "version": {
+                                "major": 0,
+                                "minor": 0
                             }
                         }
                     },
-                    "images": {},
-                    "hint": null
+                    "images": {}
+                },
+                "version": {
+                    "major": 0,
+                    "minor": 0
                 }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

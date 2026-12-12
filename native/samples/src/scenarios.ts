@@ -81,14 +81,14 @@ export const scenarios: ReadonlyArray<Scenario> = [
                 widgetId: "radio 1",
                 action: {type: "toggle-choice", choiceIndex: 1},
                 expectedUserInput: {
-                    selectedChoiceIds: ["radio-choice-0.6826027217321098"],
+                    selectedChoiceIds: ["radio-choice-1"],
                 },
             },
             {
                 widgetId: "radio 1",
                 action: {type: "toggle-choice", choiceIndex: 2},
                 expectedUserInput: {
-                    selectedChoiceIds: ["radio-choice-0.5314591128844768"],
+                    selectedChoiceIds: ["radio-choice-2"],
                 },
             },
         ],

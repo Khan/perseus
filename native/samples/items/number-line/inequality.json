@@ -1,45 +1,45 @@
 {
     "question": {
         "content": "[[☃ number-line 1]]",
-        "images": {},
         "widgets": {
             "number-line 1": {
                 "type": "number-line",
                 "options": {
-                    "correctRel": "le",
-                    "correctX": -1,
-                    "divisionRange": [
-                        1,
-                        12
+                    "range": [
+                        -5,
+                        5
                     ],
-                    "initialX": -5,
-                    "isInequality": true,
                     "labelRange": [
                         null,
                         null
                     ],
                     "labelStyle": "decimal",
                     "labelTicks": true,
-                    "numDivisions": null,
-                    "range": [
-                        -5,
-                        5
+                    "isTickCtrl": false,
+                    "isInequality": true,
+                    "divisionRange": [
+                        1,
+                        12
                     ],
-                    "showTooltips": false,
+                    "numDivisions": null,
                     "snapDivisions": 1,
                     "tickStep": 1,
-                    "isTickCtrl": false
+                    "correctRel": "le",
+                    "correctX": -1,
+                    "initialX": -5,
+                    "showTooltips": false
                 }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

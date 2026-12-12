@@ -1,30 +1,29 @@
 {
     "question": {
         "content": "Watch the Biogeography: Where Life Lives video to find the answer.\n\n[[☃ video 1]]\n\n",
-        "images": {},
         "widgets": {
             "video 1": {
                 "type": "video",
                 "graded": true,
-                "version": {
-                    "major": 0,
-                    "minor": 0
-                },
-                "static": false,
                 "alignment": "block",
                 "options": {
                     "location": "biogeography-where-life-lives"
+                },
+                "version": {
+                    "major": 0,
+                    "minor": 0
                 }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

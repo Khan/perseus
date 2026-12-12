@@ -1,56 +1,57 @@
 {
     "question": {
         "content": "[[☃ radio 1]]",
-        "images": {},
         "widgets": {
             "radio 1": {
                 "type": "radio",
-                "graded": true,
-                "version": {
-                    "major": 0,
-                    "minor": 0
-                },
                 "static": false,
+                "graded": true,
                 "alignment": "block",
                 "options": {
+                    "numCorrect": 1,
+                    "hasNoneOfTheAbove": false,
+                    "countChoices": false,
+                    "randomize": true,
+                    "multipleSelect": false,
+                    "deselectEnabled": false,
                     "choices": [
                         {
                             "content": "Incorrect Choice 1",
-                            "id": "radio-choice-0.37227524374611676",
-                            "correct": false
+                            "correct": false,
+                            "id": "radio-choice-0"
                         },
                         {
                             "content": "Incorrect Choice 2",
-                            "id": "radio-choice-0.686164477840066",
-                            "correct": false
+                            "correct": false,
+                            "id": "radio-choice-1"
                         },
                         {
                             "content": "Correct Choice",
-                            "id": "radio-choice-0.1635447086300701",
-                            "correct": true
+                            "correct": true,
+                            "id": "radio-choice-2"
                         },
                         {
                             "content": "Incorrect Choice 3",
-                            "id": "radio-choice-0.492200440261513",
-                            "correct": false
+                            "correct": false,
+                            "id": "radio-choice-3"
                         }
-                    ],
-                    "randomize": true,
-                    "hasNoneOfTheAbove": false,
-                    "multipleSelect": false,
-                    "countChoices": false,
-                    "deselectEnabled": false
+                    ]
+                },
+                "version": {
+                    "major": 3,
+                    "minor": 0
                 }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

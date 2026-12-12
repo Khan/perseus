@@ -18,7 +18,11 @@ import "./seed-random";
 import fs from "node:fs";
 import path from "node:path";
 
-import {generateTestPerseusItem} from "@khanacademy/perseus-core";
+import {
+    CoreWidgetRegistry,
+    generateTestPerseusItem,
+    parseAndMigratePerseusItem,
+} from "@khanacademy/perseus-core";
 
 import * as categorizer from "../../../packages/perseus/src/widgets/categorizer/categorizer.testdata";
 import * as definition from "../../../packages/perseus/src/widgets/definition/definition.testdata";
@@ -45,10 +49,58 @@ type Sample = {
     data: PerseusItem | PerseusRenderer;
 };
 
-function toItem(data: PerseusItem | PerseusRenderer): PerseusItem {
-    return "question" in data
-        ? data
-        : generateTestPerseusItem({question: data});
+/**
+ * The radio test data makes its choice ids with Math.random(), so they'd
+ * change whenever the test data does. Scenarios name choices by id, so
+ * random ids become `radio-choice-<index>`.
+ */
+function withStableChoiceIds(item: PerseusItem): PerseusItem {
+    const json = JSON.stringify(item);
+    const ids = new Map<string, string>();
+    for (const widget of Object.values(item.question.widgets)) {
+        if (widget.type === "radio") {
+            widget.options.choices.forEach((choice, i) => {
+                if (/^radio-choice-0\.\d+$/.test(choice.id)) {
+                    ids.set(choice.id, `radio-choice-${i}`);
+                }
+            });
+        }
+    }
+    let result = json;
+    for (const [from, to] of ids) {
+        result = result.split(JSON.stringify(from)).join(JSON.stringify(to));
+    }
+    return JSON.parse(result);
+}
+
+/**
+ * Makes a sample's data a whole item, and runs it through perseus-core's
+ * parser, as a renderer would, so the JSON is what renderers get.
+ *
+ * Some test data says it's version 0 of a widget while its options are the
+ * current version's; those widgets get the current version.
+ */
+function toItem(sample: Sample): PerseusItem {
+    const item =
+        "question" in sample.data
+            ? sample.data
+            : generateTestPerseusItem({question: sample.data});
+    const result = parseAndMigratePerseusItem(JSON.stringify(item));
+    if (result.type === "success") {
+        return withStableChoiceIds(result.value);
+    }
+    const withVersions = structuredClone(item);
+    for (const widget of Object.values(withVersions.question.widgets)) {
+        widget.version = CoreWidgetRegistry.getCurrentVersion(widget.type);
+    }
+    const retry = parseAndMigratePerseusItem(JSON.stringify(withVersions));
+    if (retry.type === "success") {
+        return withStableChoiceIds(retry.value);
+    }
+    throw new Error(
+        `${sample.group}/${sample.name} doesn't parse: ` +
+            JSON.stringify(retry.detail),
+    );
 }
 
 const samples: Sample[] = [
@@ -103,9 +155,9 @@ const samples: Sample[] = [
     },
     {
         group: "numeric-input",
-        name: "percentage",
-        title: "Percentage",
-        data: numericInput.percentageProblem,
+        name: "mixed-number",
+        title: "Mixed number",
+        data: numericInput.mixedProblem,
     },
     {
         group: "image",
@@ -326,7 +378,7 @@ for (const sample of all) {
     fs.mkdirSync(dir, {recursive: true});
     fs.writeFileSync(
         path.join(dir, `${sample.name}.json`),
-        JSON.stringify(toItem(sample.data), null, 4) + "\n",
+        JSON.stringify(toItem(sample), null, 4) + "\n",
     );
 }
 

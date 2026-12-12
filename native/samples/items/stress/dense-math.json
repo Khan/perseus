@@ -1,16 +1,16 @@
 {
     "question": {
         "content": "Simplify each: $\\dfrac{1}{2}x^{0}$, $\\dfrac{2}{3}x^{1}$, $\\dfrac{3}{4}x^{2}$, $\\dfrac{4}{5}x^{3}$, $\\dfrac{5}{6}x^{4}$, $\\dfrac{6}{7}x^{5}$, $\\dfrac{7}{8}x^{6}$, $\\dfrac{8}{9}x^{7}$, $\\dfrac{9}{10}x^{8}$, $\\dfrac{10}{11}x^{9}$, $\\dfrac{11}{12}x^{10}$, $\\dfrac{12}{13}x^{11}$, $\\dfrac{13}{14}x^{12}$, $\\dfrac{14}{15}x^{13}$, $\\dfrac{15}{16}x^{14}$, $\\dfrac{16}{17}x^{15}$, $\\dfrac{17}{18}x^{16}$, $\\dfrac{18}{19}x^{17}$, $\\dfrac{19}{20}x^{18}$, $\\dfrac{20}{21}x^{19}$, $\\dfrac{21}{22}x^{20}$, $\\dfrac{22}{23}x^{21}$, $\\dfrac{23}{24}x^{22}$, $\\dfrac{24}{25}x^{23}$, $\\dfrac{25}{26}x^{24}$, $\\dfrac{26}{27}x^{25}$, $\\dfrac{27}{28}x^{26}$, $\\dfrac{28}{29}x^{27}$, $\\dfrac{29}{30}x^{28}$, $\\dfrac{30}{31}x^{29}$.\n\n$$\\sum_{n=1}^{\\infty}\\dfrac{1}{n^2} = \\dfrac{\\pi^2}{6}$$",
-        "images": {},
-        "widgets": {}
+        "widgets": {},
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

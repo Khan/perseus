@@ -1,51 +1,51 @@
 {
     "question": {
         "content": "$E=2.5$\n\n**Move the dot to $-E$ on the number line.**\n\n\n[[☃ number-line 1]]",
-        "images": {},
         "widgets": {
             "number-line 1": {
-                "graded": true,
-                "version": {
-                    "major": 0,
-                    "minor": 0
-                },
-                "static": false,
                 "type": "number-line",
+                "static": false,
+                "graded": true,
+                "alignment": "block",
                 "options": {
-                    "labelRange": [
-                        null,
-                        null
-                    ],
-                    "initialX": null,
-                    "tickStep": 1,
-                    "labelStyle": "decimal",
-                    "labelTicks": true,
-                    "isInequality": false,
-                    "snapDivisions": 2,
                     "range": [
                         -4,
                         4
                     ],
-                    "correctRel": "eq",
-                    "numDivisions": null,
+                    "labelRange": [
+                        null,
+                        null
+                    ],
+                    "labelStyle": "decimal",
+                    "labelTicks": true,
+                    "isTickCtrl": false,
+                    "isInequality": false,
                     "divisionRange": [
                         1,
                         10
                     ],
+                    "numDivisions": null,
+                    "snapDivisions": 2,
+                    "tickStep": 1,
+                    "correctRel": "eq",
                     "correctX": -2.5,
-                    "isTickCtrl": false
+                    "initialX": null
                 },
-                "alignment": "block"
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

@@ -1,25 +1,28 @@
 {
     "question": {
         "content": "$1 + 1 =$ [[☃ numeric-input 1]]\n\n$2 + 2 =$ [[☃ numeric-input 2]]\n\n$3 + 3 =$ [[☃ numeric-input 3]]\n\n$4 + 4 =$ [[☃ numeric-input 4]]\n\n$5 + 5 =$ [[☃ numeric-input 5]]\n\n$6 + 6 =$ [[☃ numeric-input 6]]\n\n$7 + 7 =$ [[☃ numeric-input 7]]\n\n$8 + 8 =$ [[☃ numeric-input 8]]\n\n$9 + 9 =$ [[☃ numeric-input 9]]\n\n$10 + 10 =$ [[☃ numeric-input 10]]\n\n$11 + 11 =$ [[☃ numeric-input 11]]\n\n$12 + 12 =$ [[☃ numeric-input 12]]\n\n$13 + 13 =$ [[☃ numeric-input 13]]\n\n$14 + 14 =$ [[☃ numeric-input 14]]\n\n$15 + 15 =$ [[☃ numeric-input 15]]\n\n$16 + 16 =$ [[☃ numeric-input 16]]\n\n$17 + 17 =$ [[☃ numeric-input 17]]\n\n$18 + 18 =$ [[☃ numeric-input 18]]\n\n$19 + 19 =$ [[☃ numeric-input 19]]\n\n$20 + 20 =$ [[☃ numeric-input 20]]\n\n$21 + 21 =$ [[☃ numeric-input 21]]\n\n$22 + 22 =$ [[☃ numeric-input 22]]\n\n$23 + 23 =$ [[☃ numeric-input 23]]\n\n$24 + 24 =$ [[☃ numeric-input 24]]\n\n$25 + 25 =$ [[☃ numeric-input 25]]\n\n$26 + 26 =$ [[☃ numeric-input 26]]\n\n$27 + 27 =$ [[☃ numeric-input 27]]\n\n$28 + 28 =$ [[☃ numeric-input 28]]\n\n$29 + 29 =$ [[☃ numeric-input 29]]\n\n$30 + 30 =$ [[☃ numeric-input 30]]\n\n$31 + 31 =$ [[☃ numeric-input 31]]\n\n$32 + 32 =$ [[☃ numeric-input 32]]\n\n$33 + 33 =$ [[☃ numeric-input 33]]\n\n$34 + 34 =$ [[☃ numeric-input 34]]\n\n$35 + 35 =$ [[☃ numeric-input 35]]\n\n$36 + 36 =$ [[☃ numeric-input 36]]\n\n$37 + 37 =$ [[☃ numeric-input 37]]\n\n$38 + 38 =$ [[☃ numeric-input 38]]\n\n$39 + 39 =$ [[☃ numeric-input 39]]\n\n$40 + 40 =$ [[☃ numeric-input 40]]\n\n$41 + 41 =$ [[☃ numeric-input 41]]\n\n$42 + 42 =$ [[☃ numeric-input 42]]\n\n$43 + 43 =$ [[☃ numeric-input 43]]\n\n$44 + 44 =$ [[☃ numeric-input 44]]\n\n$45 + 45 =$ [[☃ numeric-input 45]]\n\n$46 + 46 =$ [[☃ numeric-input 46]]\n\n$47 + 47 =$ [[☃ numeric-input 47]]\n\n$48 + 48 =$ [[☃ numeric-input 48]]\n\n$49 + 49 =$ [[☃ numeric-input 49]]\n\n$50 + 50 =$ [[☃ numeric-input 50]]",
-        "images": {},
         "widgets": {
             "numeric-input 1": {
                 "type": "numeric-input",
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 2,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 2": {
@@ -27,18 +30,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 4,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 3": {
@@ -46,18 +53,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 6,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 4": {
@@ -65,18 +76,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 8,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 5": {
@@ -84,18 +99,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 10,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 6": {
@@ -103,18 +122,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 12,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 7": {
@@ -122,18 +145,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 14,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 8": {
@@ -141,18 +168,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 16,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 9": {
@@ -160,18 +191,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 18,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 10": {
@@ -179,18 +214,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 20,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 11": {
@@ -198,18 +237,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 22,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 12": {
@@ -217,18 +260,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 24,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 13": {
@@ -236,18 +283,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 26,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 14": {
@@ -255,18 +306,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 28,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 15": {
@@ -274,18 +329,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 30,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 16": {
@@ -293,18 +352,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 32,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 17": {
@@ -312,18 +375,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 34,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 18": {
@@ -331,18 +398,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 36,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 19": {
@@ -350,18 +421,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 38,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 20": {
@@ -369,18 +444,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 40,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 21": {
@@ -388,18 +467,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 42,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 22": {
@@ -407,18 +490,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 44,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 23": {
@@ -426,18 +513,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 46,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 24": {
@@ -445,18 +536,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 48,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 25": {
@@ -464,18 +559,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 50,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 26": {
@@ -483,18 +582,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 52,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 27": {
@@ -502,18 +605,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 54,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 28": {
@@ -521,18 +628,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 56,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 29": {
@@ -540,18 +651,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 58,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 30": {
@@ -559,18 +674,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 60,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 31": {
@@ -578,18 +697,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 62,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 32": {
@@ -597,18 +720,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 64,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 33": {
@@ -616,18 +743,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 66,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 34": {
@@ -635,18 +766,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 68,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 35": {
@@ -654,18 +789,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 70,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 36": {
@@ -673,18 +812,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 72,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 37": {
@@ -692,18 +835,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 74,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 38": {
@@ -711,18 +858,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 76,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 39": {
@@ -730,18 +881,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 78,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 40": {
@@ -749,18 +904,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 80,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 41": {
@@ -768,18 +927,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 82,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 42": {
@@ -787,18 +950,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 84,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 43": {
@@ -806,18 +973,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 86,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 44": {
@@ -825,18 +996,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 88,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 45": {
@@ -844,18 +1019,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 90,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 46": {
@@ -863,18 +1042,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 92,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 47": {
@@ -882,18 +1065,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 94,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 48": {
@@ -901,18 +1088,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 96,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 49": {
@@ -920,18 +1111,22 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 98,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             },
             "numeric-input 50": {
@@ -939,29 +1134,34 @@
                 "options": {
                     "answers": [
                         {
+                            "message": "",
                             "value": 100,
                             "status": "correct",
-                            "message": "",
-                            "simplify": "required",
                             "strict": false,
-                            "maxError": null
+                            "maxError": null,
+                            "simplify": "required"
                         }
                     ],
+                    "labelText": "",
                     "size": "small",
                     "coefficient": false,
-                    "labelText": "",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

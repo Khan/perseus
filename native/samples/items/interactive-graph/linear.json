@@ -1,24 +1,36 @@
 {
     "question": {
         "content": "[[☃ interactive-graph 1]]",
-        "images": {},
         "widgets": {
             "interactive-graph 1": {
                 "type": "interactive-graph",
-                "graded": true,
-                "version": {
-                    "major": 0,
-                    "minor": 0
-                },
                 "static": false,
+                "graded": true,
                 "alignment": "block",
                 "options": {
+                    "step": [
+                        1,
+                        1
+                    ],
+                    "gridStep": [
+                        1,
+                        1
+                    ],
+                    "snapStep": [
+                        0.5,
+                        0.5
+                    ],
+                    "backgroundImage": {
+                        "url": null
+                    },
+                    "markings": "graph",
                     "labels": [
                         "$x$",
                         "$y$"
                     ],
                     "labelLocation": "onAxis",
-                    "lockedFigures": [],
+                    "showProtractor": false,
+                    "showTooltips": false,
                     "range": [
                         [
                             -10,
@@ -29,14 +41,6 @@
                             10
                         ]
                     ],
-                    "step": [
-                        1,
-                        1
-                    ],
-                    "backgroundImage": {
-                        "url": null
-                    },
-                    "markings": "graph",
                     "showAxisArrows": {
                         "xMin": true,
                         "xMax": true,
@@ -47,8 +51,6 @@
                         "x": true,
                         "y": true
                     },
-                    "showTooltips": false,
-                    "showProtractor": false,
                     "graph": {
                         "type": "linear"
                     },
@@ -65,25 +67,23 @@
                             ]
                         ]
                     },
-                    "gridStep": [
-                        1,
-                        1
-                    ],
-                    "snapStep": [
-                        0.5,
-                        0.5
-                    ]
+                    "lockedFigures": []
+                },
+                "version": {
+                    "major": 0,
+                    "minor": 0
                 }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

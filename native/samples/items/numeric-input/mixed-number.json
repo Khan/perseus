@@ -1,44 +1,46 @@
 {
     "question": {
-        "content": "$5008 \\div 4 =$ [[☃ numeric-input 1]] ",
-        "images": {},
+        "content": "$2 + 2/10 =$ [[☃ numeric-input 1]] \n\n‎",
         "widgets": {
             "numeric-input 1": {
                 "type": "numeric-input",
-                "graded": true,
                 "static": false,
-                "version": {
-                    "major": 0,
-                    "minor": 0
-                },
+                "graded": true,
                 "alignment": "inline-block",
                 "options": {
                     "answers": [
                         {
-                            "value": "33%",
-                            "status": "correct",
                             "message": "",
-                            "simplify": "required",
-                            "answerForms": [],
-                            "strict": false,
-                            "maxError": null
+                            "value": 2.2,
+                            "status": "correct",
+                            "answerForms": [
+                                "mixed"
+                            ],
+                            "strict": true,
+                            "maxError": null,
+                            "simplify": "optional"
                         }
                     ],
+                    "labelText": "",
                     "size": "normal",
                     "coefficient": false,
-                    "labelText": "What's the answer?",
                     "textAlign": "left"
+                },
+                "version": {
+                    "major": 1,
+                    "minor": 0
                 }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }

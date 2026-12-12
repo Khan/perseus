@@ -1,7 +1,6 @@
 {
     "question": {
         "content": "Put the numbers in order, smallest first.\n\n[[☃ sorter 1]]",
-        "images": {},
         "widgets": {
             "sorter 1": {
                 "type": "sorter",
@@ -32,15 +31,16 @@
                     "variant": "scale"
                 }
             }
-        }
+        },
+        "images": {}
     },
+    "hints": [],
     "answerArea": {
         "calculator": false,
-        "periodicTable": false,
         "financialCalculatorMonthlyPayment": false,
         "financialCalculatorTotalAmount": false,
         "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
         "periodicTableWithKey": false
-    },
-    "hints": []
+    }
 }
