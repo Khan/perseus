@@ -1,3 +1,7 @@
+import {
+    getAngleSnapConstraint,
+    getSideSnapConstraint,
+} from "@khanacademy/perseus-graph-logic";
 import {act, render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import {Mafs, Polygon} from "mafs";
@@ -8,11 +12,7 @@ import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
-import {
-    getAngleSnapConstraint,
-    getSideSnapConstraint,
-    hasFocusVisible,
-} from "./polygon";
+import {hasFocusVisible} from "./polygon";
 
 import type {InteractiveGraphState, PolygonGraphState} from "../types";
 import type {UserEvent} from "@testing-library/user-event";

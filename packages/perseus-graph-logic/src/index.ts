@@ -44,3 +44,7 @@ export * from "./math/geometry";
 export * from "./math/interpolation";
 export * from "./math/interval";
 export * from "./math/snap";
+export * from "./graphs/keyboard-constraints";
+export * from "./graphs/angle-indicators";
+export * from "./locked-figures/utils";
+export * from "./locked-figures/clip-runs";

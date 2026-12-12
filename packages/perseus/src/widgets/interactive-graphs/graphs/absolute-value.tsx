@@ -1,4 +1,5 @@
 import {
+    getAbsoluteValueKeyboardConstraint,
     X,
     Y,
     actions,
@@ -6,7 +7,7 @@ import {
     srFormatNumber,
     getAbsoluteValueCoefficients,
 } from "@khanacademy/perseus-graph-logic";
-import {Plot, vec} from "mafs";
+import {Plot} from "mafs";
 import * as React from "react";
 
 import {
@@ -25,7 +26,6 @@ import type {
     InteractiveGraphElementSuite,
     MafsGraphProps,
 } from "../types";
-import type {Coord} from "@khanacademy/perseus-core";
 import type {AbsoluteValueCoefficients} from "@khanacademy/perseus-graph-logic";
 
 export function renderAbsoluteValueGraph(
@@ -120,41 +120,6 @@ function AbsoluteValueGraph(props: AbsoluteValueGraphProps) {
         </g>
     );
 }
-
-/**
- * Keyboard constraint for absolute value control points.
- * Skips any horizontal position where both points would share the same x.
- */
-export const getAbsoluteValueKeyboardConstraint = (
-    coords: ReadonlyArray<Coord>,
-    snapStep: vec.Vector2,
-    pointIndex: number,
-): {
-    up: vec.Vector2;
-    down: vec.Vector2;
-    left: vec.Vector2;
-    right: vec.Vector2;
-} => {
-    const coordToBeMoved = coords[pointIndex];
-    const otherPoint = coords[1 - pointIndex];
-
-    const moveWithConstraint = (
-        moveFunc: (coord: vec.Vector2) => vec.Vector2,
-    ): vec.Vector2 => {
-        let movedCoord = moveFunc(coordToBeMoved);
-        if (movedCoord[X] === otherPoint[X]) {
-            movedCoord = moveFunc(movedCoord);
-        }
-        return movedCoord;
-    };
-
-    return {
-        up: vec.add(coordToBeMoved, [0, snapStep[Y]]),
-        down: vec.sub(coordToBeMoved, [0, snapStep[Y]]),
-        left: moveWithConstraint((coord) => vec.sub(coord, [snapStep[X], 0])),
-        right: moveWithConstraint((coord) => vec.add(coord, [snapStep[X], 0])),
-    };
-};
 
 function getAbsoluteValueDescription(
     state: AbsoluteValueGraphState,

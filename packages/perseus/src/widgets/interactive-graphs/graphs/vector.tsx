@@ -1,5 +1,6 @@
 import {angles} from "@khanacademy/kmath";
 import {
+    getVectorTipKeyboardConstraint,
     snap,
     X,
     Y,
@@ -264,34 +265,3 @@ function useTipArrowhead(params: TipArrowheadParams) {
         constrain: getVectorTipKeyboardConstraint(tail, tip, snapStep),
     });
 }
-
-// Keyboard constraint for the tip point: prevents overlap with the tail.
-// If a move would place the tip on the tail, skip to the next snap step.
-export const getVectorTipKeyboardConstraint = (
-    tail: vec.Vector2,
-    tip: vec.Vector2,
-    snapStep: vec.Vector2,
-): {
-    up: vec.Vector2;
-    down: vec.Vector2;
-    left: vec.Vector2;
-    right: vec.Vector2;
-} => {
-    const moveWithConstraint = (
-        moveFunc: (coord: vec.Vector2) => vec.Vector2,
-    ): vec.Vector2 => {
-        let moved = moveFunc(tip);
-        // If the moved tip overlaps with the tail, move again
-        if (vec.dist(moved, tail) === 0) {
-            moved = moveFunc(moved);
-        }
-        return moved;
-    };
-
-    return {
-        up: moveWithConstraint((coord) => vec.add(coord, [0, snapStep[Y]])),
-        down: moveWithConstraint((coord) => vec.sub(coord, [0, snapStep[Y]])),
-        left: moveWithConstraint((coord) => vec.sub(coord, [snapStep[X], 0])),
-        right: moveWithConstraint((coord) => vec.add(coord, [snapStep[X], 0])),
-    };
-};

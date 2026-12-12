@@ -1,11 +1,8 @@
 import {coefficients as kmathCoefficients} from "@khanacademy/kmath";
 import {
-    X,
-    Y,
+    getExponentialKeyboardConstraint,
     actions,
-    boundToEdgeAndSnapToGrid,
     describeExponentialGraph,
-    getAsymptoteGraphKeyboardConstraint,
     getAsymptoteHandleCoord,
     skipAsymptoteKeyboardOverPoint,
 } from "@khanacademy/perseus-graph-logic";
@@ -31,8 +28,7 @@ import type {
     InteractiveGraphElementSuite,
 } from "../types";
 import type {ExponentialCoefficient} from "@khanacademy/kmath";
-import type {Coord} from "@khanacademy/perseus-core";
-import type {Interval, vec} from "mafs";
+import type {vec} from "mafs";
 
 const {getExponentialCoefficients} = kmathCoefficients;
 
@@ -160,47 +156,6 @@ function ExponentialGraph(props: ExponentialGraphProps) {
         </g>
     );
 }
-
-export const getExponentialKeyboardConstraint = (
-    coords: ReadonlyArray<Coord>,
-    asymptote: number,
-    snapStep: vec.Vector2,
-    pointIndex: number,
-    range: [Interval, Interval],
-): {
-    up: vec.Vector2;
-    down: vec.Vector2;
-    left: vec.Vector2;
-    right: vec.Vector2;
-} => {
-    const otherPoint = coords[1 - pointIndex];
-    const handleCoord = getAsymptoteHandleCoord("horizontal", range, asymptote);
-
-    return getAsymptoteGraphKeyboardConstraint(
-        coords,
-        snapStep,
-        pointIndex,
-        (coord) => {
-            // The reducer clamps the destination via boundToEdgeAndSnapToGrid
-            // before applying its own collision checks. We must predict
-            // the clamped position to avoid accepting coords that the
-            // reducer will silently reject.
-            const clamped = boundToEdgeAndSnapToGrid(coord, {snapStep, range});
-            const clampedX = clamped[X];
-            const clampedY = clamped[Y];
-
-            // Both points must have different x-values
-            if (coord[X] === otherPoint[X] || clampedX === otherPoint[X]) {
-                return false;
-            }
-            // Point cannot overlap the asymptote's drag handle
-            if (clampedX === handleCoord[X] && clampedY === handleCoord[Y]) {
-                return false;
-            }
-            return true;
-        },
-    );
-};
 
 // Plot an exponential of the form: f(x) = a * e^(b * x) + c
 const computeExponential = function (

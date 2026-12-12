@@ -1,9 +1,11 @@
 import {getDefaultFigureForType} from "@khanacademy/perseus-core";
-import {actions} from "@khanacademy/perseus-graph-logic";
+import {
+    getLockedFigureClipRuns,
+    actions,
+} from "@khanacademy/perseus-graph-logic";
 
 import {
     describedByIds,
-    getLockedFigureClipRuns,
     handleBlurEvent,
     handleFocusEvent,
     handleKeyboardEvent,

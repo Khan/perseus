@@ -1,9 +1,8 @@
 import {lockedFigureColors} from "@khanacademy/perseus-core";
+import {strokeWeights} from "@khanacademy/perseus-graph-logic";
 import * as React from "react";
 
 import {Vector} from "../graphs/components/vector";
-
-import {strokeWeights} from "./utils";
 
 import type {LockedVectorType} from "@khanacademy/perseus-core";
 

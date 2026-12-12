@@ -1,3 +1,4 @@
+import {getAbsoluteValueKeyboardConstraint} from "@khanacademy/perseus-graph-logic";
 import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
@@ -5,8 +6,6 @@ import * as Dependencies from "../../../dependencies";
 import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
-
-import {getAbsoluteValueKeyboardConstraint} from "./absolute-value";
 
 import type {InteractiveGraphState} from "../types";
 

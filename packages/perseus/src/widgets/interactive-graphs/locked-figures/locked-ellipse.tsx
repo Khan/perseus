@@ -3,11 +3,12 @@ import {
     lockedFigureColors,
     type LockedEllipseType,
 } from "@khanacademy/perseus-core";
+import {strokeWeights} from "@khanacademy/perseus-graph-logic";
 import {semanticColor} from "@khanacademy/wonder-blocks-tokens";
 import {Ellipse} from "mafs";
 import * as React from "react";
 
-import {dashedStrokeStyle, strokeWeights} from "./utils";
+import {dashedStrokeStyle} from "./utils";
 
 const LockedEllipse = (props: LockedEllipseType) => {
     const {

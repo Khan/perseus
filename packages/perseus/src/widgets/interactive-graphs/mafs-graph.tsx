@@ -1,15 +1,5 @@
-/**
- * Render the Mafs graph with the specified background and graph elements.
- *
- * Render order (back to front):
- * - Grid
- * - Axis Ticks, Axis Arrows, and Axis Labels
- * - Locked Figures
- * - Locked Labels
- * - Protractor
- * - Interactive Graph Elements
- */
 import {
+    getLockedFigureClipRuns,
     fontSize,
     fontSizeYAxisLabelMultiplier,
     getGraphBottomMargin,
@@ -21,6 +11,17 @@ import {
     isUnlimitedGraphState,
     REMOVE_BUTTON_ID,
 } from "@khanacademy/perseus-graph-logic";
+/**
+ * Render the Mafs graph with the specified background and graph elements.
+ *
+ * Render order (back to front):
+ * - Grid
+ * - Axis Ticks, Axis Arrows, and Axis Labels
+ * - Locked Figures
+ * - Locked Labels
+ * - Protractor
+ * - Interactive Graph Elements
+ */
 import Button from "@khanacademy/wonder-blocks-button";
 import {useOnMountEffect, View} from "@khanacademy/wonder-blocks-core";
 import {boxShadow, semanticColor} from "@khanacademy/wonder-blocks-tokens";
@@ -63,7 +64,6 @@ import {Protractor} from "./protractor";
 import {GraphConfigContext} from "./reducer/use-graph-config";
 import {
     describedByIds,
-    getLockedFigureClipRuns,
     handleBlurEvent,
     handleFocusEvent,
     handleKeyboardEvent,

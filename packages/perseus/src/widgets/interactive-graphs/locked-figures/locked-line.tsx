@@ -1,6 +1,7 @@
 import {angles} from "@khanacademy/kmath";
 import {lockedFigureColors} from "@khanacademy/perseus-core";
 import {
+    strokeWeights,
     getIntersectionOfRayWithBox,
     X,
     Y,
@@ -13,7 +14,7 @@ import {Arrowhead} from "../graphs/components/arrowhead";
 import {Vector} from "../graphs/components/vector";
 import {useTransformVectorsToPixels} from "../graphs/use-transform";
 
-import {dashedStrokeStyle, strokeWeights} from "./utils";
+import {dashedStrokeStyle} from "./utils";
 
 import type {LockedLineType} from "@khanacademy/perseus-core";
 import type {Interval} from "mafs";

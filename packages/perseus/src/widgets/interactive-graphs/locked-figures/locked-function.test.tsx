@@ -1,3 +1,4 @@
+import * as GraphLogic from "@khanacademy/perseus-graph-logic";
 import {render} from "@testing-library/react";
 import * as React from "react";
 
@@ -5,8 +6,6 @@ import * as Dependencies from "../../../dependencies";
 import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
-
-import * as Utils from "./utils";
 
 import type {NoneGraphState} from "../types";
 import type {LockedFunctionType} from "@khanacademy/perseus-core";
@@ -32,7 +31,7 @@ describe("LockedFunction", () => {
 
     test("calls clampedDomain with the x range correct arguments when in x direction", () => {
         // Arrange
-        const clampSpy = rs.spyOn(Utils, "clampDomain");
+        const clampSpy = rs.spyOn(GraphLogic, "clampDomain");
 
         // Act
         const graphStateWithRange = {
@@ -70,7 +69,7 @@ describe("LockedFunction", () => {
 
     test("calls clampedDomain with the y range correct arguments when in y direction", () => {
         // Arrange
-        const clampSpy = rs.spyOn(Utils, "clampDomain");
+        const clampSpy = rs.spyOn(GraphLogic, "clampDomain");
 
         // Act
         const graphStateWithRange = {

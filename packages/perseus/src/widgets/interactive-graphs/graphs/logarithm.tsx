@@ -1,11 +1,9 @@
 import {coefficients as kmathCoefficients} from "@khanacademy/kmath";
 import {
+    getLogarithmKeyboardConstraint,
     X,
-    Y,
     actions,
-    boundToEdgeAndSnapToGrid,
     describeLogarithmGraph,
-    getAsymptoteGraphKeyboardConstraint,
     getAsymptoteHandleCoord,
     skipAsymptoteKeyboardOverPoint,
 } from "@khanacademy/perseus-graph-logic";
@@ -32,7 +30,7 @@ import type {
 } from "../types";
 import type {LogarithmCoefficient} from "@khanacademy/kmath";
 import type {Coord} from "@khanacademy/perseus-core";
-import type {Interval, vec} from "mafs";
+import type {vec} from "mafs";
 
 const {getLogarithmCoefficients} = kmathCoefficients;
 
@@ -149,52 +147,6 @@ function LogarithmGraph(props: LogarithmGraphProps) {
         </g>
     );
 }
-
-export const getLogarithmKeyboardConstraint = (
-    coords: ReadonlyArray<Coord>,
-    asymptote: number,
-    snapStep: vec.Vector2,
-    pointIndex: number,
-    range: [Interval, Interval],
-): {
-    up: vec.Vector2;
-    down: vec.Vector2;
-    left: vec.Vector2;
-    right: vec.Vector2;
-} => {
-    const otherPoint = coords[1 - pointIndex];
-    const handleCoord = getAsymptoteHandleCoord("vertical", range, asymptote);
-
-    return getAsymptoteGraphKeyboardConstraint(
-        coords,
-        snapStep,
-        pointIndex,
-        (coord) => {
-            // The reducer clamps the destination via boundToEdgeAndSnapToGrid
-            // before applying its own collision checks. We must predict
-            // the clamped position to avoid accepting coords that the
-            // reducer will silently reject.
-            const clamped = boundToEdgeAndSnapToGrid(coord, {snapStep, range});
-            const clampedX = clamped[X];
-            const clampedY = clamped[Y];
-
-            // Both points must have different x-values
-            // (same x makes the coefficient computation degenerate)
-            if (coord[X] === otherPoint[X] || clampedX === otherPoint[X]) {
-                return false;
-            }
-            // Both points must have different y-values
-            if (coord[Y] === otherPoint[Y] || clampedY === otherPoint[Y]) {
-                return false;
-            }
-            // Point cannot overlap the asymptote's drag handle
-            if (clampedX === handleCoord[X] && clampedY === handleCoord[Y]) {
-                return false;
-            }
-            return true;
-        },
-    );
-};
 
 // Plot a logarithm of the form: f(x) = a * ln(b * x + c)
 const computeLogarithm = function (

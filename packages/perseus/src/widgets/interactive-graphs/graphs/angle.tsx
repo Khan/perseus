@@ -1,15 +1,13 @@
-import {angles} from "@khanacademy/kmath";
 import {
+    getAngleSideConstraint,
     X,
     Y,
-    findIntersectionOfRays,
     actions,
     trimRange,
     describeAngleGraph,
     srFormatNumber,
     getIntersectionOfRayWithBox,
 } from "@khanacademy/perseus-graph-logic";
-import {vec} from "mafs";
 import * as React from "react";
 
 import {usePerseusI18n} from "../../../components/i18n-context";
@@ -30,9 +28,7 @@ import type {
     MafsGraphProps,
 } from "../types";
 import type {CollinearTuple} from "@khanacademy/perseus-core";
-import type {Segment} from "@khanacademy/perseus-graph-logic";
-
-const {calculateAngleInDegrees, polar} = angles;
+import type {vec} from "mafs";
 
 type AngleGraphProps = MafsGraphProps<AngleGraphState>;
 
@@ -188,68 +184,4 @@ function getAngleGraphDescription(
             endingSideY: srFormatNumber(coords[0][Y], locale),
         }),
     });
-}
-
-const positiveX: vec.Vector2 = [1, 0];
-const negativeX: vec.Vector2 = [-1, 0];
-const positiveY: vec.Vector2 = [0, 1];
-const negativeY: vec.Vector2 = [0, -1];
-export function getAngleSideConstraint(
-    sidePoint: [number, number],
-    vertex: [number, number],
-    snapDegrees: number,
-): {
-    up: vec.Vector2;
-    down: vec.Vector2;
-    left: vec.Vector2;
-    right: vec.Vector2;
-} {
-    const currentAngle = calculateAngleInDegrees(vec.sub(sidePoint, vertex));
-
-    // Find the rays that start at the current point and point up, down, left
-    // and right.
-    const leftRay: Segment = [sidePoint, vec.add(sidePoint, negativeX)];
-    const rightRay: Segment = [sidePoint, vec.add(sidePoint, positiveX)];
-    const upRay: Segment = [sidePoint, vec.add(sidePoint, positiveY)];
-    const downRay: Segment = [sidePoint, vec.add(sidePoint, negativeY)];
-
-    // find the angles that lie one snap step clockwise and counter-clockwise
-    // from the current angle. These are the angles to which the side can be
-    // moved.
-    const oneStepCounterClockwise = currentAngle + snapDegrees;
-    const oneStepClockwise = currentAngle - snapDegrees;
-
-    // find the rays that start from the vertex and point in the direction of
-    // the angles we just computed.
-    const counterClockwiseRay: Segment = [
-        vertex,
-        vec.add(vertex, polar(1, oneStepCounterClockwise)),
-    ];
-    const clockwiseRay: Segment = [
-        vertex,
-        vec.add(vertex, polar(1, oneStepClockwise)),
-    ];
-
-    // find the intersections of those rays with the horizontal and vertical
-    // rays extending from the sidePoint. These intersections are the points to
-    // which sidePoint can move that will result in a rotation of `snapDegrees`.
-    const left =
-        findIntersectionOfRays(leftRay, counterClockwiseRay) ??
-        findIntersectionOfRays(leftRay, clockwiseRay);
-    const right =
-        findIntersectionOfRays(rightRay, counterClockwiseRay) ??
-        findIntersectionOfRays(rightRay, clockwiseRay);
-    const up =
-        findIntersectionOfRays(upRay, counterClockwiseRay) ??
-        findIntersectionOfRays(upRay, clockwiseRay);
-    const down =
-        findIntersectionOfRays(downRay, counterClockwiseRay) ??
-        findIntersectionOfRays(downRay, clockwiseRay);
-
-    return {
-        up: up ?? sidePoint,
-        down: down ?? sidePoint,
-        left: left ?? sidePoint,
-        right: right ?? sidePoint,
-    };
 }

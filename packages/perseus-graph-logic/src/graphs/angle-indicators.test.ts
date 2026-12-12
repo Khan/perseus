@@ -1,7 +1,7 @@
 import {shouldDrawArcOutside, isConcavePolygonVertex} from "./angle-indicators";
 
+import type {vec, Interval} from "../vec";
 import type {CollinearTuple} from "@khanacademy/perseus-core";
-import type {vec, Interval} from "mafs";
 
 describe("shouldDrawArcOutside", () => {
     const range = [

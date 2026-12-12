@@ -1,10 +1,11 @@
 import {
-    X,
-    Y,
+    getTangentCoefficients,
+    computeTangent,
+    getTangentKeyboardConstraint,
     actions,
     describeTangentGraph,
 } from "@khanacademy/perseus-graph-logic";
-import {Plot, vec} from "mafs";
+import {Plot} from "mafs";
 import * as React from "react";
 import invariant from "tiny-invariant";
 
@@ -27,7 +28,7 @@ import type {
     InteractiveGraphElementSuite,
 } from "../types";
 import type {NamedTangentCoefficient} from "@khanacademy/kmath";
-import type {Coord} from "@khanacademy/perseus-core";
+import type {vec} from "mafs";
 
 export function renderTangentGraph(
     state: TangentGraphState,
@@ -139,111 +140,6 @@ function TangentGraph(props: TangentGraphProps) {
         </g>
     );
 }
-
-export const getTangentKeyboardConstraint = (
-    coords: ReadonlyArray<Coord>,
-    snapStep: vec.Vector2,
-    pointIndex: number,
-): {
-    up: vec.Vector2;
-    down: vec.Vector2;
-    left: vec.Vector2;
-    right: vec.Vector2;
-} => {
-    // Separate the two points and determine which point is being moved
-    const coordToBeMoved = coords[pointIndex];
-    const otherPoint = coords[1 - pointIndex];
-
-    // Create a helper function that checks if the new point lands on the same
-    // vertical or horizontal line as the other point. If it does, we move the
-    // point an additional snapStep so the two points never share an x (which
-    // makes the frequency undefined) or a y (which zeroes the amplitude) —
-    // neither of which is a valid tangent. This mirrors the reducer guard so
-    // arrow keys step over the degenerate position instead of stalling on it.
-    const movePointWithConstraint = (
-        moveFunc: (coord: vec.Vector2) => vec.Vector2,
-    ): vec.Vector2 => {
-        // Move the point
-        let movedCoord = moveFunc(coordToBeMoved);
-        // If the moved point lines up with the other point, move it again.
-        if (
-            movedCoord[X] === otherPoint[X] ||
-            movedCoord[Y] === otherPoint[Y]
-        ) {
-            movedCoord = moveFunc(movedCoord);
-        }
-        return movedCoord;
-    };
-
-    return {
-        up: movePointWithConstraint((coord) =>
-            vec.add(coord, [0, snapStep[1]]),
-        ),
-        down: movePointWithConstraint((coord) =>
-            vec.sub(coord, [0, snapStep[1]]),
-        ),
-        left: movePointWithConstraint((coord) =>
-            vec.sub(coord, [snapStep[0], 0]),
-        ),
-        right: movePointWithConstraint((coord) =>
-            vec.add(coord, [snapStep[0], 0]),
-        ),
-    };
-};
-
-// Plot a tangent of the form: f(x) = a * tan(b * x - c) + d
-// Returns NaN near asymptotes as a defensive backup to prevent
-// Mafs from drawing connecting lines across discontinuities..
-export const computeTangent = function (
-    x: number,
-    tangentCoefficients: NamedTangentCoefficient,
-) {
-    const {
-        amplitude: a,
-        angularFrequency: b,
-        phase: c,
-        verticalOffset: d,
-    } = tangentCoefficients;
-
-    // Check proximity to asymptote: tan has asymptotes at arg = π/2 + nπ,
-    // i.e., (arg - π/2) is a multiple of π. Normalize the fractional part
-    // to [-0.5, 0.5) and check if near 0.
-    const arg = b * x - c;
-    const normalized = ((arg - Math.PI / 2) / Math.PI) % 1;
-    const distToAsymptote = Math.abs(
-        normalized > 0.5
-            ? normalized - 1
-            : normalized < -0.5
-              ? normalized + 1
-              : normalized,
-    );
-    if (distToAsymptote < 0.001) {
-        return NaN;
-    }
-
-    return a * Math.tan(arg) + d;
-};
-
-export const getTangentCoefficients = (
-    coords: ReadonlyArray<Coord>,
-): NamedTangentCoefficient | undefined => {
-    // p1 is the inflection point (where tan = 0 relative to the midline)
-    // p2 is a quarter-period away (where the curve reaches amplitude)
-    const p1 = coords[0];
-    const p2 = coords[1];
-
-    // If the x-coordinates are the same, we are unable to calculate the coefficients
-    if (p2[X] === p1[X]) {
-        return;
-    }
-
-    const amplitude = p2[Y] - p1[Y];
-    const angularFrequency = Math.PI / (4 * (p2[X] - p1[X]));
-    const phase = p1[X] * angularFrequency;
-    const verticalOffset = p1[Y];
-
-    return {amplitude, angularFrequency, phase, verticalOffset};
-};
 
 // Compute the x-positions of vertical asymptotes within a given x-range.
 // Asymptotes occur where b*x - c = π/2 + n*π, i.e. x = (c + π/2 + n*π) / b

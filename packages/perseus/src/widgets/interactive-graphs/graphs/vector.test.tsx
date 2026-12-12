@@ -1,3 +1,4 @@
+import {getVectorTipKeyboardConstraint} from "@khanacademy/perseus-graph-logic";
 import {render, screen} from "@testing-library/react";
 import {
     type UserEvent,
@@ -9,8 +10,6 @@ import * as Dependencies from "../../../dependencies";
 import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
-
-import {getVectorTipKeyboardConstraint} from "./vector";
 
 import type {InteractiveGraphState} from "../types";
 

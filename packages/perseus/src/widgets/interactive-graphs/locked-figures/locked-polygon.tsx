@@ -2,12 +2,12 @@ import {
     lockedFigureColors,
     lockedFigureFillStyles,
 } from "@khanacademy/perseus-core";
-import {X, Y} from "@khanacademy/perseus-graph-logic";
+import {strokeWeights, X, Y} from "@khanacademy/perseus-graph-logic";
 import {semanticColor} from "@khanacademy/wonder-blocks-tokens";
 import {Point, Polygon} from "mafs";
 import * as React from "react";
 
-import {dashedStrokeStyle, strokeWeights} from "./utils";
+import {dashedStrokeStyle} from "./utils";
 
 import type {LockedPolygonType} from "@khanacademy/perseus-core";
 

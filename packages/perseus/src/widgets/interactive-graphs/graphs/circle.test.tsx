@@ -1,3 +1,4 @@
+import {getCircleKeyboardConstraint} from "@khanacademy/perseus-graph-logic";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import {Mafs} from "mafs";
@@ -9,7 +10,7 @@ import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 import * as ReducerGraphConfig from "../reducer/use-graph-config";
 
-import {CircleGraph, getCircleKeyboardConstraint} from "./circle";
+import {CircleGraph} from "./circle";
 import * as UseDraggableModule from "./use-draggable";
 
 import type {GraphConfig} from "../reducer/use-graph-config";

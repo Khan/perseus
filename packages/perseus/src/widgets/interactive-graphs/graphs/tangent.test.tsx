@@ -1,3 +1,8 @@
+import {
+    computeTangent,
+    getTangentCoefficients,
+    getTangentKeyboardConstraint,
+} from "@khanacademy/perseus-graph-logic";
 import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
@@ -5,12 +10,6 @@ import * as Dependencies from "../../../dependencies";
 import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
-
-import {
-    computeTangent,
-    getTangentCoefficients,
-    getTangentKeyboardConstraint,
-} from "./tangent";
 
 import type {InteractiveGraphState, TangentGraphState} from "../types";
 import type {vec} from "mafs";

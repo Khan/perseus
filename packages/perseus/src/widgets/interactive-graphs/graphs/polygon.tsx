@@ -1,11 +1,9 @@
 import {angles, geometry, line} from "@khanacademy/kmath";
 import {
+    getAngleSnapConstraint,
+    getSideSnapConstraint,
     snap,
-    isInBound,
     actions,
-    calculateAngleSnap,
-    calculateSideSnap,
-    bound,
     TARGET_SIZE,
     srFormatNumber,
     describePolygonGraph,
@@ -700,123 +698,4 @@ function getKeyboardMovementConstraintForPolygon(
         default:
             throw new UnreachableCaseError(snapTo);
     }
-}
-
-export function getSideSnapConstraint(
-    points: ReadonlyArray<Coord>,
-    index: number,
-    range: [Interval, Interval],
-): {
-    up: vec.Vector2;
-    down: vec.Vector2;
-    left: vec.Vector2;
-    right: vec.Vector2;
-} {
-    // Make newPoints mutable.
-    const newPoints = [...points];
-
-    // Get the point that is being moved.
-    const pointToBeMoved = newPoints[index];
-
-    // Create a helper function that moves the point and then checks
-    // whether it needs to keep trying to find a point for keyboard users.
-    const movePointWithConstraint = (
-        moveFunc: (coord: vec.Vector2) => vec.Vector2,
-    ): vec.Vector2 => {
-        // The direction the user is attempting to move the point in.
-        let destinationAttempt: Coord = moveFunc(pointToBeMoved);
-        // The new point we're moving to.
-        let newPoint = pointToBeMoved;
-
-        // Move the point and keep trying until we are at the boarder
-        // of the graph.
-        while (
-            newPoint[0] === pointToBeMoved[0] &&
-            newPoint[1] === pointToBeMoved[1] &&
-            isInBound({range, point: destinationAttempt})
-        ) {
-            newPoint = calculateSideSnap(
-                destinationAttempt,
-                range,
-                newPoints,
-                index,
-                pointToBeMoved,
-            );
-
-            // Increment the destinationAttempt.
-            // For every time it does not work increment the direction for x and y.
-            destinationAttempt = moveFunc(destinationAttempt);
-        }
-        return newPoint;
-    };
-
-    // For each direction look for the next movable point one whole integer away.
-    return {
-        up: movePointWithConstraint((coord) => vec.add(coord, [0, 1])),
-        down: movePointWithConstraint((coord) => vec.sub(coord, [0, 1])),
-        left: movePointWithConstraint((coord) => vec.sub(coord, [1, 0])),
-        right: movePointWithConstraint((coord) => vec.add(coord, [1, 0])),
-    };
-}
-
-export function getAngleSnapConstraint(
-    points: ReadonlyArray<Coord>,
-    index: number,
-    range: [Interval, Interval],
-): {
-    up: vec.Vector2;
-    down: vec.Vector2;
-    left: vec.Vector2;
-    right: vec.Vector2;
-} {
-    // Make newPoints mutable.
-    const newPoints = [...points];
-
-    // Get the point that is being moved.
-    const pointToBeMoved = newPoints[index];
-
-    // Create a helper function that moves the point to a valid location
-    // for angle snapping.
-    const movePointWithConstraint = (
-        moveFunc: (coord: vec.Vector2) => vec.Vector2,
-    ): vec.Vector2 => {
-        // The direction the user is attempting to move the point in.
-        let destinationAttempt: Coord = bound({
-            snapStep: [0, 0],
-            range,
-            point: moveFunc(pointToBeMoved),
-        });
-        // The new point we're moving to.
-        let newPoint = pointToBeMoved;
-
-        // Move the point and keep trying until we are at the boarder
-        // of the graph.
-        while (
-            newPoint[0] === pointToBeMoved[0] &&
-            newPoint[1] === pointToBeMoved[1] &&
-            isInBound({range, point: destinationAttempt})
-        ) {
-            newPoint = calculateAngleSnap(
-                destinationAttempt,
-                range,
-                newPoints,
-                index,
-                pointToBeMoved,
-            );
-
-            // Increment the destinationAttempt.
-            // For every time it does not work increment the direction for x and y.
-            destinationAttempt = moveFunc(destinationAttempt);
-        }
-        return newPoint;
-    };
-
-    // For each direction look for the next movable point by a small step to increase changes
-    // of finding the next angle value.
-    return {
-        up: movePointWithConstraint((coord) => vec.add(coord, [0, 0.1])),
-        down: movePointWithConstraint((coord) => vec.sub(coord, [0, 0.1])),
-        left: movePointWithConstraint((coord) => vec.sub(coord, [0.1, 0])),
-        right: movePointWithConstraint((coord) => vec.add(coord, [0.1, 0])),
-    };
 }

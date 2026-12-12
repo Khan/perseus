@@ -1,6 +1,12 @@
 import * as KAS from "@khanacademy/kas";
 import {lockedFigureColors} from "@khanacademy/perseus-core";
-import {clamp, X, Y} from "@khanacademy/perseus-graph-logic";
+import {
+    clampDomain,
+    strokeWeights,
+    clamp,
+    X,
+    Y,
+} from "@khanacademy/perseus-graph-logic";
 import {Plot} from "mafs";
 import * as React from "react";
 import {useState, useEffect} from "react";
@@ -8,7 +14,7 @@ import {useState, useEffect} from "react";
 import {expand, intervalSize} from "../../../util/interval";
 import useGraphConfig from "../reducer/use-graph-config";
 
-import {clampDomain, dashedStrokeStyle, strokeWeights} from "./utils";
+import {dashedStrokeStyle} from "./utils";
 
 import type {LockedFunctionType} from "@khanacademy/perseus-core";
 

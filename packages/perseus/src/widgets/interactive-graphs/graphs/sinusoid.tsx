@@ -1,10 +1,11 @@
 import {
-    X,
-    Y,
+    getSinusoidCoefficients,
+    computeSine,
+    getSinusoidKeyboardConstraint,
     actions,
     describeSinusoidGraph,
 } from "@khanacademy/perseus-graph-logic";
-import {Plot, vec} from "mafs";
+import {Plot} from "mafs";
 import * as React from "react";
 
 import {
@@ -24,7 +25,6 @@ import type {
     InteractiveGraphElementSuite,
 } from "../types";
 import type {NamedSineCoefficient} from "@khanacademy/kmath";
-import type {Coord} from "@khanacademy/perseus-core";
 
 export function renderSinusoidGraph(
     state: SinusoidGraphState,
@@ -119,86 +119,3 @@ function SinusoidGraph(props: SinusoidGraphProps) {
         </g>
     );
 }
-
-export const getSinusoidKeyboardConstraint = (
-    coords: ReadonlyArray<Coord>,
-    snapStep: vec.Vector2,
-    pointIndex: number,
-): {
-    up: vec.Vector2;
-    down: vec.Vector2;
-    left: vec.Vector2;
-    right: vec.Vector2;
-} => {
-    // Separate the two points into their own variables, and determine which point is being moved
-    const coordToBeMoved = coords[pointIndex];
-    const otherPoint = coords[1 - pointIndex];
-
-    // Create a helper function that checks if the new point is on the same
-    // vertical line as the other point. If it is, we need to move the point
-    // an additional snapStep.
-    const movePointWithConstraint = (
-        moveFunc: (coord: vec.Vector2) => vec.Vector2,
-    ): vec.Vector2 => {
-        // Move the point
-        let movedCoord = moveFunc(coordToBeMoved);
-        // If the moved point overlaps with the other point in the line,
-        // move the point again.
-        if (movedCoord[X] === otherPoint[X]) {
-            movedCoord = moveFunc(movedCoord);
-        }
-        return movedCoord;
-    };
-
-    return {
-        up: movePointWithConstraint((coord) =>
-            vec.add(coord, [0, snapStep[1]]),
-        ),
-        down: movePointWithConstraint((coord) =>
-            vec.sub(coord, [0, snapStep[1]]),
-        ),
-        left: movePointWithConstraint((coord) =>
-            vec.sub(coord, [snapStep[0], 0]),
-        ),
-        right: movePointWithConstraint((coord) =>
-            vec.add(coord, [snapStep[0], 0]),
-        ),
-    };
-};
-
-// Plot a sinusoid of the form: f(x) = a * sin(b * x - c) + d
-export const computeSine = function (
-    x: number, // x-coordinate
-    sinusoidCoefficients: NamedSineCoefficient,
-) {
-    // Break down the coefficients for the sine function to improve readability
-    const {
-        amplitude: a,
-        angularFrequency: b,
-        phase: c,
-        verticalOffset: d,
-    } = sinusoidCoefficients;
-
-    return a * Math.sin(b * x - c) + d;
-};
-
-export const getSinusoidCoefficients = (
-    coords: ReadonlyArray<Coord>,
-): NamedSineCoefficient | undefined => {
-    // It's assumed that p1 is the root and p2 is the first peak
-    const p1 = coords[0];
-    const p2 = coords[1];
-
-    // If the x-coordinates are the same, we are unable to calculate the coefficients
-    if (p2[X] === p1[X]) {
-        return;
-    }
-
-    // Resulting coefficients are canonical for this sine curve
-    const amplitude = p2[Y] - p1[Y];
-    const angularFrequency = Math.PI / (2 * (p2[X] - p1[X]));
-    const phase = p1[X] * angularFrequency;
-    const verticalOffset = p1[Y];
-
-    return {amplitude, angularFrequency, phase, verticalOffset};
-};

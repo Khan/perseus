@@ -1,4 +1,9 @@
-import {clampDomain, dashedStrokeStyle, getDashArrayForWeight} from "./utils";
+import {
+    clampDomain,
+    getDashArrayForWeight,
+} from "@khanacademy/perseus-graph-logic";
+
+import {dashedStrokeStyle} from "./utils";
 
 describe("clampDomain", () => {
     test.each<any>`
