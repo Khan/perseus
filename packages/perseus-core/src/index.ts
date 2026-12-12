@@ -308,6 +308,13 @@ export {getDropdownPublicWidgetOptions} from "./widgets/dropdown/dropdown-util";
 export type {DropdownPublicWidgetOptions} from "./widgets/dropdown/dropdown-util";
 /** @hidden */
 export {getNumericInputPublicWidgetOptions} from "./widgets/numeric-input/numeric-input-util";
+export {
+    generateNumericInputExamples,
+    normalizeNumericInputCorrectAnswerForms,
+    shouldShowNumericInputExamples,
+    unionNumericInputAnswerForms,
+} from "./widgets/numeric-input/numeric-input-examples";
+export type {NumericInputExampleStrings} from "./widgets/numeric-input/numeric-input-examples";
 /** @hidden */
 export {getNumberLinePublicWidgetOptions} from "./widgets/number-line/number-line-util";
 /** @hidden */

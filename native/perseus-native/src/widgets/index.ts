@@ -1,4 +1,5 @@
 import {expressionWidget} from "./expression/expression";
+import {numericInputWidget} from "./numeric-input/numeric-input";
 import {radioWidget} from "./radio/radio";
 import {registerWidget} from "./registry";
 
@@ -6,4 +7,5 @@ import {registerWidget} from "./registry";
 export function registerAllWidgets(): void {
     registerWidget(expressionWidget);
     registerWidget(radioWidget);
+    registerWidget(numericInputWidget);
 }

@@ -18,4 +18,18 @@ export const strings = {
     choicesSelected: (num: number) =>
         num === 1 ? `${num} choice selected` : `${num} choices selected`,
     letters: "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z",
+    yourAnswerLabel: "Your answer:",
+    integerExample: "an integer (like $-3$ or $45$)",
+    properExample: "a proper fraction (like $1/3$ or $12/13$)",
+    simplifiedProperExample:
+        "a simplified proper fraction (like $1/2$ or $3/4$)",
+    improperExample: "an improper fraction (like $3/2$ or $17/15$)",
+    simplifiedImproperExample:
+        "a simplified improper fraction (like $5/4$ or $9/8$)",
+    mixedExample: "a mixed number (like $1\\ 3/4$ or $2\\ 5/6$)",
+    decimalExample: "an exact decimal (like $-0.85$ or $3.14$)",
+    percentExample: "a percent (like $6\\%$ or $12.34\\%$)",
+    piExample: "a multiple of pi (like $2/3\\ \\text{pi}$ or $5\\ \\text{pi}$)",
+    yourAnswer: "**Your answer should be** ",
+    yourAnswerCanBe: "**Your answer can be** ",
 } as const;

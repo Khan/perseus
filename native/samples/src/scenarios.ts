@@ -45,6 +45,50 @@ export const scenarios: ReadonlyArray<Scenario> = [
         expectedScore: {type: "invalid"},
     },
     {
+        id: "numeric-input/improper-fraction/fraction",
+        description: "An improper fraction scores when that form is asked for",
+        itemId: "numeric-input/improper-fraction",
+        steps: [
+            {
+                widgetId: "numeric-input 1",
+                action: {type: "type-text", text: "7/2"},
+                expectedUserInput: {currentValue: "7/2"},
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "numeric-input/improper-fraction/decimal",
+        description:
+            "A decimal scores too, since the answer isn't strict about " +
+            "its form",
+        itemId: "numeric-input/improper-fraction",
+        steps: [
+            {
+                widgetId: "numeric-input 1",
+                action: {type: "type-text", text: "3.5"},
+                expectedUserInput: {currentValue: "3.5"},
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "numeric-input/mixed-number/mixed",
+        description: "A mixed number scores when that form is asked for",
+        itemId: "numeric-input/mixed-number",
+        steps: [
+            {
+                widgetId: "numeric-input 1",
+                action: {type: "type-text", text: "2 1/5"},
+                expectedUserInput: {currentValue: "2 1/5"},
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
         id: "expression/fraction/equivalent",
         description: "An equivalent fraction in TeX scores full points",
         itemId: "expression/fraction",
