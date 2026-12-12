@@ -1,0 +1,21 @@
+{
+    "question": {
+        "content": "## A heading with $x^2$\n\nText with *emphasis*, **bold**, __underline__, ~~struck~~, `code` and a [link](https://www.khanacademy.org). Math stays with its punctuation: ($\\frac{1}{2}$), $\\blue{x}$, and $\\sqrt{2}$.\n\n1. First, with $a+b$\n2. Second\n3. Third, **bold**\n\n- A bullet\n- Another with $\\pi r^2$\n\n> A quote with $y = mx + b$.\n\n| $x$ | $f(x)$ | Notes |\n| :- | :-: | -: |\n| $1$ | $\\dfrac{1}{2}$ | half |\n| $2$ | $4$ | a longer note |\n\n$\\displaystyle \\int_0^1 x^2\\,dx = \\frac{1}{3}$\n\n![A graphie](web+graphie://ka-perseus-graphie.s3.amazonaws.com/9b8b5a4c8a7d8a1e0c3f1b2d4e5f6a7b8c9d0e1f)\n\nText after a line break,  \nand the next line.",
+        "widgets": {},
+        "images": {
+            "web+graphie://ka-perseus-graphie.s3.amazonaws.com/9b8b5a4c8a7d8a1e0c3f1b2d4e5f6a7b8c9d0e1f": {
+                "width": 300,
+                "height": 200
+            }
+        }
+    },
+    "hints": [],
+    "answerArea": {
+        "calculator": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
+        "periodicTableWithKey": false
+    }
+}

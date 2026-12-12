@@ -1,0 +1,1093 @@
+{
+    "categorizer/basic": {
+        "0": {
+            "categorizer 1": {
+                "values": []
+            }
+        },
+        "1": {
+            "categorizer 1": {
+                "values": []
+            }
+        },
+        "7": {
+            "categorizer 1": {
+                "values": []
+            }
+        }
+    },
+    "definition/basic": {
+        "0": {},
+        "1": {},
+        "7": {}
+    },
+    "dropdown/basic": {
+        "0": {
+            "dropdown 1": {
+                "value": 0
+            }
+        },
+        "1": {
+            "dropdown 1": {
+                "value": 0
+            }
+        },
+        "7": {
+            "dropdown 1": {
+                "value": 0
+            }
+        }
+    },
+    "dropdown/with-math": {
+        "0": {
+            "dropdown 1": {
+                "value": 0
+            }
+        },
+        "1": {
+            "dropdown 1": {
+                "value": 0
+            }
+        },
+        "7": {
+            "dropdown 1": {
+                "value": 0
+            }
+        }
+    },
+    "explanation/basic": {
+        "0": {},
+        "1": {},
+        "7": {}
+    },
+    "explanation/table-in-content": {
+        "0": {},
+        "1": {},
+        "7": {}
+    },
+    "expression/fraction": {
+        "0": {
+            "expression 1": ""
+        },
+        "1": {
+            "expression 1": ""
+        },
+        "7": {
+            "expression 1": ""
+        }
+    },
+    "expression/kitchen-sink": {
+        "0": {
+            "expression 1": ""
+        },
+        "1": {
+            "expression 1": ""
+        },
+        "7": {
+            "expression 1": ""
+        }
+    },
+    "expression/multiple-equivalent-answers": {
+        "0": {
+            "expression 1": ""
+        },
+        "1": {
+            "expression 1": ""
+        },
+        "7": {
+            "expression 1": ""
+        }
+    },
+    "graded-group-set/radio-rationale": {
+        "0": {},
+        "1": {},
+        "7": {}
+    },
+    "graded-group/basic": {
+        "0": {},
+        "1": {},
+        "7": {}
+    },
+    "graded-group/with-dropdown": {
+        "0": {},
+        "1": {},
+        "7": {}
+    },
+    "image/basic": {
+        "0": {},
+        "1": {},
+        "7": {}
+    },
+    "interactive-graph/linear": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "linear"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "linear"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "linear"
+            }
+        }
+    },
+    "interactive-graph/point": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "point",
+                "numPoints": "unlimited"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "point",
+                "numPoints": "unlimited"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "point",
+                "numPoints": "unlimited"
+            }
+        }
+    },
+    "interactive-graph/polygon": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "polygon",
+                "numSides": 3,
+                "showSides": true,
+                "snapTo": "grid"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "polygon",
+                "numSides": 3,
+                "showSides": true,
+                "snapTo": "grid"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "polygon",
+                "numSides": 3,
+                "showSides": true,
+                "snapTo": "grid"
+            }
+        }
+    },
+    "interactive-graph/segment": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "segment",
+                "numSegments": 1
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "segment",
+                "numSegments": 1
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "segment",
+                "numSegments": 1
+            }
+        }
+    },
+    "label-image/math": {
+        "0": {
+            "label-image 1": {
+                "markers": [
+                    {
+                        "label": "The fourth unlabeled bar line."
+                    },
+                    {
+                        "label": "The third unlabeled bar line."
+                    },
+                    {
+                        "label": "The second unlabeled bar line."
+                    },
+                    {
+                        "label": "The first unlabeled bar line."
+                    }
+                ]
+            }
+        },
+        "1": {
+            "label-image 1": {
+                "markers": [
+                    {
+                        "label": "The fourth unlabeled bar line."
+                    },
+                    {
+                        "label": "The third unlabeled bar line."
+                    },
+                    {
+                        "label": "The second unlabeled bar line."
+                    },
+                    {
+                        "label": "The first unlabeled bar line."
+                    }
+                ]
+            }
+        },
+        "7": {
+            "label-image 1": {
+                "markers": [
+                    {
+                        "label": "The fourth unlabeled bar line."
+                    },
+                    {
+                        "label": "The third unlabeled bar line."
+                    },
+                    {
+                        "label": "The second unlabeled bar line."
+                    },
+                    {
+                        "label": "The first unlabeled bar line."
+                    }
+                ]
+            }
+        }
+    },
+    "label-image/text": {
+        "0": {
+            "label-image 1": {
+                "markers": [
+                    {
+                        "label": "The fourth unlabeled bar line."
+                    },
+                    {
+                        "label": "The third unlabeled bar line."
+                    },
+                    {
+                        "label": "The second unlabeled bar line."
+                    },
+                    {
+                        "label": "The first unlabeled bar line."
+                    }
+                ]
+            }
+        },
+        "1": {
+            "label-image 1": {
+                "markers": [
+                    {
+                        "label": "The fourth unlabeled bar line."
+                    },
+                    {
+                        "label": "The third unlabeled bar line."
+                    },
+                    {
+                        "label": "The second unlabeled bar line."
+                    },
+                    {
+                        "label": "The first unlabeled bar line."
+                    }
+                ]
+            }
+        },
+        "7": {
+            "label-image 1": {
+                "markers": [
+                    {
+                        "label": "The fourth unlabeled bar line."
+                    },
+                    {
+                        "label": "The third unlabeled bar line."
+                    },
+                    {
+                        "label": "The second unlabeled bar line."
+                    },
+                    {
+                        "label": "The first unlabeled bar line."
+                    }
+                ]
+            }
+        }
+    },
+    "number-line/basic": {
+        "0": {
+            "number-line 1": {
+                "numDivisions": 8,
+                "numLinePosition": -4,
+                "rel": "eq"
+            }
+        },
+        "1": {
+            "number-line 1": {
+                "numDivisions": 8,
+                "numLinePosition": -4,
+                "rel": "eq"
+            }
+        },
+        "7": {
+            "number-line 1": {
+                "numDivisions": 8,
+                "numLinePosition": -4,
+                "rel": "eq"
+            }
+        }
+    },
+    "number-line/inequality": {
+        "0": {
+            "number-line 1": {
+                "numDivisions": 10,
+                "numLinePosition": -5,
+                "rel": "ge"
+            }
+        },
+        "1": {
+            "number-line 1": {
+                "numDivisions": 10,
+                "numLinePosition": -5,
+                "rel": "ge"
+            }
+        },
+        "7": {
+            "number-line 1": {
+                "numDivisions": 10,
+                "numLinePosition": -5,
+                "rel": "ge"
+            }
+        }
+    },
+    "numeric-input/basic": {
+        "0": {
+            "numeric-input 1": {
+                "currentValue": ""
+            }
+        },
+        "1": {
+            "numeric-input 1": {
+                "currentValue": ""
+            }
+        },
+        "7": {
+            "numeric-input 1": {
+                "currentValue": ""
+            }
+        }
+    },
+    "numeric-input/improper-fraction": {
+        "0": {
+            "numeric-input 1": {
+                "currentValue": ""
+            }
+        },
+        "1": {
+            "numeric-input 1": {
+                "currentValue": ""
+            }
+        },
+        "7": {
+            "numeric-input 1": {
+                "currentValue": ""
+            }
+        }
+    },
+    "numeric-input/mixed-number": {
+        "0": {
+            "numeric-input 1": {
+                "currentValue": ""
+            }
+        },
+        "1": {
+            "numeric-input 1": {
+                "currentValue": ""
+            }
+        },
+        "7": {
+            "numeric-input 1": {
+                "currentValue": ""
+            }
+        }
+    },
+    "radio/multiple-select": {
+        "0": {
+            "radio 1": {
+                "selectedChoiceIds": []
+            }
+        },
+        "1": {
+            "radio 1": {
+                "selectedChoiceIds": []
+            }
+        },
+        "7": {
+            "radio 1": {
+                "selectedChoiceIds": []
+            }
+        }
+    },
+    "radio/shuffled": {
+        "0": {
+            "radio 1": {
+                "selectedChoiceIds": []
+            }
+        },
+        "1": {
+            "radio 1": {
+                "selectedChoiceIds": []
+            }
+        },
+        "7": {
+            "radio 1": {
+                "selectedChoiceIds": []
+            }
+        }
+    },
+    "radio/single-select": {
+        "0": {
+            "radio 1": {
+                "selectedChoiceIds": []
+            }
+        },
+        "1": {
+            "radio 1": {
+                "selectedChoiceIds": []
+            }
+        },
+        "7": {
+            "radio 1": {
+                "selectedChoiceIds": []
+            }
+        }
+    },
+    "sorter/basic": {
+        "0": {
+            "sorter 1": {
+                "options": [
+                    "Fifth",
+                    "First",
+                    "Third",
+                    "Second",
+                    "Fourth"
+                ],
+                "changed": false
+            }
+        },
+        "1": {
+            "sorter 1": {
+                "options": [
+                    "Fifth",
+                    "First",
+                    "Second",
+                    "Fourth",
+                    "Third"
+                ],
+                "changed": false
+            }
+        },
+        "7": {
+            "sorter 1": {
+                "options": [
+                    "Fifth",
+                    "Third",
+                    "First",
+                    "Second",
+                    "Fourth"
+                ],
+                "changed": false
+            }
+        }
+    },
+    "sorter/tex": {
+        "0": {
+            "sorter 1": {
+                "options": [
+                    "$100$ grams",
+                    "$15$ grams",
+                    "$20000$ micrograms",
+                    "$0.05$ kilograms"
+                ],
+                "changed": false
+            }
+        },
+        "1": {
+            "sorter 1": {
+                "options": [
+                    "$100$ grams",
+                    "$20000$ micrograms",
+                    "$0.05$ kilograms",
+                    "$15$ grams"
+                ],
+                "changed": false
+            }
+        },
+        "7": {
+            "sorter 1": {
+                "options": [
+                    "$100$ grams",
+                    "$0.05$ kilograms",
+                    "$15$ grams",
+                    "$20000$ micrograms"
+                ],
+                "changed": false
+            }
+        }
+    },
+    "stress/dense-math": {
+        "0": {},
+        "1": {},
+        "7": {}
+    },
+    "stress/fifty-numeric-inputs": {
+        "0": {
+            "numeric-input 1": {
+                "currentValue": ""
+            },
+            "numeric-input 2": {
+                "currentValue": ""
+            },
+            "numeric-input 3": {
+                "currentValue": ""
+            },
+            "numeric-input 4": {
+                "currentValue": ""
+            },
+            "numeric-input 5": {
+                "currentValue": ""
+            },
+            "numeric-input 6": {
+                "currentValue": ""
+            },
+            "numeric-input 7": {
+                "currentValue": ""
+            },
+            "numeric-input 8": {
+                "currentValue": ""
+            },
+            "numeric-input 9": {
+                "currentValue": ""
+            },
+            "numeric-input 10": {
+                "currentValue": ""
+            },
+            "numeric-input 11": {
+                "currentValue": ""
+            },
+            "numeric-input 12": {
+                "currentValue": ""
+            },
+            "numeric-input 13": {
+                "currentValue": ""
+            },
+            "numeric-input 14": {
+                "currentValue": ""
+            },
+            "numeric-input 15": {
+                "currentValue": ""
+            },
+            "numeric-input 16": {
+                "currentValue": ""
+            },
+            "numeric-input 17": {
+                "currentValue": ""
+            },
+            "numeric-input 18": {
+                "currentValue": ""
+            },
+            "numeric-input 19": {
+                "currentValue": ""
+            },
+            "numeric-input 20": {
+                "currentValue": ""
+            },
+            "numeric-input 21": {
+                "currentValue": ""
+            },
+            "numeric-input 22": {
+                "currentValue": ""
+            },
+            "numeric-input 23": {
+                "currentValue": ""
+            },
+            "numeric-input 24": {
+                "currentValue": ""
+            },
+            "numeric-input 25": {
+                "currentValue": ""
+            },
+            "numeric-input 26": {
+                "currentValue": ""
+            },
+            "numeric-input 27": {
+                "currentValue": ""
+            },
+            "numeric-input 28": {
+                "currentValue": ""
+            },
+            "numeric-input 29": {
+                "currentValue": ""
+            },
+            "numeric-input 30": {
+                "currentValue": ""
+            },
+            "numeric-input 31": {
+                "currentValue": ""
+            },
+            "numeric-input 32": {
+                "currentValue": ""
+            },
+            "numeric-input 33": {
+                "currentValue": ""
+            },
+            "numeric-input 34": {
+                "currentValue": ""
+            },
+            "numeric-input 35": {
+                "currentValue": ""
+            },
+            "numeric-input 36": {
+                "currentValue": ""
+            },
+            "numeric-input 37": {
+                "currentValue": ""
+            },
+            "numeric-input 38": {
+                "currentValue": ""
+            },
+            "numeric-input 39": {
+                "currentValue": ""
+            },
+            "numeric-input 40": {
+                "currentValue": ""
+            },
+            "numeric-input 41": {
+                "currentValue": ""
+            },
+            "numeric-input 42": {
+                "currentValue": ""
+            },
+            "numeric-input 43": {
+                "currentValue": ""
+            },
+            "numeric-input 44": {
+                "currentValue": ""
+            },
+            "numeric-input 45": {
+                "currentValue": ""
+            },
+            "numeric-input 46": {
+                "currentValue": ""
+            },
+            "numeric-input 47": {
+                "currentValue": ""
+            },
+            "numeric-input 48": {
+                "currentValue": ""
+            },
+            "numeric-input 49": {
+                "currentValue": ""
+            },
+            "numeric-input 50": {
+                "currentValue": ""
+            }
+        },
+        "1": {
+            "numeric-input 1": {
+                "currentValue": ""
+            },
+            "numeric-input 2": {
+                "currentValue": ""
+            },
+            "numeric-input 3": {
+                "currentValue": ""
+            },
+            "numeric-input 4": {
+                "currentValue": ""
+            },
+            "numeric-input 5": {
+                "currentValue": ""
+            },
+            "numeric-input 6": {
+                "currentValue": ""
+            },
+            "numeric-input 7": {
+                "currentValue": ""
+            },
+            "numeric-input 8": {
+                "currentValue": ""
+            },
+            "numeric-input 9": {
+                "currentValue": ""
+            },
+            "numeric-input 10": {
+                "currentValue": ""
+            },
+            "numeric-input 11": {
+                "currentValue": ""
+            },
+            "numeric-input 12": {
+                "currentValue": ""
+            },
+            "numeric-input 13": {
+                "currentValue": ""
+            },
+            "numeric-input 14": {
+                "currentValue": ""
+            },
+            "numeric-input 15": {
+                "currentValue": ""
+            },
+            "numeric-input 16": {
+                "currentValue": ""
+            },
+            "numeric-input 17": {
+                "currentValue": ""
+            },
+            "numeric-input 18": {
+                "currentValue": ""
+            },
+            "numeric-input 19": {
+                "currentValue": ""
+            },
+            "numeric-input 20": {
+                "currentValue": ""
+            },
+            "numeric-input 21": {
+                "currentValue": ""
+            },
+            "numeric-input 22": {
+                "currentValue": ""
+            },
+            "numeric-input 23": {
+                "currentValue": ""
+            },
+            "numeric-input 24": {
+                "currentValue": ""
+            },
+            "numeric-input 25": {
+                "currentValue": ""
+            },
+            "numeric-input 26": {
+                "currentValue": ""
+            },
+            "numeric-input 27": {
+                "currentValue": ""
+            },
+            "numeric-input 28": {
+                "currentValue": ""
+            },
+            "numeric-input 29": {
+                "currentValue": ""
+            },
+            "numeric-input 30": {
+                "currentValue": ""
+            },
+            "numeric-input 31": {
+                "currentValue": ""
+            },
+            "numeric-input 32": {
+                "currentValue": ""
+            },
+            "numeric-input 33": {
+                "currentValue": ""
+            },
+            "numeric-input 34": {
+                "currentValue": ""
+            },
+            "numeric-input 35": {
+                "currentValue": ""
+            },
+            "numeric-input 36": {
+                "currentValue": ""
+            },
+            "numeric-input 37": {
+                "currentValue": ""
+            },
+            "numeric-input 38": {
+                "currentValue": ""
+            },
+            "numeric-input 39": {
+                "currentValue": ""
+            },
+            "numeric-input 40": {
+                "currentValue": ""
+            },
+            "numeric-input 41": {
+                "currentValue": ""
+            },
+            "numeric-input 42": {
+                "currentValue": ""
+            },
+            "numeric-input 43": {
+                "currentValue": ""
+            },
+            "numeric-input 44": {
+                "currentValue": ""
+            },
+            "numeric-input 45": {
+                "currentValue": ""
+            },
+            "numeric-input 46": {
+                "currentValue": ""
+            },
+            "numeric-input 47": {
+                "currentValue": ""
+            },
+            "numeric-input 48": {
+                "currentValue": ""
+            },
+            "numeric-input 49": {
+                "currentValue": ""
+            },
+            "numeric-input 50": {
+                "currentValue": ""
+            }
+        },
+        "7": {
+            "numeric-input 1": {
+                "currentValue": ""
+            },
+            "numeric-input 2": {
+                "currentValue": ""
+            },
+            "numeric-input 3": {
+                "currentValue": ""
+            },
+            "numeric-input 4": {
+                "currentValue": ""
+            },
+            "numeric-input 5": {
+                "currentValue": ""
+            },
+            "numeric-input 6": {
+                "currentValue": ""
+            },
+            "numeric-input 7": {
+                "currentValue": ""
+            },
+            "numeric-input 8": {
+                "currentValue": ""
+            },
+            "numeric-input 9": {
+                "currentValue": ""
+            },
+            "numeric-input 10": {
+                "currentValue": ""
+            },
+            "numeric-input 11": {
+                "currentValue": ""
+            },
+            "numeric-input 12": {
+                "currentValue": ""
+            },
+            "numeric-input 13": {
+                "currentValue": ""
+            },
+            "numeric-input 14": {
+                "currentValue": ""
+            },
+            "numeric-input 15": {
+                "currentValue": ""
+            },
+            "numeric-input 16": {
+                "currentValue": ""
+            },
+            "numeric-input 17": {
+                "currentValue": ""
+            },
+            "numeric-input 18": {
+                "currentValue": ""
+            },
+            "numeric-input 19": {
+                "currentValue": ""
+            },
+            "numeric-input 20": {
+                "currentValue": ""
+            },
+            "numeric-input 21": {
+                "currentValue": ""
+            },
+            "numeric-input 22": {
+                "currentValue": ""
+            },
+            "numeric-input 23": {
+                "currentValue": ""
+            },
+            "numeric-input 24": {
+                "currentValue": ""
+            },
+            "numeric-input 25": {
+                "currentValue": ""
+            },
+            "numeric-input 26": {
+                "currentValue": ""
+            },
+            "numeric-input 27": {
+                "currentValue": ""
+            },
+            "numeric-input 28": {
+                "currentValue": ""
+            },
+            "numeric-input 29": {
+                "currentValue": ""
+            },
+            "numeric-input 30": {
+                "currentValue": ""
+            },
+            "numeric-input 31": {
+                "currentValue": ""
+            },
+            "numeric-input 32": {
+                "currentValue": ""
+            },
+            "numeric-input 33": {
+                "currentValue": ""
+            },
+            "numeric-input 34": {
+                "currentValue": ""
+            },
+            "numeric-input 35": {
+                "currentValue": ""
+            },
+            "numeric-input 36": {
+                "currentValue": ""
+            },
+            "numeric-input 37": {
+                "currentValue": ""
+            },
+            "numeric-input 38": {
+                "currentValue": ""
+            },
+            "numeric-input 39": {
+                "currentValue": ""
+            },
+            "numeric-input 40": {
+                "currentValue": ""
+            },
+            "numeric-input 41": {
+                "currentValue": ""
+            },
+            "numeric-input 42": {
+                "currentValue": ""
+            },
+            "numeric-input 43": {
+                "currentValue": ""
+            },
+            "numeric-input 44": {
+                "currentValue": ""
+            },
+            "numeric-input 45": {
+                "currentValue": ""
+            },
+            "numeric-input 46": {
+                "currentValue": ""
+            },
+            "numeric-input 47": {
+                "currentValue": ""
+            },
+            "numeric-input 48": {
+                "currentValue": ""
+            },
+            "numeric-input 49": {
+                "currentValue": ""
+            },
+            "numeric-input 50": {
+                "currentValue": ""
+            }
+        }
+    },
+    "stress/many-cards": {
+        "0": {
+            "sorter 1": {
+                "options": [
+                    "$5$",
+                    "$4$",
+                    "$13$",
+                    "$10$",
+                    "$16$",
+                    "$9$",
+                    "$6$",
+                    "$18$",
+                    "$12$",
+                    "$11$",
+                    "$2$",
+                    "$1$",
+                    "$19$",
+                    "$14$",
+                    "$3$",
+                    "$20$",
+                    "$8$",
+                    "$17$",
+                    "$7$",
+                    "$15$"
+                ],
+                "changed": false
+            }
+        },
+        "1": {
+            "sorter 1": {
+                "options": [
+                    "$2$",
+                    "$15$",
+                    "$17$",
+                    "$8$",
+                    "$20$",
+                    "$1$",
+                    "$19$",
+                    "$13$",
+                    "$3$",
+                    "$4$",
+                    "$7$",
+                    "$12$",
+                    "$5$",
+                    "$11$",
+                    "$14$",
+                    "$9$",
+                    "$10$",
+                    "$18$",
+                    "$16$",
+                    "$6$"
+                ],
+                "changed": false
+            }
+        },
+        "7": {
+            "sorter 1": {
+                "options": [
+                    "$9$",
+                    "$13$",
+                    "$4$",
+                    "$1$",
+                    "$2$",
+                    "$12$",
+                    "$7$",
+                    "$10$",
+                    "$17$",
+                    "$18$",
+                    "$19$",
+                    "$14$",
+                    "$16$",
+                    "$3$",
+                    "$6$",
+                    "$20$",
+                    "$11$",
+                    "$15$",
+                    "$8$",
+                    "$5$"
+                ],
+                "changed": false
+            }
+        }
+    },
+    "stress/markdown": {
+        "0": {},
+        "1": {},
+        "7": {}
+    },
+    "video/basic": {
+        "0": {},
+        "1": {},
+        "7": {}
+    }
+}

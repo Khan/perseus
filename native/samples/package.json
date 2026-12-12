@@ -4,7 +4,8 @@
     "private": true,
     "type": "module",
     "exports": {
-        ".": "./src/index.ts"
+        ".": "./src/index.ts",
+        "./fixtures/*": "./fixtures/*"
     },
     "scripts": {
         "extract": "node --import @swc-node/register/esm-register scripts/extract-samples.ts",

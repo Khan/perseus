@@ -32,7 +32,8 @@ import item28 from "../items/sorter/basic.json";
 import item29 from "../items/sorter/tex.json";
 import item30 from "../items/stress/fifty-numeric-inputs.json";
 import item31 from "../items/stress/dense-math.json";
-import item32 from "../items/stress/many-cards.json";
+import item32 from "../items/stress/markdown.json";
+import item33 from "../items/stress/many-cards.json";
 
 import type {SampleItem} from "./types";
 
@@ -220,9 +221,15 @@ export const sampleItems: ReadonlyArray<SampleItem> = [
         item: item31 as any,
     },
     {
+        id: "stress/markdown",
+        group: "stress",
+        title: "Every kind of markdown",
+        item: item32 as any,
+    },
+    {
         id: "stress/many-cards",
         group: "stress",
         title: "Sorter with 20 cards",
-        item: item32 as any,
+        item: item33 as any,
     },
 ];

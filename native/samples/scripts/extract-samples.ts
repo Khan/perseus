@@ -323,8 +323,36 @@ function denseMath(count: number): PerseusRenderer {
     return {
         content:
             `Simplify each: ${pieces.join(", ")}.\n\n` +
-            "$$\\sum_{n=1}^{\\infty}\\dfrac{1}{n^2} = \\dfrac{\\pi^2}{6}$$",
+            "$\\sum_{n=1}^{\\infty}\\dfrac{1}{n^2} = \\dfrac{\\pi^2}{6}$",
         images: {},
+        widgets: {},
+    };
+}
+
+/** Every kind of markdown the renderer handles, with math in each. */
+function allMarkdown(): PerseusRenderer {
+    return {
+        content: [
+            "## A heading with $x^2$",
+            "Text with *emphasis*, **bold**, __underline__, ~~struck~~, " +
+                "`code` and a [link](https://www.khanacademy.org). " +
+                "Math stays with its punctuation: ($\\frac{1}{2}$), " +
+                "$\\blue{x}$, and $\\sqrt{2}$.",
+            "1. First, with $a+b$\n2. Second\n3. Third, **bold**",
+            "- A bullet\n- Another with $\\pi r^2$",
+            "> A quote with $y = mx + b$.",
+            "| $x$ | $f(x)$ | Notes |\n| :- | :-: | -: |\n" +
+                "| $1$ | $\\dfrac{1}{2}$ | half |\n" +
+                "| $2$ | $4$ | a longer note |",
+            "$\\displaystyle \\int_0^1 x^2\\,dx = \\frac{1}{3}$",
+            "![A graphie](web+graphie://ka-perseus-graphie.s3.amazonaws.com/" +
+                "9b8b5a4c8a7d8a1e0c3f1b2d4e5f6a7b8c9d0e1f)",
+            "Text after a line break,  \nand the next line.",
+        ].join("\n\n"),
+        images: {
+            "web+graphie://ka-perseus-graphie.s3.amazonaws.com/9b8b5a4c8a7d8a1e0c3f1b2d4e5f6a7b8c9d0e1f":
+                {width: 300, height: 200},
+        },
         widgets: {},
     };
 }
@@ -362,6 +390,12 @@ const stress: Sample[] = [
         name: "dense-math",
         title: "30 pieces of math in a paragraph",
         data: denseMath(30),
+    },
+    {
+        group: "stress",
+        name: "markdown",
+        title: "Every kind of markdown",
+        data: allMarkdown(),
     },
     {
         group: "stress",
