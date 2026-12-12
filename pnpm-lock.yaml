@@ -1349,6 +1349,16 @@ importers:
         specifier: catalog:devDeps
         version: 1.4.4
 
+  packages/perseus-graph-scene:
+    dependencies:
+      '@khanacademy/perseus-graph-logic':
+        specifier: workspace:*
+        version: link:../perseus-graph-logic
+    devDependencies:
+      react:
+        specifier: catalog:devDeps
+        version: 18.2.0
+
   packages/perseus-linter:
     dependencies:
       '@khanacademy/kas':

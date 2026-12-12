@@ -1,0 +1,28 @@
+{
+    "name": "@khanacademy/perseus-graph-scene",
+    "description": "A small scene graph for Perseus's graphs: build a scene of plain data, then draw it as SVG on the web or with Skia on phones",
+    "author": "Khan Academy",
+    "license": "MIT",
+    "version": "0.0.1",
+    "private": true,
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Khan/perseus.git",
+        "directory": "packages/perseus-graph-scene"
+    },
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts",
+        "./svg": "./src/svg/index.ts"
+    },
+    "dependencies": {
+        "@khanacademy/perseus-graph-logic": "workspace:*"
+    },
+    "devDependencies": {
+        "react": "catalog:devDeps"
+    },
+    "peerDependencies": {
+        "react": ">=18.2.0"
+    },
+    "keywords": []
+}
