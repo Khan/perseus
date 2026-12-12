@@ -51,6 +51,14 @@ export const strings = {
         "It looks like you left something blank or " +
         "entered in an invalid answer.",
     videoWrapper: "Khan Academy video wrapper",
+    switchDirection: "Switch direction",
+    circleOpen: "Make circle open",
+    circleFilled: "Make circle filled",
+    numDivisions: "Number of divisions:",
+    divisions: (divRangeString: string) =>
+        "Please make sure the number of divisions is in the range " +
+        `${divRangeString}.`,
+    numberLinePoint: "Point on the number line",
     definitionIdentifier: (word: string) => `Definition of: ${word}`,
 } as const;
 

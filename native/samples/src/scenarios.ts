@@ -174,6 +174,96 @@ export const scenarios: ReadonlyArray<Scenario> = [
         expectedScore: {type: "invalid"},
     },
     {
+        id: "number-line/basic/correct",
+        description: "Moving the point onto the answer scores full points",
+        itemId: "number-line/basic",
+        steps: [
+            {
+                widgetId: "number-line 1",
+                action: {type: "move-number-line-point", to: -2.5},
+                expectedUserInput: {
+                    numDivisions: 8,
+                    numLinePosition: -2.5,
+                    rel: "eq",
+                },
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "number-line/basic/snapped",
+        description: "The point snaps to the nearest half step",
+        itemId: "number-line/basic",
+        steps: [
+            {
+                widgetId: "number-line 1",
+                action: {type: "move-number-line-point", to: -2.3},
+                expectedUserInput: {
+                    numDivisions: 8,
+                    numLinePosition: -2.5,
+                    rel: "eq",
+                },
+            },
+            {
+                widgetId: "number-line 1",
+                action: {type: "move-number-line-point", to: 9},
+                expectedUserInput: {
+                    numDivisions: 8,
+                    numLinePosition: 4,
+                    rel: "eq",
+                },
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 0, total: 1},
+    },
+    {
+        id: "number-line/inequality/correct",
+        description: "The right point and direction score full points",
+        itemId: "number-line/inequality",
+        steps: [
+            {
+                widgetId: "number-line 1",
+                action: {type: "move-number-line-point", to: -1},
+                expectedUserInput: {
+                    numDivisions: 10,
+                    numLinePosition: -1,
+                    rel: "ge",
+                },
+            },
+            {
+                widgetId: "number-line 1",
+                action: {type: "set-relation", rel: "le"},
+                expectedUserInput: {
+                    numDivisions: 10,
+                    numLinePosition: -1,
+                    rel: "le",
+                },
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "number-line/inequality/wrong-direction",
+        description: "The right point but the wrong direction scores nothing",
+        itemId: "number-line/inequality",
+        steps: [
+            {
+                widgetId: "number-line 1",
+                action: {type: "move-number-line-point", to: -1},
+                expectedUserInput: {
+                    numDivisions: 10,
+                    numLinePosition: -1,
+                    rel: "ge",
+                },
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 0, total: 1},
+    },
+    {
         id: "dropdown/basic/correct",
         description: "Picking the correct option scores full points",
         itemId: "dropdown/basic",

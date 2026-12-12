@@ -10,6 +10,7 @@
     },
     "dependencies": {
         "@internal/perseus-native-samples": "workspace:*",
+        "@khanacademy/kmath": "workspace:*",
         "@khanacademy/perseus-core": "workspace:*",
         "@khanacademy/perseus-score": "workspace:*",
         "@khanacademy/perseus-tex": "workspace:*",
@@ -26,6 +27,7 @@
         "@shopify/react-native-skia": "^2.14.0",
         "react": "^19.0.0",
         "react-native": ">=0.88.0",
+        "react-native-gesture-handler": "^3.3.0",
         "react-native-webview": "^14.0.0"
     },
     "devDependencies": {

@@ -7,6 +7,7 @@ import {gradedGroupWidget} from "./graded-group/graded-group";
 import {gradedGroupSetWidget} from "./graded-group-set/graded-group-set";
 import {imageWidget} from "./image/image";
 import {labelImageWidget} from "./label-image/label-image";
+import {numberLineWidget} from "./number-line/number-line";
 import {numericInputWidget} from "./numeric-input/numeric-input";
 import {radioWidget} from "./radio/radio";
 import {registerWidget} from "./registry";
@@ -26,4 +27,5 @@ export function registerAllWidgets(): void {
     registerWidget(gradedGroupSetWidget);
     registerWidget(videoWidget);
     registerWidget(categorizerWidget);
+    registerWidget(numberLineWidget);
 }
