@@ -15,9 +15,11 @@ import type {PerseusWidget} from "@khanacademy/perseus-core";
 export const WidgetSlot = React.memo(function WidgetSlot({
     widgetId,
     widget,
+    widgetIndex,
 }: {
     widgetId: string;
     widget: PerseusWidget | undefined;
+    widgetIndex: number;
 }) {
     const path = useWidgetPath(widgetId);
     if (widget == null) {
@@ -44,6 +46,7 @@ export const WidgetSlot = React.memo(function WidgetSlot({
                 path={path}
                 options={widget.options}
                 isStatic={widget.static === true}
+                widgetIndex={widgetIndex}
             />
         </ErrorBoundary>
     );

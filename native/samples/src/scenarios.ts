@@ -131,4 +131,75 @@ export const scenarios: ReadonlyArray<Scenario> = [
         expectedEmptyWidgets: [],
         expectedScore: {type: "points", earned: 1, total: 1},
     },
+    {
+        id: "radio/single-select/deselect",
+        description: "Tapping the selected choice again deselects it",
+        itemId: "radio/single-select",
+        steps: [
+            {
+                widgetId: "radio 1",
+                action: {type: "toggle-choice", choiceIndex: 2},
+                expectedUserInput: {selectedChoiceIds: ["radio-choice-2"]},
+            },
+            {
+                widgetId: "radio 1",
+                action: {type: "toggle-choice", choiceIndex: 2},
+                expectedUserInput: {selectedChoiceIds: []},
+            },
+        ],
+        expectedEmptyWidgets: ["radio 1"],
+        expectedScore: {type: "invalid"},
+    },
+    {
+        id: "radio/multiple-select/none-of-the-above",
+        description: "Selecting only None of the above, the answer, scores",
+        itemId: "radio/multiple-select",
+        steps: [
+            {
+                widgetId: "radio 1",
+                action: {type: "toggle-choice", choiceIndex: 3},
+                expectedUserInput: {selectedChoiceIds: ["radio-choice-3"]},
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "radio/multiple-select/keeps-both",
+        description: "A multiple-select radio keeps every selected choice",
+        itemId: "radio/multiple-select",
+        steps: [
+            {
+                widgetId: "radio 1",
+                action: {type: "toggle-choice", choiceIndex: 0},
+                expectedUserInput: {selectedChoiceIds: ["radio-choice-0"]},
+            },
+            {
+                widgetId: "radio 1",
+                action: {type: "toggle-choice", choiceIndex: 1},
+                expectedUserInput: {
+                    selectedChoiceIds: ["radio-choice-0", "radio-choice-1"],
+                },
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 0, total: 1},
+    },
+    {
+        id: "radio/shuffled/correct",
+        description:
+            "Choices are named by their place in the options, so a " +
+            "shuffle doesn't change which one a step selects",
+        itemId: "radio/shuffled",
+        problemNum: 3,
+        steps: [
+            {
+                widgetId: "radio 1",
+                action: {type: "toggle-choice", choiceIndex: 2},
+                expectedUserInput: {selectedChoiceIds: ["radio-choice-2"]},
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
 ];

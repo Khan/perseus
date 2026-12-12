@@ -1,3 +1,4 @@
+import {getWidgetIdsFromContent} from "@khanacademy/perseus-core";
 import {parse} from "@khanacademy/pure-markdown";
 import * as React from "react";
 import {View} from "react-native";
@@ -34,6 +35,13 @@ type Props = {
     readonly images?: ImageSizes;
     readonly fontSize?: number;
     readonly color?: string;
+    /** Where block math sits; radio choices put it at the start. */
+    readonly blockMathAlign?: "center" | "start";
+    /**
+     * Leaves out the space after the last block, for content that sits in
+     * a box of its own, like a radio choice.
+     */
+    readonly tightEnd?: boolean;
 };
 
 const NO_WIDGETS: PerseusWidgetsMap = {};
@@ -53,12 +61,23 @@ export const Renderer = React.memo(function Renderer({
     images = NO_IMAGES,
     fontSize = typography.fontSize,
     color = colors.text,
+    blockMathAlign = "center",
+    tightEnd = false,
 }: Props) {
     const tree = parseContent(content);
+    // The web renderer numbers widgets in the order they come in content.
+    const widgetIds = React.useMemo(
+        () => getWidgetIdsFromContent(content),
+        [content],
+    );
     const context = React.useMemo<ContentContext>(
         () => ({
             renderWidget: (id) => (
-                <WidgetSlot widgetId={id} widget={widgets[id]} />
+                <WidgetSlot
+                    widgetId={id}
+                    widget={widgets[id]}
+                    widgetIndex={Math.max(0, widgetIds.indexOf(id))}
+                />
             ),
             isWidgetInline,
             images,
@@ -67,8 +86,9 @@ export const Renderer = React.memo(function Renderer({
                 (fontSize * typography.lineHeight) / typography.fontSize,
             ),
             color,
+            blockMathAlign,
         }),
-        [widgets, images, fontSize, color],
+        [widgets, widgetIds, images, fontSize, color, blockMathAlign],
     );
 
     return (
@@ -79,6 +99,7 @@ export const Renderer = React.memo(function Renderer({
                     node={node}
                     context={context}
                     contentKey={String(i)}
+                    tight={tightEnd && i === tree.length - 1}
                 />
             ))}
         </View>

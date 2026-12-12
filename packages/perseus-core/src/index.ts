@@ -152,6 +152,15 @@ export {default as pythonProgramLogic} from "./widgets/python-program";
 export {default as radioLogic} from "./widgets/radio";
 /** @hidden */
 export {usesNumCorrect} from "./widgets/radio/radio-util";
+export {
+    getRadioChoiceDisplayOrder,
+    enforceRadioChoiceOrdering,
+    moveNoneOfTheAboveToEnd as moveRadioNoneOfTheAboveToEnd,
+} from "./widgets/radio/radio-choice-order";
+export type {
+    RadioChoiceWithOriginalIndex,
+    ReversedChoicePairs,
+} from "./widgets/radio/radio-choice-order";
 /** @hidden */
 export {default as sorterLogic} from "./widgets/sorter";
 /** @hidden */

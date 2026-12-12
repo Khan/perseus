@@ -21,4 +21,9 @@ export type ContentContext = {
     readonly fontSize: number;
     readonly lineHeight: number;
     readonly color: string;
+    /**
+     * Where block math sits: centred, as in a question, or at the start,
+     * as in a radio choice, where it stands for a short answer.
+     */
+    readonly blockMathAlign: "center" | "start";
 };

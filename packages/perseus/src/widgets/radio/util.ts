@@ -1,9 +1,11 @@
 import {
-    shuffle,
+    enforceRadioChoiceOrdering,
+    getRadioChoiceDisplayOrder,
+    moveRadioNoneOfTheAboveToEnd,
     type PerseusRadioUserInput,
     type PerseusRadioWidgetOptions,
+    type ReversedChoicePairs,
 } from "@khanacademy/perseus-core";
-import _ from "underscore";
 
 import type {ChoiceType, RadioChoiceWithMetadata} from "./radio-widget";
 import type {PerseusStrings} from "../../strings";
@@ -70,74 +72,38 @@ export function getUserInputFromSerializedState(
 
 export function moveNoneOfTheAboveToEnd(
     choices: ReadonlyArray<RadioChoiceWithMetadata>,
-) {
-    let noneOfTheAbove: RadioChoiceWithMetadata | null = null;
+): RadioChoiceWithMetadata[] {
+    return moveRadioNoneOfTheAboveToEnd(choices);
+}
 
-    const newChoices = choices.filter((choice, index) => {
-        if (choice.isNoneOfTheAbove) {
-            noneOfTheAbove = choice;
-            return false;
-        }
-        return true;
-    });
-
-    // Place the "None of the above" options last
-    // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-    if (noneOfTheAbove) {
-        newChoices.push(noneOfTheAbove);
-    }
-
-    return newChoices;
+function reversedChoicePairs(strings: PerseusStrings): ReversedChoicePairs {
+    // Choices that we automatically re-order if encountered, in the reversed
+    // (incorrect) order that we swap. They're localized.
+    return [
+        [strings.false, strings.true],
+        [strings.no, strings.yes],
+    ];
 }
 
 export function enforceOrdering(
     choices: ReadonlyArray<RadioChoiceWithMetadata>,
     strings: PerseusStrings,
-) {
-    // Represents choices that we automatically re-order if encountered.
-    // Note: these are in the reversed (incorrect) order that we will swap, if
-    // found.
-    // Note 2: these are internationalized when compared later on.
-    const ReversedChoices: ReadonlyArray<[string, string]> = [
-        [strings.false, strings.true],
-        [strings.no, strings.yes],
-    ];
-    const content = choices.map((c) => c.content);
-    if (ReversedChoices.some((reversed) => _.isEqual(content, reversed))) {
-        return [choices[1], choices[0]];
-    }
-    return choices;
+): ReadonlyArray<RadioChoiceWithMetadata> {
+    return enforceRadioChoiceOrdering(choices, reversedChoicePairs(strings));
 }
 
-// Transforms the choices for display.
+// Transforms the choices for display. The logic lives in perseus-core so
+// that Perseus Native shows the same order.
 export function choiceTransform(
     choices: PerseusRadioWidgetOptions["choices"],
     randomize: PerseusRadioWidgetOptions["randomize"],
     strings: PerseusStrings,
     seed: number,
-) {
-    // Add meta-information to choices
-    const choicesWithMetadata: ReadonlyArray<RadioChoiceWithMetadata> =
-        choices.map((choice, i): RadioChoiceWithMetadata => {
-            return {
-                ...choice,
-                originalIndex: i,
-                correct: Boolean(choice.correct),
-            };
-        });
-
-    // Apply all the transforms. Note that the order we call these is
-    // important!
-    // 3) finally add "None of the above" to the bottom
-    return moveNoneOfTheAboveToEnd(
-        // 2) then (potentially) enforce ordering (eg. False, True becomes
-        //    True, False)
-        enforceOrdering(
-            // 1) we randomize the order first
-            randomize
-                ? shuffle(choicesWithMetadata, seed)
-                : choicesWithMetadata,
-            strings,
-        ),
+): RadioChoiceWithMetadata[] {
+    return getRadioChoiceDisplayOrder(
+        choices,
+        randomize,
+        seed,
+        reversedChoicePairs(strings),
     );
 }

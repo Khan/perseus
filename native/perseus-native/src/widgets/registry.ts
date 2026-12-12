@@ -9,6 +9,11 @@ export type NativeWidgetProps<Options = any> = {
     readonly options: Options;
     /** A static widget shows its correct answer and can't be changed. */
     readonly isStatic: boolean;
+    /**
+     * Where the widget comes in its content, from 0. With the problem
+     * number, it seeds the widget's shuffle, as on the web.
+     */
+    readonly widgetIndex: number;
 };
 
 export type NativeWidget<Options = any> = {

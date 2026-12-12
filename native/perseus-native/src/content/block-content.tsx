@@ -110,6 +110,19 @@ export function Block({
                 </View>
             );
         case "blockMath":
+            if (context.blockMathAlign === "start") {
+                // A short answer like `$-8$`: set it as a line of text, so
+                // it lines up with choices that are text.
+                return (
+                    <View style={spaced}>
+                        <InlineContent
+                            nodes={[{type: "math", content: node.content}]}
+                            context={context}
+                            contentKey={contentKey}
+                        />
+                    </View>
+                );
+            }
             return (
                 <View style={spaced}>
                     <TeXMath
