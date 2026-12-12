@@ -41,4 +41,5 @@ export const strings = {
     correctExcited: "Correct!",
     hideAnswersToggleLabel: "Hide answer choices",
     selectAnAnswer: "Select an answer",
+    definitionIdentifier: (word: string) => `Definition of: ${word}`,
 } as const;
