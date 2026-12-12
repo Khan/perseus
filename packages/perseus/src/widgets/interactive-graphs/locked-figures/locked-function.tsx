@@ -7,11 +7,11 @@ import {
     X,
     Y,
 } from "@khanacademy/perseus-graph-logic";
-import {Plot} from "mafs";
 import * as React from "react";
 import {useState, useEffect} from "react";
 
 import {expand, intervalSize} from "../../../util/interval";
+import {Plot} from "../graph-scene/index";
 import useGraphConfig from "../reducer/use-graph-config";
 
 import {dashedStrokeStyle} from "./utils";

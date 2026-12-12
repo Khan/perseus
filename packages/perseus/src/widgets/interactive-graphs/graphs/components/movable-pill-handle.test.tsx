@@ -1,6 +1,7 @@
 import {render, screen} from "@testing-library/react";
-import {Mafs} from "mafs";
 import * as React from "react";
+
+import {GraphView} from "../../graph-scene/index";
 
 import {MovablePillHandle} from "./movable-pill-handle";
 
@@ -15,9 +16,9 @@ describe("MovablePillHandle", () => {
     it("renders grip dots when active", () => {
         // Arrange, Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovablePillHandle {...defaultProps} active={true} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert — 3 along major axis × 2 along minor axis = 6 dots
@@ -29,9 +30,9 @@ describe("MovablePillHandle", () => {
     it("does not render grip dots when inactive", () => {
         // Arrange, Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovablePillHandle {...defaultProps} active={false} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert
@@ -43,9 +44,9 @@ describe("MovablePillHandle", () => {
     it("renders focus ring when focused", () => {
         // Arrange, Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovablePillHandle {...defaultProps} focused={true} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert
@@ -57,9 +58,9 @@ describe("MovablePillHandle", () => {
     it("does not render focus ring when not focused", () => {
         // Arrange, Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovablePillHandle {...defaultProps} focused={false} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert
@@ -71,9 +72,9 @@ describe("MovablePillHandle", () => {
     it("renders with default rotation of 0", () => {
         // Arrange, Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovablePillHandle {...defaultProps} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert
@@ -85,9 +86,9 @@ describe("MovablePillHandle", () => {
     it("renders with the specified rotation angle", () => {
         // Arrange, Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovablePillHandle {...defaultProps} rotation={45} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert

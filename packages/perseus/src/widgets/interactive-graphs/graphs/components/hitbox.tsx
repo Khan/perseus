@@ -7,7 +7,7 @@ import {dimensionsToPixels, pointToPixel} from "../use-transform";
 
 import {HitboxLayerContext} from "./hitbox-layer-context";
 
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 /**
  * Touch/click target size for small handles (movable points, arrowheads, the

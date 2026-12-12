@@ -1,9 +1,9 @@
+import {angles} from "@khanacademy/kmath";
+import {vec} from "@khanacademy/perseus-graph-logic";
 /**
  * Used to visualize vectors for both interative elements
  * as well as locked figures within an Interactive Graph widget.
  */
-import {angles} from "@khanacademy/kmath";
-import {vec} from "mafs";
 import * as React from "react";
 
 import useGraphConfig from "../../reducer/use-graph-config";

@@ -9,7 +9,7 @@ import LockedPolygon from "./locked-figures/locked-polygon";
 import LockedVector from "./locked-figures/locked-vector";
 
 import type {LockedFigure} from "@khanacademy/perseus-core";
-import type {Interval} from "mafs";
+import type {Interval} from "@khanacademy/perseus-graph-logic";
 
 type Props = {
     lockedFigures: ReadonlyArray<LockedFigure>;

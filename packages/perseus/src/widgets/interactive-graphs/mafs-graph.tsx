@@ -27,7 +27,6 @@ import {useOnMountEffect, View} from "@khanacademy/wonder-blocks-core";
 import {boxShadow, semanticColor} from "@khanacademy/wonder-blocks-tokens";
 import {BodyText} from "@khanacademy/wonder-blocks-typography";
 import {UnreachableCaseError} from "@khanacademy/wonder-stuff-core";
-import {Mafs} from "mafs";
 import * as React from "react";
 
 import {usePerseusI18n} from "../../components/i18n-context";
@@ -41,6 +40,7 @@ import {Axes, Grid} from "./backgrounds/grid";
 import {LegacyGrid} from "./backgrounds/legacy-grid";
 import GraphLockedLabelsLayer from "./graph-locked-labels-layer";
 import GraphLockedLayer from "./graph-locked-layer";
+import {GraphView} from "./graph-scene/index";
 import {renderAbsoluteValueGraph} from "./graphs/absolute-value";
 import {renderAngleGraph} from "./graphs/angle";
 import {renderCircleGraph} from "./graphs/circle";
@@ -80,10 +80,12 @@ import type {
 import type {I18nContextType} from "../../components/i18n-context";
 import type {PerseusStrings} from "../../strings";
 import type {PerseusInteractiveGraphWidgetOptions} from "@khanacademy/perseus-core";
-import type {InteractiveGraphAction} from "@khanacademy/perseus-graph-logic";
-import type {vec} from "mafs";
+import type {
+    vec,
+    InteractiveGraphAction,
+} from "@khanacademy/perseus-graph-logic";
 
-import "mafs/core.css";
+import "./graph-scene/graph-view.css";
 import "./mafs-styles.css";
 
 const GRAPH_LEFT_MARGIN = 20;
@@ -394,7 +396,7 @@ export const MafsGraph = (props: MafsGraphProps) => {
                             // It does not work on `Mafs` or svg elements.
                             aria-hidden={props.lockedFigures.length === 0}
                         >
-                            <Mafs
+                            <GraphView
                                 preserveAspectRatio={false}
                                 viewBox={{
                                     x: state.range[X],
@@ -476,7 +478,7 @@ export const MafsGraph = (props: MafsGraphProps) => {
                                         />
                                     ),
                                 )}
-                            </Mafs>
+                            </GraphView>
                         </View>
                         <GraphLockedLabelsLayer
                             lockedFigures={props.lockedFigures}
@@ -486,7 +488,7 @@ export const MafsGraph = (props: MafsGraphProps) => {
                         )}
                         <HitboxLayerContext.Provider value={hitboxLayerEl}>
                             <View style={{position: "absolute"}}>
-                                <Mafs
+                                <GraphView
                                     preserveAspectRatio={false}
                                     viewBox={{
                                         x: state.range[X],
@@ -506,7 +508,7 @@ export const MafsGraph = (props: MafsGraphProps) => {
                                     )}
                                     {/* Interactive layer.*/}
                                     {graph}
-                                </Mafs>
+                                </GraphView>
                             </View>
                             {/* HTML overlay above the SVG holding movable-point
                                 drag hitboxes. `pointer-events: none` so empty

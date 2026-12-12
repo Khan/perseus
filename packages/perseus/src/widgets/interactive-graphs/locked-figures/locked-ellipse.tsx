@@ -5,8 +5,9 @@ import {
 } from "@khanacademy/perseus-core";
 import {strokeWeights} from "@khanacademy/perseus-graph-logic";
 import {semanticColor} from "@khanacademy/wonder-blocks-tokens";
-import {Ellipse} from "mafs";
 import * as React from "react";
+
+import {Ellipse} from "../graph-scene/index";
 
 import {dashedStrokeStyle} from "./utils";
 

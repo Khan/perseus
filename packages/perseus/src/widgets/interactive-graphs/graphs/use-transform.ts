@@ -5,7 +5,7 @@ import {
 
 import useGraphConfig from "../reducer/use-graph-config";
 
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 // The pure conversions are in perseus-graph-logic, shared with Perseus
 // Native.
@@ -13,7 +13,6 @@ export {
     dimensionsToPixels,
     pixelsToVectors,
     pointToPixel,
-    vectorsToPixels,
 } from "@khanacademy/perseus-graph-logic";
 
 export const useTransformVectorsToPixels = (...vectors: vec.Vector2[]) => {

@@ -3,8 +3,9 @@ import {
     type LockedPointType,
 } from "@khanacademy/perseus-core";
 import {semanticColor, spacing} from "@khanacademy/wonder-blocks-tokens";
-import {Point} from "mafs";
 import * as React from "react";
+
+import {Point} from "../graph-scene/index";
 
 const LockedPoint = (props: LockedPointType) => {
     const {color, coord, filled, ariaLabel} = props;

@@ -1,5 +1,6 @@
 import {getDefaultFigureForType} from "@khanacademy/perseus-core";
 import {
+    vec,
     actions,
     DELETE_INTENT,
     REMOVE_POINT,
@@ -8,7 +9,6 @@ import {
 } from "@khanacademy/perseus-graph-logic";
 import {screen, render, act, fireEvent} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
-import {vec} from "mafs";
 import React from "react";
 import invariant from "tiny-invariant";
 

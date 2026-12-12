@@ -8,7 +8,7 @@ import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
 import type {InteractiveGraphState} from "../types";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 const baseMafsProps = getBaseMafsGraphPropsForTests();
 const baseAngleState: InteractiveGraphState = {

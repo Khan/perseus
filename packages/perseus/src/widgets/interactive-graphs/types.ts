@@ -32,14 +32,9 @@ export type InteractiveGraphElementSuite = {
 // Native.
 export type {
     InteractiveGraphState,
-    UnlimitedGraphState,
-    InteractiveGraphStateAnnouncement,
-    InteractiveGraphStateCommon,
     SegmentGraphState,
     LinearGraphState,
     LinearSystemGraphState,
-    InteractionMode,
-    NoneGraphState,
     PointGraphState,
     RayGraphState,
     VectorGraphState,
@@ -52,7 +47,6 @@ export type {
     TangentGraphState,
     LogarithmGraphState,
     AngleGraphState,
-    PairOfPoints,
     GraphDimensions,
     SnapTo,
 } from "@khanacademy/perseus-graph-logic";

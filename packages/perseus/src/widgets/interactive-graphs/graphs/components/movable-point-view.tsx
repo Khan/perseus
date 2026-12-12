@@ -9,7 +9,7 @@ import {useTransformVectorsToPixels} from "../use-transform";
 import Hairlines from "./hairlines";
 
 import type {CSSCursor} from "./css-cursor";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 import type {ForwardedRef} from "react";
 
 type Props = {

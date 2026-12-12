@@ -7,13 +7,13 @@ import {
     getAsymptoteHandleCoord,
     skipAsymptoteKeyboardOverPoint,
 } from "@khanacademy/perseus-graph-logic";
-import {Plot} from "mafs";
 import * as React from "react";
 
 import {
     usePerseusI18n,
     type I18nContextType,
 } from "../../../components/i18n-context";
+import {Plot} from "../graph-scene/index";
 import useGraphConfig from "../reducer/use-graph-config";
 
 import {ClipToGraphBounds} from "./components/clip-to-graph-bounds";
@@ -30,7 +30,7 @@ import type {
 } from "../types";
 import type {LogarithmCoefficient} from "@khanacademy/kmath";
 import type {Coord} from "@khanacademy/perseus-core";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 const {getLogarithmCoefficients} = kmathCoefficients;
 

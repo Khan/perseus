@@ -1,4 +1,5 @@
 import {
+    vec,
     getCircleKeyboardConstraint,
     snap,
     X,
@@ -7,7 +8,6 @@ import {
     getRadius,
     describeCircleGraph,
 } from "@khanacademy/perseus-graph-logic";
-import {vec} from "mafs";
 import * as React from "react";
 import {useRef} from "react";
 

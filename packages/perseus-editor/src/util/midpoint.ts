@@ -1,4 +1,4 @@
-import {vec} from "mafs";
+import {vec} from "@khanacademy/perseus-graph-logic";
 
 import type {Coord} from "@khanacademy/perseus-core";
 

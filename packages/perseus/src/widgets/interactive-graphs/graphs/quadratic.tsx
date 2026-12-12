@@ -6,10 +6,10 @@ import {
     describeQuadraticGraph,
     getQuadraticCoefficients,
 } from "@khanacademy/perseus-graph-logic";
-import {Plot} from "mafs";
 import * as React from "react";
 
 import {usePerseusI18n} from "../../../components/i18n-context";
+import {Plot} from "../graph-scene/index";
 import useGraphConfig from "../reducer/use-graph-config";
 
 import {ClipToGraphBounds} from "./components/clip-to-graph-bounds";

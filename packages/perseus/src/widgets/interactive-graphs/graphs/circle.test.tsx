@@ -1,11 +1,11 @@
 import {getCircleKeyboardConstraint} from "@khanacademy/perseus-graph-logic";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
-import {Mafs} from "mafs";
 import * as React from "react";
 
 import * as Dependencies from "../../../dependencies";
 import {testDependencies} from "../../../testing/test-dependencies";
+import {GraphView} from "../graph-scene/index";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 import * as ReducerGraphConfig from "../reducer/use-graph-config";
@@ -15,9 +15,9 @@ import * as UseDraggableModule from "./use-draggable";
 
 import type {GraphConfig} from "../reducer/use-graph-config";
 import type {InteractiveGraphState} from "../types";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 import type {MockInstance} from "@rstest/core";
 import type {UserEvent} from "@testing-library/user-event";
-import type {vec} from "mafs";
 
 const baseMafsGraphProps = getBaseMafsGraphPropsForTests();
 const baseCircleState: InteractiveGraphState = {
@@ -81,9 +81,9 @@ describe("Circle graph", () => {
             .mockReturnValueOnce({dragging: true})
             .mockReturnValueOnce({dragging: true});
         const {container} = render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <CircleGraph graphState={baseCircleState} dispatch={() => {}} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Act
@@ -98,14 +98,12 @@ describe("Circle graph", () => {
         // Arrange
         useGraphConfigMock.mockReturnValue(baseGraphConfigContext);
         const {container} = render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <CircleGraph graphState={baseCircleState} dispatch={() => {}} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Act
-        // Tab to the graph first.
-        await userEvent.tab();
         // Tab to the circle to give it focus.
         await userEvent.tab();
 
@@ -120,9 +118,9 @@ describe("Circle graph", () => {
         // Arrange
         useGraphConfigMock.mockReturnValue(baseGraphConfigContext);
         const {container} = render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <CircleGraph graphState={baseCircleState} dispatch={() => {}} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Act
@@ -140,9 +138,9 @@ describe("Circle graph", () => {
     it("Hairlines do NOT show when not dragging and not focused", () => {
         useGraphConfigMock.mockReturnValue(baseGraphConfigContext);
         const {container} = render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <CircleGraph graphState={baseCircleState} dispatch={() => {}} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // eslint-disable-next-line testing-library/no-container,testing-library/no-node-access
@@ -156,9 +154,9 @@ describe("Circle graph", () => {
         useGraphConfigMock.mockReturnValue(graphStateContext);
         useDraggableMock.mockReturnValue({dragging: true});
         const {container} = render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <CircleGraph graphState={baseCircleState} dispatch={() => {}} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // eslint-disable-next-line testing-library/no-container,testing-library/no-node-access
@@ -171,13 +169,11 @@ describe("Circle graph", () => {
         graphStateContext.markings = "none";
         useGraphConfigMock.mockReturnValue(graphStateContext);
         const {container} = render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <CircleGraph graphState={baseCircleState} dispatch={() => {}} />
-            </Mafs>,
+            </GraphView>,
         );
 
-        // Tab to the graph first.
-        await userEvent.tab();
         // Tab to the circle to give it focus.
         await userEvent.tab();
 

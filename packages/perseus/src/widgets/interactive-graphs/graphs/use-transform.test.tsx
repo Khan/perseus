@@ -1,8 +1,9 @@
+import {vectorsToPixels} from "@khanacademy/perseus-graph-logic";
+
 import {
     dimensionsToPixels,
     pixelsToVectors,
     pointToPixel,
-    vectorsToPixels,
 } from "./use-transform";
 
 import type {GraphDimensions} from "../types";

@@ -3,27 +3,66 @@ import * as React from "react";
 import {getViewBox} from "../viewport";
 
 import type {MathNode, Paint, SceneNode, TextBaseline} from "../scene";
-import type {Viewport} from "../viewport";
+import type {Rect, Viewport} from "../viewport";
 
 export type RenderMath = (node: MathNode) => React.ReactNode;
 
 type NodeProps = {
     readonly node: SceneNode;
+    /**
+     * More attributes for the node's element, such as a class name, event
+     * handlers or ARIA. They win over the node's paint. Not passed to a
+     * group's children.
+     */
+    readonly elementProps?: React.SVGAttributes<SVGElement>;
     /** Draws TeX. Without it, math nodes draw their TeX as text. */
     readonly renderMath?: RenderMath;
 };
 
-function paintProps(paint: Paint): React.SVGAttributes<SVGElement> {
+/**
+ * The node's colors, opacities and dashes as inline style, and its stroke's
+ * shape as attributes, as mafs drew them. Style, unlike presentation
+ * attributes, can use CSS variables, and wins over any attribute an author
+ * adds. Unset paint is left off, so the element inherits it from its group,
+ * as SVG does.
+ */
+function leafProps(
+    paint: Paint,
+    elementProps: React.SVGAttributes<SVGElement> | undefined,
+): React.SVGAttributes<SVGElement> {
+    const attributes: React.SVGAttributes<SVGElement> = {};
+    if (paint.strokeWidth !== undefined) {
+        attributes.strokeWidth = paint.strokeWidth;
+    }
+    if (paint.lineCap !== undefined) {
+        attributes.strokeLinecap = paint.lineCap;
+    }
+    if (paint.lineJoin !== undefined) {
+        attributes.strokeLinejoin = paint.lineJoin;
+    }
+    const style: React.CSSProperties = {};
+    if (paint.stroke !== undefined) {
+        style.stroke = paint.stroke;
+    }
+    if (paint.strokeOpacity !== undefined) {
+        style.strokeOpacity = paint.strokeOpacity;
+    }
+    if (paint.dash !== undefined) {
+        style.strokeDasharray = paint.dash.join(" ");
+    }
+    if (paint.fill !== undefined) {
+        style.fill = paint.fill;
+    }
+    if (paint.fillOpacity !== undefined) {
+        style.fillOpacity = paint.fillOpacity;
+    }
+    if (paint.opacity !== undefined) {
+        style.opacity = paint.opacity;
+    }
     return {
-        stroke: paint.stroke ?? "none",
-        strokeWidth: paint.strokeWidth,
-        strokeOpacity: paint.strokeOpacity,
-        strokeDasharray: paint.dash?.join(" "),
-        strokeLinecap: paint.lineCap,
-        strokeLinejoin: paint.lineJoin,
-        fill: paint.fill ?? "none",
-        fillOpacity: paint.fillOpacity,
-        opacity: paint.opacity,
+        ...attributes,
+        ...elementProps,
+        style: {...style, ...elementProps?.style},
     };
 }
 
@@ -35,14 +74,37 @@ const BASELINES: Record<TextBaseline, string> = {
 };
 
 /**
+ * Clips its children to a rectangle. Its own component so that only clipped
+ * groups take an id from `useId`.
+ */
+function ClipGroup({
+    clip,
+    children,
+}: {
+    readonly clip: Rect;
+    readonly children: React.ReactNode;
+}) {
+    const clipId = React.useId();
+    const {x, y, width, height} = clip;
+    return (
+        <>
+            <clipPath id={clipId}>
+                <rect x={x} y={y} width={width} height={height} />
+            </clipPath>
+            <g clipPath={`url(#${clipId})`}>{children}</g>
+        </>
+    );
+}
+
+/**
  * Draws one scene node, and its children, as SVG elements. Use it inside an
  * `<svg>` whose user space is scene pixels, such as `SceneSvg`'s.
  */
 export const SvgNode = React.memo(function SvgNode({
     node,
     renderMath,
+    elementProps,
 }: NodeProps): React.ReactElement | null {
-    const clipId = React.useId();
     switch (node.kind) {
         case "group": {
             const children = node.children.map((child) => (
@@ -50,18 +112,18 @@ export const SvgNode = React.memo(function SvgNode({
             ));
             if (node.clip == null) {
                 return (
-                    <g data-id={node.id} opacity={node.opacity}>
+                    <g
+                        data-id={node.id}
+                        opacity={node.opacity}
+                        {...elementProps}
+                    >
                         {children}
                     </g>
                 );
             }
-            const {x, y, width, height} = node.clip;
             return (
                 <g data-id={node.id} opacity={node.opacity}>
-                    <clipPath id={clipId}>
-                        <rect x={x} y={y} width={width} height={height} />
-                    </clipPath>
-                    <g clipPath={`url(#${clipId})`}>{children}</g>
+                    <ClipGroup clip={node.clip}>{children}</ClipGroup>
                 </g>
             );
         }
@@ -70,7 +132,7 @@ export const SvgNode = React.memo(function SvgNode({
                 <path
                     data-id={node.id}
                     d={node.d}
-                    {...paintProps(node.paint)}
+                    {...leafProps(node.paint, elementProps)}
                 />
             );
         case "line":
@@ -81,7 +143,7 @@ export const SvgNode = React.memo(function SvgNode({
                     y1={node.from[1]}
                     x2={node.to[0]}
                     y2={node.to[1]}
-                    {...paintProps(node.paint)}
+                    {...leafProps(node.paint, elementProps)}
                 />
             );
         case "polygon":
@@ -91,7 +153,7 @@ export const SvgNode = React.memo(function SvgNode({
                 <Element
                     data-id={node.id}
                     points={node.points.map((p) => p.join(",")).join(" ")}
-                    {...paintProps(node.paint)}
+                    {...leafProps(node.paint, elementProps)}
                 />
             );
         }
@@ -102,7 +164,7 @@ export const SvgNode = React.memo(function SvgNode({
                     cx={node.center[0]}
                     cy={node.center[1]}
                     r={node.radius}
-                    {...paintProps(node.paint)}
+                    {...leafProps(node.paint, elementProps)}
                 />
             );
         case "ellipse":
@@ -118,7 +180,7 @@ export const SvgNode = React.memo(function SvgNode({
                             ? undefined
                             : `rotate(${node.rotation} ${node.center[0]} ${node.center[1]})`
                     }
-                    {...paintProps(node.paint)}
+                    {...leafProps(node.paint, elementProps)}
                 />
             );
         case "text":
@@ -131,7 +193,7 @@ export const SvgNode = React.memo(function SvgNode({
                     fontWeight={node.fontWeight}
                     textAnchor={node.anchor}
                     dominantBaseline={BASELINES[node.baseline]}
-                    fill={node.color}
+                    {...leafProps({fill: node.color}, elementProps)}
                 >
                     {node.text}
                 </text>
@@ -148,7 +210,7 @@ export const SvgNode = React.memo(function SvgNode({
                     fontSize={node.fontSize}
                     textAnchor={node.anchor}
                     dominantBaseline={BASELINES[node.baseline]}
-                    fill={node.color}
+                    style={{fill: node.color}}
                 >
                     {node.tex}
                 </text>
@@ -163,6 +225,7 @@ export const SvgNode = React.memo(function SvgNode({
                     width={node.rect.width}
                     height={node.rect.height}
                     preserveAspectRatio="none"
+                    {...elementProps}
                 />
             );
     }

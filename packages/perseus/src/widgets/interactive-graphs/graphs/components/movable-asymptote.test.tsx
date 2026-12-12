@@ -1,7 +1,7 @@
 import {render, screen} from "@testing-library/react";
-import {Mafs} from "mafs";
 import * as React from "react";
 
+import {GraphView} from "../../graph-scene/index";
 import * as UseDraggableModule from "../use-draggable";
 
 import {MovableAsymptote} from "./movable-asymptote";
@@ -35,9 +35,9 @@ describe("MovableAsymptote", () => {
     it("renders with the correct aria-label", () => {
         // Arrange, Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovableAsymptote {...defaultProps} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert
@@ -49,9 +49,9 @@ describe("MovableAsymptote", () => {
     it("renders with data-testid on the root group", () => {
         // Arrange, Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovableAsymptote {...defaultProps} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert
@@ -64,9 +64,9 @@ describe("MovableAsymptote", () => {
 
         // Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovableAsymptote {...defaultProps} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert
@@ -78,9 +78,9 @@ describe("MovableAsymptote", () => {
     it("does not add movable-dragging class when not dragging", () => {
         // Arrange, Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovableAsymptote {...defaultProps} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert
@@ -96,9 +96,9 @@ describe("MovableAsymptote", () => {
 
         // Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovableAsymptote {...defaultProps} />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert
@@ -108,7 +108,7 @@ describe("MovableAsymptote", () => {
     it("renders the same structure for vertical orientation", () => {
         // Arrange, Act
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovableAsymptote
                     {...defaultProps}
                     start={[0, -100]}
@@ -116,7 +116,7 @@ describe("MovableAsymptote", () => {
                     orientation="vertical"
                     ariaLabel="Vertical asymptote at x equals 0."
                 />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Assert — same interactive structure regardless of orientation

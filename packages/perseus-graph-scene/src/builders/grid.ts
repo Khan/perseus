@@ -1,6 +1,6 @@
 import {clipLine} from "../clip";
 import {group} from "../scene";
-import {getViewBox, toPixels} from "../viewport";
+import {getViewBox, inflate, toPixels} from "../viewport";
 
 import type {GroupNode, LineNode} from "../scene";
 import type {GraphTheme} from "../theme";
@@ -16,7 +16,7 @@ export function multiplesInRange(
     max: number,
     step: number,
 ): Array<number> {
-    if (!(step > 0)) {
+    if (!(step > 0) || !Number.isFinite(step)) {
         return [];
     }
     const out: Array<number> = [];
@@ -74,9 +74,18 @@ export function gridLines(
  */
 export function axes(
     viewport: Viewport,
-    {theme, strokeWidth = 2}: {theme: GraphTheme; strokeWidth?: number},
+    {
+        theme,
+        strokeWidth = 2,
+        overshoot = 0,
+    }: {
+        theme: GraphTheme;
+        strokeWidth?: number;
+        /** How far past the range, in pixels, the axes go. */
+        overshoot?: number;
+    },
 ): GroupNode {
-    const box = getViewBox(viewport);
+    const box = inflate(getViewBox(viewport), overshoot);
     const paint = {stroke: theme.foreground, strokeWidth};
     const x = clipLine([0, 0], [1, 0], box, "both");
     const y = clipLine([0, 0], [0, 1], box, "both");

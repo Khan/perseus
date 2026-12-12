@@ -1,15 +1,16 @@
 import {snap} from "@khanacademy/perseus-graph-logic";
 import {render, screen, fireEvent} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
-import {Mafs, Transform} from "mafs";
 import * as React from "react";
 import {useRef} from "react";
+
+import {GraphView, Transform} from "../graph-scene/graph-view";
 
 import {useDraggable} from "./use-draggable";
 
 import type {KeyboardMovementConstraint} from "./use-draggable";
+import type {vec, Interval} from "@khanacademy/perseus-graph-logic";
 import type {UserEvent} from "@testing-library/user-event";
-import type {vec, Interval} from "mafs";
 
 function TestDraggable(props: {
     point: vec.Vector2;
@@ -43,9 +44,9 @@ describe("useDraggable", () => {
 
     it("initially returns {dragging: false}", () => {
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <TestDraggable point={[0, 0]} />
-            </Mafs>,
+            </GraphView>,
         );
 
         expect(screen.getByText("dragging: false")).toBeInTheDocument();
@@ -53,9 +54,9 @@ describe("useDraggable", () => {
 
     it("returns {dragging: true} when the mouse button is held down", async () => {
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <TestDraggable point={[0, 0]} />
-            </Mafs>,
+            </GraphView>,
         );
         const dragHandle = screen.getByRole("button");
 
@@ -68,9 +69,9 @@ describe("useDraggable", () => {
 
     it("returns {dragging: false} when the mouse button is released", async () => {
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <TestDraggable point={[0, 0]} />
-            </Mafs>,
+            </GraphView>,
         );
         const dragHandle = screen.getByRole("button");
 
@@ -100,9 +101,9 @@ describe("useDraggable", () => {
         };
         const onMoveSpy = rs.fn();
         render(
-            <Mafs {...mafsProps}>
+            <GraphView {...mafsProps}>
                 <TestDraggable point={[0, 0]} onMove={onMoveSpy} />
-            </Mafs>,
+            </GraphView>,
         );
         const dragHandle = screen.getByRole("button");
 
@@ -131,13 +132,13 @@ describe("useDraggable", () => {
         };
         const onMoveSpy = rs.fn();
         render(
-            <Mafs {...mafsProps}>
+            <GraphView {...mafsProps}>
                 <TestDraggable
                     point={[0, 0]}
                     onMove={onMoveSpy}
                     constrainKeyboardMovement={(p) => snap([1, 1], p)}
                 />
-            </Mafs>,
+            </GraphView>,
         );
         const dragHandle = screen.getByRole("button");
 
@@ -165,7 +166,7 @@ describe("useDraggable", () => {
         };
         const onMoveSpy = rs.fn();
         render(
-            <Mafs {...mafsProps}>
+            <GraphView {...mafsProps}>
                 <TestDraggable
                     point={[0, 0]}
                     onMove={onMoveSpy}
@@ -176,7 +177,7 @@ describe("useDraggable", () => {
                         right: [4, 4],
                     }}
                 />
-            </Mafs>,
+            </GraphView>,
         );
         const dragHandle = screen.getByRole("button");
 
@@ -206,11 +207,11 @@ describe("useDraggable", () => {
         };
         const onMoveSpy = rs.fn();
         render(
-            <Mafs {...mafsProps}>
+            <GraphView {...mafsProps}>
                 <Transform scale={2}>
                     <TestDraggable point={[10, 10]} onMove={onMoveSpy} />
                 </Transform>
-            </Mafs>,
+            </GraphView>,
         );
         const dragHandle = screen.getByRole("button");
 
@@ -232,9 +233,9 @@ describe("useDraggable", () => {
     it("calls onDragStart when a mouse drag begins", () => {
         const onDragStartSpy = rs.fn();
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <TestDraggable point={[0, 0]} onDragStart={onDragStartSpy} />
-            </Mafs>,
+            </GraphView>,
         );
         const dragHandle = screen.getByRole("button");
 
@@ -249,9 +250,9 @@ describe("useDraggable", () => {
     it("does not call onDragStart on a click with no mouse movement", async () => {
         const onDragStartSpy = rs.fn();
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <TestDraggable point={[0, 0]} onDragStart={onDragStartSpy} />
-            </Mafs>,
+            </GraphView>,
         );
         const dragHandle = screen.getByRole("button");
 
@@ -265,13 +266,13 @@ describe("useDraggable", () => {
     it("does not call onDragStart when moving via keyboard", async () => {
         const onDragStartSpy = rs.fn();
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <TestDraggable
                     point={[0, 0]}
                     onDragStart={onDragStartSpy}
                     constrainKeyboardMovement={(p) => snap([1, 1], p)}
                 />
-            </Mafs>,
+            </GraphView>,
         );
 
         // Act
@@ -298,7 +299,7 @@ describe("useDraggable", () => {
         };
         const onMoveSpy = rs.fn();
         render(
-            <Mafs {...mafsProps}>
+            <GraphView {...mafsProps}>
                 <TestDraggable
                     point={[0, 0]}
                     onMove={onMoveSpy}
@@ -307,10 +308,9 @@ describe("useDraggable", () => {
                         Math.round(point[1]),
                     ]}
                 />
-            </Mafs>,
+            </GraphView>,
         );
         // focus the draggable element
-        await userEvent.tab();
         await userEvent.tab();
 
         // Pre-assert: the draggable element is actually focused
@@ -334,9 +334,9 @@ describe("useDraggable", () => {
         render(
             // eslint-disable-next-line jsx-a11y/no-static-element-interactions
             <div onMouseDown={parentMouseDownSpy}>
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <TestDraggable point={[0, 0]} />
-                </Mafs>
+                </GraphView>
             </div>,
         );
         mouseDownAt(screen.getByRole("button"), 0, 0);
@@ -353,9 +353,9 @@ describe("useDraggable", () => {
         // above), or a plain swipe over the graph could no longer scroll.
         // Arrange
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <TestDraggable point={[0, 0]} />
-            </Mafs>,
+            </GraphView>,
         );
         const element = screen.getByRole("button");
         mouseDownAt(element, 0, 0);

@@ -19,13 +19,13 @@ import {semanticColor} from "@khanacademy/wonder-blocks-tokens";
 import {beforeEach, describe, it} from "@rstest/core";
 import {screen, waitFor} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
-import {Plot} from "mafs";
 import * as React from "react";
 import invariant from "tiny-invariant";
 
 import {renderQuestion} from "../../__testutils__/render-question";
 import {sinusoidQuestion} from "../grapher/grapher.testdata";
 
+import {Plot} from "./graph-scene/index";
 import {
     angleQuestion,
     angleQuestionWithDefaultCorrect,

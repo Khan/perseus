@@ -4,19 +4,19 @@ import {
 } from "@khanacademy/perseus-graph-logic";
 import {act, render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
-import {Mafs, Polygon} from "mafs";
 import React from "react";
 
 import * as Dependencies from "../../../dependencies";
 import {testDependencies} from "../../../testing/test-dependencies";
+import {GraphView, Polygon} from "../graph-scene/index";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
 import {hasFocusVisible} from "./polygon";
 
 import type {InteractiveGraphState, PolygonGraphState} from "../types";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 import type {UserEvent} from "@testing-library/user-event";
-import type {vec} from "mafs";
 
 const baseMafsGraphProps = getBaseMafsGraphPropsForTests();
 const baseLimitedPolygonState: InteractiveGraphState = {
@@ -68,7 +68,7 @@ describe("hasFocusVisible", () => {
     it("returns true when polygon is focused", async () => {
         const ref = React.createRef<SVGPolygonElement>();
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <Polygon
                     points={[
                         [0, 0],
@@ -81,12 +81,11 @@ describe("hasFocusVisible", () => {
                         tabIndex: 0,
                     }}
                 />
-            </Mafs>,
+            </GraphView>,
         );
         const polygon = ref.current;
         await act(async () => {
             if (polygon) {
-                await userEvent.tab();
                 await userEvent.tab();
             }
         });
@@ -99,7 +98,7 @@ describe("hasFocusVisible", () => {
     it("returns false when polygon is not focused", async () => {
         const ref = React.createRef<SVGPolygonElement>();
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <Polygon
                     points={[
                         [0, 0],
@@ -112,12 +111,9 @@ describe("hasFocusVisible", () => {
                         tabIndex: 0,
                     }}
                 />
-            </Mafs>,
+            </GraphView>,
         );
         const polygon = ref.current;
-        if (polygon) {
-            await act(async () => await userEvent.tab());
-        }
 
         expect(polygon).toBeInTheDocument();
         expect(polygon).not.toHaveFocus();

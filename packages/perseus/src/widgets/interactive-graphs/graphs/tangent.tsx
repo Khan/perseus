@@ -5,7 +5,6 @@ import {
     actions,
     describeTangentGraph,
 } from "@khanacademy/perseus-graph-logic";
-import {Plot} from "mafs";
 import * as React from "react";
 import invariant from "tiny-invariant";
 
@@ -13,6 +12,7 @@ import {
     usePerseusI18n,
     type I18nContextType,
 } from "../../../components/i18n-context";
+import {Plot} from "../graph-scene/index";
 import useGraphConfig from "../reducer/use-graph-config";
 
 import {ClipToGraphBounds} from "./components/clip-to-graph-bounds";
@@ -28,7 +28,7 @@ import type {
     InteractiveGraphElementSuite,
 } from "../types";
 import type {NamedTangentCoefficient} from "@khanacademy/kmath";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 export function renderTangentGraph(
     state: TangentGraphState,

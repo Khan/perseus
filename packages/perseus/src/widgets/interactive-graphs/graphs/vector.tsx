@@ -1,5 +1,6 @@
 import {angles} from "@khanacademy/kmath";
 import {
+    vec,
     getVectorTipKeyboardConstraint,
     snap,
     X,
@@ -9,7 +10,6 @@ import {
     describeVectorGraph,
 } from "@khanacademy/perseus-graph-logic";
 import {sizing} from "@khanacademy/wonder-blocks-tokens";
-import {vec} from "mafs";
 import * as React from "react";
 import {useRef, useState} from "react";
 

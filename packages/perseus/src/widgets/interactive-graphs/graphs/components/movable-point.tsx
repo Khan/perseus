@@ -4,7 +4,7 @@ import {useControlPoint} from "./use-control-point";
 
 import type {CSSCursor} from "./css-cursor";
 import type {KeyboardMovementConstraint} from "../use-draggable";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 type Props = {
     point: vec.Vector2;

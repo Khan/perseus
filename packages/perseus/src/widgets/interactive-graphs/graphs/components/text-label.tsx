@@ -1,8 +1,9 @@
 import {font, semanticColor} from "@khanacademy/wonder-blocks-tokens";
-import {Text} from "mafs";
 import React from "react";
 
-import type {TextProps} from "mafs";
+import {Text} from "../../graph-scene/index";
+
+import type {TextProps} from "../../graph-scene/index";
 import type {PropsWithChildren} from "react";
 
 type Props = PropsWithChildren<

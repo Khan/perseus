@@ -1,11 +1,11 @@
 import {angles, geometry} from "@khanacademy/kmath";
 import {
+    vec,
     isConcavePolygonVertex,
     shouldDrawArcOutside,
     calculateScaledRadius,
 } from "@khanacademy/perseus-graph-logic";
 import {semanticColor} from "@khanacademy/wonder-blocks-tokens";
-import {vec} from "mafs";
 import * as React from "react";
 
 import useGraphConfig from "../../reducer/use-graph-config";
@@ -14,7 +14,7 @@ import {MafsCssTransformWrapper} from "./css-transform-wrapper";
 import {TextLabel} from "./text-label";
 
 import type {SnapTo} from "../../types";
-import type {Interval} from "mafs";
+import type {Interval} from "@khanacademy/perseus-graph-logic";
 
 const {clockwise} = geometry;
 const {getAngleFromVertex} = angles;

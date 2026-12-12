@@ -6,7 +6,7 @@ import {useControlPoint} from "../use-control-point";
 
 import {Line} from "./line";
 
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 export interface MovableLineProps {
     points: Readonly<[vec.Vector2, vec.Vector2]>;

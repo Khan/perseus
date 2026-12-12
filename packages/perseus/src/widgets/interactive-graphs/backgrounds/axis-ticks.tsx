@@ -13,7 +13,7 @@ import * as React from "react";
 import {useTransformVectorsToPixels} from "../graphs/use-transform";
 import useGraphConfig from "../reducer/use-graph-config";
 
-import type {Interval, vec} from "mafs";
+import type {Interval, vec} from "@khanacademy/perseus-graph-logic";
 
 // The size of the ticks and labels in pixels
 // Note that we can't use semantic font tokens here, because the semantic

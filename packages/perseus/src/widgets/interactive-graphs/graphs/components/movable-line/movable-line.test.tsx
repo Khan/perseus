@@ -4,15 +4,15 @@ import {
     trimRange,
 } from "@khanacademy/perseus-graph-logic";
 import {render} from "@testing-library/react";
-import {Mafs} from "mafs";
 import React from "react";
 
+import {GraphView} from "../../../graph-scene/index";
 import * as UseDraggableModule from "../../use-draggable";
 
 import {MovableLine} from "./movable-line";
 
+import type {Interval, vec} from "@khanacademy/perseus-graph-logic";
 import type {MockInstance} from "@rstest/core";
-import type {Interval, vec} from "mafs";
 
 describe("trimRange", () => {
     it("does not trim ranges below a size of 0", () => {
@@ -143,21 +143,21 @@ describe("Rendering", () => {
 
     it("Does NOT render extensions of line when option is not provided", () => {
         const {container} = render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovableLine
                     points={[
                         [-1, -1],
                         [1, 1],
                     ]}
                 />
-            </Mafs>,
+            </GraphView>,
         );
         expect(container).toMatchSnapshot();
     });
 
     it("Does NOT render extensions of line when option is disabled", () => {
         const {container} = render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovableLine
                     points={[
                         [-1, -1],
@@ -168,14 +168,14 @@ describe("Rendering", () => {
                         end: false,
                     }}
                 />
-            </Mafs>,
+            </GraphView>,
         );
         expect(container).toMatchSnapshot();
     });
 
     it("Does render extensions of line when option is enabled", () => {
         const {container} = render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovableLine
                     points={[
                         [-1, -1],
@@ -186,7 +186,7 @@ describe("Rendering", () => {
                         end: true,
                     }}
                 />
-            </Mafs>,
+            </GraphView>,
         );
         expect(container).toMatchSnapshot();
     });
@@ -194,14 +194,14 @@ describe("Rendering", () => {
     it("Adds styling when the line is being dragged", () => {
         // Verify normal non-dragging state
         let container = render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovableLine
                     points={[
                         [-1, -1],
                         [1, 1],
                     ]}
                 />
-            </Mafs>,
+            </GraphView>,
         ).container;
         // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access, no-restricted-syntax
         let line = container.querySelector(
@@ -215,14 +215,14 @@ describe("Rendering", () => {
         // Verify dragging state
         useDraggable.mockReturnValue({dragging: true});
         container = render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovableLine
                     points={[
                         [-1, -1],
                         [1, 1],
                     ]}
                 />
-            </Mafs>,
+            </GraphView>,
         ).container;
         // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access, no-restricted-syntax
         line = container.querySelector(".movable-line") as HTMLElement | null;

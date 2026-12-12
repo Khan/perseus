@@ -16,7 +16,7 @@ import type {
     Dispatch,
     InteractiveGraphElementSuite,
 } from "../types";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 export function renderLinearSystemGraph(
     state: LinearSystemGraphState,

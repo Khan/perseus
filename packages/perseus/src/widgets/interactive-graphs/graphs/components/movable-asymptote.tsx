@@ -10,7 +10,7 @@ import {MovablePillHandle} from "./movable-pill-handle";
 import {SVGLine} from "./svg-line";
 
 import type {KeyboardMovementConstraint} from "../use-draggable";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 type Props = {
     /** Pixel-space start point of the asymptote line. */

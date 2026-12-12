@@ -28,7 +28,7 @@ import type {
     MafsGraphProps,
 } from "../types";
 import type {CollinearTuple} from "@khanacademy/perseus-core";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 type AngleGraphProps = MafsGraphProps<AngleGraphState>;
 

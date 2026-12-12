@@ -6,12 +6,12 @@
  */
 import {vector as kvector} from "@khanacademy/kmath";
 import {getDefaultFigureForType} from "@khanacademy/perseus-core";
+import {vec} from "@khanacademy/perseus-graph-logic";
 import Button from "@khanacademy/wonder-blocks-button";
 import {View} from "@khanacademy/wonder-blocks-core";
 import {sizing, semanticColor} from "@khanacademy/wonder-blocks-tokens";
 import {BodyText} from "@khanacademy/wonder-blocks-typography";
 import plusCircle from "@phosphor-icons/core/regular/plus-circle.svg";
-import {vec} from "mafs";
 import * as React from "react";
 
 import CoordinatePairInput from "../../../components/coordinate-pair-input";

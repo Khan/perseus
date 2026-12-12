@@ -41,6 +41,7 @@
         "@khanacademy/math-input": "workspace:*",
         "@khanacademy/perseus-core": "workspace:*",
         "@khanacademy/perseus-graph-logic": "workspace:*",
+        "@khanacademy/perseus-graph-scene": "workspace:*",
         "@khanacademy/perseus-linter": "workspace:*",
         "@khanacademy/perseus-score": "workspace:*",
         "@khanacademy/perseus-utils": "workspace:*",
@@ -49,7 +50,6 @@
         "@use-gesture/react": "^10.2.27",
         "gifuct-js": "^2.1.2",
         "jquery": "catalog:prodDeps",
-        "mafs": "0.19.0",
         "tiny-invariant": "catalog:prodDeps",
         "uuid": "^10.0.0"
     },

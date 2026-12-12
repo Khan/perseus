@@ -18,8 +18,8 @@ function isPackageImport(id: string, packageName: string) {
  * `import` statements in the output, so the consumer's bundler resolves them
  * (and can dedupe them) instead of each Perseus package shipping its own copy.
  *
- * CSS is always bundled, including dependencies' stylesheets such as
- * `mafs/core.css`, so it all lands in `dist/index.css`.
+ * CSS is always bundled, including dependencies' stylesheets, so it all
+ * lands in `dist/index.css`.
  *
  * @returns a function that returns `true` when the module `id` should be left
  * external.

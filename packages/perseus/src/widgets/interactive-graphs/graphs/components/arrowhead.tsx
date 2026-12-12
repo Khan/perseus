@@ -1,9 +1,10 @@
 import {X, Y} from "@khanacademy/perseus-graph-logic";
-import {type vec} from "mafs";
 import * as React from "react";
 
 import {pathBuilder} from "../../../../util/svg";
 import {useTransformVectorsToPixels} from "../use-transform";
+
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 type Props = {
     tip: vec.Vector2;

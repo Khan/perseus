@@ -10,8 +10,8 @@ import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
-import type {NoneGraphState} from "../types";
 import type {LockedLineType, LockedPointType} from "@khanacademy/perseus-core";
+import type {NoneGraphState} from "@khanacademy/perseus-graph-logic";
 
 const baseMafsGraphProps = getBaseMafsGraphPropsForTests();
 

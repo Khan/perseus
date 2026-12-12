@@ -14,7 +14,7 @@ import {useHitbox} from "../hitbox";
 import {SVGLine} from "../svg-line";
 import {Vector} from "../vector";
 
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 export interface LineProps {
     start: vec.Vector2;

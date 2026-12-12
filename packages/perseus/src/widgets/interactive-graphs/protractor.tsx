@@ -1,7 +1,13 @@
 import {angles} from "@khanacademy/kmath";
-import {lerp, X, Y, bound, TARGET_SIZE} from "@khanacademy/perseus-graph-logic";
+import {
+    vec,
+    lerp,
+    X,
+    Y,
+    bound,
+    TARGET_SIZE,
+} from "@khanacademy/perseus-graph-logic";
 import {useDrag} from "@use-gesture/react";
-import {vec} from "mafs";
 import * as React from "react";
 import {useRef, useState} from "react";
 

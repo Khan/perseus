@@ -10,7 +10,7 @@ import {HANDLE_HITBOX_SIZE_PX, useHitbox} from "./hitbox";
 import {MovableArrowheadView} from "./movable-arrowhead-view";
 
 import type {KeyboardMovementConstraint} from "../use-draggable";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 type Params = {
     point: vec.Vector2;

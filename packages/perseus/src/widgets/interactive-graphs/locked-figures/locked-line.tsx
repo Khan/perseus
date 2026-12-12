@@ -1,15 +1,16 @@
 import {angles} from "@khanacademy/kmath";
 import {lockedFigureColors} from "@khanacademy/perseus-core";
 import {
+    vec,
     strokeWeights,
     getIntersectionOfRayWithBox,
     X,
     Y,
 } from "@khanacademy/perseus-graph-logic";
 import {semanticColor, spacing} from "@khanacademy/wonder-blocks-tokens";
-import {Point, Line, vec} from "mafs";
 import * as React from "react";
 
+import {Point, Line} from "../graph-scene/index";
 import {Arrowhead} from "../graphs/components/arrowhead";
 import {Vector} from "../graphs/components/vector";
 import {useTransformVectorsToPixels} from "../graphs/use-transform";
@@ -17,7 +18,7 @@ import {useTransformVectorsToPixels} from "../graphs/use-transform";
 import {dashedStrokeStyle} from "./utils";
 
 import type {LockedLineType} from "@khanacademy/perseus-core";
-import type {Interval} from "mafs";
+import type {Interval} from "@khanacademy/perseus-graph-logic";
 
 const {calculateAngleInDegrees} = angles;
 

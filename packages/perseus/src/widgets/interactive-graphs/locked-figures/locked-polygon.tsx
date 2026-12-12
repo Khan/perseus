@@ -4,8 +4,9 @@ import {
 } from "@khanacademy/perseus-core";
 import {strokeWeights, X, Y} from "@khanacademy/perseus-graph-logic";
 import {semanticColor} from "@khanacademy/wonder-blocks-tokens";
-import {Point, Polygon} from "mafs";
 import * as React from "react";
+
+import {Point, Polygon} from "../graph-scene/index";
 
 import {dashedStrokeStyle} from "./utils";
 

@@ -3,7 +3,7 @@ import * as React from "react";
 
 import {SVGLine} from "./svg-line";
 
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 interface Props {
     /** Pixel-space start point of the asymptote line. */

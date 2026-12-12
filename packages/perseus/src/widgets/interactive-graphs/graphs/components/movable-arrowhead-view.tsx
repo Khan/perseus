@@ -8,7 +8,7 @@ import useGraphConfig from "../../reducer/use-graph-config";
 import {useTransformVectorsToPixels} from "../use-transform";
 
 import type {CSSCursor} from "./css-cursor";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 import type {ForwardedRef} from "react";
 
 type Props = {

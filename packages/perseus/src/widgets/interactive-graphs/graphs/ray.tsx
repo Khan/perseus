@@ -13,7 +13,7 @@ import type {
     MafsGraphProps,
     RayGraphState,
 } from "../types";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 export function renderRayGraph(
     state: RayGraphState,

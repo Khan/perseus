@@ -1,10 +1,11 @@
 import {X, Y} from "@khanacademy/perseus-graph-logic";
-import {Coordinates} from "mafs";
 import * as React from "react";
+
+import {Coordinates} from "../graph-scene/index";
 
 import type {SizeClass} from "../../../util/sizing-utils";
 import type {GraphRange, MarkingsType} from "@khanacademy/perseus-core";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 interface GridProps {
     gridStep: vec.Vector2;

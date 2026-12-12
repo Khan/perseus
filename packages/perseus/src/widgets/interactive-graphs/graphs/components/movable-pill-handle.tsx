@@ -2,7 +2,7 @@ import * as React from "react";
 
 import useGraphConfig from "../../reducer/use-graph-config";
 
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 // The handle is a rounded-rectangle pill. The major dimension is the long axis
 // of the pill (22px active, 16px inactive) and the minor dimension is the

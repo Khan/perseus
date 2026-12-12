@@ -5,7 +5,7 @@ exports[`Rendering > Does NOT render extensions of line when option is disabled 
   <div
     class="MafsView"
     style="width: 200px; height: 200px;"
-    tabindex="0"
+    tabindex="-1"
   >
     <svg
       height="200"
@@ -133,7 +133,7 @@ exports[`Rendering > Does NOT render extensions of line when option is not provi
   <div
     class="MafsView"
     style="width: 200px; height: 200px;"
-    tabindex="0"
+    tabindex="-1"
   >
     <svg
       height="200"
@@ -261,7 +261,7 @@ exports[`Rendering > Does render extensions of line when option is enabled 1`] =
   <div
     class="MafsView"
     style="width: 200px; height: 200px;"
-    tabindex="0"
+    tabindex="-1"
   >
     <svg
       height="200"

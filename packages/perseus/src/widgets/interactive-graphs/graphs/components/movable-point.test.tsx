@@ -3,9 +3,9 @@ import {
     type UserEvent,
     userEvent as userEventLib,
 } from "@testing-library/user-event";
-import {Mafs} from "mafs";
 import React from "react";
 
+import {GraphView} from "../../graph-scene/index";
 import * as ReducerGraphConfig from "../../reducer/use-graph-config";
 import * as UseDraggableModule from "../use-draggable";
 
@@ -68,13 +68,13 @@ describe("MovablePoint", () => {
             // Arrange
             mockGraphConfig(graphConfigContextWithTooltips);
             render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint
                         point={[0, 0]}
                         sequenceNumber={1}
                         onMove={() => {}}
                     />
-                </Mafs>,
+                </GraphView>,
             );
 
             // Act
@@ -94,13 +94,13 @@ describe("MovablePoint", () => {
             // Arrange
             mockGraphConfig(baseGraphConfigContext);
             render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint
                         point={[0, 0]}
                         sequenceNumber={1}
                         onMove={() => {}}
                     />
-                </Mafs>,
+                </GraphView>,
             );
 
             // Act
@@ -121,13 +121,13 @@ describe("MovablePoint", () => {
             mockGraphConfig(baseGraphConfigContext);
             mockDraggingState({dragging: true});
             const {container} = render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint
                         point={[0, 0]}
                         sequenceNumber={1}
                         onMove={() => {}}
                     />
-                </Mafs>,
+                </GraphView>,
             );
 
             // eslint-disable-next-line testing-library/no-container,testing-library/no-node-access
@@ -138,17 +138,15 @@ describe("MovablePoint", () => {
         it("Shows hairlines when focused via keyboard and 'markings' are NOT set to 'none'", async () => {
             mockGraphConfig(baseGraphConfigContext);
             const {container} = render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint
                         point={[0, 0]}
                         sequenceNumber={1}
                         onMove={() => {}}
                     />
-                </Mafs>,
+                </GraphView>,
             );
 
-            // Tab to the graph first.
-            await userEvent.tab();
             // Tab to the point to give it focus.
             await userEvent.tab();
 
@@ -160,14 +158,14 @@ describe("MovablePoint", () => {
         it("Shows hairlines when focused via click and 'markings' are NOT set to 'none'", async () => {
             mockGraphConfig(baseGraphConfigContext);
             const {container} = render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint
                         ariaLabel="point-label"
                         point={[0, 0]}
                         sequenceNumber={1}
                         onMove={() => {}}
                     />
-                </Mafs>,
+                </GraphView>,
             );
 
             const point = screen.getByLabelText("point-label");
@@ -181,13 +179,13 @@ describe("MovablePoint", () => {
         it("Hairlines do NOT show when not dragging and not focused", () => {
             mockGraphConfig(baseGraphConfigContext);
             const {container} = render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint
                         point={[0, 0]}
                         sequenceNumber={1}
                         onMove={() => {}}
                     />
-                </Mafs>,
+                </GraphView>,
             );
 
             // eslint-disable-next-line testing-library/no-container,testing-library/no-node-access
@@ -201,13 +199,13 @@ describe("MovablePoint", () => {
             mockGraphConfig(graphStateContext);
             mockDraggingState({dragging: true});
             const {container} = render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint
                         point={[0, 0]}
                         sequenceNumber={1}
                         onMove={() => {}}
                     />
-                </Mafs>,
+                </GraphView>,
             );
 
             // eslint-disable-next-line testing-library/no-container,testing-library/no-node-access
@@ -220,17 +218,15 @@ describe("MovablePoint", () => {
             graphStateContext.markings = "none";
             mockGraphConfig(graphStateContext);
             const {container} = render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint
                         point={[0, 0]}
                         sequenceNumber={1}
                         onMove={() => {}}
                     />
-                </Mafs>,
+                </GraphView>,
             );
 
-            // Tab to the graph first.
-            await userEvent.tab();
             // Tab to the point to give it focus.
             await userEvent.tab();
 
@@ -243,19 +239,18 @@ describe("MovablePoint", () => {
     it("calls onFocus() when you tab to it", async () => {
         const focusSpy = rs.fn();
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovablePoint
                     point={[0, 0]}
                     sequenceNumber={1}
                     onFocus={focusSpy}
                 />
                 ,
-            </Mafs>,
+            </GraphView>,
         );
 
         expect(focusSpy).not.toHaveBeenCalled();
 
-        await userEvent.tab(); // tab to the graph
         await userEvent.tab(); // tab to the point
 
         expect(focusSpy).toHaveBeenCalledTimes(1);
@@ -264,19 +259,18 @@ describe("MovablePoint", () => {
     it("calls onBlur() when you tab away from it", async () => {
         const blurSpy = rs.fn();
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovablePoint
                     point={[0, 0]}
                     sequenceNumber={1}
                     onBlur={blurSpy}
                 />
                 ,
-            </Mafs>,
+            </GraphView>,
         );
 
         expect(blurSpy).not.toHaveBeenCalled();
 
-        await userEvent.tab(); // tab to the graph
         await userEvent.tab(); // tab to the point
         await userEvent.tab(); // tab away
 
@@ -286,13 +280,13 @@ describe("MovablePoint", () => {
     it("calls onFocusChange(true) when you click it", async () => {
         const focusSpy = rs.fn();
         render(
-            <Mafs width={200} height={200}>
+            <GraphView width={200} height={200}>
                 <MovablePoint
                     point={[0, 0]}
                     sequenceNumber={1}
                     onFocus={focusSpy}
                 />
-            </Mafs>,
+            </GraphView>,
         );
 
         expect(focusSpy).not.toHaveBeenCalled();
@@ -305,9 +299,9 @@ describe("MovablePoint", () => {
     describe("accessibility", () => {
         it("uses the default sequence number when ariaLabel and sequence number are not provided", () => {
             render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint point={[0, 0]} />
-                </Mafs>,
+                </GraphView>,
             );
 
             expect(
@@ -317,9 +311,9 @@ describe("MovablePoint", () => {
 
         it("uses sequence number when sequence is provided and aria label is not provided", () => {
             render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint point={[0, 0]} sequenceNumber={2} />
-                </Mafs>,
+                </GraphView>,
             );
 
             expect(
@@ -329,13 +323,13 @@ describe("MovablePoint", () => {
 
         it("uses the ariaLabel when both sequence and ariaLabel are provided", () => {
             render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint
                         point={[0, 0]}
                         sequenceNumber={1}
                         ariaLabel="Aria Label being used instead of sequence number"
                     />
-                </Mafs>,
+                </GraphView>,
             );
 
             expect(
@@ -347,12 +341,12 @@ describe("MovablePoint", () => {
 
         it("uses the ariaLabel when only ariaLabel is provided", () => {
             render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint
                         point={[0, 0]}
                         ariaLabel="Custom aria label"
                     />
-                </Mafs>,
+                </GraphView>,
             );
 
             expect(
@@ -362,13 +356,13 @@ describe("MovablePoint", () => {
 
         it("uses the ariaDescribedBy when provided", () => {
             render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint
                         point={[0, 0]}
                         ariaDescribedBy="description"
                     />
                     <p id="description">Aria is described by me</p>
-                </Mafs>,
+                </GraphView>,
             );
 
             const pointElement = screen.getByRole("button", {
@@ -387,9 +381,9 @@ describe("MovablePoint", () => {
 
         it("does not set aria-live (moves are announced via the WB Announcer)", () => {
             render(
-                <Mafs width={200} height={200}>
+                <GraphView width={200} height={200}>
                     <MovablePoint point={[0, 0]} />
-                </Mafs>,
+                </GraphView>,
             );
 
             expect(

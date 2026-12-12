@@ -11,7 +11,7 @@ import {MovablePointView} from "./movable-point-view";
 
 import type {CSSCursor} from "./css-cursor";
 import type {KeyboardMovementConstraint} from "../use-draggable";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 type Params = {
     point: vec.Vector2;

@@ -6,7 +6,7 @@ import type {
     ShowAxisTicks,
     MarkingsType,
 } from "@khanacademy/perseus-core";
-import type {Interval, vec} from "mafs";
+import type {Interval, vec} from "@khanacademy/perseus-graph-logic";
 
 export type GraphConfig = {
     range: [Interval, Interval];

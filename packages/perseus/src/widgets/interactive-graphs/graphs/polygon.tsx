@@ -1,5 +1,6 @@
 import {angles, geometry, line} from "@khanacademy/kmath";
 import {
+    vec,
     getAngleSnapConstraint,
     getSideSnapConstraint,
     snap,
@@ -14,7 +15,6 @@ import {
 } from "@khanacademy/perseus-graph-logic";
 import {useTimeout} from "@khanacademy/wonder-blocks-timing";
 import {UnreachableCaseError} from "@khanacademy/wonder-stuff-core";
-import {Polygon, Polyline, vec} from "mafs";
 import * as React from "react";
 import {useState} from "react";
 
@@ -23,6 +23,7 @@ import {
     type I18nContextType,
 } from "../../../components/i18n-context";
 import {getCSSZoomFactor} from "../../../util/css-zoom-utils";
+import {Polygon, Polyline} from "../graph-scene/index";
 import useGraphConfig from "../reducer/use-graph-config";
 
 import {PolygonAngle} from "./components/angle-indicators";
@@ -48,7 +49,7 @@ import type {
     CollinearTuple,
     PerseusInteractiveGraphWidgetOptions,
 } from "@khanacademy/perseus-core";
-import type {Interval} from "mafs";
+import type {Interval} from "@khanacademy/perseus-graph-logic";
 
 const {clockwise} = geometry;
 const {convertRadiansToDegrees} = angles;

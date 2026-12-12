@@ -2,7 +2,7 @@ import {buildPointAriaLabel} from "@khanacademy/perseus-graph-logic";
 
 import {usePerseusI18n} from "../../../../components/i18n-context";
 
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 /**
  * Hook that returns a point aria-label builder bound to the current locale

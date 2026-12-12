@@ -5752,72 +5752,388 @@ table: [[☃ table 1]]
                                     <g
                                       fill="none"
                                     >
-                                      <pattern
-                                        height="14.4"
-                                        id="cartesian-0"
-                                        patternUnits="userSpaceOnUse"
-                                        width="14.4"
-                                        x="0"
-                                        y="0"
+                                      <g
+                                        data-id="grid"
                                       >
-                                        <pattern
-                                          height="14.4"
-                                          id="cartesian-0-subdivision"
-                                          patternUnits="userSpaceOnUse"
-                                          width="14.4"
-                                        >
-                                          <g
-                                            stroke="var(--grid-line-subdivision-color)"
-                                          />
-                                        </pattern>
-                                        <rect
-                                          fill="url(#cartesian-0-subdivision)"
-                                          height="14.4"
-                                          width="14.4"
+                                        <line
+                                          data-id="grid-x--10"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="-144"
+                                          y1="144"
+                                          y2="-144"
                                         />
-                                        <g
-                                          stroke="var(--mafs-line-color)"
-                                        >
-                                          <line
-                                            x1="0"
-                                            x2="14.4"
-                                            y1="0"
-                                            y2="0"
-                                          />
-                                          <line
-                                            x1="0"
-                                            x2="14.4"
-                                            y1="14.4"
-                                            y2="14.4"
-                                          />
-                                          <line
-                                            x1="0"
-                                            x2="0"
-                                            y1="0"
-                                            y2="14.4"
-                                          />
-                                          <line
-                                            x1="14.4"
-                                            x2="14.4"
-                                            y1="0"
-                                            y2="14.4"
-                                          />
-                                        </g>
-                                      </pattern>
-                                      <rect
-                                        fill="url(#cartesian-0)"
-                                        height="460.8"
-                                        width="460.8"
-                                        x="-230.4"
-                                        y="-230.4"
-                                      />
-                                      <g
-                                        stroke="var(--mafs-origin-color)"
-                                        stroke-width="var(--mafs-axis-stroke-width)"
-                                      />
-                                      <g
-                                        class="mafs-shadow"
-                                      />
+                                        <line
+                                          data-id="grid-x--9"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-129.6"
+                                          x2="-129.6"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x--8"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-115.2"
+                                          x2="-115.2"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x--7"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-100.8"
+                                          x2="-100.8"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x--6"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-86.4"
+                                          x2="-86.4"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x--5"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-72"
+                                          x2="-72"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x--4"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-57.6"
+                                          x2="-57.6"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x--3"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-43.2"
+                                          x2="-43.2"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x--2"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-28.8"
+                                          x2="-28.8"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x--1"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-14.4"
+                                          x2="-14.4"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x-0"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="0"
+                                          x2="0"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x-1"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="14.4"
+                                          x2="14.4"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x-2"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="28.8"
+                                          x2="28.8"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x-3"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="43.2"
+                                          x2="43.2"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x-4"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="57.6"
+                                          x2="57.6"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x-5"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="72"
+                                          x2="72"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x-6"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="86.4"
+                                          x2="86.4"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x-7"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="100.8"
+                                          x2="100.8"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x-8"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="115.2"
+                                          x2="115.2"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x-9"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="129.6"
+                                          x2="129.6"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-x-10"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="144"
+                                          x2="144"
+                                          y1="144"
+                                          y2="-144"
+                                        />
+                                        <line
+                                          data-id="grid-y--10"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="144"
+                                          y2="144"
+                                        />
+                                        <line
+                                          data-id="grid-y--9"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="129.6"
+                                          y2="129.6"
+                                        />
+                                        <line
+                                          data-id="grid-y--8"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="115.2"
+                                          y2="115.2"
+                                        />
+                                        <line
+                                          data-id="grid-y--7"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="100.8"
+                                          y2="100.8"
+                                        />
+                                        <line
+                                          data-id="grid-y--6"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="86.4"
+                                          y2="86.4"
+                                        />
+                                        <line
+                                          data-id="grid-y--5"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="72"
+                                          y2="72"
+                                        />
+                                        <line
+                                          data-id="grid-y--4"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="57.6"
+                                          y2="57.6"
+                                        />
+                                        <line
+                                          data-id="grid-y--3"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="43.2"
+                                          y2="43.2"
+                                        />
+                                        <line
+                                          data-id="grid-y--2"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="28.8"
+                                          y2="28.8"
+                                        />
+                                        <line
+                                          data-id="grid-y--1"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="14.4"
+                                          y2="14.4"
+                                        />
+                                        <line
+                                          data-id="grid-y-0"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="0"
+                                          y2="0"
+                                        />
+                                        <line
+                                          data-id="grid-y-1"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="-14.4"
+                                          y2="-14.4"
+                                        />
+                                        <line
+                                          data-id="grid-y-2"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="-28.8"
+                                          y2="-28.8"
+                                        />
+                                        <line
+                                          data-id="grid-y-3"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="-43.2"
+                                          y2="-43.2"
+                                        />
+                                        <line
+                                          data-id="grid-y-4"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="-57.6"
+                                          y2="-57.6"
+                                        />
+                                        <line
+                                          data-id="grid-y-5"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="-72"
+                                          y2="-72"
+                                        />
+                                        <line
+                                          data-id="grid-y-6"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="-86.4"
+                                          y2="-86.4"
+                                        />
+                                        <line
+                                          data-id="grid-y-7"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="-100.8"
+                                          y2="-100.8"
+                                        />
+                                        <line
+                                          data-id="grid-y-8"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="-115.2"
+                                          y2="-115.2"
+                                        />
+                                        <line
+                                          data-id="grid-y-9"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="-129.6"
+                                          y2="-129.6"
+                                        />
+                                        <line
+                                          data-id="grid-y-10"
+                                          stroke-width="1"
+                                          style="stroke: var(--mafs-line-color);"
+                                          x1="-144"
+                                          x2="144"
+                                          y1="-144"
+                                          y2="-144"
+                                        />
+                                      </g>
                                     </g>
                                   </svg>
                                   <rect
@@ -5839,60 +6155,26 @@ table: [[☃ table 1]]
                                     <g
                                       fill="none"
                                     >
-                                      <pattern
-                                        height="14.4"
-                                        id="cartesian-1"
-                                        patternUnits="userSpaceOnUse"
-                                        width="14.4"
-                                        x="0"
-                                        y="0"
-                                      >
-                                        <pattern
-                                          height="14.4"
-                                          id="cartesian-1-subdivision"
-                                          patternUnits="userSpaceOnUse"
-                                          width="14.4"
-                                        >
-                                          <g
-                                            stroke="var(--grid-line-subdivision-color)"
-                                          />
-                                        </pattern>
-                                        <rect
-                                          fill="url(#cartesian-1-subdivision)"
-                                          height="14.4"
-                                          width="14.4"
-                                        />
-                                        <g
-                                          stroke="var(--mafs-line-color)"
-                                        />
-                                      </pattern>
-                                      <rect
-                                        fill="url(#cartesian-1)"
-                                        height="460.8"
-                                        width="460.8"
-                                        x="-230.4"
-                                        y="-230.4"
-                                      />
                                       <g
-                                        stroke="var(--mafs-origin-color)"
-                                        stroke-width="var(--mafs-axis-stroke-width)"
+                                        style="stroke-width: var(--mafs-axis-stroke-width);"
                                       >
                                         <line
-                                          x1="-230.4"
-                                          x2="230.4"
+                                          data-id="axis-x"
+                                          style="stroke: var(--mafs-origin-color);"
+                                          x1="-432"
+                                          x2="432"
                                           y1="0"
                                           y2="0"
                                         />
                                         <line
+                                          data-id="axis-y"
+                                          style="stroke: var(--mafs-origin-color);"
                                           x1="0"
                                           x2="0"
-                                          y1="230.4"
-                                          y2="-230.4"
+                                          y1="-432"
+                                          y2="432"
                                         />
                                       </g>
-                                      <g
-                                        class="mafs-shadow"
-                                      />
                                     </g>
                                   </svg>
                                   <g
@@ -10266,72 +10548,388 @@ table: [[☃ table 1]]
                                       <g
                                         fill="none"
                                       >
-                                        <pattern
-                                          height="14.4"
-                                          id="cartesian-2"
-                                          patternUnits="userSpaceOnUse"
-                                          width="14.4"
-                                          x="0"
-                                          y="0"
+                                        <g
+                                          data-id="grid"
                                         >
-                                          <pattern
-                                            height="14.4"
-                                            id="cartesian-2-subdivision"
-                                            patternUnits="userSpaceOnUse"
-                                            width="14.4"
-                                          >
-                                            <g
-                                              stroke="var(--grid-line-subdivision-color)"
-                                            />
-                                          </pattern>
-                                          <rect
-                                            fill="url(#cartesian-2-subdivision)"
-                                            height="14.4"
-                                            width="14.4"
+                                          <line
+                                            data-id="grid-x--10"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="-144"
+                                            y1="144"
+                                            y2="-144"
                                           />
-                                          <g
-                                            stroke="var(--mafs-line-color)"
-                                          >
-                                            <line
-                                              x1="0"
-                                              x2="14.4"
-                                              y1="0"
-                                              y2="0"
-                                            />
-                                            <line
-                                              x1="0"
-                                              x2="14.4"
-                                              y1="14.4"
-                                              y2="14.4"
-                                            />
-                                            <line
-                                              x1="0"
-                                              x2="0"
-                                              y1="0"
-                                              y2="14.4"
-                                            />
-                                            <line
-                                              x1="14.4"
-                                              x2="14.4"
-                                              y1="0"
-                                              y2="14.4"
-                                            />
-                                          </g>
-                                        </pattern>
-                                        <rect
-                                          fill="url(#cartesian-2)"
-                                          height="460.8"
-                                          width="460.8"
-                                          x="-230.4"
-                                          y="-230.4"
-                                        />
-                                        <g
-                                          stroke="var(--mafs-origin-color)"
-                                          stroke-width="var(--mafs-axis-stroke-width)"
-                                        />
-                                        <g
-                                          class="mafs-shadow"
-                                        />
+                                          <line
+                                            data-id="grid-x--9"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-129.6"
+                                            x2="-129.6"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x--8"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-115.2"
+                                            x2="-115.2"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x--7"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-100.8"
+                                            x2="-100.8"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x--6"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-86.4"
+                                            x2="-86.4"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x--5"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-72"
+                                            x2="-72"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x--4"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-57.6"
+                                            x2="-57.6"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x--3"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-43.2"
+                                            x2="-43.2"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x--2"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-28.8"
+                                            x2="-28.8"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x--1"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-14.4"
+                                            x2="-14.4"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x-0"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="0"
+                                            x2="0"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x-1"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="14.4"
+                                            x2="14.4"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x-2"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="28.8"
+                                            x2="28.8"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x-3"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="43.2"
+                                            x2="43.2"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x-4"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="57.6"
+                                            x2="57.6"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x-5"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="72"
+                                            x2="72"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x-6"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="86.4"
+                                            x2="86.4"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x-7"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="100.8"
+                                            x2="100.8"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x-8"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="115.2"
+                                            x2="115.2"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x-9"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="129.6"
+                                            x2="129.6"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-x-10"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="144"
+                                            x2="144"
+                                            y1="144"
+                                            y2="-144"
+                                          />
+                                          <line
+                                            data-id="grid-y--10"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="144"
+                                            y2="144"
+                                          />
+                                          <line
+                                            data-id="grid-y--9"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="129.6"
+                                            y2="129.6"
+                                          />
+                                          <line
+                                            data-id="grid-y--8"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="115.2"
+                                            y2="115.2"
+                                          />
+                                          <line
+                                            data-id="grid-y--7"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="100.8"
+                                            y2="100.8"
+                                          />
+                                          <line
+                                            data-id="grid-y--6"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="86.4"
+                                            y2="86.4"
+                                          />
+                                          <line
+                                            data-id="grid-y--5"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="72"
+                                            y2="72"
+                                          />
+                                          <line
+                                            data-id="grid-y--4"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="57.6"
+                                            y2="57.6"
+                                          />
+                                          <line
+                                            data-id="grid-y--3"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="43.2"
+                                            y2="43.2"
+                                          />
+                                          <line
+                                            data-id="grid-y--2"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="28.8"
+                                            y2="28.8"
+                                          />
+                                          <line
+                                            data-id="grid-y--1"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="14.4"
+                                            y2="14.4"
+                                          />
+                                          <line
+                                            data-id="grid-y-0"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="0"
+                                            y2="0"
+                                          />
+                                          <line
+                                            data-id="grid-y-1"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="-14.4"
+                                            y2="-14.4"
+                                          />
+                                          <line
+                                            data-id="grid-y-2"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="-28.8"
+                                            y2="-28.8"
+                                          />
+                                          <line
+                                            data-id="grid-y-3"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="-43.2"
+                                            y2="-43.2"
+                                          />
+                                          <line
+                                            data-id="grid-y-4"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="-57.6"
+                                            y2="-57.6"
+                                          />
+                                          <line
+                                            data-id="grid-y-5"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="-72"
+                                            y2="-72"
+                                          />
+                                          <line
+                                            data-id="grid-y-6"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="-86.4"
+                                            y2="-86.4"
+                                          />
+                                          <line
+                                            data-id="grid-y-7"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="-100.8"
+                                            y2="-100.8"
+                                          />
+                                          <line
+                                            data-id="grid-y-8"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="-115.2"
+                                            y2="-115.2"
+                                          />
+                                          <line
+                                            data-id="grid-y-9"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="-129.6"
+                                            y2="-129.6"
+                                          />
+                                          <line
+                                            data-id="grid-y-10"
+                                            stroke-width="1"
+                                            style="stroke: var(--mafs-line-color);"
+                                            x1="-144"
+                                            x2="144"
+                                            y1="-144"
+                                            y2="-144"
+                                          />
+                                        </g>
                                       </g>
                                     </svg>
                                     <rect
@@ -10353,60 +10951,26 @@ table: [[☃ table 1]]
                                       <g
                                         fill="none"
                                       >
-                                        <pattern
-                                          height="14.4"
-                                          id="cartesian-3"
-                                          patternUnits="userSpaceOnUse"
-                                          width="14.4"
-                                          x="0"
-                                          y="0"
-                                        >
-                                          <pattern
-                                            height="14.4"
-                                            id="cartesian-3-subdivision"
-                                            patternUnits="userSpaceOnUse"
-                                            width="14.4"
-                                          >
-                                            <g
-                                              stroke="var(--grid-line-subdivision-color)"
-                                            />
-                                          </pattern>
-                                          <rect
-                                            fill="url(#cartesian-3-subdivision)"
-                                            height="14.4"
-                                            width="14.4"
-                                          />
-                                          <g
-                                            stroke="var(--mafs-line-color)"
-                                          />
-                                        </pattern>
-                                        <rect
-                                          fill="url(#cartesian-3)"
-                                          height="460.8"
-                                          width="460.8"
-                                          x="-230.4"
-                                          y="-230.4"
-                                        />
                                         <g
-                                          stroke="var(--mafs-origin-color)"
-                                          stroke-width="var(--mafs-axis-stroke-width)"
+                                          style="stroke-width: var(--mafs-axis-stroke-width);"
                                         >
                                           <line
-                                            x1="-230.4"
-                                            x2="230.4"
+                                            data-id="axis-x"
+                                            style="stroke: var(--mafs-origin-color);"
+                                            x1="-432"
+                                            x2="432"
                                             y1="0"
                                             y2="0"
                                           />
                                           <line
+                                            data-id="axis-y"
+                                            style="stroke: var(--mafs-origin-color);"
                                             x1="0"
                                             x2="0"
-                                            y1="230.4"
-                                            y2="-230.4"
+                                            y1="-432"
+                                            y2="432"
                                           />
                                         </g>
-                                        <g
-                                          class="mafs-shadow"
-                                        />
                                       </g>
                                     </svg>
                                     <g
@@ -11249,6 +11813,7 @@ table: [[☃ table 1]]
                                       <circle
                                         cx="72"
                                         cy="-72"
+                                        data-id="point"
                                         r="6"
                                         style="fill: var(--wb-semanticColor-learning-math-foreground-blue); opacity: 1; stroke: var(--wb-semanticColor-learning-math-foreground-blue); stroke-width: 2;"
                                       />

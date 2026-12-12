@@ -13,7 +13,7 @@ import type {
     MafsGraphProps,
     SegmentGraphState,
 } from "../types";
-import type {vec} from "mafs";
+import type {vec} from "@khanacademy/perseus-graph-logic";
 
 export function renderSegmentGraph(
     state: SegmentGraphState,
