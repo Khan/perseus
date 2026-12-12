@@ -12,6 +12,7 @@
 // The web package exports none of its test data, so it's imported by path.
 /* eslint-disable import/no-relative-packages */
 // Must come first: see seed-random.ts.
+// eslint-disable-next-line import/no-unassigned-import
 import "./seed-random";
 
 import fs from "node:fs";
