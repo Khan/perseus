@@ -9,7 +9,8 @@
         "export:web": "node scripts/copy-canvaskit.js && expo export --platform web",
         "export:android": "expo export --platform android",
         "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
-        "test": "jest"
+        "test": "jest",
+        "e2e": "pnpm export:web && playwright test --config playwright.config.ts"
     },
     "dependencies": {
         "@expo-google-fonts/lato": "^0.4.1",
@@ -52,6 +53,7 @@
         "zustand": "^5.0.0"
     },
     "devDependencies": {
+        "@playwright/test": "catalog:toolDeps",
         "@react-native/jest-preset": "0.88.2",
         "@testing-library/react-native": "^14.1.1",
         "@types/jest": "^30.0.0",

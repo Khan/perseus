@@ -1,3 +1,4 @@
 public/canvaskit.wasm
 dist/
 .expo/
+test-results/
