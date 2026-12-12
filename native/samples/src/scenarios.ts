@@ -153,6 +153,28 @@ export const scenarios: ReadonlyArray<Scenario> = [
         expectedScore: {type: "points", earned: 1, total: 1},
     },
     {
+        id: "dropdown/with-math/wrong",
+        description: "Picking a wrong option scores no points",
+        itemId: "dropdown/with-math",
+        steps: [
+            {
+                widgetId: "dropdown 1",
+                action: {type: "select-option", optionIndex: 2},
+                expectedUserInput: {value: 2},
+            },
+        ],
+        expectedEmptyWidgets: [],
+        expectedScore: {type: "points", earned: 0, total: 1},
+    },
+    {
+        id: "dropdown/basic/empty",
+        description: "Checking with no option picked is invalid",
+        itemId: "dropdown/basic",
+        steps: [],
+        expectedEmptyWidgets: ["dropdown 1"],
+        expectedScore: {type: "invalid"},
+    },
+    {
         id: "radio/single-select/change-answer",
         description: "Changing a single-select answer keeps only the last",
         itemId: "radio/single-select",

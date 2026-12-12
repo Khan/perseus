@@ -40,4 +40,5 @@ export const strings = {
     choices: "Choices:",
     correctExcited: "Correct!",
     hideAnswersToggleLabel: "Hide answer choices",
+    selectAnAnswer: "Select an answer",
 } as const;

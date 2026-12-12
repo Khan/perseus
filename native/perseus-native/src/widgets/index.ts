@@ -1,3 +1,4 @@
+import {dropdownWidget} from "./dropdown/dropdown";
 import {explanationWidget} from "./explanation/explanation";
 import {expressionWidget} from "./expression/expression";
 import {imageWidget} from "./image/image";
@@ -14,4 +15,5 @@ export function registerAllWidgets(): void {
     registerWidget(imageWidget);
     registerWidget(explanationWidget);
     registerWidget(labelImageWidget);
+    registerWidget(dropdownWidget);
 }

@@ -6,8 +6,8 @@ import {ContentImage} from "../../content/content-image";
 import {Renderer} from "../../renderer";
 import {useItemStore, useWidgetInput} from "../../store/hooks";
 import {strings} from "../../strings";
-import {ChoiceIndicator} from "../../ui/choice-indicator";
 import {Sheet} from "../../ui/sheet";
+import {SheetChoices} from "../../ui/sheet-choices";
 import {colors, spacing, typography} from "../../ui/theme";
 import {Toggle} from "../../ui/toggle";
 
@@ -140,48 +140,17 @@ function LabelImage({
                 title={openIndex == null ? "" : markers[openIndex]?.label}
                 onClose={() => setOpenMarker(null)}
             >
-                <View role={multipleAnswers ? "list" : "radiogroup"}>
-                    {openIndex == null
-                        ? null
-                        : choices.map((choice, i) => {
-                              const checked =
-                                  selectedFor(openIndex).includes(choice);
-                              return (
-                                  <Pressable
-                                      key={i}
-                                      testID={`label-image-${widgetId}-choice-${i}`}
-                                      role={
-                                          multipleAnswers ? "checkbox" : "radio"
-                                      }
-                                      aria-checked={checked}
-                                      onPress={() =>
-                                          onChoose(openIndex, choice)
-                                      }
-                                      style={({pressed}) => [
-                                          styles.choice,
-                                          i === 0 ? null : styles.divider,
-                                          pressed ? styles.pressed : null,
-                                      ]}
-                                  >
-                                      <ChoiceIndicator
-                                          shape={
-                                              multipleAnswers
-                                                  ? "square"
-                                                  : "circle"
-                                          }
-                                          checked={checked}
-                                      />
-                                      <View style={styles.choiceContent}>
-                                          <Renderer
-                                              content={choice}
-                                              blockMathAlign="start"
-                                              tightEnd
-                                          />
-                                      </View>
-                                  </Pressable>
-                              );
-                          })}
-                </View>
+                {openIndex == null ? null : (
+                    <SheetChoices
+                        choices={choices}
+                        isChecked={(i) =>
+                            selectedFor(openIndex).includes(choices[i])
+                        }
+                        multiple={multipleAnswers}
+                        onPress={(i) => onChoose(openIndex, choices[i])}
+                        testIDPrefix={`label-image-${widgetId}-choice`}
+                    />
+                )}
             </Sheet>
         </View>
     );
@@ -350,17 +319,4 @@ const styles = StyleSheet.create({
         paddingHorizontal: spacing.small,
         paddingVertical: 2,
     },
-    choice: {
-        flexDirection: "row",
-        alignItems: "center",
-        gap: spacing.small,
-        paddingVertical: spacing.small,
-        minHeight: 48,
-    },
-    divider: {
-        borderTopWidth: StyleSheet.hairlineWidth,
-        borderTopColor: colors.faintBorder,
-    },
-    pressed: {backgroundColor: colors.offWhite},
-    choiceContent: {flex: 1},
 });
