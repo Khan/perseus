@@ -785,6 +785,9 @@ importers:
       '@khanacademy/perseus-core':
         specifier: workspace:*
         version: link:../../packages/perseus-core
+      '@khanacademy/perseus-graph-logic':
+        specifier: workspace:*
+        version: link:../../packages/perseus-graph-logic
       '@khanacademy/perseus-score':
         specifier: workspace:*
         version: link:../../packages/perseus-score
@@ -794,6 +797,9 @@ importers:
       '@khanacademy/pure-markdown':
         specifier: workspace:*
         version: link:../../packages/pure-markdown
+      '@khanacademy/wonder-stuff-core':
+        specifier: catalog:devDeps
+        version: 3.0.0
       '@math-blocks/editor':
         specifier: ^0.3.1
         version: 0.3.1
@@ -803,6 +809,9 @@ importers:
       '@math-blocks/typesetter':
         specifier: ^0.2.3
         version: 0.2.3
+      underscore:
+        specifier: catalog:devDeps
+        version: 1.4.4
       zustand:
         specifier: ^5.0.0
         version: 5.1.0(@types/react@19.2.18)(react@19.3.0)(use-sync-external-store@1.6.0(react@19.3.0))

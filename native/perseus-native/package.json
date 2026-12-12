@@ -12,12 +12,15 @@
         "@internal/perseus-native-samples": "workspace:*",
         "@khanacademy/kmath": "workspace:*",
         "@khanacademy/perseus-core": "workspace:*",
+        "@khanacademy/perseus-graph-logic": "workspace:*",
         "@khanacademy/perseus-score": "workspace:*",
         "@khanacademy/perseus-tex": "workspace:*",
         "@khanacademy/pure-markdown": "workspace:*",
+        "@khanacademy/wonder-stuff-core": "catalog:devDeps",
         "@math-blocks/editor": "^0.3.1",
         "@math-blocks/tex": "^0.4.1",
         "@math-blocks/typesetter": "^0.2.3",
+        "underscore": "catalog:devDeps",
         "zustand": "^5.0.0"
     },
     "peerDependencies": {
