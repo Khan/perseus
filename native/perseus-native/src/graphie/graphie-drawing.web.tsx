@@ -1,9 +1,9 @@
-import {Skia} from "@shopify/react-native-skia";
 import * as React from "react";
 import {Image, PixelRatio, View} from "react-native";
 
-import type {Bounds, GraphieLabels} from "./graphie-labels";
-import type {SkPicture} from "@shopify/react-native-skia";
+import {pictureToDataUri} from "../ui/picture-to-data-uri";
+
+import type {GraphieLabels} from "./graphie-labels";
 
 type Props = {
     readonly svg: string;
@@ -12,34 +12,6 @@ type Props = {
     readonly height: number;
     readonly labels: GraphieLabels | null;
 };
-
-/**
- * Draws a picture on the CPU into a PNG. Skia.Surface.Make is a raster
- * surface, so it uses none of the browser's WebGL contexts.
- */
-function pictureToDataUri(
-    picture: SkPicture,
-    bounds: Bounds,
-    scale: number,
-): string | null {
-    const surface = Skia.Surface.Make(
-        Math.max(1, Math.ceil(bounds.width * scale)),
-        Math.max(1, Math.ceil(bounds.height * scale)),
-    );
-    if (!surface) {
-        return null;
-    }
-    const canvas = surface.getCanvas();
-    canvas.scale(scale, scale);
-    canvas.translate(-bounds.x, -bounds.y);
-    canvas.drawPicture(picture);
-    surface.flush();
-    const image = surface.makeImageSnapshot();
-    const base64 = image.encodeToBase64();
-    image.dispose();
-    surface.dispose();
-    return `data:image/png;base64,${base64}`;
-}
 
 /**
  * A graphie on the web. Each Skia canvas on the web takes one of the

@@ -788,6 +788,9 @@ importers:
       '@khanacademy/perseus-graph-logic':
         specifier: workspace:*
         version: link:../../packages/perseus-graph-logic
+      '@khanacademy/perseus-graph-scene':
+        specifier: workspace:*
+        version: link:../../packages/perseus-graph-scene
       '@khanacademy/perseus-score':
         specifier: workspace:*
         version: link:../../packages/perseus-score
