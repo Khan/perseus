@@ -19,6 +19,7 @@ export {
 } from "./store/hooks";
 export {registerWidget, getWidget, isWidgetInline} from "./widgets/registry";
 export {colors, spacing, typography} from "./ui/theme";
+export {TEXT_FONT_FAMILY, TextFontsProvider} from "./ui/text-fonts";
 
 export type {
     ItemState,

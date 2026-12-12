@@ -2,6 +2,8 @@ import * as Lato from "@expo-google-fonts/lato";
 import stixTwoMath from "@math-blocks/fonts/native/stix-two-math";
 import {FontDataContext} from "@math-blocks/react-common";
 import {loadMathFont} from "@math-blocks/react-native/expo";
+import {TEXT_FONT_FAMILY, TextFontsProvider} from "@khanacademy/perseus-native";
+import {useFonts as useSkiaFonts} from "@shopify/react-native-skia";
 import {useFonts} from "expo-font";
 import * as React from "react";
 import {ActivityIndicator, StyleSheet, Text, View} from "react-native";
@@ -29,6 +31,14 @@ const TEXT_FONTS = {
 };
 
 /**
+ * Lato again, for text that Skia draws, such as graphie labels. Skia can't
+ * use the fonts expo-font loads.
+ */
+const SKIA_TEXT_FONTS = {
+    [TEXT_FONT_FAMILY]: [Lato.Lato_400Regular, Lato.Lato_700Bold],
+};
+
+/**
  * Loads the text and math fonts and provides the math font to
  * math-blocks, showing a spinner until they're ready.
  */
@@ -36,6 +46,7 @@ export function MathFontProvider({children}: {children: React.ReactNode}) {
     const [fontData, setFontData] = React.useState<FontData | null>(null);
     const [error, setError] = React.useState<string | null>(null);
     const [textFontsLoaded, textFontError] = useFonts(TEXT_FONTS);
+    const skiaTextFonts = useSkiaFonts(SKIA_TEXT_FONTS);
 
     React.useEffect(() => {
         loadMathFont(stixTwoMath, GLYPH_GROUPS).then(setFontData, (e) =>
@@ -57,7 +68,7 @@ export function MathFontProvider({children}: {children: React.ReactNode}) {
             </View>
         );
     }
-    if (!fontData || !textFontsLoaded) {
+    if (!fontData || !textFontsLoaded || !skiaTextFonts) {
         return (
             <View style={styles.center}>
                 <ActivityIndicator />
@@ -66,7 +77,9 @@ export function MathFontProvider({children}: {children: React.ReactNode}) {
     }
     return (
         <FontDataContext.Provider value={fontData}>
-            {children}
+            <TextFontsProvider fonts={skiaTextFonts}>
+                {children}
+            </TextFontsProvider>
         </FontDataContext.Provider>
     );
 }

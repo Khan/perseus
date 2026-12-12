@@ -677,11 +677,11 @@ importers:
         specifier: ^0.3.1
         version: 0.3.1
       '@math-blocks/react-common':
-        specifier: ^0.0.1
-        version: 0.0.1(react@19.3.0)
+        specifier: ^0.0.2
+        version: 0.0.2(react@19.3.0)
       '@math-blocks/react-native':
-        specifier: ^0.1.0
-        version: 0.1.0(@shopify/react-native-skia@2.14.0(89c8563a58fb661646f9b37fd41557b2))(expo-asset@58.0.21(expo@58.1.2)(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@5.9.3))(expo@58.1.2)(react-native-gesture-handler@3.3.0(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+        specifier: ^0.1.1
+        version: 0.1.1(@shopify/react-native-skia@2.14.0(89c8563a58fb661646f9b37fd41557b2))(expo-asset@58.0.21(expo@58.1.2)(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@5.9.3))(expo@58.1.2)(react-native-gesture-handler@3.3.0(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       '@math-blocks/tex':
         specifier: ^0.4.1
         version: 0.4.1
@@ -801,8 +801,8 @@ importers:
         specifier: ^0.4.1
         version: 0.4.1
       '@math-blocks/typesetter':
-        specifier: ^0.2.2
-        version: 0.2.2
+        specifier: ^0.2.3
+        version: 0.2.3
       zustand:
         specifier: ^5.0.0
         version: 5.1.0(@types/react@19.2.18)(react@19.3.0)(use-sync-external-store@1.6.0(react@19.3.0))
@@ -814,11 +814,11 @@ importers:
         specifier: ^0.3.1
         version: 0.3.1
       '@math-blocks/react-common':
-        specifier: ^0.0.1
-        version: 0.0.1(react@19.3.0)
+        specifier: ^0.0.2
+        version: 0.0.2(react@19.3.0)
       '@math-blocks/react-native':
-        specifier: ^0.1.0
-        version: 0.1.0(@shopify/react-native-skia@2.14.0(89c8563a58fb661646f9b37fd41557b2))(expo-asset@58.0.21(expo@58.1.2)(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@5.9.3))(expo@58.1.2)(react-native-gesture-handler@3.3.0(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+        specifier: ^0.1.1
+        version: 0.1.1(@shopify/react-native-skia@2.14.0(89c8563a58fb661646f9b37fd41557b2))(expo-asset@58.0.21(expo@58.1.2)(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@5.9.3))(expo@58.1.2)(react-native-gesture-handler@3.3.0(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       '@react-native/jest-preset':
         specifier: 0.88.2
         version: 0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)
@@ -3013,13 +3013,13 @@ packages:
   '@math-blocks/parser@0.2.0':
     resolution: {integrity: sha512-vDTpRSQ/dtk3mLsPKdRVqyhqZk1k4xJDauJuH9X49TxiC9NaS0wDwVxKZF/kuB0+nuxvBOfLHFCbNaZPLjFD4g==}
 
-  '@math-blocks/react-common@0.0.1':
-    resolution: {integrity: sha512-O4UpVIXKmcgA9sOI0cLXcqOXtUqbHtMAUsktXqytAKxJ50imcmRevy1OA4CsCi607SOA30q7mtKxTNuVHKuCvg==}
+  '@math-blocks/react-common@0.0.2':
+    resolution: {integrity: sha512-z9Ot9sjW1VIRGFWqGS7SsFubLPeRo+LkAaW+8yzCRVbam08zOZWpELGnf1Mvejxw1okXvyfW4fufAGb2Lkf+fg==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
-  '@math-blocks/react-native@0.1.0':
-    resolution: {integrity: sha512-H2qu7BM2/YZf6dF1ncvgA7QhiBnyJNT7ARrI1cUOX/Sg2O8MPrCey8E+2CD8oCnun5L3W4zy2+HHbraJhrkmCg==}
+  '@math-blocks/react-native@0.1.1':
+    resolution: {integrity: sha512-WrFlYK/EeIohHDbUzUubLP75H0TEk6JcU+tViV11CLC2F0UFQDqCEjWSHVaJxy0bepfHb2t1+Sj/SyADbY0/0w==}
     peerDependencies:
       '@shopify/react-native-skia': '>=2.14.0'
       expo: '>=58.0.0'
@@ -3039,8 +3039,8 @@ packages:
   '@math-blocks/tex@0.4.1':
     resolution: {integrity: sha512-+tb6NgZWFVuyLeu1+9v4gjn9sfvirCqeHUusUNmzpEN25WKQBPfiBHl/AXoAgnYAg7gG8jHE+Zc7aIMX8BUVyw==}
 
-  '@math-blocks/typesetter@0.2.2':
-    resolution: {integrity: sha512-l6iasQ2j7Ljk5TNVZxcbXynEO86dEW62wHVtYUex+k8YpPbEvip4jRjU03CdvZJxVJeVjdBX3K9b6jjr9ubplg==}
+  '@math-blocks/typesetter@0.2.3':
+    resolution: {integrity: sha512-9y7sV9dipvHZxBcgg9mWgdOpXXMkyKUmi3rIuCzNHuEeoiYmInRER4KgIxNeg0u85GaOG9iOl8rhnSgNedN+0A==}
 
   '@mdx-js/react@3.1.0':
     resolution: {integrity: sha512-QjHtSaoameoalGnKDT3FoIl4+9RwyTmo9ZJGBdLOks/YOiWHoRDI3PUwEzOE7kEmGcV3AFcp9K6dYu9rEuKLAQ==}
@@ -12835,21 +12835,22 @@ snapshots:
 
   '@math-blocks/parser@0.2.0': {}
 
-  '@math-blocks/react-common@0.0.1(react@19.3.0)':
+  '@math-blocks/react-common@0.0.2(react@19.3.0)':
     dependencies:
       '@math-blocks/editor': 0.3.1
       '@math-blocks/opentype': 0.3.1
       '@math-blocks/tex': 0.4.1
+      '@math-blocks/typesetter': 0.2.3
       react: 19.3.0
 
-  '@math-blocks/react-native@0.1.0(@shopify/react-native-skia@2.14.0(89c8563a58fb661646f9b37fd41557b2))(expo-asset@58.0.21(expo@58.1.2)(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@5.9.3))(expo@58.1.2)(react-native-gesture-handler@3.3.0(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)':
+  '@math-blocks/react-native@0.1.1(@shopify/react-native-skia@2.14.0(89c8563a58fb661646f9b37fd41557b2))(expo-asset@58.0.21(expo@58.1.2)(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@5.9.3))(expo@58.1.2)(react-native-gesture-handler@3.3.0(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)':
     dependencies:
       '@math-blocks/core': 0.2.0
       '@math-blocks/editor': 0.3.1
       '@math-blocks/opentype': 0.3.1
-      '@math-blocks/react-common': 0.0.1(react@19.3.0)
+      '@math-blocks/react-common': 0.0.2(react@19.3.0)
       '@math-blocks/tex': 0.4.1
-      '@math-blocks/typesetter': 0.2.2
+      '@math-blocks/typesetter': 0.2.3
       '@shopify/react-native-skia': 2.14.0(89c8563a58fb661646f9b37fd41557b2)
       react: 19.3.0
       react-native: 0.88.2(@babel/core@7.28.6(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.3.0)(supports-color@8.1.1)
@@ -12868,7 +12869,7 @@ snapshots:
       '@math-blocks/core': 0.2.0
       '@math-blocks/editor': 0.3.1
 
-  '@math-blocks/typesetter@0.2.2':
+  '@math-blocks/typesetter@0.2.3':
     dependencies:
       '@math-blocks/core': 0.2.0
       '@math-blocks/editor': 0.3.1
