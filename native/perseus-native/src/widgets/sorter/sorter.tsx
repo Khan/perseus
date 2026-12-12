@@ -41,6 +41,18 @@ type Move = {readonly tileId: string; readonly fromBlankId?: string};
 
 type Rect = {x: number; y: number; width: number; height: number};
 
+/**
+ * The card being dragged, drawn in a layer over the whole widget: where
+ * the card was when the drag started, relative to the widget, and the
+ * card's offset from there.
+ */
+type Drag = {
+    readonly tileId: string;
+    readonly content: string;
+    readonly rect: Rect;
+    readonly offset: Animated.ValueXY;
+};
+
 type SorterState = {
     /** The cards in the bank's order: the start input's shuffle. */
     readonly bank: ReadonlyArray<string>;
@@ -86,6 +98,11 @@ function Sorter({
     const blankViews = React.useRef(
         new Map<string, React.ComponentRef<typeof View>>(),
     );
+    const containerRef = React.useRef<React.ComponentRef<typeof View>>(null);
+    const [drag, setDrag] = React.useState<Drag | null>(null);
+    // The drag that's under way, so a measure that comes back after its
+    // drag has ended doesn't show the card again.
+    const dragToken = React.useRef<object | null>(null);
 
     // A reset or restore replaces the input: start again from it.
     if (state.input !== input) {
@@ -161,6 +178,43 @@ function Sorter({
         }
     }
 
+    /**
+     * Shows the dragged card in the layer over the widget, and hides it
+     * where it was. A card moved where it sits could draw under the views
+     * after its parent, such as the bank under a card dragged out of a
+     * blank, since zIndex only orders views with the same parent.
+     */
+    function startDrag(
+        tileId: string,
+        view: React.ComponentRef<typeof View> | null,
+        offset: Animated.ValueXY,
+    ) {
+        measureBlanks();
+        const token = {};
+        dragToken.current = token;
+        const container = containerRef.current;
+        if (view == null || container == null) {
+            return;
+        }
+        container.measureInWindow((cx, cy) =>
+            view.measureInWindow((x, y, width, height) => {
+                if (dragToken.current === token) {
+                    setDrag({
+                        tileId,
+                        content: contentOf(tileId),
+                        rect: {x: x - cx, y: y - cy, width, height},
+                        offset,
+                    });
+                }
+            }),
+        );
+    }
+
+    function endDrag() {
+        dragToken.current = null;
+        setDrag(null);
+    }
+
     function onDrop(m: Move, point: {x: number; y: number}) {
         for (const [blankId, r] of blankRects.current) {
             if (
@@ -186,6 +240,7 @@ function Sorter({
             move: m,
             content: contentOf(m.tileId),
             selected: selected?.tileId === m.tileId,
+            hidden: drag?.tileId === m.tileId,
             disabled,
             actions: [
                 ...targets.map((id) => ({
@@ -201,7 +256,11 @@ function Sorter({
                     ? clear(m.fromBlankId)
                     : move(m, name),
             onPress: () => onTilePress(m),
-            onDragStart: measureBlanks,
+            onDragStart: (
+                view: React.ComponentRef<typeof View> | null,
+                offset: Animated.ValueXY,
+            ) => startDrag(m.tileId, view, offset),
+            onDragEnd: endDrag,
             onDrop: (point: {x: number; y: number}) => onDrop(m, point),
         };
     }
@@ -209,7 +268,7 @@ function Sorter({
     const bankTiles = tileIds.filter((id) => isTileInBank(placements, id, 1));
 
     return (
-        <View style={styles.container}>
+        <View ref={containerRef} style={styles.container}>
             <LegendLabel legend={options.legend} which="start" />
             <View
                 role="list"
@@ -284,6 +343,37 @@ function Sorter({
                     ))}
                 </View>
             </View>
+            {drag != null ? (
+                <Animated.View
+                    testID={`${widgetId}-drag-layer`}
+                    pointerEvents="none"
+                    aria-hidden
+                    style={[
+                        styles.dragLayer,
+                        {
+                            left: drag.rect.x,
+                            top: drag.rect.y,
+                            width: drag.rect.width,
+                            height: drag.rect.height,
+                            transform: drag.offset.getTranslateTransform(),
+                        },
+                    ]}
+                >
+                    <View
+                        style={[
+                            styles.tile,
+                            styles.tileDragging,
+                            styles.dragLayerTile,
+                        ]}
+                    >
+                        <Renderer
+                            content={drag.content}
+                            fontSize={16}
+                            tightEnd
+                        />
+                    </View>
+                </Animated.View>
+            ) : null}
         </View>
     );
 }
@@ -311,32 +401,41 @@ type TileProps = {
     move: Move;
     content: string;
     selected: boolean;
+    /** Drawn in the drag layer for now, so hidden here. */
+    hidden: boolean;
     disabled: boolean;
     actions: ReadonlyArray<{name: string; label: string}>;
     onAction: (name: string) => void;
     onPress: () => void;
-    onDragStart: () => void;
+    onDragStart: (
+        view: React.ComponentRef<typeof View> | null,
+        offset: Animated.ValueXY,
+    ) => void;
+    onDragEnd: () => void;
     onDrop: (point: {x: number; y: number}) => void;
 };
 
 /**
- * A card. Mid-drag it follows the finger through an Animated value, so
- * the drag renders nothing; the drop is decided when the finger lifts.
+ * A card. Mid-drag the widget draws a copy of it in a layer on top, which
+ * follows the finger through an Animated value, so moving renders
+ * nothing; the drop is decided when the finger lifts.
  */
 function Tile({
     widgetId,
     move,
     content,
     selected,
+    hidden,
     disabled,
     actions,
     onAction,
     onPress,
     onDragStart,
+    onDragEnd,
     onDrop,
 }: TileProps) {
     const offset = React.useRef(new Animated.ValueXY()).current;
-    const [dragging, setDragging] = React.useState(false);
+    const viewRef = React.useRef<React.ComponentRef<typeof View>>(null);
     const pan = usePanGesture(
         useStableConfig({
             runOnJS: true,
@@ -344,29 +443,21 @@ function Tile({
             enabled: !disabled,
             minDistance: 6,
             testID: `${widgetId}-${move.tileId}-drag`,
-            onActivate: () => {
-                setDragging(true);
-                onDragStart();
-            },
+            onActivate: () => onDragStart(viewRef.current, offset),
             onUpdate: (e: {translationX: number; translationY: number}) =>
                 offset.setValue({x: e.translationX, y: e.translationY}),
             onDeactivate: (e: {absoluteX: number; absoluteY: number}) =>
                 onDrop({x: e.absoluteX, y: e.absoluteY}),
             onFinalize: () => {
                 offset.setValue({x: 0, y: 0});
-                setDragging(false);
+                onDragEnd();
             },
         }),
     );
 
     return (
         <GestureDetector gesture={pan}>
-            <Animated.View
-                style={[
-                    dragging ? styles.dragging : null,
-                    {transform: offset.getTranslateTransform()},
-                ]}
-            >
+            <View ref={viewRef} style={hidden ? styles.hidden : null}>
                 <Pressable
                     testID={`${widgetId}-${move.tileId}`}
                     role="button"
@@ -379,15 +470,11 @@ function Tile({
                         onAction(e.nativeEvent.actionName)
                     }
                     onPress={onPress}
-                    style={[
-                        styles.tile,
-                        selected ? styles.tileSelected : null,
-                        dragging ? styles.tileDragging : null,
-                    ]}
+                    style={[styles.tile, selected ? styles.tileSelected : null]}
                 >
                     <Renderer content={content} fontSize={16} tightEnd />
                 </Pressable>
-            </Animated.View>
+            </View>
         </GestureDetector>
     );
 }
@@ -449,6 +536,9 @@ const styles = StyleSheet.create({
     },
     tileSelected: {borderColor: colors.blue, borderWidth: 2},
     tileDragging: {borderColor: colors.blue},
-    dragging: {zIndex: 10},
+    hidden: {opacity: 0},
+    // Last in the widget, so it draws over the blanks and the bank.
+    dragLayer: {position: "absolute"},
+    dragLayerTile: {flex: 1},
     error: {color: colors.red, fontSize: 15},
 });
