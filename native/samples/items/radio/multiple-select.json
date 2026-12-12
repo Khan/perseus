@@ -16,22 +16,22 @@
                     "choices": [
                         {
                             "content": "$x=-6$",
-                            "id": "radio-choice-0.981233475808277",
+                            "id": "radio-choice-0.388584918808192",
                             "correct": false
                         },
                         {
                             "content": "$x=4$",
-                            "id": "radio-choice-0.3419185256289401",
+                            "id": "radio-choice-0.5480471786577255",
                             "correct": false
                         },
                         {
                             "content": "$x=7$",
-                            "id": "radio-choice-0.5227809145022424",
+                            "id": "radio-choice-0.46612322330474854",
                             "correct": false
                         },
                         {
                             "content": "There is no such input value.",
-                            "id": "radio-choice-0.09371301796450471",
+                            "id": "radio-choice-0.9943393093999475",
                             "correct": true,
                             "isNoneOfTheAbove": true
                         }

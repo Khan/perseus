@@ -16,25 +16,25 @@
                     "choices": [
                         {
                             "content": "$-8$ and $8$",
-                            "id": "radio-choice-0.20322993369926",
+                            "id": "radio-choice-0.32687550294212997",
                             "correct": false,
                             "rationale": "The square root operation ($\\sqrt{\\phantom{x}}$) calculates *only* the positive square root when performed on a number, so $x$ is equal to *only* $8$."
                         },
                         {
                             "content": "$-8$",
-                            "id": "radio-choice-0.1424675356278704",
+                            "id": "radio-choice-0.6826027217321098",
                             "correct": false,
                             "rationale": "While $(-8)^2=64$, the square root operation ($\\sqrt{\\phantom{x}}$) calculates *only* the positive square root when performed on a number."
                         },
                         {
                             "content": "$8$",
-                            "id": "radio-choice-0.6393975856802263",
+                            "id": "radio-choice-0.5314591128844768",
                             "correct": true,
                             "rationale": "$8$ is the positive square root of $64$."
                         },
                         {
                             "content": "No value of $x$ satisfies the equation.",
-                            "id": "radio-choice-0.24248715944974664",
+                            "id": "radio-choice-0.21594200655817986",
                             "correct": false,
                             "rationale": "$8$ satisfies the equation."
                         }

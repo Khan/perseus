@@ -31,25 +31,25 @@
                                         "choices": [
                                             {
                                                 "content": "Incorrect",
-                                                "id": "radio-choice-0.25125078845967774",
+                                                "id": "radio-choice-0.0164932357147336",
                                                 "correct": false,
                                                 "rationale": "This is not the correct answer."
                                             },
                                             {
                                                 "content": "Incorrect",
-                                                "id": "radio-choice-0.2200915239839103",
+                                                "id": "radio-choice-0.6392460397910327",
                                                 "correct": false,
                                                 "rationale": "This is not the correct answer."
                                             },
                                             {
                                                 "content": "Correct",
-                                                "id": "radio-choice-0.9927371172855906",
+                                                "id": "radio-choice-0.2504511415027082",
                                                 "correct": true,
                                                 "rationale": "This is the correct answer."
                                             },
                                             {
                                                 "content": "Incorrect",
-                                                "id": "radio-choice-0.7761378291824386",
+                                                "id": "radio-choice-0.4223777682054788",
                                                 "correct": false,
                                                 "rationale": "This is not the correct answer."
                                             }
@@ -81,31 +81,31 @@
                                         "choices": [
                                             {
                                                 "content": "Hola",
-                                                "id": "radio-choice-0.1050260227459403",
+                                                "id": "radio-choice-0.5906901974231005",
                                                 "correct": true,
                                                 "rationale": "The Spanish-speaking countries typically say Hola."
                                             },
                                             {
                                                 "content": "Hey",
-                                                "id": "radio-choice-0.4137310635854661",
+                                                "id": "radio-choice-0.8369336591567844",
                                                 "correct": true,
                                                 "rationale": "This is used to attract someone's attention."
                                             },
                                             {
                                                 "content": "Hi",
-                                                "id": "radio-choice-0.43816888478491967",
+                                                "id": "radio-choice-0.23507591942325234",
                                                 "correct": true,
                                                 "rationale": "This is used as friendly greeting."
                                             },
                                             {
                                                 "content": "Goodbye",
-                                                "id": "radio-choice-0.3290783530099406",
+                                                "id": "radio-choice-0.980845961952582",
                                                 "correct": false,
                                                 "rationale": "Some people like to say Goodbye."
                                             },
                                             {
                                                 "content": "None of these",
-                                                "id": "radio-choice-0.37255304832453673",
+                                                "id": "radio-choice-0.8608870944008231",
                                                 "correct": false,
                                                 "isNoneOfTheAbove": true
                                             }
