@@ -26,4 +26,6 @@ export type ContentContext = {
      * as in a radio choice, where it stands for a short answer.
      */
     readonly blockMathAlign: "center" | "start";
+    /** Where lines of text sit, such as centred for an image's title. */
+    readonly textAlign: "start" | "center";
 };

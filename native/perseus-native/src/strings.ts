@@ -32,4 +32,7 @@ export const strings = {
     piExample: "a multiple of pi (like $2/3\\ \\text{pi}$ or $5\\ \\text{pi}$)",
     yourAnswer: "**Your answer should be** ",
     yourAnswerCanBe: "**Your answer can be** ",
+    imageExploreButton: "Explore image",
+    imageExploreButtonAriaLabel: "Explore image and description",
+    imageDescriptionLabel: "Description",
 } as const;

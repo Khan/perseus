@@ -42,6 +42,8 @@ type Props = {
      * a box of its own, like a radio choice.
      */
     readonly tightEnd?: boolean;
+    /** Where lines of text sit: at the start, or centred. */
+    readonly textAlign?: "start" | "center";
 };
 
 const NO_WIDGETS: PerseusWidgetsMap = {};
@@ -63,6 +65,7 @@ export const Renderer = React.memo(function Renderer({
     color = colors.text,
     blockMathAlign = "center",
     tightEnd = false,
+    textAlign = "start",
 }: Props) {
     const tree = parseContent(content);
     // The web renderer numbers widgets in the order they come in content.
@@ -87,8 +90,17 @@ export const Renderer = React.memo(function Renderer({
             ),
             color,
             blockMathAlign,
+            textAlign,
         }),
-        [widgets, widgetIds, images, fontSize, color, blockMathAlign],
+        [
+            widgets,
+            widgetIds,
+            images,
+            fontSize,
+            color,
+            blockMathAlign,
+            textAlign,
+        ],
     );
 
     return (

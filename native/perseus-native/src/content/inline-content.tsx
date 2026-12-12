@@ -294,7 +294,16 @@ export function InlineContent({
     });
     endAtom(false);
 
-    return <View style={styles.lines}>{lines}</View>;
+    return (
+        <View
+            style={[
+                styles.lines,
+                context.textAlign === "center" ? styles.centered : null,
+            ]}
+        >
+            {lines}
+        </View>
+    );
 }
 
 const styles = StyleSheet.create({
@@ -303,6 +312,7 @@ const styles = StyleSheet.create({
         flexWrap: "wrap",
         alignItems: "baseline",
     },
+    centered: {justifyContent: "center"},
     atom: {flexDirection: "row", alignItems: "baseline"},
     lineBreak: {width: "100%", height: 0},
     blockPiece: {width: "100%"},
