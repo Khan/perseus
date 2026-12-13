@@ -28,7 +28,7 @@
     "peerDependencies": {
         "@math-blocks/opentype": "^0.3.1",
         "@math-blocks/react-common": "^0.0.2",
-        "@math-blocks/react-native": "^0.1.1",
+        "@math-blocks/react-native": "^0.1.2",
         "@shopify/react-native-skia": "^2.14.0",
         "react": "^19.0.0",
         "react-native": ">=0.88.0",
@@ -39,7 +39,7 @@
         "@math-blocks/fonts": "^0.1.1",
         "@math-blocks/opentype": "^0.3.1",
         "@math-blocks/react-common": "^0.0.2",
-        "@math-blocks/react-native": "^0.1.1",
+        "@math-blocks/react-native": "^0.1.2",
         "@react-native/jest-preset": "0.88.2",
         "@shopify/react-native-skia": "2.14.0",
         "@testing-library/react-native": "^14.1.1",

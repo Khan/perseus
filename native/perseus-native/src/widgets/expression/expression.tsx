@@ -68,6 +68,9 @@ function Expression({
                 color={colors.text}
                 selectionColor={colors.selection}
                 selectionHandleColor={colors.blue}
+                // MathInput's default follows the device's color scheme,
+                // which can differ from the theme the math is drawn in.
+                loupeColor={colors.background}
                 placeholderColors={
                     Typesetter.SceneGraph.PLACEHOLDER_COLORS[scheme]
                 }

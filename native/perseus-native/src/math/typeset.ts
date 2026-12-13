@@ -1,5 +1,6 @@
 import {KA_MATH_COLORS, preprocessTex} from "@khanacademy/perseus-tex";
-import {parse, operators} from "@math-blocks/tex";
+import {typesetMath as typesetWithMathBlocks} from "@math-blocks/react-common";
+import {parse} from "@math-blocks/tex";
 import * as Typesetter from "@math-blocks/typesetter";
 
 import type {MathColors} from "@khanacademy/perseus-tex";
@@ -90,35 +91,21 @@ export type TypesetOptions = {
 };
 
 /**
- * Typesets `row` with the same context math-blocks' MathView builds, and
- * works out where its baseline is, so inline math can sit on the baseline
- * of the text around it.
- *
- * MathView doesn't report its baseline yet (math-blocks #1520), so this
- * typesets the math itself. The drawing is the size `getSceneSize` gives,
- * the same size MathView's canvas is.
+ * Typesets `row` as math-blocks' MathView does, and works out where its
+ * baseline is, so inline math can sit on the baseline of the text around
+ * it. The drawing is the size MathView's canvas is.
  */
 export function typesetMath(
     row: Editor.types.CharRow,
     fontData: FontData,
     {fontSize, display}: TypesetOptions,
 ): TypesetMath {
-    const scene = Typesetter.typeset(
-        row,
-        {
-            fontData,
-            baseFontSize: fontSize,
-            mathStyle: display
-                ? Typesetter.MathStyle.Display
-                : Typesetter.MathStyle.Text,
-            cramped: false,
-            renderMode: Typesetter.RenderMode.Static,
-            emptyRowPlaceholders: false,
-            operators,
-        },
-        {showActivePlaceholder: false},
-    );
-    const {width, height} = Typesetter.SceneGraph.getSceneSize(scene);
-    const descent = scene.content.bounds.depth;
-    return {scene, width, height, ascent: height - descent, descent};
+    const {scene, width, height, baseline} = typesetWithMathBlocks(row, {
+        fontData,
+        fontSize,
+        mathStyle: display
+            ? Typesetter.MathStyle.Display
+            : Typesetter.MathStyle.Text,
+    });
+    return {scene, width, height, ascent: baseline, descent: height - baseline};
 }
