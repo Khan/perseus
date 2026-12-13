@@ -3,7 +3,7 @@ import {
     darkColors,
     lightColors,
 } from "@khanacademy/perseus-native";
-import {MathProvider} from "@math-blocks/react-native";
+import {MATH_KEYPAD_STYLES, MathProvider} from "@math-blocks/react-native";
 import {DarkTheme, DefaultTheme, Stack, ThemeProvider} from "expo-router";
 import {StatusBar} from "expo-status-bar";
 import * as React from "react";
@@ -74,7 +74,10 @@ function Screens() {
             value={scheme === "dark" ? "dark" : "default"}
         >
             <ThemeProvider value={NAVIGATION_THEMES[scheme]}>
-                <MathProvider insets={insets}>
+                <MathProvider
+                    insets={insets}
+                    keypadStyle={MATH_KEYPAD_STYLES[scheme]}
+                >
                     <Stack
                         screenOptions={{
                             headerBackButtonDisplayMode: "minimal",

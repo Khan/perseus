@@ -96,5 +96,11 @@ const useStyles = createThemedStyles((colors) => ({
         fontSize: 14,
         marginBottom: spacing.xxSmall,
     },
-    input: {minWidth: 128},
+    // MathInput picks its colours from the device's setting, not the
+    // theme, so its box is given the theme's.
+    input: {
+        minWidth: 128,
+        backgroundColor: colors.background,
+        borderColor: colors.border,
+    },
 }));
