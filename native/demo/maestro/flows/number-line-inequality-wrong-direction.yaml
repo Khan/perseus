@@ -1,0 +1,26 @@
+# The right point but the wrong direction scores nothing
+# Generated from the scenario number-line/inequality/wrong-direction by
+# perseus-native/src/scenarios/maestro-flows.test.ts.
+appId: host.exp.Exponent
+---
+- openLink: "${APP_URL}/--/item/number-line/inequality?problemNum=0"
+- extendedWaitUntil:
+    visible:
+      id: "item-screen"
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      id: "number-line 1-line"
+- tapOn:
+    id: "number-line 1-line"
+    point: "41.8%,50%"
+- scrollUntilVisible:
+    element:
+      id: "check"
+- tapOn:
+    id: "check"
+- scrollUntilVisible:
+    element:
+      id: "score"
+- assertVisible:
+    text: '(?s).*"earned": 0,.*'

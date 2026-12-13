@@ -1,0 +1,70 @@
+# Filling the blanks in the wrong order scores nothing
+# Generated from the scenario sorter/basic/wrong by
+# perseus-native/src/scenarios/maestro-flows.test.ts.
+appId: host.exp.Exponent
+---
+- openLink: "${APP_URL}/--/item/sorter/basic?problemNum=0"
+- extendedWaitUntil:
+    visible:
+      id: "item-screen"
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      id: "sorter 1-tile-0"
+- tapOn:
+    id: "sorter 1-tile-0"
+- scrollUntilVisible:
+    element:
+      id: "sorter 1-blank-0-target"
+- tapOn:
+    id: "sorter 1-blank-0-target"
+- scrollUntilVisible:
+    element:
+      id: "sorter 1-tile-1"
+- tapOn:
+    id: "sorter 1-tile-1"
+- scrollUntilVisible:
+    element:
+      id: "sorter 1-blank-1-target"
+- tapOn:
+    id: "sorter 1-blank-1-target"
+- scrollUntilVisible:
+    element:
+      id: "sorter 1-tile-2"
+- tapOn:
+    id: "sorter 1-tile-2"
+- scrollUntilVisible:
+    element:
+      id: "sorter 1-blank-2-target"
+- tapOn:
+    id: "sorter 1-blank-2-target"
+- scrollUntilVisible:
+    element:
+      id: "sorter 1-tile-3"
+- tapOn:
+    id: "sorter 1-tile-3"
+- scrollUntilVisible:
+    element:
+      id: "sorter 1-blank-3-target"
+- tapOn:
+    id: "sorter 1-blank-3-target"
+- scrollUntilVisible:
+    element:
+      id: "sorter 1-tile-4"
+- tapOn:
+    id: "sorter 1-tile-4"
+- scrollUntilVisible:
+    element:
+      id: "sorter 1-blank-4-target"
+- tapOn:
+    id: "sorter 1-blank-4-target"
+- scrollUntilVisible:
+    element:
+      id: "check"
+- tapOn:
+    id: "check"
+- scrollUntilVisible:
+    element:
+      id: "score"
+- assertVisible:
+    text: '(?s).*"earned": 0,.*'

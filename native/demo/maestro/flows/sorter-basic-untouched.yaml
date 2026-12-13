@@ -1,0 +1,20 @@
+# Checking before filling the blanks is invalid
+# Generated from the scenario sorter/basic/untouched by
+# perseus-native/src/scenarios/maestro-flows.test.ts.
+appId: host.exp.Exponent
+---
+- openLink: "${APP_URL}/--/item/sorter/basic?problemNum=0"
+- extendedWaitUntil:
+    visible:
+      id: "item-screen"
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      id: "check"
+- tapOn:
+    id: "check"
+- scrollUntilVisible:
+    element:
+      id: "score"
+- assertVisible:
+    text: '(?s).*"type": "invalid".*'

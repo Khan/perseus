@@ -1,0 +1,60 @@
+# Labelling every dot correctly scores full points
+# Generated from the scenario label-image/text/all-correct by
+# perseus-native/src/scenarios/maestro-flows.test.ts.
+appId: host.exp.Exponent
+---
+- openLink: "${APP_URL}/--/item/label-image/text?problemNum=0"
+- extendedWaitUntil:
+    visible:
+      id: "item-screen"
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      id: "label-image-label-image 1-marker-0"
+- tapOn:
+    id: "label-image-label-image 1-marker-0"
+- scrollUntilVisible:
+    element:
+      id: "label-image-label-image 1-choice-3"
+- tapOn:
+    id: "label-image-label-image 1-choice-3"
+- scrollUntilVisible:
+    element:
+      id: "label-image-label-image 1-marker-1"
+- tapOn:
+    id: "label-image-label-image 1-marker-1"
+- scrollUntilVisible:
+    element:
+      id: "label-image-label-image 1-choice-0"
+- tapOn:
+    id: "label-image-label-image 1-choice-0"
+- scrollUntilVisible:
+    element:
+      id: "label-image-label-image 1-marker-2"
+- tapOn:
+    id: "label-image-label-image 1-marker-2"
+- scrollUntilVisible:
+    element:
+      id: "label-image-label-image 1-choice-2"
+- tapOn:
+    id: "label-image-label-image 1-choice-2"
+- scrollUntilVisible:
+    element:
+      id: "label-image-label-image 1-marker-3"
+- tapOn:
+    id: "label-image-label-image 1-marker-3"
+- scrollUntilVisible:
+    element:
+      id: "label-image-label-image 1-choice-1"
+- tapOn:
+    id: "label-image-label-image 1-choice-1"
+- scrollUntilVisible:
+    element:
+      id: "check"
+- tapOn:
+    id: "check"
+- scrollUntilVisible:
+    element:
+      id: "score"
+- assertVisible:
+    text: '(?s).*"earned": 1,.*'

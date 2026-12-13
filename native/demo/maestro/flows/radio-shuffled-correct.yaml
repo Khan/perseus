@@ -1,0 +1,25 @@
+# Choices are named by their place in the options, so a shuffle doesn't change which one a step selects
+# Generated from the scenario radio/shuffled/correct by
+# perseus-native/src/scenarios/maestro-flows.test.ts.
+appId: host.exp.Exponent
+---
+- openLink: "${APP_URL}/--/item/radio/shuffled?problemNum=3"
+- extendedWaitUntil:
+    visible:
+      id: "item-screen"
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      id: "radio-radio 1-choice-1"
+- tapOn:
+    id: "radio-radio 1-choice-1"
+- scrollUntilVisible:
+    element:
+      id: "check"
+- tapOn:
+    id: "check"
+- scrollUntilVisible:
+    element:
+      id: "score"
+- assertVisible:
+    text: '(?s).*"earned": 1,.*'
