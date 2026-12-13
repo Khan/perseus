@@ -21,6 +21,10 @@ change" where it's in code:
   `@khanacademy/wonder-blocks-theming`, which needs React 18 and aphrodite.
 - `JSX.` is `React.JSX.` for React 19's types.
 - `index.ts` exports only what was copied.
+- No require cycles: Banner, Button and Icon import what they need directly
+  rather than through `index.ts`, and the `Color` palette moved from
+  `core/color.ts` to `core/palette.ts` so `core/internal/color-utils.ts`
+  needn't import `color.ts`.
 
 The type scale uses the Lato font family (`Lato-Regular`, `Lato-Bold` and so
 on), which the host app must load. Without it, text falls back to the

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {Image, ImageProps, Platform} from 'react-native';
-import {useTheme} from '../';
+// Perseus Native change: not the '../' barrel (require cycle).
+import {useTheme} from '../core/use-theme';
 
 import {_defaultAccessibilityLabelForIcon, _images, icons} from './icon-assets';
 import {loadIcon} from './internal/icon-util';

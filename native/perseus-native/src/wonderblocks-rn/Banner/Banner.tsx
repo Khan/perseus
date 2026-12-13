@@ -1,13 +1,11 @@
 import * as React from 'react';
 import {View} from 'react-native';
-import {
-    Button,
-    Icon,
-    LabelSmall,
-    DefaultTheme,
-    Spacing,
-    useTheme,
-} from '../index';
+// Perseus Native change: direct imports, not the '../index' barrel, which
+// would make a require cycle.
+import Button from '../Button';
+import Icon from '../Icon';
+import {LabelSmall, DefaultTheme, Spacing} from '../core';
+import {useTheme} from '../core/use-theme';
 import type {ActionTrigger, BannerKind, Props} from './types';
 import IconButton from '../IconButton';
 
