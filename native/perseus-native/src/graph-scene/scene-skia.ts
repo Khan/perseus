@@ -12,6 +12,7 @@ import {
 import {parseContentTex, typesetMath} from "../math/typeset";
 import {TEXT_FONT_FAMILY} from "../ui/text-fonts";
 
+import type {TypesetMath} from "../math/typeset";
 import type {
     MathNode,
     Paint,
@@ -27,6 +28,7 @@ import type {
     SkColor,
     SkPaint,
     SkPath,
+    SkParagraph,
     SkPicture,
     SkTypefaceFontProvider,
 } from "@shopify/react-native-skia";
@@ -266,6 +268,130 @@ function drawText(
     paragraph.dispose();
 }
 
+/** `\text{…}` in TeX, with its braces escaped inside. */
+const TEXT_RUN = /\\text\{((?:\\.|[^{}\\])*)\}/g;
+
+type Run =
+    | {readonly kind: "text"; readonly paragraph: SkParagraph}
+    | {readonly kind: "math"; readonly math: TypesetMath};
+
+/**
+ * TeX that's text with math in it, such as a label's `\text{area }A`, as
+ * runs of text in the text font and math in the math font. math-blocks
+ * reads `\text{}` as math letters, without its spaces. Null when there's
+ * no text in it, or no text font to draw it with.
+ */
+function textAndMathRuns(
+    node: MathNode,
+    fonts: SceneFonts,
+    fontData: FontData,
+    opacity: number,
+): Array<Run> | null {
+    const textFonts = fonts.textFonts;
+    if (textFonts == null || !node.tex.includes("\\text{")) {
+        return null;
+    }
+    const runs: Array<Run> = [];
+    const addMath = (tex: string) => {
+        if (tex.trim() === "") {
+            return;
+        }
+        const parsed = parseContentTex(tex);
+        if (parsed.row != null) {
+            runs.push({
+                kind: "math",
+                math: typesetMath(parsed.row, fontData, {
+                    fontSize: node.fontSize,
+                    display: false,
+                }),
+            });
+        }
+    };
+    let last = 0;
+    for (const match of node.tex.matchAll(TEXT_RUN)) {
+        addMath(node.tex.slice(last, match.index));
+        last = match.index + match[0].length;
+        const text = match[1].replace(/\\(.)/g, "$1");
+        const paragraph = Skia.ParagraphBuilder.Make({}, textFonts)
+            .pushStyle({
+                fontFamilies: [TEXT_FONT_FAMILY],
+                fontSize: node.fontSize,
+                color: color(node.color, opacity),
+            })
+            .addText(text)
+            .build();
+        paragraph.layout(Number.MAX_SAFE_INTEGER);
+        runs.push({kind: "text", paragraph});
+    }
+    addMath(node.tex.slice(last));
+    return runs;
+}
+
+/** How far a run reaches above and below its baseline, and its width. */
+function runMetrics(run: Run): {
+    width: number;
+    ascent: number;
+    descent: number;
+} {
+    if (run.kind === "math") {
+        return {
+            width: run.math.width,
+            ascent: run.math.ascent,
+            descent: run.math.height - run.math.ascent,
+        };
+    }
+    const baseline = run.paragraph.getLineMetrics()[0]?.baseline ?? 0;
+    return {
+        width: run.paragraph.getMaxIntrinsicWidth(),
+        ascent: baseline,
+        descent: run.paragraph.getHeight() - baseline,
+    };
+}
+
+/** Text and math runs side by side, on one baseline. */
+function drawRuns(
+    canvas: SkCanvas,
+    node: MathNode,
+    runs: ReadonlyArray<Run>,
+    opacity: number,
+) {
+    const metrics = runs.map(runMetrics);
+    const width = metrics.reduce((sum, m) => sum + m.width, 0);
+    const ascent = Math.max(0, ...metrics.map((m) => m.ascent));
+    const descent = Math.max(0, ...metrics.map((m) => m.descent));
+    const [left, top] = placeBox(
+        node.position,
+        node.anchor,
+        node.baseline,
+        width,
+        ascent + descent,
+        ascent,
+    );
+    const baselineY = top + ascent;
+    let x = left;
+    runs.forEach((run, i) => {
+        const m = metrics[i];
+        if (run.kind === "text") {
+            run.paragraph.paint(canvas, x, baselineY - m.ascent);
+            run.paragraph.dispose();
+        } else {
+            canvas.save();
+            canvas.translate(x, baselineY - m.ascent);
+            if (opacity < 1) {
+                const layer = Skia.Paint();
+                layer.setAlphaf(opacity);
+                canvas.saveLayer(layer);
+            }
+            drawSceneOnCanvas(canvas, run.math.scene, {color: node.color});
+            if (opacity < 1) {
+                canvas.restore();
+            }
+            canvas.restore();
+        }
+        x += m.width;
+    });
+}
+
 function drawMath(
     canvas: SkCanvas,
     node: MathNode,
@@ -273,6 +399,11 @@ function drawMath(
     opacity: number,
 ) {
     if (fonts.fontData == null) {
+        return;
+    }
+    const runs = textAndMathRuns(node, fonts, fonts.fontData, opacity);
+    if (runs != null) {
+        drawRuns(canvas, node, runs, opacity);
         return;
     }
     const parsed = parseContentTex(node.tex);

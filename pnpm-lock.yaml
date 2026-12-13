@@ -779,6 +779,9 @@ importers:
       '@internal/perseus-native-samples':
         specifier: workspace:*
         version: link:../samples
+      '@khanacademy/kas':
+        specifier: workspace:*
+        version: link:../../packages/kas
       '@khanacademy/kmath':
         specifier: workspace:*
         version: link:../../packages/kmath

@@ -10,6 +10,7 @@
     },
     "dependencies": {
         "@internal/perseus-native-samples": "workspace:*",
+        "@khanacademy/kas": "workspace:*",
         "@khanacademy/kmath": "workspace:*",
         "@khanacademy/perseus-core": "workspace:*",
         "@khanacademy/perseus-graph-logic": "workspace:*",

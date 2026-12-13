@@ -20,7 +20,9 @@ import path from "node:path";
 
 import {
     CoreWidgetRegistry,
+    generateIGSegmentGraph,
     generateImageOptions,
+    generateInteractiveGraphQuestion,
     generateImageWidget,
     generateTestPerseusItem,
     generateTestPerseusRenderer,
@@ -52,6 +54,14 @@ type Sample = {
     title: string;
     data: PerseusItem | PerseusRenderer;
 };
+
+/** The locked figures of an interactive graph question in the test data. */
+function lockedFiguresOf(question: PerseusRenderer) {
+    const widget = question.widgets["interactive-graph 1"];
+    return widget?.type === "interactive-graph"
+        ? widget.options.lockedFigures ?? []
+        : [];
+}
 
 /**
  * The radio test data makes its choice ids with Math.random(), so they'd
@@ -290,6 +300,24 @@ const samples: Sample[] = [
         name: "angle",
         title: "Angle",
         data: interactiveGraph.angleQuestion,
+    },
+    {
+        group: "interactive-graph",
+        name: "locked-figures",
+        title: "Locked figures",
+        // One of each kind of locked figure, from the web's test data.
+        data: generateInteractiveGraphQuestion({
+            correct: generateIGSegmentGraph(),
+            lockedFigures: [
+                interactiveGraph.segmentWithLockedPolygons,
+                interactiveGraph.segmentWithLockedEllipses,
+                interactiveGraph.segmentWithAllLockedLineVariations,
+                interactiveGraph.segmentWithLockedVectors,
+                interactiveGraph.segmentWithLockedFunction("x^2/4 - 6"),
+                interactiveGraph.segmentWithLockedPointsQuestion,
+                interactiveGraph.segmentWithLockedLabels,
+            ].flatMap(lockedFiguresOf),
+        }),
     },
 
     // Wave B: Recommended

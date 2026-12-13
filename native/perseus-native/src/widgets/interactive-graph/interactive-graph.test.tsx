@@ -1,4 +1,5 @@
 import {getSampleItem} from "@internal/perseus-native-samples";
+import {generateIGLockedPoint} from "@khanacademy/perseus-core";
 import {FontDataContext} from "@math-blocks/react-common";
 import {act, fireEvent, render, screen} from "@testing-library/react-native";
 import * as React from "react";
@@ -244,6 +245,39 @@ describe("interactive-graph widget", () => {
 
         // Assert
         expect(graphInput(store)).toMatchObject({coords: [[1, 2]]});
+    });
+
+    it("describes locked figures to screen readers", async () => {
+        // Arrange
+        const item = sample("interactive-graph/segment");
+        const widget = item.question.widgets[WIDGET];
+
+        // Act
+        await renderGraph({
+            ...item,
+            question: {
+                ...item.question,
+                widgets: {
+                    [WIDGET]: {
+                        ...widget,
+                        options: {
+                            ...widget.options,
+                            lockedFigures: [
+                                generateIGLockedPoint({
+                                    coord: [1, 1],
+                                    ariaLabel: "Point A at 1 comma 1.",
+                                }),
+                            ],
+                        },
+                    },
+                },
+            },
+        });
+
+        // Assert
+        expect(screen.getByTestId(`${WIDGET}-locked-0`)).toHaveAccessibleName(
+            "Point A at 1 comma 1.",
+        );
     });
 
     it("shows the correct answer when static", async () => {

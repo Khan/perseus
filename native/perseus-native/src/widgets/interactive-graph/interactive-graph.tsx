@@ -9,6 +9,7 @@ import {
 } from "@khanacademy/perseus-graph-logic";
 import {
     getViewBox,
+    group,
     lightTheme,
     toGraph,
 } from "@khanacademy/perseus-graph-scene";
@@ -29,6 +30,7 @@ import {colors, spacing} from "../../ui/theme";
 import {useStableConfig} from "../../ui/use-stable-config";
 
 import {buildBackground} from "./background";
+import {GraphBackgroundImage} from "./background-image";
 import {
     SUPPORTED_GRAPH_TYPES,
     buildFigures,
@@ -37,6 +39,7 @@ import {
     grabHandle,
 } from "./figures";
 import {GRAPH_MARGIN, getGraphLayout} from "./graph-layout";
+import {buildLockedFigures} from "./locked-figures";
 
 import type {Handle, KeyboardMoves} from "./figure-parts";
 import type {GraphLayout} from "./graph-layout";
@@ -156,9 +159,14 @@ function InteractiveGraph({
     const grabRef = React.useRef<Grab | null>(null);
 
     const theme = lightTheme;
+    const lockedFigures = options.lockedFigures;
     const background = React.useMemo(
-        () => buildBackground(layout, theme),
-        [layout, theme],
+        () =>
+            group("background", [
+                buildBackground(layout, theme),
+                buildLockedFigures(lockedFigures ?? [], layout),
+            ]),
+        [layout, theme, lockedFigures],
     );
     const figures = React.useMemo(
         () =>
@@ -311,6 +319,10 @@ function InteractiveGraph({
             ) : null}
             {supported && side > 0 ? (
                 <View style={{margin: GRAPH_MARGIN, width: side, height}}>
+                    <GraphBackgroundImage
+                        image={options.backgroundImage}
+                        graphWidth={side}
+                    />
                     <View
                         style={StyleSheet.absoluteFill}
                         importantForAccessibility="no-hide-descendants"
@@ -334,6 +346,21 @@ function InteractiveGraph({
                             style={StyleSheet.absoluteFill}
                             testID={`${widgetId}-graph`}
                         >
+                            {(lockedFigures ?? []).map((figure, i) =>
+                                "ariaLabel" in figure &&
+                                figure.ariaLabel != null &&
+                                figure.ariaLabel !== "" ? (
+                                    <View
+                                        key={`locked-${i}`}
+                                        testID={`${widgetId}-locked-${i}`}
+                                        accessible
+                                        role="img"
+                                        aria-label={figure.ariaLabel}
+                                        pointerEvents="none"
+                                        style={StyleSheet.absoluteFill}
+                                    />
+                                ) : null,
+                            )}
                             {figures.handles.map((handle) => (
                                 <View
                                     key={handle.id}

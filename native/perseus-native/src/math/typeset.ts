@@ -14,6 +14,25 @@ const parsed = new Map<string, ParsedTex>();
 const MAX_PARSED = 2000;
 
 /**
+ * TeX's font size switches (`\small`) and zero-width boxes
+ * (`\mathllap`), which only change how math sits, not what it says.
+ */
+const LAYOUT_COMMANDS =
+    /\\(?:tiny|scriptsize|footnotesize|small|normalsize|large|Large|LARGE|huge|Huge|mathllap|mathrlap|mathclap|llap|rlap|clap)(?![a-zA-Z])\s*/g;
+
+function withoutLayoutCommands(tex: string): string {
+    return tex.replace(LAYOUT_COMMANDS, "");
+}
+
+function tryParse(tex: string): ParsedTex {
+    try {
+        return {row: parse(preprocessTex(tex)), error: null};
+    } catch (e) {
+        return {row: null, error: e instanceof Error ? e.message : String(e)};
+    }
+}
+
+/**
  * Parses KA content TeX into math-blocks' tree, after perseus-tex's
  * preprocessing (KA's nonstandard syntax and macros). Results are cached,
  * since the same TeX repeats across a question, its hints and its choices.
@@ -23,15 +42,10 @@ export function parseContentTex(tex: string): ParsedTex {
     if (cached) {
         return cached;
     }
-    let result: ParsedTex;
-    try {
-        result = {row: parse(preprocessTex(tex)), error: null};
-    } catch (e) {
-        result = {
-            row: null,
-            error: e instanceof Error ? e.message : String(e),
-        };
-    }
+    // Graphie labels size and overlap their TeX with commands math-blocks
+    // doesn't know, and would read as letters; the math reads the same
+    // without them.
+    const result = tryParse(withoutLayoutCommands(tex));
     if (parsed.size >= MAX_PARSED) {
         parsed.clear();
     }

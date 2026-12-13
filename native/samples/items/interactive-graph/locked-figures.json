@@ -1,0 +1,403 @@
+{
+    "question": {
+        "content": "[[☃ interactive-graph 1]]",
+        "widgets": {
+            "interactive-graph 1": {
+                "type": "interactive-graph",
+                "static": false,
+                "graded": true,
+                "alignment": "block",
+                "options": {
+                    "step": [
+                        1,
+                        1
+                    ],
+                    "gridStep": [
+                        1,
+                        1
+                    ],
+                    "snapStep": [
+                        0.5,
+                        0.5
+                    ],
+                    "backgroundImage": {
+                        "url": null
+                    },
+                    "markings": "graph",
+                    "labels": [
+                        "$x$",
+                        "$y$"
+                    ],
+                    "labelLocation": "onAxis",
+                    "showProtractor": false,
+                    "showTooltips": false,
+                    "range": [
+                        [
+                            -10,
+                            10
+                        ],
+                        [
+                            -10,
+                            10
+                        ]
+                    ],
+                    "showAxisArrows": {
+                        "xMin": true,
+                        "xMax": true,
+                        "yMin": true,
+                        "yMax": true
+                    },
+                    "showAxisTicks": {
+                        "x": true,
+                        "y": true
+                    },
+                    "graph": {
+                        "type": "segment"
+                    },
+                    "correct": {
+                        "type": "segment"
+                    },
+                    "lockedFigures": [
+                        {
+                            "type": "polygon",
+                            "points": [
+                                [
+                                    -3,
+                                    4
+                                ],
+                                [
+                                    -5,
+                                    1
+                                ],
+                                [
+                                    -1,
+                                    1
+                                ]
+                            ],
+                            "color": "grayH",
+                            "showVertices": false,
+                            "fillStyle": "none",
+                            "strokeStyle": "solid",
+                            "weight": "medium",
+                            "labels": []
+                        },
+                        {
+                            "type": "polygon",
+                            "points": [
+                                [
+                                    1,
+                                    4
+                                ],
+                                [
+                                    4,
+                                    4
+                                ],
+                                [
+                                    4,
+                                    1
+                                ],
+                                [
+                                    1,
+                                    1
+                                ]
+                            ],
+                            "color": "green",
+                            "showVertices": true,
+                            "fillStyle": "translucent",
+                            "strokeStyle": "dashed",
+                            "weight": "medium",
+                            "labels": []
+                        },
+                        {
+                            "type": "polygon",
+                            "points": [
+                                [
+                                    0,
+                                    -1
+                                ],
+                                [
+                                    -2,
+                                    -3
+                                ],
+                                [
+                                    -1,
+                                    -5
+                                ],
+                                [
+                                    1,
+                                    -5
+                                ],
+                                [
+                                    2,
+                                    -3
+                                ]
+                            ],
+                            "color": "purple",
+                            "showVertices": false,
+                            "fillStyle": "solid",
+                            "strokeStyle": "solid",
+                            "weight": "medium",
+                            "labels": []
+                        },
+                        {
+                            "type": "ellipse",
+                            "center": [
+                                0,
+                                0
+                            ],
+                            "radius": [
+                                5,
+                                5
+                            ],
+                            "angle": 0,
+                            "color": "grayH",
+                            "fillStyle": "none",
+                            "strokeStyle": "solid",
+                            "weight": "medium",
+                            "labels": []
+                        },
+                        {
+                            "type": "ellipse",
+                            "center": [
+                                -5,
+                                5
+                            ],
+                            "radius": [
+                                2,
+                                3
+                            ],
+                            "angle": 2.356194490192345,
+                            "color": "green",
+                            "fillStyle": "solid",
+                            "strokeStyle": "solid",
+                            "weight": "medium",
+                            "labels": []
+                        },
+                        {
+                            "type": "ellipse",
+                            "center": [
+                                5,
+                                5
+                            ],
+                            "radius": [
+                                2,
+                                3
+                            ],
+                            "angle": 0.7853981633974483,
+                            "color": "green",
+                            "fillStyle": "translucent",
+                            "strokeStyle": "dashed",
+                            "weight": "medium",
+                            "labels": []
+                        },
+                        {
+                            "type": "line",
+                            "kind": "line",
+                            "points": [
+                                {
+                                    "type": "point",
+                                    "coord": [
+                                        -7,
+                                        -5
+                                    ],
+                                    "color": "green",
+                                    "filled": true,
+                                    "labels": []
+                                },
+                                {
+                                    "type": "point",
+                                    "coord": [
+                                        2,
+                                        -3
+                                    ],
+                                    "color": "green",
+                                    "filled": false,
+                                    "labels": []
+                                }
+                            ],
+                            "color": "green",
+                            "lineStyle": "solid",
+                            "showPoint1": true,
+                            "showPoint2": true,
+                            "weight": "medium",
+                            "labels": []
+                        },
+                        {
+                            "type": "line",
+                            "kind": "line",
+                            "points": [
+                                {
+                                    "type": "point",
+                                    "coord": [
+                                        -7,
+                                        -6
+                                    ],
+                                    "color": "grayH",
+                                    "filled": true,
+                                    "labels": []
+                                },
+                                {
+                                    "type": "point",
+                                    "coord": [
+                                        2,
+                                        -4
+                                    ],
+                                    "color": "grayH",
+                                    "filled": false,
+                                    "labels": []
+                                }
+                            ],
+                            "color": "grayH",
+                            "lineStyle": "dashed",
+                            "showPoint1": true,
+                            "showPoint2": false,
+                            "weight": "medium",
+                            "labels": []
+                        },
+                        {
+                            "type": "line",
+                            "kind": "line",
+                            "points": [
+                                {
+                                    "type": "point",
+                                    "coord": [
+                                        -7,
+                                        -7
+                                    ],
+                                    "color": "pink",
+                                    "filled": true,
+                                    "labels": []
+                                },
+                                {
+                                    "type": "point",
+                                    "coord": [
+                                        2,
+                                        -5
+                                    ],
+                                    "color": "pink",
+                                    "filled": false,
+                                    "labels": []
+                                }
+                            ],
+                            "color": "pink",
+                            "lineStyle": "solid",
+                            "showPoint1": false,
+                            "showPoint2": false,
+                            "weight": "medium",
+                            "labels": []
+                        },
+                        {
+                            "type": "vector",
+                            "points": [
+                                [
+                                    0,
+                                    0
+                                ],
+                                [
+                                    2,
+                                    2
+                                ]
+                            ],
+                            "color": "grayH",
+                            "weight": "medium",
+                            "labels": []
+                        },
+                        {
+                            "type": "vector",
+                            "points": [
+                                [
+                                    2,
+                                    2
+                                ],
+                                [
+                                    -2,
+                                    4
+                                ]
+                            ],
+                            "color": "green",
+                            "weight": "medium",
+                            "labels": []
+                        },
+                        {
+                            "type": "function",
+                            "color": "grayH",
+                            "strokeStyle": "solid",
+                            "weight": "medium",
+                            "equation": "x^2/4 - 6",
+                            "directionalAxis": "x",
+                            "domain": [
+                                null,
+                                null
+                            ],
+                            "labels": []
+                        },
+                        {
+                            "type": "point",
+                            "coord": [
+                                -7,
+                                -7
+                            ],
+                            "color": "grayH",
+                            "filled": true,
+                            "labels": []
+                        },
+                        {
+                            "type": "point",
+                            "coord": [
+                                2,
+                                -5
+                            ],
+                            "color": "grayH",
+                            "filled": false,
+                            "labels": []
+                        },
+                        {
+                            "type": "label",
+                            "coord": [
+                                -6,
+                                2
+                            ],
+                            "text": "small $\\frac{1}{2}$",
+                            "color": "pink",
+                            "size": "small"
+                        },
+                        {
+                            "type": "label",
+                            "coord": [
+                                1,
+                                2
+                            ],
+                            "text": "medium $E_0 = mc^2$",
+                            "color": "blue",
+                            "size": "medium"
+                        },
+                        {
+                            "type": "label",
+                            "coord": [
+                                -3,
+                                -2
+                            ],
+                            "text": "large $\\sqrt{2a}$",
+                            "color": "green",
+                            "size": "large"
+                        }
+                    ]
+                },
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                }
+            }
+        },
+        "images": {}
+    },
+    "hints": [],
+    "answerArea": {
+        "calculator": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
+        "periodicTableWithKey": false
+    }
+}
