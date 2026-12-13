@@ -75,6 +75,9 @@ function ItemScreenContent({id}: {id: string}) {
 
     return (
         <MathScrollView
+            // On iOS 26 the header is Liquid Glass, drawn over the screen,
+            // so the content has to be inset below it.
+            contentInsetAdjustmentBehavior="automatic"
             style={styles.screen}
             contentContainerStyle={styles.content}
             testID="item-screen"

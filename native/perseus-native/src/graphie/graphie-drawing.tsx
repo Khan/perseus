@@ -12,6 +12,8 @@ import {View} from "react-native";
 
 import {DARK_IMAGE_COLOR_MATRIX} from "../ui/dark-images";
 
+import {getSvgSize} from "./graphie-data";
+
 import type {GraphieLabels} from "./graphie-labels";
 
 type Props = {
@@ -35,6 +37,9 @@ type Props = {
  */
 export function GraphieDrawing({svg, width, height, labels, invert}: Props) {
     const dom = React.useMemo(() => Skia.SVG.MakeFromString(svg), [svg]);
+    // Skia draws an SVG that has a width and height at that size, whatever
+    // size it's given, so it's scaled to fit here, as the labels are.
+    const svgSize = React.useMemo(() => getSvgSize(svg), [svg]);
     const bounds = labels?.bounds ?? {x: 0, y: 0, width, height};
     return (
         <View style={{width, height}}>
@@ -67,13 +72,27 @@ export function GraphieDrawing({svg, width, height, labels, invert}: Props) {
                                 ) : undefined
                             }
                         >
-                            <ImageSVG
-                                svg={dom}
-                                x={0}
-                                y={0}
-                                width={width}
-                                height={height}
-                            />
+                            <Group
+                                transform={
+                                    svgSize == null
+                                        ? []
+                                        : [
+                                              {scaleX: width / svgSize.width},
+                                              {
+                                                  scaleY:
+                                                      height / svgSize.height,
+                                              },
+                                          ]
+                                }
+                            >
+                                <ImageSVG
+                                    svg={dom}
+                                    x={0}
+                                    y={0}
+                                    width={svgSize?.width ?? width}
+                                    height={svgSize?.height ?? height}
+                                />
+                            </Group>
                         </Group>
                     )}
                     {labels == null ? null : (

@@ -13,7 +13,10 @@ export default function SelfCheckScreen() {
     const results = React.useMemo(() => runSelfCheck(), []);
     const failures = results.filter((r) => !r.ok).length;
     return (
-        <ScrollView contentContainerStyle={styles.content}>
+        <ScrollView
+            contentInsetAdjustmentBehavior="automatic"
+            contentContainerStyle={styles.content}
+        >
             <Text style={styles.summary} testID="self-check-summary">
                 {failures === 0
                     ? `All ${results.length} checks passed`

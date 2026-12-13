@@ -2,6 +2,7 @@ import * as React from "react";
 import {Text, View} from "react-native";
 
 import {invertsInDarkMode} from "../ui/dark-images";
+import {FittedBox} from "../ui/fitted-box";
 import {createThemedStyles, usePerseusTheme} from "../ui/theme";
 
 import {getGraphieUrls, getSvgSize, loadGraphie} from "./graphie-data";
@@ -78,20 +79,12 @@ export function Graphie({url, alt, size}: Props) {
             style={styles.outer}
             onLayout={(e) => setAvailable(e.nativeEvent.layout.width)}
         >
-            <View
+            <FittedBox
+                size={natural}
                 role="img"
                 aria-label={alt}
                 testID="graphie"
-                style={[
-                    natural == null
-                        ? styles.unknownSize
-                        : {
-                              width: natural.width,
-                              maxWidth: "100%",
-                              aspectRatio: natural.width / natural.height,
-                          },
-                    state.status === "loaded" ? null : styles.placeholder,
-                ]}
+                style={state.status === "loaded" ? null : styles.placeholder}
             >
                 {state.status === "loaded" && natural != null && available ? (
                     <>
@@ -109,14 +102,13 @@ export function Graphie({url, alt, size}: Props) {
                         {`Graphie couldn't load: ${alt || url}`}
                     </Text>
                 ) : null}
-            </View>
+            </FittedBox>
         </View>
     );
 }
 
 const useStyles = createThemedStyles((colors) => ({
     outer: {alignSelf: "stretch", alignItems: "flex-start"},
-    unknownSize: {width: "100%", aspectRatio: 4 / 3},
     placeholder: {
         backgroundColor: colors.offWhite,
         borderColor: colors.faintBorder,

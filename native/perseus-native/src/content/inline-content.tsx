@@ -276,9 +276,31 @@ export function InlineContent({
     tokenize(nodes, {}, context, contentKey, tokens);
 
     const spaceWidth = context.fontSize * 0.27;
-    const lines: Array<React.ReactNode> = [];
+    const lineStyle = [
+        styles.lines,
+        context.textAlign === "center" ? styles.centered : null,
+    ];
+    // Runs of inline content, each in a row that wraps, and block pieces
+    // between them. A block piece isn't put in a run: Yoga leaves a child
+    // out of the height of a row that aligns on baselines when the child
+    // has no baseline of its own, as a graph or a video hasn't, so the
+    // content after it would be drawn over it.
+    const segments: Array<React.ReactNode> = [];
+    let lines: Array<React.ReactNode> = [];
     let atom: Array<React.ReactNode> = [];
     let atomCount = 0;
+
+    function endLines() {
+        if (lines.length === 0) {
+            return;
+        }
+        segments.push(
+            <View key={`lines${segments.length}`} style={lineStyle}>
+                {lines}
+            </View>,
+        );
+        lines = [];
+    }
 
     function endAtom(followedBySpace: boolean) {
         if (atom.length === 0) {
@@ -318,7 +340,8 @@ export function InlineContent({
             case "piece":
                 if (token.block) {
                     endAtom(false);
-                    lines.push(
+                    endLines();
+                    segments.push(
                         <View key={`block${i}`} style={styles.blockPiece}>
                             {token.element}
                         </View>,
@@ -330,17 +353,12 @@ export function InlineContent({
         }
     });
     endAtom(false);
+    endLines();
 
-    return (
-        <View
-            style={[
-                styles.lines,
-                context.textAlign === "center" ? styles.centered : null,
-            ]}
-        >
-            {lines}
-        </View>
-    );
+    if (segments.length === 1) {
+        return segments[0];
+    }
+    return <View>{segments}</View>;
 }
 
 const useStyles = createThemedStyles((colors) => ({

@@ -3,6 +3,7 @@ import {Image, Text, View} from "react-native";
 
 import {Graphie} from "../graphie/graphie";
 import {isGraphieUrl} from "../graphie/graphie-data";
+import {FittedBox} from "../ui/fitted-box";
 import {createThemedStyles} from "../ui/theme";
 import {ThemedImage} from "../ui/themed-image";
 
@@ -50,21 +51,15 @@ export function ContentImage({url, alt, title, sizes}: Props) {
     }, [url, known, isGraphie]);
 
     const size = known ?? measured;
-    const style =
-        size != null
-            ? {
-                  width: size.width,
-                  maxWidth: "100%" as const,
-                  aspectRatio: size.width / size.height,
-              }
-            : styles.unknownSize;
 
     if (isGraphie) {
         return <Graphie url={url} alt={alt} size={known} />;
     }
     return (
         <View style={styles.container}>
-            <ThemedImage url={url} alt={alt} style={style} />
+            <FittedBox size={size}>
+                <ThemedImage url={url} alt={alt} style={styles.fill} />
+            </FittedBox>
             {title ? <Text style={styles.title}>{title}</Text> : null}
         </View>
     );
@@ -72,6 +67,6 @@ export function ContentImage({url, alt, title, sizes}: Props) {
 
 const useStyles = createThemedStyles((colors) => ({
     container: {alignItems: "flex-start", maxWidth: "100%"},
-    unknownSize: {width: "100%", aspectRatio: 4 / 3},
+    fill: {position: "absolute", top: 0, left: 0, right: 0, bottom: 0},
     title: {color: colors.subtle, fontSize: 14, marginTop: 4},
 }));

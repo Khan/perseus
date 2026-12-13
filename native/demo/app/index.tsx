@@ -14,6 +14,7 @@ export default function ItemList() {
     const styles = useStyles();
     return (
         <SectionList
+            contentInsetAdjustmentBehavior="automatic"
             sections={sections}
             keyExtractor={(sample) => sample.id}
             ListHeaderComponent={

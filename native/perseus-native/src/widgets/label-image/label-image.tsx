@@ -6,6 +6,7 @@ import {ContentImage} from "../../content/content-image";
 import {Renderer} from "../../renderer";
 import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
+import {FittedBox} from "../../ui/fitted-box";
 import {Sheet} from "../../ui/sheet";
 import {SheetChoices} from "../../ui/sheet-choices";
 import {
@@ -92,48 +93,46 @@ function LabelImage({
                     </View>
                 )}
             </View>
-            <View
-                style={[
-                    styles.canvas,
-                    {
-                        maxWidth: imageWidth,
-                        aspectRatio: imageWidth / imageHeight,
-                    },
-                ]}
-            >
-                <ContentImage
-                    url={options.imageUrl}
-                    alt={options.imageAlt}
-                    sizes={{
-                        [options.imageUrl]: {
-                            width: imageWidth,
-                            height: imageHeight,
-                        },
-                    }}
-                />
-                {markers.map((marker, index) => {
-                    const selected = selectedFor(index);
-                    const correct =
-                        showFeedback &&
-                        scoreLabelImageMarker([...selected], marker.answers)
-                            .isCorrect;
-                    return (
-                        <MarkerDot
-                            key={index}
-                            testID={`label-image-${widgetId}-marker-${index}`}
-                            x={marker.x}
-                            y={marker.y}
-                            label={
-                                correct ? strings.correctExcited : marker.label
-                            }
-                            selected={selected}
-                            correct={correct}
-                            showAnswers={!hideAnswers && openIndex !== index}
-                            disabled={disabled}
-                            onPress={() => setOpenMarker(index)}
-                        />
-                    );
-                })}
+            <View style={styles.canvas}>
+                <FittedBox size={{width: imageWidth, height: imageHeight}}>
+                    <ContentImage
+                        url={options.imageUrl}
+                        alt={options.imageAlt}
+                        sizes={{
+                            [options.imageUrl]: {
+                                width: imageWidth,
+                                height: imageHeight,
+                            },
+                        }}
+                    />
+                    {markers.map((marker, index) => {
+                        const selected = selectedFor(index);
+                        const correct =
+                            showFeedback &&
+                            scoreLabelImageMarker([...selected], marker.answers)
+                                .isCorrect;
+                        return (
+                            <MarkerDot
+                                key={index}
+                                testID={`label-image-${widgetId}-marker-${index}`}
+                                x={marker.x}
+                                y={marker.y}
+                                label={
+                                    correct
+                                        ? strings.correctExcited
+                                        : marker.label
+                                }
+                                selected={selected}
+                                correct={correct}
+                                showAnswers={
+                                    !hideAnswers && openIndex !== index
+                                }
+                                disabled={disabled}
+                                onPress={() => setOpenMarker(index)}
+                            />
+                        );
+                    })}
+                </FittedBox>
             </View>
             <Toggle
                 label={strings.hideAnswersToggleLabel}
