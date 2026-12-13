@@ -173,17 +173,17 @@ describe("buildFigures", () => {
         expect(findNode(scene, "ray-arrow-start")).toBeNull();
     });
 
-    it("gives each line of a linear system its own handles", () => {
+    it("gives each line of a linear system its own handles, in the web's reading order", () => {
         // Arrange, Act
         const {handles} = figures({type: "linear-system"});
 
         // Assert
         expect(handles.map((h) => h.id)).toEqual([
-            "line-0",
             "line-0-point-0",
+            "line-0",
             "line-0-point-1",
-            "line-1",
             "line-1-point-0",
+            "line-1",
             "line-1-point-1",
         ]);
     });

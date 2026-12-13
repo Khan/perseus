@@ -5,7 +5,7 @@ import {
     describeRayGraph,
     describeSegmentGraph,
     isUnlimitedGraphState,
-    srPolygonLabel,
+    describePolygonGraph,
     TARGET_SIZE,
     vec,
 } from "@khanacademy/perseus-graph-logic";
@@ -152,12 +152,14 @@ function segmentGraph(
 ): GraphFigures {
     const {viewport} = layout;
     const {srSegments} = describeSegmentGraph(state, i18n);
-    const handles: Array<Handle> = [];
+    // Each segment's handles in the web's reading order: one end, the
+    // segment, the other end. Points win a grab wherever they are listed.
+    const segmentHandles: Array<Array<Handle>> = state.coords.map(() => []);
     const nodes: Array<SceneNode> = [];
     state.coords.forEach((segment, s) => {
         const pixels = segment.map((p) => toPixels(viewport, p));
         const description = srSegments[s];
-        handles.push({
+        segmentHandles[s].push({
             id: `segment-${s}`,
             kind: "figure",
             label: description?.grabHandleAriaLabel ?? "",
@@ -184,7 +186,11 @@ function segmentGraph(
         const description = srSegments[s];
         segment.forEach((at, i) => {
             const id = `segment-${s}-point-${i}`;
-            handles.push(
+            const handles = segmentHandles[s];
+            // The first end goes before the segment, the second after.
+            handles.splice(
+                i === 0 ? 0 : handles.length,
+                0,
                 pointHandle(
                     viewport,
                     id,
@@ -206,7 +212,7 @@ function segmentGraph(
             );
         });
     });
-    return {scene: group("figures", nodes), handles};
+    return {scene: group("figures", nodes), handles: segmentHandles.flat()};
 }
 
 /** What a line figure's handles say and do. */
@@ -255,7 +261,16 @@ function lineFigure(
                 ),
             ),
         ],
+        // The web's reading order: one end, the line, then the other end.
+        // Points win a grab wherever they are in the list.
         handles: [
+            pointHandle(
+                viewport,
+                pointId(0),
+                coords[0],
+                parts.pointLabels[0],
+                (to) => parts.movePoint(0, to),
+            ),
             {
                 id,
                 kind: "figure",
@@ -268,14 +283,12 @@ function lineFigure(
                 },
                 moveTo: parts.moveLine,
             },
-            ...coords.map((at, i) =>
-                pointHandle(
-                    viewport,
-                    pointId(i),
-                    at,
-                    parts.pointLabels[i],
-                    (to) => parts.movePoint(i, to),
-                ),
+            pointHandle(
+                viewport,
+                pointId(1),
+                coords[1],
+                parts.pointLabels[1],
+                (to) => parts.movePoint(1, to),
             ),
         ],
     };
@@ -376,6 +389,21 @@ function sideLengthText(
         : `≈ ${length.toFixed(snapTo === "sides" ? 0 : 1)}`;
 }
 
+/**
+ * The polygon's label, as the web gives it: its points' coordinates only
+ * on a coordinate plane.
+ */
+function polygonLabel(state: PolygonGraphState, layout: GraphLayout): string {
+    const {srPolygonElementsNum, srPolygonGraphPoints} = describePolygonGraph(
+        state,
+        i18n,
+        layout.markings,
+    );
+    return srPolygonGraphPoints
+        ? `${srPolygonElementsNum} ${srPolygonGraphPoints}`
+        : srPolygonElementsNum;
+}
+
 function polygonGraph(
     state: PolygonGraphState,
     layout: GraphLayout,
@@ -390,12 +418,7 @@ function polygonGraph(
         handles.push({
             id: "polygon",
             kind: "figure",
-            label: srPolygonLabel(
-                coords,
-                state.pointLabels,
-                i18n.strings,
-                i18n.locale,
-            ),
+            label: polygonLabel(state, layout),
             origin: coords[0],
             center: vec.scale(
                 pixels.reduce((sum, p) => vec.add(sum, p), [0, 0]),

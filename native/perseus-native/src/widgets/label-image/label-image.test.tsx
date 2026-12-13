@@ -59,7 +59,9 @@ describe("label image widget", () => {
 
         // Assert
         expect(
-            screen.getByRole("button", {name: "The third unlabeled bar line."}),
+            screen.getByRole("combobox", {
+                name: "The third unlabeled bar line.",
+            }),
         ).toBeOnTheScreen();
     });
 
@@ -110,8 +112,8 @@ describe("label image widget", () => {
 
         // Assert
         expect(marker(0)).toBeDisabled();
-        expect(screen.getAllByRole("button", {name: "Correct!"})).toHaveLength(
-            4,
-        );
+        expect(
+            screen.getAllByRole("combobox", {name: "Correct!"}),
+        ).toHaveLength(4);
     });
 });

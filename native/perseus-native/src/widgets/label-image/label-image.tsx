@@ -206,7 +206,9 @@ function MarkerDot({
             >
                 <Pressable
                     testID={testID}
-                    role="button"
+                    // It opens a list of answers to pick from, as the web's
+                    // marker does.
+                    role="combobox"
                     aria-label={label}
                     aria-disabled={disabled}
                     disabled={disabled}

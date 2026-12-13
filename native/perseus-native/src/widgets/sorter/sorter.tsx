@@ -464,7 +464,7 @@ function Tile({
                 <Pressable
                     testID={`${widgetId}-${move.tileId}`}
                     role="button"
-                    aria-label={content}
+                    aria-label={spokenContent(content)}
                     aria-pressed={selected}
                     aria-disabled={disabled}
                     disabled={disabled}
@@ -545,3 +545,11 @@ const useStyles = createThemedStyles((colors) => ({
     dragLayerTile: {flex: 1},
     error: {color: colors.red, fontSize: 15},
 }));
+
+/**
+ * A card's content as its label: its math without the dollar signs, read
+ * as TeX, as the math elsewhere is until math-blocks can speak it.
+ */
+function spokenContent(content: string): string {
+    return content.replace(/\$([^$]*)\$/g, "$1");
+}

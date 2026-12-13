@@ -15,6 +15,12 @@ type TextFlags = {
     readonly strike?: boolean;
     readonly code?: boolean;
     readonly href?: string;
+    /**
+     * A link's whole text, on its first word. Each word is its own Text,
+     * so only the first is the link a screen reader stops on, and it reads
+     * the whole link; the others are left out.
+     */
+    readonly linkLabel?: string;
 };
 
 /**
@@ -88,15 +94,35 @@ function tokenize(
                     out,
                 );
                 break;
-            case "link":
+            case "link": {
+                const linkTokens: Array<Token> = [];
                 tokenize(
                     node.content,
                     {...flags, href: node.target},
                     context,
                     k,
-                    out,
+                    linkTokens,
+                );
+                const label = linkTokens
+                    .map((t) =>
+                        t.type === "word"
+                            ? t.text
+                            : t.type === "space"
+                              ? " "
+                              : "",
+                    )
+                    .join("")
+                    .trim();
+                const first = linkTokens.findIndex((t) => t.type === "word");
+                linkTokens.forEach((t, j) =>
+                    out.push(
+                        j === first && t.type === "word"
+                            ? {...t, flags: {...t.flags, linkLabel: label}}
+                            : t,
+                    ),
                 );
                 break;
+            }
             case "inlineCode":
                 out.push({
                     type: "word",
@@ -210,10 +236,16 @@ function Word({
 }) {
     const href = flags.href;
     const style = useTextStyle(flags, context);
+    const linkLabel = flags.linkLabel;
+    const isLinkStart = href != null && linkLabel != null;
+    const isLinkRest = href != null && linkLabel == null;
     return (
         <Text
             style={style}
-            role={href ? "link" : undefined}
+            role={isLinkStart ? "link" : undefined}
+            aria-label={isLinkStart ? linkLabel : undefined}
+            accessible={isLinkRest ? false : undefined}
+            importantForAccessibility={isLinkRest ? "no" : undefined}
             onPress={href ? () => void Linking.openURL(href) : undefined}
         >
             {text}

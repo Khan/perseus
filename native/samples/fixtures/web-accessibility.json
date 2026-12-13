@@ -1,0 +1,301 @@
+{
+    "categorizer/basic": [
+        "button: No relationship",
+        "button: Positive linear relationship",
+        "button: Negative linear relationship",
+        "button: Nonlinear relationship",
+        "button: No relationship",
+        "button: Positive linear relationship",
+        "button: Negative linear relationship",
+        "button: Nonlinear relationship",
+        "button: Make image bigger.",
+        "button: Make image bigger."
+    ],
+    "definition/basic": [
+        "button: Definition of: Governor",
+        "button: Definition of: the Pequots"
+    ],
+    "dropdown/basic": [
+        "combobox: Select an answer"
+    ],
+    "dropdown/with-math": [
+        "combobox: Select an answer"
+    ],
+    "explanation/basic": [
+        "button: Explanation"
+    ],
+    "explanation/table-in-content": [
+        "button: Starship class breakdown"
+    ],
+    "expression/fraction": [
+        "textbox: Math input box:",
+        "button: open math keypad"
+    ],
+    "expression/kitchen-sink": [
+        "textbox: Expression Kitchen Sink:",
+        "button: open math keypad"
+    ],
+    "expression/multiple-equivalent-answers": [
+        "textbox: Math input box:",
+        "button: open math keypad"
+    ],
+    "graded-group-set/radio-rationale": [
+        "button: Question 1",
+        "button: Question 2",
+        "toggle: (Choice A) Incorrect",
+        "toggle: (Choice B) Incorrect",
+        "toggle: (Choice C) Correct",
+        "toggle: (Choice D) Incorrect",
+        "button: Explain",
+        "button: Check"
+    ],
+    "graded-group/basic": [
+        "button: True",
+        "button: False",
+        "button: True",
+        "button: False",
+        "button: True",
+        "button: False",
+        "button: True",
+        "button: False",
+        "button: Explain",
+        "button: True",
+        "button: False",
+        "button: True",
+        "button: False",
+        "button: True",
+        "button: False",
+        "button: True",
+        "button: False",
+        "button: Check"
+    ],
+    "graded-group/with-dropdown": [
+        "combobox: Select an answer",
+        "button: Check"
+    ],
+    "image/basic": [
+        "button: Make image bigger."
+    ],
+    "image/diagram": [
+        "button: Make image bigger.",
+        "link: Biorender.com"
+    ],
+    "image/long-description": [
+        "button: Make image bigger.",
+        "button: Explore image and description",
+        "link: Steven Zucker"
+    ],
+    "image/photo": [
+        "button: Make image bigger."
+    ],
+    "interactive-graph/absolute-value": [
+        "button: Vertex point at 0 comma 0.",
+        "button: Point on arm at 5 comma 5."
+    ],
+    "interactive-graph/angle": [
+        "button: Point 2, vertex at 0 comma 0. Angle 20 degrees.",
+        "button: Point 1, ending side at 6.999 comma 0.122.",
+        "button: Point 3, starting side at 6.535 comma 2.509."
+    ],
+    "interactive-graph/circle": [
+        "button: Circle. The center point is at 0 comma 0.",
+        "button: Right radius endpoint at 2 comma 0. Circle radius is 2."
+    ],
+    "interactive-graph/exponential": [
+        "button: Horizontal asymptote at y equals 0",
+        "button: Point 1 on an exponential curve at 0 comma 2.",
+        "button: Point 2 on an exponential curve at 5 comma 5."
+    ],
+    "interactive-graph/linear": [
+        "button: Point 1 at -5 comma 5.",
+        "button: Line going through point -5 comma 5 and point 5 comma 5.",
+        "button: Point 2 at 5 comma 5."
+    ],
+    "interactive-graph/linear-system": [
+        "button: Point 1 on line 1 at -5 comma 5.",
+        "button: Line 1 going through point -5 comma 5 and point 5 comma 5.",
+        "button: Point 2 on line 1 at 5 comma 5.",
+        "button: Point 1 on line 2 at -5 comma -5.",
+        "button: Line 2 going through point -5 comma -5 and point 5 comma -5.",
+        "button: Point 2 on line 2 at 5 comma -5."
+    ],
+    "interactive-graph/locked-figures": [
+        "button: Endpoint 1 at -5 comma 5.",
+        "button: Segment from -5 comma 5 to 5 comma 5.",
+        "button: Endpoint 2 at 5 comma 5."
+    ],
+    "interactive-graph/logarithm": [
+        "button: Vertical asymptote at x equals 0.",
+        "button: Point 1 on a logarithmic curve at 2 comma 1.",
+        "button: Point 2 on a logarithmic curve at 5 comma 5."
+    ],
+    "interactive-graph/point": [
+        "button: "
+    ],
+    "interactive-graph/polygon": [
+        "button: A polygon with 3 points.",
+        "button: Point 1 at 3.5 comma 2.",
+        "button: Point 2 at 2.5 comma 4.",
+        "button: Point 3 at 1.5 comma 2."
+    ],
+    "interactive-graph/polygon-angles": [
+        "button: A polygon with 3 points. Point A at 2 comma -1. Point B at 0 comma 2. Point C at -2 comma -1.",
+        "button: Point A at 2 comma -1.",
+        "button: Point B at 0 comma 2.",
+        "button: Point C at -2 comma -1."
+    ],
+    "interactive-graph/protractor": [
+        "button: Endpoint 1 at -5 comma 5.",
+        "button: Segment from -5 comma 5 to 5 comma 5.",
+        "button: Endpoint 2 at 5 comma 5."
+    ],
+    "interactive-graph/quadratic": [
+        "button: Point 1 on parabola in quadrant 2 at -5 comma 5. Vertex is on the Y-axis.",
+        "button: Point 2 on parabola at 0 comma -5. Vertex is on the Y-axis.",
+        "button: Point 3 on parabola in quadrant 1 at 5 comma 5. Vertex is on the Y-axis."
+    ],
+    "interactive-graph/ray": [
+        "button: Endpoint at -5 comma 5.",
+        "button: Ray with endpoint -5 comma 5 going through point 5 comma 5.",
+        "button: Through point at 5 comma 5."
+    ],
+    "interactive-graph/segment": [
+        "button: Endpoint 1 at -5 comma 5.",
+        "button: Segment from -5 comma 5 to 5 comma 5.",
+        "button: Endpoint 2 at 5 comma 5."
+    ],
+    "interactive-graph/sinusoid": [
+        "button: Midline intersection at 0 comma 0.",
+        "button: Maximum point at 3 comma 2."
+    ],
+    "interactive-graph/tangent": [
+        "button: Inflection point at 0 comma 0.",
+        "button: Control point at 5 comma 5."
+    ],
+    "interactive-graph/vector": [
+        "button: Vector from 2 comma 2 to 7 comma 7.",
+        "button: Vector head at 7 comma 7."
+    ],
+    "label-image/math": [
+        "button: Make image bigger.",
+        "combobox: The fourth unlabeled bar line.",
+        "combobox: The third unlabeled bar line.",
+        "combobox: The second unlabeled bar line.",
+        "combobox: The first unlabeled bar line.",
+        "switch: Hide answer choices"
+    ],
+    "label-image/text": [
+        "button: Make image bigger.",
+        "combobox: The fourth unlabeled bar line.",
+        "combobox: The third unlabeled bar line.",
+        "combobox: The second unlabeled bar line.",
+        "combobox: The first unlabeled bar line.",
+        "switch: Hide answer choices"
+    ],
+    "number-line/basic": [],
+    "number-line/inequality": [
+        "button: Switch direction",
+        "button: Make circle open"
+    ],
+    "numeric-input/basic": [
+        "textbox: Your answer:"
+    ],
+    "numeric-input/improper-fraction": [
+        "textbox: Your answer:"
+    ],
+    "numeric-input/mixed-number": [
+        "textbox: Your answer:"
+    ],
+    "radio/multiple-select": [
+        "toggle: (Choice A) x=-6",
+        "toggle: (Choice B) x=4",
+        "toggle: (Choice C) x=7",
+        "toggle: (Choice D) None of the above"
+    ],
+    "radio/shuffled": [
+        "toggle: (Choice A) Incorrect Choice 3",
+        "toggle: (Choice B) Incorrect Choice 2",
+        "toggle: (Choice C) Incorrect Choice 1",
+        "toggle: (Choice D) Correct Choice"
+    ],
+    "radio/single-select": [
+        "toggle: (Choice A) -8 and 8",
+        "toggle: (Choice B) -8",
+        "toggle: (Choice C) 8",
+        "toggle: (Choice D) No value of x satisfies the equation."
+    ],
+    "sorter/basic": [
+        "button: Fifth",
+        "button: First",
+        "button: Third",
+        "button: Second",
+        "button: Fourth"
+    ],
+    "sorter/tex": [
+        "button: 100 grams",
+        "button: 15 grams",
+        "button: 20000 micrograms",
+        "button: 0.05 kilograms"
+    ],
+    "stress/dense-math": [],
+    "stress/fifty-numeric-inputs": [
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:",
+        "textbox: Your answer:"
+    ],
+    "stress/many-cards": [],
+    "stress/markdown": [
+        "link: link",
+        "button: Make image bigger."
+    ],
+    "video/basic": [
+        "link: See video transcript"
+    ]
+}
