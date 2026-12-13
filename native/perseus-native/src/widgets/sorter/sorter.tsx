@@ -8,6 +8,7 @@ import * as React from "react";
 import {
     AccessibilityInfo,
     Animated,
+    Easing,
     Pressable,
     StyleSheet,
     Text,
@@ -18,6 +19,7 @@ import {GestureDetector, usePanGesture} from "react-native-gesture-handler";
 import {Renderer} from "../../renderer";
 import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
+import {useDragLayer} from "../../ui/drag-layer";
 import {createThemedStyles, spacing, typography} from "../../ui/theme";
 import {useStableConfig} from "../../ui/use-stable-config";
 
@@ -100,10 +102,30 @@ function Sorter({
         new Map<string, React.ComponentRef<typeof View>>(),
     );
     const containerRef = React.useRef<React.ComponentRef<typeof View>>(null);
+    const bankView = React.useRef<React.ComponentRef<typeof View>>(null);
+    const bankRect = React.useRef<Rect | null>(null);
     const [drag, setDrag] = React.useState<Drag | null>(null);
     // The drag that's under way, so a measure that comes back after its
     // drag has ended doesn't show the card again.
     const dragToken = React.useRef<object | null>(null);
+    const draggedTile = React.useRef<string | null>(null);
+    // The screen's drag layer, if the app has one; else the widget's own.
+    const dragLayer = useDragLayer();
+    const dragLayerKey = React.useId();
+
+    // The layer is the screen's state, outside this component.
+    React.useEffect(() => {
+        dragLayer?.set(
+            dragLayerKey,
+            drag == null ? null : (
+                <DraggedTile widgetId={widgetId} drag={drag} />
+            ),
+        );
+    }, [dragLayer, dragLayerKey, drag, widgetId]);
+    React.useEffect(
+        () => () => dragLayer?.set(dragLayerKey, null),
+        [dragLayer, dragLayerKey],
+    );
 
     // A reset or restore replaces the input: start again from it.
     if (state.input !== input) {
@@ -177,10 +199,14 @@ function Sorter({
                 blankRects.current.set(blankId, {x, y, width, height}),
             );
         }
+        bankView.current?.measureInWindow((x, y, width, height) => {
+            bankRect.current = {x, y, width, height};
+        });
     }
 
     /**
-     * Shows the dragged card in the layer over the widget, and hides it
+     * Shows the dragged card in the screen's drag layer, or the layer over
+     * the widget without one, and hides it
      * where it was. A card moved where it sits could draw under the views
      * after its parent, such as the bank under a card dragged out of a
      * blank, since zIndex only orders views with the same parent.
@@ -191,9 +217,10 @@ function Sorter({
         offset: Animated.ValueXY,
     ) {
         measureBlanks();
+        draggedTile.current = tileId;
         const token = {};
         dragToken.current = token;
-        const container = containerRef.current;
+        const container = dragLayer?.ref.current ?? containerRef.current;
         if (view == null || container == null) {
             return;
         }
@@ -211,27 +238,46 @@ function Sorter({
         );
     }
 
-    function endDrag() {
+    /**
+     * Ends a card's drag, unless another card's has started since: a card
+     * still sliding back finishes after the next drag begins.
+     */
+    function endDrag(tileId: string) {
+        if (draggedTile.current !== tileId) {
+            return;
+        }
+        draggedTile.current = null;
         dragToken.current = null;
         setDrag(null);
     }
 
-    function onDrop(m: Move, point: {x: number; y: number}) {
+    /**
+     * Drops a dragged card. On a blank, it goes there; a placed card
+     * dropped on the bank goes back to it. Anywhere else, including where
+     * it came from, nothing changes, and false says so: the card then
+     * slides back to its place.
+     */
+    function onDrop(m: Move, point: {x: number; y: number}): boolean {
+        const inside = (r: Rect) =>
+            point.x >= r.x &&
+            point.x <= r.x + r.width &&
+            point.y >= r.y &&
+            point.y <= r.y + r.height;
         for (const [blankId, r] of blankRects.current) {
-            if (
-                point.x >= r.x &&
-                point.x <= r.x + r.width &&
-                point.y >= r.y &&
-                point.y <= r.y + r.height
-            ) {
+            if (inside(r)) {
+                if (blankId === m.fromBlankId) {
+                    return false;
+                }
                 move(m, blankId);
-                return;
+                return true;
             }
         }
-        // Dropped anywhere else, a placed card goes back to the bank.
-        if (m.fromBlankId != null) {
+        const bank = bankRect.current;
+        if (m.fromBlankId != null && bank != null && inside(bank)) {
             clear(m.fromBlankId);
+            return true;
         }
+        return false;
     }
 
     function tileProps(m: Move) {
@@ -261,7 +307,7 @@ function Sorter({
                 view: React.ComponentRef<typeof View> | null,
                 offset: Animated.ValueXY,
             ) => startDrag(m.tileId, view, offset),
-            onDragEnd: endDrag,
+            onDragEnd: () => endDrag(m.tileId),
             onDrop: (point: {x: number; y: number}) => onDrop(m, point),
         };
     }
@@ -323,7 +369,11 @@ function Sorter({
                 })}
             </View>
             <LegendLabel legend={options.legend} which="end" />
-            <View testID={`${widgetId}-bank`} style={styles.bank}>
+            <View
+                ref={bankView}
+                testID={`${widgetId}-bank`}
+                style={styles.bank}
+            >
                 {/* Tapping the bank with a placed card picked sends the
                     card back; the target sits under the bank's cards. */}
                 <Pressable
@@ -344,38 +394,41 @@ function Sorter({
                     ))}
                 </View>
             </View>
-            {drag != null ? (
-                <Animated.View
-                    testID={`${widgetId}-drag-layer`}
-                    pointerEvents="none"
-                    aria-hidden
-                    style={[
-                        styles.dragLayer,
-                        {
-                            left: drag.rect.x,
-                            top: drag.rect.y,
-                            width: drag.rect.width,
-                            height: drag.rect.height,
-                            transform: drag.offset.getTranslateTransform(),
-                        },
-                    ]}
-                >
-                    <View
-                        style={[
-                            styles.tile,
-                            styles.tileDragging,
-                            styles.dragLayerTile,
-                        ]}
-                    >
-                        <Renderer
-                            content={drag.content}
-                            fontSize={16}
-                            tightEnd
-                        />
-                    </View>
-                </Animated.View>
+            {dragLayer == null && drag != null ? (
+                <DraggedTile widgetId={widgetId} drag={drag} />
             ) : null}
         </View>
+    );
+}
+
+/**
+ * The card being dragged, in a layer over the content, placed where the
+ * card was and moved by the finger through its Animated offset.
+ */
+function DraggedTile({widgetId, drag}: {widgetId: string; drag: Drag}) {
+    const styles = useStyles();
+    return (
+        <Animated.View
+            testID={`${widgetId}-drag-layer`}
+            pointerEvents="none"
+            aria-hidden
+            style={[
+                styles.dragLayer,
+                {
+                    left: drag.rect.x,
+                    top: drag.rect.y,
+                    width: drag.rect.width,
+                    height: drag.rect.height,
+                    transform: drag.offset.getTranslateTransform(),
+                },
+            ]}
+        >
+            <View
+                style={[styles.tile, styles.tileDragging, styles.dragLayerTile]}
+            >
+                <Renderer content={drag.content} fontSize={16} tightEnd />
+            </View>
+        </Animated.View>
     );
 }
 
@@ -414,7 +467,8 @@ type TileProps = {
         offset: Animated.ValueXY,
     ) => void;
     onDragEnd: () => void;
-    onDrop: (point: {x: number; y: number}) => void;
+    /** Whether the drop changed anything; if not, the card slides back. */
+    onDrop: (point: {x: number; y: number}) => boolean;
 };
 
 /**
@@ -422,6 +476,9 @@ type TileProps = {
  * follows the finger through an Animated value, so moving renders
  * nothing; the drop is decided when the finger lifts.
  */
+/** How long a card dropped where it can't go takes to slide back, in ms. */
+const RETURN_DURATION = 200;
+
 function Tile({
     widgetId,
     move,
@@ -439,6 +496,9 @@ function Tile({
     const styles = useStyles();
     const offset = React.useRef(new Animated.ValueXY()).current;
     const viewRef = React.useRef<React.ComponentRef<typeof View>>(null);
+    // Whether a drag got going, and whether its drop placed the card.
+    const dragged = React.useRef(false);
+    const placed = React.useRef(false);
     const pan = usePanGesture(
         useStableConfig({
             runOnJS: true,
@@ -446,14 +506,39 @@ function Tile({
             enabled: !disabled,
             minDistance: 6,
             testID: `${widgetId}-${move.tileId}-drag`,
-            onActivate: () => onDragStart(viewRef.current, offset),
+            onActivate: () => {
+                offset.stopAnimation();
+                dragged.current = true;
+                placed.current = false;
+                onDragStart(viewRef.current, offset);
+            },
             onUpdate: (e: {translationX: number; translationY: number}) =>
                 offset.setValue({x: e.translationX, y: e.translationY}),
-            onDeactivate: (e: {absoluteX: number; absoluteY: number}) =>
-                onDrop({x: e.absoluteX, y: e.absoluteY}),
+            onDeactivate: (e: {absoluteX: number; absoluteY: number}) => {
+                placed.current = onDrop({x: e.absoluteX, y: e.absoluteY});
+            },
             onFinalize: () => {
-                offset.setValue({x: 0, y: 0});
-                onDragEnd();
+                if (!dragged.current) {
+                    return;
+                }
+                dragged.current = false;
+                if (placed.current) {
+                    offset.setValue({x: 0, y: 0});
+                    onDragEnd();
+                    return;
+                }
+                // Dropped where it can't go, or the drag was cancelled:
+                // slide the card back to its place, then show it there.
+                Animated.timing(offset, {
+                    toValue: {x: 0, y: 0},
+                    duration: RETURN_DURATION,
+                    easing: Easing.out(Easing.cubic),
+                    useNativeDriver: false,
+                }).start(({finished}) => {
+                    if (finished) {
+                        onDragEnd();
+                    }
+                });
             },
         }),
     );

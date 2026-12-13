@@ -43,6 +43,7 @@ export type {ImageSizes, MarkdownNode} from "./content/types";
 export {Toggle} from "./ui/toggle";
 export {ChoiceIndicator} from "./ui/choice-indicator";
 export {Sheet} from "./ui/sheet";
+export {DragLayerHost} from "./ui/drag-layer";
 
 // Wonder Blocks components, copied from the mobile app.
 export * as WonderBlocks from "./wonderblocks-rn";

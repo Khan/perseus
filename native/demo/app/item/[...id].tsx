@@ -1,5 +1,6 @@
 import {getSampleItem} from "@internal/perseus-native-samples";
 import {
+    DragLayerHost,
     ItemRenderer,
     ItemStoreProvider,
     createItemStore,
@@ -50,7 +51,10 @@ export default function ItemScreen() {
     return (
         <ItemStoreProvider store={store}>
             <Stack.Screen options={{title: sample.title}} />
-            <ItemScreenContent id={sample.id} />
+            {/* Dragged cards draw over the whole screen, under its header. */}
+            <DragLayerHost>
+                <ItemScreenContent id={sample.id} />
+            </DragLayerHost>
         </ItemStoreProvider>
     );
 }
