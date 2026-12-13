@@ -1,0 +1,840 @@
+{
+    "numeric-input/basic/correct": {
+        "steps": [
+            {
+                "numeric-input 1": {
+                    "currentValue": "1252"
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "numeric-input 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "numeric-input/basic/wrong": {
+        "steps": [
+            {
+                "numeric-input 1": {
+                    "currentValue": "1250"
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 0,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "numeric-input 1": {
+                    "type": "points",
+                    "earned": 0,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "numeric-input/basic/empty": {
+        "steps": [],
+        "emptyWidgets": [],
+        "score": {
+            "type": "invalid",
+            "message": null,
+            "widgetScores": {
+                "numeric-input 1": {
+                    "type": "invalid",
+                    "message": null
+                }
+            }
+        }
+    },
+    "numeric-input/improper-fraction/fraction": {
+        "steps": [
+            {
+                "numeric-input 1": {
+                    "currentValue": "7/2"
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "numeric-input 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "numeric-input/improper-fraction/decimal": {
+        "steps": [
+            {
+                "numeric-input 1": {
+                    "currentValue": "3.5"
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "numeric-input 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "numeric-input/mixed-number/mixed": {
+        "steps": [
+            {
+                "numeric-input 1": {
+                    "currentValue": "2 1/5"
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "numeric-input 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "expression/fraction/equivalent": {
+        "steps": [
+            {
+                "expression 1": "\\frac{10}{16}"
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": "",
+            "widgetScores": {
+                "expression 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": ""
+                }
+            }
+        }
+    },
+    "expression/fraction/slash": {
+        "steps": [
+            {
+                "expression 1": "\\frac{5}{8}"
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": "",
+            "widgetScores": {
+                "expression 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": ""
+                }
+            }
+        }
+    },
+    "expression/fraction/wrong": {
+        "steps": [
+            {
+                "expression 1": "\\frac{1}{2}"
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 0,
+            "total": 1,
+            "widgetScores": {
+                "expression 1": {
+                    "type": "points",
+                    "earned": 0,
+                    "total": 1
+                }
+            }
+        }
+    },
+    "expression/fraction/empty": {
+        "steps": [],
+        "emptyWidgets": [
+            "expression 1"
+        ],
+        "score": {
+            "type": "invalid",
+            "message": null,
+            "widgetScores": {
+                "expression 1": {
+                    "type": "invalid",
+                    "message": null
+                }
+            }
+        }
+    },
+    "categorizer/basic/correct": {
+        "steps": [
+            {
+                "categorizer 1": {
+                    "values": [
+                        null,
+                        3
+                    ]
+                }
+            },
+            {
+                "categorizer 1": {
+                    "values": [
+                        1,
+                        3
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "categorizer 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "categorizer/basic/one-left": {
+        "steps": [
+            {
+                "categorizer 1": {
+                    "values": [
+                        2
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "invalid",
+            "message": "INVALID_SELECTION_ERROR",
+            "widgetScores": {
+                "categorizer 1": {
+                    "type": "invalid",
+                    "message": "INVALID_SELECTION_ERROR"
+                }
+            }
+        }
+    },
+    "number-line/basic/correct": {
+        "steps": [
+            {
+                "number-line 1": {
+                    "numDivisions": 8,
+                    "numLinePosition": -2.5,
+                    "rel": "eq"
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "number-line 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "number-line/basic/snapped": {
+        "steps": [
+            {
+                "number-line 1": {
+                    "numDivisions": 8,
+                    "numLinePosition": -2.5,
+                    "rel": "eq"
+                }
+            },
+            {
+                "number-line 1": {
+                    "numDivisions": 8,
+                    "numLinePosition": 4,
+                    "rel": "eq"
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 0,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "number-line 1": {
+                    "type": "points",
+                    "earned": 0,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "number-line/inequality/correct": {
+        "steps": [
+            {
+                "number-line 1": {
+                    "numDivisions": 10,
+                    "numLinePosition": -1,
+                    "rel": "ge"
+                }
+            },
+            {
+                "number-line 1": {
+                    "numDivisions": 10,
+                    "numLinePosition": -1,
+                    "rel": "le"
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "number-line 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "number-line/inequality/wrong-direction": {
+        "steps": [
+            {
+                "number-line 1": {
+                    "numDivisions": 10,
+                    "numLinePosition": -1,
+                    "rel": "ge"
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 0,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "number-line 1": {
+                    "type": "points",
+                    "earned": 0,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "sorter/basic/correct": {
+        "steps": [
+            {
+                "sorter 1": {
+                    "options": [
+                        "First",
+                        "Second",
+                        "Third",
+                        "Fourth",
+                        "Fifth"
+                    ],
+                    "changed": true
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "sorter 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "sorter/basic/wrong": {
+        "steps": [
+            {
+                "sorter 1": {
+                    "options": [
+                        "Fifth",
+                        "First",
+                        "Third",
+                        "Second",
+                        "Fourth"
+                    ],
+                    "changed": true
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 0,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "sorter 1": {
+                    "type": "points",
+                    "earned": 0,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "sorter/basic/untouched": {
+        "steps": [],
+        "emptyWidgets": [
+            "sorter 1"
+        ],
+        "score": {
+            "type": "invalid",
+            "message": null,
+            "widgetScores": {
+                "sorter 1": {
+                    "type": "invalid",
+                    "message": null
+                }
+            }
+        }
+    },
+    "dropdown/basic/correct": {
+        "steps": [
+            {
+                "dropdown 1": {
+                    "value": 2
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "dropdown 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "dropdown/with-math/wrong": {
+        "steps": [
+            {
+                "dropdown 1": {
+                    "value": 2
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 0,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "dropdown 1": {
+                    "type": "points",
+                    "earned": 0,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "dropdown/basic/empty": {
+        "steps": [],
+        "emptyWidgets": [
+            "dropdown 1"
+        ],
+        "score": {
+            "type": "invalid",
+            "message": null,
+            "widgetScores": {
+                "dropdown 1": {
+                    "type": "invalid",
+                    "message": null
+                }
+            }
+        }
+    },
+    "radio/single-select/change-answer": {
+        "steps": [
+            {
+                "radio 1": {
+                    "selectedChoiceIds": [
+                        "radio-choice-1"
+                    ]
+                }
+            },
+            {
+                "radio 1": {
+                    "selectedChoiceIds": [
+                        "radio-choice-2"
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "radio 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "radio/single-select/deselect": {
+        "steps": [
+            {
+                "radio 1": {
+                    "selectedChoiceIds": [
+                        "radio-choice-2"
+                    ]
+                }
+            },
+            {
+                "radio 1": {
+                    "selectedChoiceIds": []
+                }
+            }
+        ],
+        "emptyWidgets": [
+            "radio 1"
+        ],
+        "score": {
+            "type": "invalid",
+            "message": null,
+            "widgetScores": {
+                "radio 1": {
+                    "type": "invalid",
+                    "message": null
+                }
+            }
+        }
+    },
+    "radio/multiple-select/none-of-the-above": {
+        "steps": [
+            {
+                "radio 1": {
+                    "selectedChoiceIds": [
+                        "radio-choice-3"
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "radio 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "radio/multiple-select/keeps-both": {
+        "steps": [
+            {
+                "radio 1": {
+                    "selectedChoiceIds": [
+                        "radio-choice-0"
+                    ]
+                }
+            },
+            {
+                "radio 1": {
+                    "selectedChoiceIds": [
+                        "radio-choice-0",
+                        "radio-choice-1"
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 0,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "radio 1": {
+                    "type": "points",
+                    "earned": 0,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "radio/shuffled/correct": {
+        "steps": [
+            {
+                "radio 1": {
+                    "selectedChoiceIds": [
+                        "radio-choice-2"
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "radio 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "label-image/text/all-correct": {
+        "steps": [
+            {
+                "label-image 1": {
+                    "markers": [
+                        {
+                            "label": "The fourth unlabeled bar line.",
+                            "selected": [
+                                "SUVs"
+                            ]
+                        },
+                        {
+                            "label": "The third unlabeled bar line."
+                        },
+                        {
+                            "label": "The second unlabeled bar line."
+                        },
+                        {
+                            "label": "The first unlabeled bar line."
+                        }
+                    ]
+                }
+            },
+            {
+                "label-image 1": {
+                    "markers": [
+                        {
+                            "label": "The fourth unlabeled bar line.",
+                            "selected": [
+                                "SUVs"
+                            ]
+                        },
+                        {
+                            "label": "The third unlabeled bar line.",
+                            "selected": [
+                                "Trucks"
+                            ]
+                        },
+                        {
+                            "label": "The second unlabeled bar line."
+                        },
+                        {
+                            "label": "The first unlabeled bar line."
+                        }
+                    ]
+                }
+            },
+            {
+                "label-image 1": {
+                    "markers": [
+                        {
+                            "label": "The fourth unlabeled bar line.",
+                            "selected": [
+                                "SUVs"
+                            ]
+                        },
+                        {
+                            "label": "The third unlabeled bar line.",
+                            "selected": [
+                                "Trucks"
+                            ]
+                        },
+                        {
+                            "label": "The second unlabeled bar line.",
+                            "selected": [
+                                "Cars"
+                            ]
+                        },
+                        {
+                            "label": "The first unlabeled bar line."
+                        }
+                    ]
+                }
+            },
+            {
+                "label-image 1": {
+                    "markers": [
+                        {
+                            "label": "The fourth unlabeled bar line.",
+                            "selected": [
+                                "SUVs"
+                            ]
+                        },
+                        {
+                            "label": "The third unlabeled bar line.",
+                            "selected": [
+                                "Trucks"
+                            ]
+                        },
+                        {
+                            "label": "The second unlabeled bar line.",
+                            "selected": [
+                                "Cars"
+                            ]
+                        },
+                        {
+                            "label": "The first unlabeled bar line.",
+                            "selected": [
+                                "Vans"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "label-image 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "label-image/text/partly-labelled": {
+        "steps": [
+            {
+                "label-image 1": {
+                    "markers": [
+                        {
+                            "label": "The fourth unlabeled bar line.",
+                            "selected": [
+                                "Trucks"
+                            ]
+                        },
+                        {
+                            "label": "The third unlabeled bar line."
+                        },
+                        {
+                            "label": "The second unlabeled bar line."
+                        },
+                        {
+                            "label": "The first unlabeled bar line."
+                        }
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [
+            "label-image 1"
+        ],
+        "score": {
+            "type": "invalid",
+            "message": null,
+            "widgetScores": {
+                "label-image 1": {
+                    "type": "invalid",
+                    "message": null
+                }
+            }
+        }
+    }
+}
