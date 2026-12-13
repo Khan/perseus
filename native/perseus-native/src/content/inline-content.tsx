@@ -1,8 +1,8 @@
 import * as React from "react";
-import {Linking, StyleSheet, Text, View} from "react-native";
+import {Linking, Text, View} from "react-native";
 
 import {TeXMath} from "../math/tex-math";
-import {colors, typography} from "../ui/theme";
+import {createThemedStyles, typography, usePerseusTheme} from "../ui/theme";
 
 import {ContentImage} from "./content-image";
 
@@ -173,7 +173,10 @@ function fontFamilyFor(flags: TextFlags): string {
     return flags.italic === true ? fontFamily.italic : fontFamily.regular;
 }
 
-function textStyle(flags: TextFlags, context: ContentContext) {
+/** The style for a word with these flags. */
+function useTextStyle(flags: TextFlags, context: ContentContext) {
+    const {colors} = usePerseusTheme();
+    const styles = useStyles();
     const underline = flags.underline === true || flags.href != null;
     const strike = flags.strike === true;
     const textDecorationLine =
@@ -206,9 +209,10 @@ function Word({
     context: ContentContext;
 }) {
     const href = flags.href;
+    const style = useTextStyle(flags, context);
     return (
         <Text
-            style={textStyle(flags, context)}
+            style={style}
             role={href ? "link" : undefined}
             onPress={href ? () => void Linking.openURL(href) : undefined}
         >
@@ -235,6 +239,7 @@ export function InlineContent({
     context: ContentContext;
     contentKey: string;
 }) {
+    const styles = useStyles();
     const tokens: Array<Token> = [];
     tokenize(nodes, {}, context, contentKey, tokens);
 
@@ -306,7 +311,7 @@ export function InlineContent({
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     lines: {
         flexDirection: "row",
         flexWrap: "wrap",
@@ -317,4 +322,4 @@ const styles = StyleSheet.create({
     lineBreak: {width: "100%", height: 0},
     blockPiece: {width: "100%"},
     code: {fontFamily: "monospace", backgroundColor: colors.offWhite},
-});
+}));

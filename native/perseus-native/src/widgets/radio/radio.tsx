@@ -10,7 +10,12 @@ import {
 import {Renderer} from "../../renderer";
 import {useItemStore, useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
-import {colors, spacing, typography} from "../../ui/theme";
+import {
+    createThemedStyles,
+    spacing,
+    typography,
+    usePerseusTheme,
+} from "../../ui/theme";
 
 import {
     getChoiceLetter,
@@ -41,6 +46,7 @@ function Radio({
     isStatic,
     widgetIndex,
 }: NativeWidgetProps<PerseusRadioWidgetOptions>) {
+    const styles = useStyles();
     const {input, setInput} = useWidgetInput<PerseusRadioUserInput>(widgetId);
     const problemNum = useItemStore((s) => s.problemNum);
     const mode = useWidgetMode();
@@ -136,6 +142,8 @@ const Choice = React.memo(function Choice({
     isFirst,
     onPress,
 }: ChoiceProps) {
+    const {colors} = usePerseusTheme();
+    const styles = useStyles();
     const fill =
         correctness === "correct"
             ? colors.green
@@ -236,7 +244,7 @@ export const radioWidget: NativeWidget<PerseusRadioWidgetOptions> = {
 
 const INDICATOR = 32;
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {marginVertical: spacing.xSmall},
     instructions: {
         fontFamily: typography.fontFamily.bold,
@@ -281,4 +289,4 @@ const styles = StyleSheet.create({
         borderLeftColor: colors.faintBorder,
     },
     rationaleCorrect: {borderLeftColor: colors.green},
-});
+}));

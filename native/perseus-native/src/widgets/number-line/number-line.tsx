@@ -1,5 +1,5 @@
 import * as React from "react";
-import {StyleSheet, Text, TextInput, View} from "react-native";
+import {Text, TextInput, View} from "react-native";
 import {
     GestureDetector,
     usePanGesture,
@@ -10,7 +10,12 @@ import {
 import {TeXMath} from "../../math/tex-math";
 import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
-import {colors, spacing, typography} from "../../ui/theme";
+import {
+    createThemedStyles,
+    spacing,
+    typography,
+    usePerseusTheme,
+} from "../../ui/theme";
 import {useStableConfig} from "../../ui/use-stable-config";
 import * as WonderBlocks from "../../wonderblocks-rn";
 
@@ -60,6 +65,8 @@ function NumberLine({
     options,
     isStatic,
 }: NativeWidgetProps<PerseusNumberLineWidgetOptions>) {
+    const {colors} = usePerseusTheme();
+    const styles = useStyles();
     const {input, updateInput} =
         useWidgetInput<PerseusNumberLineUserInput>(widgetId);
     const {readOnly} = useWidgetMode();
@@ -268,6 +275,8 @@ function TickMark({
     label: string | null;
     highlighted: boolean;
 }) {
+    const {colors} = usePerseusTheme();
+    const styles = useStyles();
     const color = highlighted ? colors.blue : colors.text;
     const thickness = highlighted ? 3.5 : 1.5;
     return (
@@ -300,6 +309,7 @@ function TickMark({
  * tip, each turned about the tip.
  */
 function Arrow({x, pointing}: {x: number; pointing: "left" | "right"}) {
+    const styles = useStyles();
     const left = pointing === "left";
     return (
         <>
@@ -324,6 +334,7 @@ function Arrow({x, pointing}: {x: number; pointing: "left" | "right"}) {
 
 /** The inequality's ray, from the point to an end of the line. */
 function Ray({from, to}: {from: number; to: number}) {
+    const styles = useStyles();
     const left = Math.min(from, to);
     return <View style={[styles.ray, {left, width: Math.abs(to - from)}]} />;
 }
@@ -339,6 +350,7 @@ function TickControl({
     disabled: boolean;
     onChange: (value: number) => void;
 }) {
+    const styles = useStyles();
     const [text, setText] = React.useState(`${value}`);
     // The store's value wins whenever it changes, e.g. on reset.
     const [shown, setShown] = React.useState(value);
@@ -383,7 +395,7 @@ export const numberLineWidget: NativeWidget<PerseusNumberLineWidgetOptions> = {
     },
 };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {marginVertical: spacing.xSmall, gap: spacing.xSmall},
     drawing: {width: "100%"},
     line: {
@@ -438,4 +450,4 @@ const styles = StyleSheet.create({
         color: colors.text,
     },
     error: {color: colors.red, fontSize: 15},
-});
+}));

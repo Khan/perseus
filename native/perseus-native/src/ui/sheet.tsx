@@ -1,14 +1,7 @@
 import * as React from "react";
-import {
-    Modal,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
-} from "react-native";
+import {Modal, Pressable, ScrollView, Text, View} from "react-native";
 
-import {colors, spacing} from "./theme";
+import {createThemedStyles, spacing} from "./theme";
 
 type Props = {
     readonly visible: boolean;
@@ -23,6 +16,7 @@ type Props = {
  * or the back button, closes it.
  */
 export function Sheet({visible, title, onClose, children}: Props) {
+    const styles = useStyles();
     return (
         <Modal
             visible={visible}
@@ -43,8 +37,8 @@ export function Sheet({visible, title, onClose, children}: Props) {
     );
 }
 
-const styles = StyleSheet.create({
-    backdrop: {flex: 1, backgroundColor: "rgba(33, 36, 44, 0.4)"},
+const useStyles = createThemedStyles((colors) => ({
+    backdrop: {flex: 1, backgroundColor: colors.overlay},
     sheet: {
         backgroundColor: colors.background,
         borderTopLeftRadius: 12,
@@ -58,4 +52,4 @@ const styles = StyleSheet.create({
         color: colors.text,
         marginBottom: spacing.small,
     },
-});
+}));

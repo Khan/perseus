@@ -1,8 +1,8 @@
 import * as React from "react";
-import {Pressable, StyleSheet, Text, View} from "react-native";
+import {Pressable, Text, View} from "react-native";
 
 import {WidgetScope, useItemStore} from "../../store/hooks";
-import {colors, spacing, typography} from "../../ui/theme";
+import {createThemedStyles, spacing, typography} from "../../ui/theme";
 import {GradedGroup} from "../graded-group/graded-group";
 
 import type {NativeWidget, NativeWidgetProps} from "../registry";
@@ -20,6 +20,7 @@ function GradedGroupSet({
     widgetId,
     options,
 }: NativeWidgetProps<PerseusGradedGroupSetWidgetOptions>) {
+    const styles = useStyles();
     const problemNum = useItemStore((s) => s.problemNum);
     const [index, setIndex] = React.useState(0);
     const groups = options.gradedGroups;
@@ -76,7 +77,7 @@ export const gradedGroupSetWidget: NativeWidget<PerseusGradedGroupSetWidgetOptio
         component: GradedGroupSet,
     };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         backgroundColor: colors.offWhite,
         borderTopWidth: 1,
@@ -115,4 +116,4 @@ const styles = StyleSheet.create({
         borderColor: colors.blue,
     },
     dotCurrent: {backgroundColor: colors.blue},
-});
+}));

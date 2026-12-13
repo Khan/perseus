@@ -1,8 +1,8 @@
 import * as React from "react";
-import {ScrollView, StyleSheet, Text, View} from "react-native";
+import {ScrollView, Text, View} from "react-native";
 
 import {TeXMath} from "../math/tex-math";
-import {colors, spacing, typography} from "../ui/theme";
+import {createThemedStyles, spacing, typography} from "../ui/theme";
 
 import {InlineContent} from "./inline-content";
 import {Table} from "./table";
@@ -97,6 +97,7 @@ export function Block({
     /** Leaves out the space after the block, inside lists and tables. */
     tight?: boolean;
 }) {
+    const styles = useStyles();
     const spaced = tight ? null : styles.spaced;
     switch (node.type) {
         case "paragraph":
@@ -250,7 +251,7 @@ export function Block({
     }
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     spaced: {marginBottom: spacing.medium},
     item: {flexDirection: "row", marginBottom: spacing.xxSmall},
     bullet: {
@@ -274,4 +275,4 @@ const styles = StyleSheet.create({
         overflow: "hidden",
         opacity: 0,
     },
-});
+}));

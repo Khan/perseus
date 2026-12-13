@@ -1,11 +1,11 @@
 import * as React from "react";
-import {StyleSheet, Text, View} from "react-native";
+import {Text, View} from "react-native";
 
 import {ContentImage} from "../../content/content-image";
 import {Renderer} from "../../renderer";
 import {strings} from "../../strings";
 import {Sheet} from "../../ui/sheet";
-import {colors, spacing} from "../../ui/theme";
+import {createThemedStyles, spacing, usePerseusTheme} from "../../ui/theme";
 import * as WonderBlocks from "../../wonderblocks-rn";
 
 import type {NativeWidget, NativeWidgetProps} from "../registry";
@@ -22,6 +22,8 @@ const CAPTION_FONT_SIZE = 15;
  * (`labels`, `range`, `box`), which wait on graphie support.
  */
 function ImageWidget({options}: NativeWidgetProps<PerseusImageWidgetOptions>) {
+    const {colors} = usePerseusTheme();
+    const styles = useStyles();
     const [exploring, setExploring] = React.useState(false);
     const {backgroundImage, title, caption, longDescription, decorative, alt} =
         options;
@@ -113,7 +115,7 @@ export const imageWidget: NativeWidget<PerseusImageWidgetOptions> = {
     component: ImageWidget,
 };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     figure: {alignSelf: "flex-start", maxWidth: "100%"},
     title: {
         borderTopWidth: 1,
@@ -137,4 +139,4 @@ const styles = StyleSheet.create({
         marginTop: spacing.medium,
         marginBottom: spacing.xSmall,
     },
-});
+}));

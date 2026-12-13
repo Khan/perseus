@@ -1,10 +1,10 @@
 import * as React from "react";
-import {Pressable, StyleSheet, View} from "react-native";
+import {Pressable, View} from "react-native";
 
 import {Renderer} from "../../renderer";
 import {useItemStore, useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {ChoiceIndicator} from "../../ui/choice-indicator";
-import {colors, spacing} from "../../ui/theme";
+import {createThemedStyles, spacing} from "../../ui/theme";
 
 import {categorize, getDisplayItems} from "./categorizer-input";
 
@@ -26,6 +26,7 @@ function Categorizer({
     options,
     isStatic,
 }: NativeWidgetProps<PerseusCategorizerWidgetOptions>) {
+    const styles = useStyles();
     const {input, updateInput} =
         useWidgetInput<PerseusCategorizerUserInput>(widgetId);
     const problemNum = useItemStore((s) => s.problemNum);
@@ -103,7 +104,7 @@ export const categorizerWidget: NativeWidget<PerseusCategorizerWidgetOptions> =
                 : input,
     };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {gap: spacing.small, marginVertical: spacing.xSmall},
     item: {
         borderWidth: 1,
@@ -123,4 +124,4 @@ const styles = StyleSheet.create({
     },
     pressed: {backgroundColor: colors.offWhite},
     label: {flexShrink: 1},
-});
+}));

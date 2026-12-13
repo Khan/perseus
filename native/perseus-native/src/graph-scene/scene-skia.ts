@@ -22,6 +22,7 @@ import type {
     TextBaseline,
     TextNode,
 } from "@khanacademy/perseus-graph-scene";
+import type {MathColors} from "@khanacademy/perseus-tex";
 import type {FontData} from "@math-blocks/opentype";
 import type {
     SkCanvas,
@@ -39,6 +40,8 @@ export type SceneFonts = {
     readonly fontData: FontData | null;
     /** Lato, from `TextFontsProvider`, for text nodes. */
     readonly textFonts: SkTypefaceFontProvider | null;
+    /** The theme's colours for KA's colour macros in math nodes. */
+    readonly mathColors?: MathColors;
 };
 
 /**
@@ -296,7 +299,7 @@ function textAndMathRuns(
         if (tex.trim() === "") {
             return;
         }
-        const parsed = parseContentTex(tex);
+        const parsed = parseContentTex(tex, fonts.mathColors);
         if (parsed.row != null) {
             runs.push({
                 kind: "math",
@@ -406,7 +409,7 @@ function drawMath(
         drawRuns(canvas, node, runs, opacity);
         return;
     }
-    const parsed = parseContentTex(node.tex);
+    const parsed = parseContentTex(node.tex, fonts.mathColors);
     if (parsed.row == null) {
         return;
     }

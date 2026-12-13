@@ -1,10 +1,10 @@
 import * as React from "react";
-import {Pressable, StyleSheet, Text} from "react-native";
+import {Pressable, Text} from "react-native";
 
 import {Renderer} from "../../renderer";
 import {strings} from "../../strings";
 import {Sheet} from "../../ui/sheet";
-import {colors, typography} from "../../ui/theme";
+import {createThemedStyles, typography} from "../../ui/theme";
 
 import type {NativeWidget, NativeWidgetProps} from "../registry";
 import type {PerseusDefinitionWidgetOptions} from "@khanacademy/perseus-core";
@@ -21,6 +21,7 @@ function Definition({
     widgetId,
     options,
 }: NativeWidgetProps<PerseusDefinitionWidgetOptions>) {
+    const styles = useStyles();
     const [open, setOpen] = React.useState(false);
 
     return (
@@ -56,7 +57,7 @@ export const definitionWidget: NativeWidget<PerseusDefinitionWidgetOptions> = {
     inline: true,
 };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     word: {
         fontFamily: typography.fontFamily.regular,
         fontSize: typography.fontSize,
@@ -69,4 +70,4 @@ const styles = StyleSheet.create({
         textDecorationColor: colors.blue,
     },
     pressed: {backgroundColor: colors.blueLight},
-});
+}));

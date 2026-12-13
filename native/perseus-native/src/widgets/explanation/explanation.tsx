@@ -1,9 +1,14 @@
 import * as React from "react";
-import {Pressable, StyleSheet, Text, View} from "react-native";
+import {Pressable, Text, View} from "react-native";
 
 import {Renderer} from "../../renderer";
 import {ItemStoreProvider, useContentStore} from "../../store/hooks";
-import {colors, spacing, typography} from "../../ui/theme";
+import {
+    createThemedStyles,
+    spacing,
+    typography,
+    usePerseusTheme,
+} from "../../ui/theme";
 import * as WonderBlocks from "../../wonderblocks-rn";
 
 import type {NativeWidget, NativeWidgetProps} from "../registry";
@@ -19,6 +24,8 @@ function Explanation({
     widgetId,
     options,
 }: NativeWidgetProps<PerseusExplanationWidgetOptions>) {
+    const {colors} = usePerseusTheme();
+    const styles = useStyles();
     const [expanded, setExpanded] = React.useState(false);
     const content = React.useMemo(
         () => ({
@@ -74,7 +81,7 @@ export const explanationWidget: NativeWidget<PerseusExplanationWidgetOptions> =
         component: Explanation,
     };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {marginVertical: spacing.xxSmall},
     toggle: {
         flexDirection: "row",
@@ -98,4 +105,4 @@ const styles = StyleSheet.create({
         marginTop: spacing.xSmall,
         marginBottom: spacing.small,
     },
-});
+}));

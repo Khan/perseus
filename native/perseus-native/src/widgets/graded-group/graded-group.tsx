@@ -1,13 +1,7 @@
 import {initializeUserInput} from "@khanacademy/perseus-core";
 import {scoreQuestion} from "@khanacademy/perseus-score";
 import * as React from "react";
-import {
-    AccessibilityInfo,
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
-} from "react-native";
+import {AccessibilityInfo, Pressable, Text, View} from "react-native";
 
 import {Renderer} from "../../renderer";
 import {
@@ -20,9 +14,15 @@ import {
     useWidgetMode,
 } from "../../store/hooks";
 import {errorMessage, strings} from "../../strings";
-import {colors, spacing, typography} from "../../ui/theme";
+import {
+    createThemedStyles,
+    spacing,
+    typography,
+    usePerseusTheme,
+} from "../../ui/theme";
 import * as WonderBlocks from "../../wonderblocks-rn";
 
+import type {Colors} from "../../ui/theme";
 import type {NativeWidget, NativeWidgetProps} from "../registry";
 import type {
     PerseusGradedGroupWidgetOptions,
@@ -89,6 +89,7 @@ export function GradedGroup({
     inSet = false,
     onNextQuestion,
 }: Props) {
+    const styles = useStyles();
     const {input, setInput} = useWidgetInput<UserInputMap | undefined>(
         inputKey,
     );
@@ -176,6 +177,7 @@ function Hint({
     expanded: boolean;
     onToggle: () => void;
 }) {
+    const styles = useStyles();
     const store = useContentStore(hint, problemNum);
     return (
         <>
@@ -208,11 +210,19 @@ function Hint({
     );
 }
 
-const RESULT_DISPLAY = {
-    correct: {icon: "correct", color: colors.green},
-    incorrect: {icon: "restart", color: colors.subtle},
-    invalid: {icon: "warning", color: colors.gold},
+const RESULT_ICONS = {
+    correct: "correct",
+    incorrect: "restart",
+    invalid: "warning",
 } as const;
+
+function resultColor(status: CheckResult["status"], colors: Colors): string {
+    return status === "correct"
+        ? colors.green
+        : status === "incorrect"
+          ? colors.subtle
+          : colors.gold;
+}
 
 /**
  * The result of the last check, and the Check button, or after a correct
@@ -229,7 +239,14 @@ function AnswerBar({
     onCheck: () => void;
     onNextQuestion?: () => void;
 }) {
-    const display = result ? RESULT_DISPLAY[result.status] : null;
+    const styles = useStyles();
+    const {colors} = usePerseusTheme();
+    const display = result
+        ? {
+              icon: RESULT_ICONS[result.status],
+              color: resultColor(result.status, colors),
+          }
+        : null;
     const text =
         result?.status === "correct"
             ? strings.correctExcited
@@ -305,7 +322,7 @@ export const gradedGroupWidget: NativeWidget<PerseusGradedGroupWidgetOptions> =
         component: GradedGroupWidget,
     };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         backgroundColor: colors.offWhite,
         borderTopWidth: 1,
@@ -367,4 +384,4 @@ const styles = StyleSheet.create({
         fontSize: typography.fontSize,
         color: colors.text,
     },
-});
+}));

@@ -1,12 +1,16 @@
 import {
     Canvas,
+    ColorMatrix,
     Group,
     ImageSVG,
+    Paint,
     Picture,
     Skia,
 } from "@shopify/react-native-skia";
 import * as React from "react";
 import {View} from "react-native";
+
+import {DARK_IMAGE_COLOR_MATRIX} from "../ui/dark-images";
 
 import type {GraphieLabels} from "./graphie-labels";
 
@@ -17,6 +21,8 @@ type Props = {
     readonly height: number;
     /** The labels, drawn over the SVG. */
     readonly labels: GraphieLabels | null;
+    /** Inverts the SVG for dark mode, as web Perseus does. */
+    readonly invert: boolean;
 };
 
 /**
@@ -27,7 +33,7 @@ type Props = {
  * The view is the SVG's size; the canvas grows past it where labels stick
  * out, as they can on the web.
  */
-export function GraphieDrawing({svg, width, height, labels}: Props) {
+export function GraphieDrawing({svg, width, height, labels, invert}: Props) {
     const dom = React.useMemo(() => Skia.SVG.MakeFromString(svg), [svg]);
     const bounds = labels?.bounds ?? {x: 0, y: 0, width, height};
     return (
@@ -48,13 +54,27 @@ export function GraphieDrawing({svg, width, height, labels}: Props) {
                     ]}
                 >
                     {dom == null ? null : (
-                        <ImageSVG
-                            svg={dom}
-                            x={0}
-                            y={0}
-                            width={width}
-                            height={height}
-                        />
+                        <Group
+                            layer={
+                                invert ? (
+                                    <Paint>
+                                        <ColorMatrix
+                                            matrix={[
+                                                ...DARK_IMAGE_COLOR_MATRIX,
+                                            ]}
+                                        />
+                                    </Paint>
+                                ) : undefined
+                            }
+                        >
+                            <ImageSVG
+                                svg={dom}
+                                x={0}
+                                y={0}
+                                width={width}
+                                height={height}
+                            />
+                        </Group>
                     )}
                     {labels == null ? null : (
                         <Picture picture={labels.picture} />

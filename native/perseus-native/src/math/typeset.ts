@@ -1,7 +1,8 @@
-import {preprocessTex} from "@khanacademy/perseus-tex";
+import {KA_MATH_COLORS, preprocessTex} from "@khanacademy/perseus-tex";
 import {parse, operators} from "@math-blocks/tex";
 import * as Typesetter from "@math-blocks/typesetter";
 
+import type {MathColors} from "@khanacademy/perseus-tex";
 import type * as Editor from "@math-blocks/editor";
 import type {FontData} from "@math-blocks/opentype";
 
@@ -10,7 +11,11 @@ export type ParsedTex =
     | {readonly row: Editor.types.CharRow; readonly error: null}
     | {readonly row: null; readonly error: string};
 
-const parsed = new Map<string, ParsedTex>();
+/**
+ * Parsed TeX for each set of math colours, since the colour macros are
+ * expanded into colours as it's parsed.
+ */
+const parsedByColors = new Map<MathColors, Map<string, ParsedTex>>();
 const MAX_PARSED = 2000;
 
 /**
@@ -24,9 +29,14 @@ function withoutLayoutCommands(tex: string): string {
     return tex.replace(LAYOUT_COMMANDS, "");
 }
 
-function tryParse(tex: string): ParsedTex {
+function tryParse(tex: string, colors: MathColors): ParsedTex {
     try {
-        return {row: parse(preprocessTex(tex)), error: null};
+        // preprocessTex caches only its default colours' results.
+        const standard =
+            colors === KA_MATH_COLORS
+                ? preprocessTex(tex)
+                : preprocessTex(tex, {colors});
+        return {row: parse(standard), error: null};
     } catch (e) {
         return {row: null, error: e instanceof Error ? e.message : String(e)};
     }
@@ -36,8 +46,18 @@ function tryParse(tex: string): ParsedTex {
  * Parses KA content TeX into math-blocks' tree, after perseus-tex's
  * preprocessing (KA's nonstandard syntax and macros). Results are cached,
  * since the same TeX repeats across a question, its hints and its choices.
+ * KA's colour macros (`\\blue` and the rest) draw in `colors`, the theme's
+ * math colours.
  */
-export function parseContentTex(tex: string): ParsedTex {
+export function parseContentTex(
+    tex: string,
+    colors: MathColors = KA_MATH_COLORS,
+): ParsedTex {
+    let parsed = parsedByColors.get(colors);
+    if (parsed == null) {
+        parsed = new Map();
+        parsedByColors.set(colors, parsed);
+    }
     const cached = parsed.get(tex);
     if (cached) {
         return cached;
@@ -45,7 +65,7 @@ export function parseContentTex(tex: string): ParsedTex {
     // Graphie labels size and overlap their TeX with commands math-blocks
     // doesn't know, and would read as letters; the math reads the same
     // without them.
-    const result = tryParse(withoutLayoutCommands(tex));
+    const result = tryParse(withoutLayoutCommands(tex), colors);
     if (parsed.size >= MAX_PARSED) {
         parsed.clear();
     }

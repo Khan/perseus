@@ -1,6 +1,7 @@
 import * as React from "react";
 import {Image, PixelRatio, View} from "react-native";
 
+import {DARK_IMAGE_CSS_FILTER} from "../ui/dark-images";
 import {pictureToDataUri} from "../ui/picture-to-data-uri";
 
 import type {GraphieLabels} from "./graphie-labels";
@@ -11,6 +12,7 @@ type Props = {
     readonly width: number;
     readonly height: number;
     readonly labels: GraphieLabels | null;
+    readonly invert: boolean;
 };
 
 /**
@@ -21,7 +23,7 @@ type Props = {
  * ratio, go over it as one image. The image grows past the SVG where
  * labels stick out.
  */
-export function GraphieDrawing({url, width, height, labels}: Props) {
+export function GraphieDrawing({url, width, height, labels, invert}: Props) {
     const scale = PixelRatio.get();
     const uri = React.useMemo(
         () =>
@@ -33,7 +35,13 @@ export function GraphieDrawing({url, width, height, labels}: Props) {
     const size = {width, height};
     return (
         <View style={size}>
-            <Image source={{uri: url}} style={size} />
+            {/* react-native-web would put an Image's filter on its picture
+                too, inverting it twice, so it goes on a box around it. */}
+            <View
+                style={[size, invert ? {filter: DARK_IMAGE_CSS_FILTER} : null]}
+            >
+                <Image source={{uri: url}} style={size} />
+            </View>
             {uri == null ? null : (
                 <Image
                     source={{uri}}

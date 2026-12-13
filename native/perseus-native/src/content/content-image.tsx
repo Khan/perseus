@@ -1,9 +1,10 @@
 import * as React from "react";
-import {Image, StyleSheet, Text, View} from "react-native";
+import {Image, Text, View} from "react-native";
 
 import {Graphie} from "../graphie/graphie";
 import {isGraphieUrl} from "../graphie/graphie-data";
-import {colors} from "../ui/theme";
+import {createThemedStyles} from "../ui/theme";
+import {ThemedImage} from "../ui/themed-image";
 
 import type {ImageSizes} from "./types";
 
@@ -21,6 +22,7 @@ type Props = {
  * Graphies (`web+graphie://` URLs) are an SVG with labels; see `Graphie`.
  */
 export function ContentImage({url, alt, title, sizes}: Props) {
+    const styles = useStyles();
     const known: {width: number; height: number} | undefined = sizes[url];
     const [measured, setMeasured] = React.useState<{
         width: number;
@@ -62,20 +64,14 @@ export function ContentImage({url, alt, title, sizes}: Props) {
     }
     return (
         <View style={styles.container}>
-            <Image
-                source={{uri: url}}
-                alt={alt}
-                accessibilityLabel={alt}
-                style={style}
-                resizeMode="contain"
-            />
+            <ThemedImage url={url} alt={alt} style={style} />
             {title ? <Text style={styles.title}>{title}</Text> : null}
         </View>
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {alignItems: "flex-start", maxWidth: "100%"},
     unknownSize: {width: "100%", aspectRatio: 4 / 3},
     title: {color: colors.subtle, fontSize: 14, marginTop: 4},
-});
+}));

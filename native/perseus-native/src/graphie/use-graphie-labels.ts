@@ -2,6 +2,7 @@ import {useFontData} from "@math-blocks/react-common";
 import * as React from "react";
 
 import {useTextFonts} from "../ui/text-fonts";
+import {usePerseusTheme} from "../ui/theme";
 
 import {recordGraphieLabels} from "./graphie-labels";
 
@@ -21,6 +22,7 @@ export function useGraphieLabels(
 ): GraphieLabels | null {
     const fontData = useFontData("Graphie");
     const textFonts = useTextFonts();
+    const theme = usePerseusTheme();
     const labels = React.useMemo(
         () =>
             data == null || width <= 0 || height <= 0
@@ -30,8 +32,9 @@ export function useGraphieLabels(
                       {width, height, scale},
                       fontData,
                       textFonts,
+                      theme,
                   ),
-        [data, width, height, scale, fontData, textFonts],
+        [data, width, height, scale, fontData, textFonts, theme],
     );
     React.useEffect(() => {
         if (labels == null) {

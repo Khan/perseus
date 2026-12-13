@@ -18,7 +18,7 @@ import {GestureDetector, usePanGesture} from "react-native-gesture-handler";
 import {Renderer} from "../../renderer";
 import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
-import {colors, spacing, typography} from "../../ui/theme";
+import {createThemedStyles, spacing, typography} from "../../ui/theme";
 import {useStableConfig} from "../../ui/use-stable-config";
 
 import {
@@ -89,6 +89,7 @@ function Sorter({
     options,
     isStatic,
 }: NativeWidgetProps<PerseusSorterWidgetOptions>) {
+    const styles = useStyles();
     const {input, setInput} = useWidgetInput<PerseusSorterUserInput>(widgetId);
     const {readOnly} = useWidgetMode();
     const disabled = isStatic || readOnly;
@@ -385,6 +386,7 @@ function LegendLabel({
     legend: SorterLegend | undefined;
     which: "start" | "end";
 }) {
+    const styles = useStyles();
     const label = which === "start" ? legend?.startLabel : legend?.endLabel;
     if (!label) {
         return null;
@@ -434,6 +436,7 @@ function Tile({
     onDragEnd,
     onDrop,
 }: TileProps) {
+    const styles = useStyles();
     const offset = React.useRef(new Animated.ValueXY()).current;
     const viewRef = React.useRef<React.ComponentRef<typeof View>>(null);
     const pan = usePanGesture(
@@ -486,7 +489,7 @@ export const sorterWidget: NativeWidget<PerseusSorterWidgetOptions> = {
         action.type === "sort-cards" ? sortCards(input, action.order) : input,
 };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {marginVertical: spacing.xSmall, gap: spacing.small},
     blanks: {gap: spacing.xSmall},
     row: {flexDirection: "row", alignItems: "center", gap: spacing.small},
@@ -541,4 +544,4 @@ const styles = StyleSheet.create({
     dragLayer: {position: "absolute"},
     dragLayerTile: {flex: 1},
     error: {color: colors.red, fontSize: 15},
-});
+}));

@@ -4,7 +4,7 @@ import {Pressable, StyleSheet, View} from "react-native";
 import {Renderer} from "../renderer";
 
 import {ChoiceIndicator} from "./choice-indicator";
-import {colors, spacing} from "./theme";
+import {createThemedStyles, spacing} from "./theme";
 
 type Props = {
     /** Each choice's content, as Perseus markdown. */
@@ -29,6 +29,7 @@ export function SheetChoices({
     onPress,
     testIDPrefix,
 }: Props) {
+    const styles = useStyles();
     return (
         <View role={multiple ? "list" : "radiogroup"}>
             {choices.map((choice, i) => {
@@ -64,7 +65,7 @@ export function SheetChoices({
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     choice: {
         flexDirection: "row",
         alignItems: "center",
@@ -78,4 +79,4 @@ const styles = StyleSheet.create({
     },
     pressed: {backgroundColor: colors.offWhite},
     content: {flex: 1},
-});
+}));

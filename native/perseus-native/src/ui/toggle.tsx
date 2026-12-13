@@ -1,7 +1,12 @@
 import * as React from "react";
-import {StyleSheet, Switch, Text, View} from "react-native";
+import {Switch, Text, View} from "react-native";
 
-import {colors, spacing, typography} from "./theme";
+import {
+    createThemedStyles,
+    spacing,
+    typography,
+    usePerseusTheme,
+} from "./theme";
 
 type Props = {
     readonly label: string;
@@ -11,6 +16,8 @@ type Props = {
 
 /** A switch with its label, in place of Wonder Blocks' Switch. */
 export function Toggle({label, value, onValueChange}: Props) {
+    const {colors} = usePerseusTheme();
+    const styles = useStyles();
     return (
         <View style={styles.row}>
             <Switch
@@ -24,7 +31,7 @@ export function Toggle({label, value, onValueChange}: Props) {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     row: {
         flexDirection: "row",
         alignItems: "center",
@@ -36,4 +43,4 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontFamily: typography.fontFamily.regular,
     },
-});
+}));

@@ -1,6 +1,6 @@
 import {scoreLabelImageMarker} from "@khanacademy/perseus-score";
 import * as React from "react";
-import {Pressable, StyleSheet, Text, View} from "react-native";
+import {Pressable, Text, View} from "react-native";
 
 import {ContentImage} from "../../content/content-image";
 import {Renderer} from "../../renderer";
@@ -8,7 +8,12 @@ import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
 import {Sheet} from "../../ui/sheet";
 import {SheetChoices} from "../../ui/sheet-choices";
-import {colors, spacing, typography} from "../../ui/theme";
+import {
+    createThemedStyles,
+    spacing,
+    typography,
+    usePerseusTheme,
+} from "../../ui/theme";
 import {Toggle} from "../../ui/toggle";
 
 import {setMarkerAnswers, toggleMarkerAnswer} from "./label-image-input";
@@ -35,6 +40,7 @@ function LabelImage({
     options,
     isStatic,
 }: NativeWidgetProps<PerseusLabelImageWidgetOptions>) {
+    const styles = useStyles();
     const {input, setInput} =
         useWidgetInput<PerseusLabelImageUserInput>(widgetId);
     const mode = useWidgetMode();
@@ -185,6 +191,8 @@ function MarkerDot({
     disabled,
     onPress,
 }: MarkerDotProps) {
+    const {colors} = usePerseusTheme();
+    const styles = useStyles();
     const hasAnswers = selected.length > 0;
     const pillRight = x <= 50;
     const color = correct ? colors.green : colors.blue;
@@ -255,7 +263,7 @@ export const labelImageWidget: NativeWidget<PerseusLabelImageWidgetOptions> = {
             : input,
 };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {marginVertical: spacing.xSmall},
     instructions: {marginBottom: spacing.small},
     prompt: {
@@ -298,7 +306,7 @@ const styles = StyleSheet.create({
         shadowOffset: {width: 0, height: 1},
         elevation: 3,
     },
-    check: {color: colors.background, fontWeight: "bold", fontSize: 14},
+    check: {color: colors.knockout, fontWeight: "bold", fontSize: 14},
     pillAnchor: {
         position: "absolute",
         width: 0,
@@ -318,4 +326,4 @@ const styles = StyleSheet.create({
         paddingHorizontal: spacing.small,
         paddingVertical: 2,
     },
-});
+}));

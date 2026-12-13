@@ -1,7 +1,7 @@
 import * as React from "react";
-import {StyleSheet, View} from "react-native";
+import {View} from "react-native";
 
-import {colors} from "./theme";
+import {createThemedStyles, usePerseusTheme} from "./theme";
 
 type Props = {
     /** A circle for one answer, a square for several. */
@@ -15,6 +15,8 @@ type Props = {
  * radio choices and other lists of options.
  */
 export function ChoiceIndicator({shape, checked, state = "default"}: Props) {
+    const {colors} = usePerseusTheme();
+    const styles = useStyles();
     const color =
         state === "correct"
             ? colors.green
@@ -43,7 +45,7 @@ export function ChoiceIndicator({shape, checked, state = "default"}: Props) {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     outer: {
         width: 24,
         height: 24,
@@ -56,4 +58,4 @@ const styles = StyleSheet.create({
     square: {borderRadius: 4},
     inner: {width: 12, height: 12},
     innerSquare: {borderRadius: 2},
-});
+}));

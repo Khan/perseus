@@ -1,17 +1,11 @@
 import * as React from "react";
-import {
-    Platform,
-    StyleSheet,
-    TextInput,
-    useWindowDimensions,
-    View,
-} from "react-native";
+import {Platform, TextInput, useWindowDimensions, View} from "react-native";
 
 import {Renderer} from "../../renderer";
 import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
 import {Overlay} from "../../ui/overlay";
-import {colors, spacing, typography} from "../../ui/theme";
+import {createThemedStyles, spacing, typography} from "../../ui/theme";
 
 import {getNumericInputExamples} from "./numeric-input-examples";
 
@@ -46,6 +40,7 @@ function NumericInput({
     options,
     isStatic,
 }: NativeWidgetProps<PerseusNumericInputWidgetOptions>) {
+    const styles = useStyles();
     const {input, setInput} =
         useWidgetInput<PerseusNumericInputUserInput>(widgetId);
     const {readOnly} = useWidgetMode();
@@ -123,7 +118,7 @@ export const numericInputWidget: NativeWidget<PerseusNumericInputWidgetOptions> 
 
 const EXAMPLES_WIDTH = 280;
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     input: {
         width: 128,
         minHeight: 40,
@@ -161,4 +156,4 @@ const styles = StyleSheet.create({
         shadowOffset: {width: 0, height: 4},
         elevation: 6,
     },
-});
+}));

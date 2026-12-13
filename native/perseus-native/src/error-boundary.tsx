@@ -1,7 +1,7 @@
 import * as React from "react";
-import {StyleSheet, Text} from "react-native";
+import {Text} from "react-native";
 
-import {colors} from "./ui/theme";
+import {createThemedStyles} from "./ui/theme";
 
 type Props = {children: React.ReactNode; label: string};
 type State = {error: string | null};
@@ -17,15 +17,20 @@ export class ErrorBoundary extends React.Component<Props, State> {
     render() {
         if (this.state.error != null) {
             return (
-                <Text style={styles.error}>
-                    {`${this.props.label} failed: ${this.state.error}`}
-                </Text>
+                <ErrorMessage
+                    message={`${this.props.label} failed: ${this.state.error}`}
+                />
             );
         }
         return this.props.children;
     }
 }
 
-const styles = StyleSheet.create({
+function ErrorMessage({message}: {message: string}) {
+    const styles = useStyles();
+    return <Text style={styles.error}>{message}</Text>;
+}
+
+const useStyles = createThemedStyles((colors) => ({
     error: {color: colors.red, fontSize: 14},
-});
+}));

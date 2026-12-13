@@ -1,7 +1,8 @@
 import * as React from "react";
-import {StyleSheet, Text, View} from "react-native";
+import {Text, View} from "react-native";
 
-import {colors} from "../ui/theme";
+import {invertsInDarkMode} from "../ui/dark-images";
+import {createThemedStyles, usePerseusTheme} from "../ui/theme";
 
 import {getGraphieUrls, getSvgSize, loadGraphie} from "./graphie-data";
 import {GraphieDrawing} from "./graphie-drawing";
@@ -36,6 +37,8 @@ type State =
  * the graphie is one image, described by its alt text.
  */
 export function Graphie({url, alt, size}: Props) {
+    const styles = useStyles();
+    const {scheme} = usePerseusTheme();
     const [state, setState] = React.useState<State>({status: "loading"});
     const [available, setAvailable] = React.useState<number | null>(null);
 
@@ -98,6 +101,7 @@ export function Graphie({url, alt, size}: Props) {
                             width={width}
                             height={height}
                             labels={labels}
+                            invert={scheme === "dark" && invertsInDarkMode(url)}
                         />
                     </>
                 ) : state.status === "failed" ? (
@@ -110,7 +114,7 @@ export function Graphie({url, alt, size}: Props) {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     outer: {alignSelf: "stretch", alignItems: "flex-start"},
     unknownSize: {width: "100%", aspectRatio: 4 / 3},
     placeholder: {
@@ -122,4 +126,4 @@ const styles = StyleSheet.create({
         padding: 8,
     },
     failed: {color: colors.subtle, fontSize: 13, textAlign: "center"},
-});
+}));

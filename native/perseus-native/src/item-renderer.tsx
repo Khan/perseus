@@ -1,15 +1,16 @@
 import * as React from "react";
-import {StyleSheet, Text, View} from "react-native";
+import {Text, View} from "react-native";
 
 import {Renderer} from "./renderer";
 import {useItemStore} from "./store/hooks";
-import {colors, spacing, typography} from "./ui/theme";
+import {createThemedStyles, spacing, typography} from "./ui/theme";
 
 /**
  * Renders the item in the store around it: the question, then the hints
  * shown so far. It re-renders when hints are shown, never on input.
  */
 export function ItemRenderer() {
+    const styles = useStyles();
     const question = useItemStore((s) => s.item.question);
     const hints = useItemStore((s) => s.item.hints);
     const hintsShown = useItemStore((s) => s.ui.hintsShown);
@@ -41,7 +42,7 @@ export function ItemRenderer() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     hint: {
         borderLeftWidth: 4,
         borderLeftColor: colors.faintBorder,
@@ -54,4 +55,4 @@ const styles = StyleSheet.create({
         fontFamily: typography.fontFamily.bold,
         marginBottom: spacing.xxSmall,
     },
-});
+}));

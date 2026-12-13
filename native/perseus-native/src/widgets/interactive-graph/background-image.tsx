@@ -1,8 +1,9 @@
 import * as React from "react";
-import {Image, View} from "react-native";
+import {View} from "react-native";
 
 import {Graphie} from "../../graphie/graphie";
 import {isGraphieUrl} from "../../graphie/graphie-data";
+import {ThemedImage} from "../../ui/themed-image";
 
 import {MAX_GRAPH_SIZE} from "./graph-layout";
 
@@ -39,7 +40,7 @@ export function GraphBackgroundImage({image, graphWidth}: Props) {
             {isGraphieUrl(url) ? (
                 <Graphie url={url} size={size} />
             ) : (
-                <Image source={{uri: url}} style={size} />
+                <ThemedImage url={url} style={size} />
             )}
         </View>
     );

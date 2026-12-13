@@ -1,7 +1,7 @@
 import * as React from "react";
-import {ScrollView, StyleSheet, View} from "react-native";
+import {ScrollView, View} from "react-native";
 
-import {colors, spacing} from "../ui/theme";
+import {createThemedStyles, spacing} from "../ui/theme";
 
 import {MixedContent} from "./block-content";
 
@@ -23,6 +23,7 @@ export function Table({
     context: ContentContext;
     contentKey: string;
 }) {
+    const styles = useStyles();
     const header: ReadonlyArray<Cell> = node.header ?? [];
     const rows: ReadonlyArray<ReadonlyArray<Cell>> = node.cells ?? [];
     const align: ReadonlyArray<string | null> = node.align ?? [];
@@ -108,7 +109,7 @@ export function Table({
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     table: {borderTopWidth: 1, borderColor: colors.faintBorder},
     row: {
         flexDirection: "row",
@@ -123,4 +124,4 @@ const styles = StyleSheet.create({
     },
     center: {alignItems: "center"},
     right: {alignItems: "flex-end"},
-});
+}));

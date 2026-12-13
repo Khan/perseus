@@ -1,9 +1,9 @@
 import * as React from "react";
-import {StyleSheet, Text, View} from "react-native";
+import {Text, View} from "react-native";
 
 import {ErrorBoundary} from "./error-boundary";
 import {useWidgetPath} from "./store/hooks";
-import {colors} from "./ui/theme";
+import {createThemedStyles} from "./ui/theme";
 import {getWidget} from "./widgets/registry";
 
 import type {PerseusWidget} from "@khanacademy/perseus-core";
@@ -22,6 +22,7 @@ export const WidgetSlot = React.memo(function WidgetSlot({
     widgetIndex: number;
 }) {
     const path = useWidgetPath(widgetId);
+    const styles = useStyles();
     if (widget == null) {
         return (
             <Text style={styles.missing}>{`[${widgetId}: no options]`}</Text>
@@ -52,7 +53,7 @@ export const WidgetSlot = React.memo(function WidgetSlot({
     );
 });
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     placeholder: {
         borderWidth: 1,
         borderStyle: "dashed",
@@ -65,4 +66,4 @@ const styles = StyleSheet.create({
     },
     placeholderText: {color: colors.subtle, fontSize: 15},
     missing: {color: colors.red},
-});
+}));

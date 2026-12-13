@@ -1,9 +1,15 @@
 import {MathInput} from "@math-blocks/react-native";
+import * as Typesetter from "@math-blocks/typesetter";
 import * as React from "react";
-import {StyleSheet, Text, View} from "react-native";
+import {Text, View} from "react-native";
 
 import {useWidgetInput, useWidgetMode} from "../../store/hooks";
-import {colors, spacing, typography} from "../../ui/theme";
+import {
+    createThemedStyles,
+    spacing,
+    typography,
+    usePerseusTheme,
+} from "../../ui/theme";
 
 import {inputFromMath, mathFromInput} from "./expression-input";
 
@@ -24,6 +30,8 @@ function Expression({
     options,
     isStatic,
 }: NativeWidgetProps<PerseusExpressionWidgetOptions>) {
+    const styles = useStyles();
+    const {colors, scheme} = usePerseusTheme();
     const {input, setInput} = useWidgetInput<string>(widgetId);
     const {readOnly} = useWidgetMode();
 
@@ -57,6 +65,12 @@ function Expression({
                 disabled={isStatic || readOnly}
                 fontSize={typography.fontSize}
                 aria-label={label}
+                color={colors.text}
+                selectionColor={colors.selection}
+                selectionHandleColor={colors.blue}
+                placeholderColors={
+                    Typesetter.SceneGraph.PLACEHOLDER_COLORS[scheme]
+                }
                 testID={`expression-${widgetId}`}
                 style={styles.input}
             />
@@ -74,7 +88,7 @@ export const expressionWidget: NativeWidget<PerseusExpressionWidgetOptions> = {
             : input,
 };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {marginVertical: spacing.xxSmall},
     label: {
         color: colors.text,
@@ -83,4 +97,4 @@ const styles = StyleSheet.create({
         marginBottom: spacing.xxSmall,
     },
     input: {minWidth: 128},
-});
+}));

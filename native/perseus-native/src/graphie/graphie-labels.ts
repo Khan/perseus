@@ -3,16 +3,19 @@ import {FontWeight, Skia} from "@shopify/react-native-skia";
 
 import {parseContentTex, typesetMath} from "../math/typeset";
 import {TEXT_FONT_FAMILY} from "../ui/text-fonts";
-import {colors, typography} from "../ui/theme";
+import {typography} from "../ui/theme";
 
 import {
     getLabelOffset,
     getLabelRotation,
     graphPointToPixels,
 } from "./graphie-data";
+import {labelColor} from "./label-colors";
 
 import type {GraphieData, GraphieLabel} from "./graphie-data";
 import type {TypesetMath} from "../math/typeset";
+import type {PerseusTheme} from "../ui/theme";
+import type {MathColors} from "@khanacademy/perseus-tex";
 import type {FontData} from "@math-blocks/opentype";
 import type {
     SkCanvas,
@@ -80,8 +83,9 @@ function typesetLabelMath(
     tex: string,
     fontData: FontData,
     fontSize: number,
+    mathColors: MathColors,
 ): LabelContent | null {
-    const parsed = parseContentTex(tex);
+    const parsed = parseContentTex(tex, mathColors);
     if (parsed.row == null) {
         return null;
     }
@@ -97,16 +101,23 @@ function layOutLabel(
     textFonts: SkTypefaceFontProvider | null,
     fontSize: number,
     color: string,
+    mathColors: MathColors,
 ): LabelContent | null {
     if (label.typesetAsMath) {
         return typesetLabelMath(
             label.content,
             fontData,
             fontSize * typography.mathScale,
+            mathColors,
         );
     }
     if (textFonts == null) {
-        return typesetLabelMath(textAsTex(label.content), fontData, fontSize);
+        return typesetLabelMath(
+            textAsTex(label.content),
+            fontData,
+            fontSize,
+            mathColors,
+        );
     }
     const bold = label.style?.["font-weight"] === "bold";
     const paragraph = Skia.ParagraphBuilder.Make({}, textFonts)
@@ -222,17 +233,19 @@ export function recordGraphieLabels(
     size: {width: number; height: number; scale: number},
     fontData: FontData,
     textFonts: SkTypefaceFontProvider | null,
+    theme: PerseusTheme,
 ): GraphieLabels {
     const fontSize = typography.fontSize * size.scale;
     const prepared: Array<PreparedLabel> = [];
     for (const label of data.labels) {
-        const color = label.style?.color ?? colors.text;
+        const color = labelColor(label.style?.color, theme);
         const content = layOutLabel(
             label,
             fontData,
             textFonts,
             fontSize,
             color,
+            theme.mathColors,
         );
         if (content != null) {
             const [w, h] = contentSize(content);

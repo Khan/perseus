@@ -1,12 +1,17 @@
 import * as React from "react";
-import {Pressable, StyleSheet, Text, View} from "react-native";
+import {Pressable, Text, View} from "react-native";
 
 import {Renderer} from "../../renderer";
 import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
 import {Sheet} from "../../ui/sheet";
 import {SheetChoices} from "../../ui/sheet-choices";
-import {colors, spacing, typography} from "../../ui/theme";
+import {
+    createThemedStyles,
+    spacing,
+    typography,
+    usePerseusTheme,
+} from "../../ui/theme";
 import * as WonderBlocks from "../../wonderblocks-rn";
 
 import type {NativeWidget, NativeWidgetProps} from "../registry";
@@ -28,6 +33,8 @@ function Dropdown({
     options,
     isStatic,
 }: NativeWidgetProps<PerseusDropdownWidgetOptions>) {
+    const {colors} = usePerseusTheme();
+    const styles = useStyles();
     const {input, setInput} =
         useWidgetInput<PerseusDropdownUserInput>(widgetId);
     const {readOnly} = useWidgetMode();
@@ -101,7 +108,7 @@ export const dropdownWidget: NativeWidget<PerseusDropdownWidgetOptions> = {
         action.type === "select-option" ? {value: action.optionIndex} : input,
 };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {marginVertical: spacing.xxSmall},
     visibleLabel: {
         fontFamily: typography.fontFamily.bold,
@@ -131,4 +138,4 @@ const styles = StyleSheet.create({
     },
     value: {flexShrink: 1},
     empty: {fontSize: typography.fontSize},
-});
+}));

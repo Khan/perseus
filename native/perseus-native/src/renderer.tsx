@@ -5,7 +5,7 @@ import {View} from "react-native";
 
 import {Block} from "./content/block-content";
 import {OverlayHost} from "./ui/overlay";
-import {colors, typography} from "./ui/theme";
+import {typography, usePerseusTheme} from "./ui/theme";
 import {WidgetSlot} from "./widget-slot";
 import {isWidgetInline} from "./widgets/registry";
 
@@ -63,11 +63,13 @@ export const Renderer = React.memo(function Renderer({
     widgets = NO_WIDGETS,
     images = NO_IMAGES,
     fontSize = typography.fontSize,
-    color = colors.text,
+    color,
     blockMathAlign = "center",
     tightEnd = false,
     textAlign = "start",
 }: Props) {
+    const theme = usePerseusTheme();
+    const textColor = color ?? theme.colors.text;
     const tree = parseContent(content);
     // The web renderer numbers widgets in the order they come in content.
     const widgetIds = React.useMemo(
@@ -89,7 +91,7 @@ export const Renderer = React.memo(function Renderer({
             lineHeight: Math.round(
                 (fontSize * typography.lineHeight) / typography.fontSize,
             ),
-            color,
+            color: textColor,
             blockMathAlign,
             textAlign,
         }),
@@ -98,7 +100,7 @@ export const Renderer = React.memo(function Renderer({
             widgetIds,
             images,
             fontSize,
-            color,
+            textColor,
             blockMathAlign,
             textAlign,
         ],
