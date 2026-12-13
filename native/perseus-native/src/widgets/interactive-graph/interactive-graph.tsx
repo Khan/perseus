@@ -605,6 +605,9 @@ const useStyles = createThemedStyles((colors) => ({
     container: {
         alignItems: "center",
         marginVertical: spacing.xSmall,
+        // The protractor can go past the graph, but not past the widget,
+        // onto the content around it.
+        overflow: "hidden",
     },
     handle: {
         position: "absolute",
@@ -612,14 +615,14 @@ const useStyles = createThemedStyles((colors) => ({
         height: HANDLE_SIZE,
     },
     message: {color: colors.subtle, fontSize: 15},
-    // The protractor is clipped to the graph, as on the web.
+    // Unlike on the web, the protractor isn't clipped to the graph, so the
+    // whole of it can be used when it's moved near an edge.
     protractorLayer: {
         position: "absolute",
         left: 0,
         top: 0,
         right: 0,
         bottom: 0,
-        overflow: "hidden",
     },
     protractorImage: {
         position: "absolute",
