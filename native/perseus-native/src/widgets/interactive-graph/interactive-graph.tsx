@@ -10,7 +10,6 @@ import {
 import {
     getViewBox,
     group,
-    lightTheme,
     toGraph,
     toPixels,
 } from "@khanacademy/perseus-graph-scene";
@@ -27,7 +26,7 @@ import {
 import {SceneDrawing} from "../../graph-scene/scene-drawing";
 import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
-import {colors, spacing} from "../../ui/theme";
+import {createThemedStyles, spacing, usePerseusTheme} from "../../ui/theme";
 import {useStableConfig} from "../../ui/use-stable-config";
 
 import {buildBackground} from "./background";
@@ -158,6 +157,7 @@ function InteractiveGraph({
     options,
     isStatic,
 }: NativeWidgetProps<PerseusInteractiveGraphWidgetOptions>) {
+    const styles = useStyles();
     const {input, updateInput} =
         useWidgetInput<PerseusInteractiveGraphUserInput>(widgetId);
     const {readOnly} = useWidgetMode();
@@ -192,7 +192,7 @@ function InteractiveGraph({
     protractorRef.current = protractor;
     const grabRef = React.useRef<Grab | null>(null);
 
-    const theme = lightTheme;
+    const theme = usePerseusTheme().graph;
     const lockedFigures = options.lockedFigures;
     const background = React.useMemo(
         () =>
@@ -574,7 +574,7 @@ export const interactiveGraphWidget: NativeWidget<PerseusInteractiveGraphWidgetO
         component: InteractiveGraph,
     };
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     container: {
         alignItems: "center",
         marginVertical: spacing.xSmall,
@@ -601,4 +601,4 @@ const styles = StyleSheet.create({
         // It turns about its center.
         transformOrigin: [-CENTER_TO_TOP_LEFT[0], -CENTER_TO_TOP_LEFT[1], 0],
     },
-});
+}));

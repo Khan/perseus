@@ -4,6 +4,7 @@ import * as React from "react";
 import {useTextFonts} from "../ui/text-fonts";
 import {usePerseusTheme} from "../ui/theme";
 
+import {resolveSceneColors} from "./resolve-colors";
 import {recordScene} from "./scene-skia";
 
 import type {Rect, SceneNode} from "@khanacademy/perseus-graph-scene";
@@ -17,16 +18,26 @@ import type {SkPicture} from "@shopify/react-native-skia";
 export function useScenePicture(scene: SceneNode, bounds: Rect): SkPicture {
     const fontData = useFontData("Graph");
     const textFonts = useTextFonts();
-    const {mathColors} = usePerseusTheme();
+    const {mathColors, cssVariables} = usePerseusTheme();
     const {x, y, width, height} = bounds;
     const picture = React.useMemo(
         () =>
             recordScene(
-                scene,
+                resolveSceneColors(scene, cssVariables),
                 {x, y, width, height},
                 {fontData, textFonts, mathColors},
             ),
-        [scene, x, y, width, height, fontData, textFonts, mathColors],
+        [
+            scene,
+            x,
+            y,
+            width,
+            height,
+            fontData,
+            textFonts,
+            mathColors,
+            cssVariables,
+        ],
     );
     React.useEffect(
         () => () => {

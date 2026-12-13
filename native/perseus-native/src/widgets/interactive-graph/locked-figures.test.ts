@@ -3,8 +3,11 @@ import {
     generateIGLockedLabel,
     generateIGLockedLine,
     generateIGLockedPoint,
+    lockedFigureColors,
 } from "@khanacademy/perseus-core";
 import {findNode} from "@khanacademy/perseus-graph-scene";
+
+import {BACKGROUND_COLOR} from "../../ui/theme";
 
 import {buildLockedFigures} from "./locked-figures";
 
@@ -35,7 +38,7 @@ const layout: GraphLayout = {
 };
 
 describe("buildLockedFigures", () => {
-    it("draws an unfilled point white inside its colored ring", () => {
+    it("draws an unfilled point in the background color inside its colored ring", () => {
         // Arrange, Act
         const scene = buildLockedFigures(
             [
@@ -52,7 +55,10 @@ describe("buildLockedFigures", () => {
         expect(findNode(scene, "locked-0")).toMatchObject({
             kind: "circle",
             center: [10, -20],
-            paint: {fill: "#ffffff", stroke: "#D92916"},
+            paint: {
+                fill: BACKGROUND_COLOR,
+                stroke: lockedFigureColors.red,
+            },
         });
     });
 

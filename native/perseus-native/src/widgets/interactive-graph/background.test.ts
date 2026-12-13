@@ -1,4 +1,6 @@
-import {findNode, lightTheme, walk} from "@khanacademy/perseus-graph-scene";
+import {findNode, walk} from "@khanacademy/perseus-graph-scene";
+
+import {lightTheme} from "../../ui/theme";
 
 import {axisLabelTex, buildBackground} from "./background";
 
@@ -28,9 +30,9 @@ const layout: GraphLayout = {
 };
 
 function ids(markings: GraphLayout["markings"]): Array<string> {
-    return [...walk(buildBackground({...layout, markings}, lightTheme))].map(
-        (node) => node.id,
-    );
+    return [
+        ...walk(buildBackground({...layout, markings}, lightTheme.graph)),
+    ].map((node) => node.id);
 }
 
 describe("buildBackground", () => {
@@ -68,7 +70,7 @@ describe("buildBackground", () => {
 
     it("leaves out the -1 label on the y axis, as the web does", () => {
         // Arrange, Act
-        const scene = buildBackground(layout, lightTheme);
+        const scene = buildBackground(layout, lightTheme.graph);
 
         // Assert
         expect(findNode(scene, "y-tick--1")).not.toBeNull();

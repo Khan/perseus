@@ -121,13 +121,56 @@ type NamedStyles = Parameters<typeof StyleSheet.create>[0];
 
 export type ColorScheme = "light" | "dark";
 
+/** The interactive graph's colours, as mafs-styles.css maps them. */
+export type NativeGraphTheme = GraphTheme & {
+    /** The line around the graph. */
+    readonly border: string;
+};
+
 export type PerseusTheme = {
     readonly scheme: ColorScheme;
     readonly colors: Colors;
     readonly mathColors: MathColors;
-    /** The interactive graph's colours, as mafs-styles.css maps them. */
-    readonly graph: GraphTheme;
+    readonly graph: NativeGraphTheme;
+    /**
+     * Values for the Wonder Blocks CSS variables that graph scenes may use,
+     * as on the web (e.g. perseus-core's `lockedFigureColors`). Skia can't
+     * read CSS, so scenes are resolved with these before they're drawn.
+     */
+    readonly cssVariables: Readonly<Record<string, string>>;
 };
+
+/** A Wonder Blocks semantic colour's CSS variable, as web Perseus uses. */
+function wbVariable(token: string): string {
+    return `var(--wb-semanticColor-${token})`;
+}
+
+function cssVariablesFor(
+    colors: Colors,
+    mathColors: MathColors,
+): Readonly<Record<string, string>> {
+    const variables: Record<string, string> = {
+        [wbVariable("core-foreground-neutral-strong")]: colors.text,
+        [wbVariable("core-foreground-neutral-default")]: colors.subtle,
+        [wbVariable("core-background-base-default")]: colors.background,
+        [wbVariable("core-border-knockout-default")]: colors.knockout,
+        [wbVariable("core-foreground-knockout-default")]: colors.knockout,
+        [wbVariable("core-foreground-instructive-default")]: colors.blue,
+    };
+    for (const [name, value] of Object.entries(mathColors)) {
+        variables[wbVariable(`learning-math-foreground-${name}`)] = value;
+    }
+    return variables;
+}
+
+/**
+ * The knockout colour, as a CSS variable for graph scenes: around a figure
+ * to separate it from what's behind, white in light mode.
+ */
+export const KNOCKOUT_COLOR = wbVariable("core-border-knockout-default");
+
+/** The page's background colour, as a CSS variable for graph scenes. */
+export const BACKGROUND_COLOR = wbVariable("core-background-base-default");
 
 export const lightTheme: PerseusTheme = {
     scheme: "light",
@@ -138,7 +181,9 @@ export const lightTheme: PerseusTheme = {
         gridLine: lightColors.faintBorder,
         interactive: lightColors.blue,
         background: "transparent",
+        border: "#21242c52",
     },
+    cssVariables: cssVariablesFor(lightColors, KA_MATH_COLORS),
 };
 
 export const darkTheme: PerseusTheme = {
@@ -150,7 +195,10 @@ export const darkTheme: PerseusTheme = {
         gridLine: darkColors.faintBorder,
         interactive: darkColors.blue,
         background: "transparent",
+        // The text colour at 32%, as in light mode.
+        border: "#ededee52",
     },
+    cssVariables: cssVariablesFor(darkColors, darkMathColors),
 };
 
 /**

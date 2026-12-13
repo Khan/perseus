@@ -7,6 +7,8 @@ import {
 } from "@khanacademy/perseus-graph-logic";
 import {group, pathBuilder, toPixels} from "@khanacademy/perseus-graph-scene";
 
+import {KNOCKOUT_COLOR} from "../../ui/theme";
+
 import type {InteractiveGraphAction} from "@khanacademy/perseus-graph-logic";
 import type {
     GraphTheme,
@@ -25,7 +27,11 @@ const ACTIVE_GROWTH = 2;
 /** The web's movable line widths, at rest and while held. */
 export const LINE_WIDTH = 2;
 export const ACTIVE_LINE_WIDTH = 4;
-export const KNOCKOUT = "#ffffff";
+/**
+ * Around a figure, to separate it from what's behind: white, or the dark
+ * background in dark mode.
+ */
+export const KNOCKOUT = KNOCKOUT_COLOR;
 
 /**
  * Something on the graph a finger or a screen reader can move: a point, or

@@ -15,6 +15,7 @@ import {
 } from "@khanacademy/perseus-graph-scene";
 
 import type {GraphLayout} from "./graph-layout";
+import type {NativeGraphTheme} from "../../ui/theme";
 import type {vec} from "@khanacademy/perseus-graph-logic";
 import type {
     GraphTheme,
@@ -28,9 +29,6 @@ const TICK_SIZE = 10;
 const TICK_LABEL_SIZE = 14;
 /** The web's axis label size. */
 const AXIS_LABEL_SIZE = 14;
-
-/** The graph's border color: Wonder Blocks' neutral border. */
-const BORDER_COLOR = "#21242c52";
 
 /**
  * A tick's label, as TeX. The web writes it as text in the math font, with
@@ -238,7 +236,7 @@ function axisLabels(layout: GraphLayout, theme: GraphTheme): Array<SceneNode> {
  */
 export function buildBackground(
     layout: GraphLayout,
-    theme: GraphTheme,
+    theme: NativeGraphTheme,
 ): SceneNode {
     const {viewport, range, gridStep, markings} = layout;
     const [[xMin, xMax], [yMin, yMax]] = range;
@@ -270,7 +268,7 @@ export function buildBackground(
                 [box.x + box.width, box.y + box.height],
                 [box.x, box.y + box.height],
             ],
-            paint: {stroke: BORDER_COLOR, strokeWidth: 1, fill: "none"},
+            paint: {stroke: theme.border, strokeWidth: 1, fill: "none"},
         },
         showAxes &&
             group("axes-clip", [axes(viewport, {theme, overshoot: 0})], {

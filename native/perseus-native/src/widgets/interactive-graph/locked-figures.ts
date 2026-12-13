@@ -1,4 +1,5 @@
 import * as KAS from "@khanacademy/kas";
+import {lockedFigureColors} from "@khanacademy/perseus-core";
 import {
     clamp,
     clampDomain,
@@ -19,6 +20,8 @@ import {
     polygon,
     toPixels,
 } from "@khanacademy/perseus-graph-scene";
+
+import {BACKGROUND_COLOR} from "../../ui/theme";
 
 import {axisLabelTex} from "./background";
 
@@ -44,19 +47,11 @@ import type {
 } from "@khanacademy/perseus-graph-scene";
 
 /**
- * Wonder Blocks' math colors (`semanticColor.learning.math.foreground`),
- * which perseus-core's `lockedFigureColors` name as CSS variables Skia
- * can't read.
+ * Wonder Blocks' math colors (`semanticColor.learning.math.foreground`), as
+ * CSS variables, which the scene's renderer resolves for the theme.
  */
-const LOCKED_FIGURE_COLORS: Record<LockedFigureColor, string> = {
-    blue: "#3D7586",
-    gold: "#946700",
-    grayH: "#3B3D45",
-    green: "#447A53",
-    pink: "#B25071",
-    purple: "#594094",
-    red: "#D92916",
-};
+const LOCKED_FIGURE_COLORS: Record<LockedFigureColor, string> =
+    lockedFigureColors;
 
 /** How much a fill style fills, as perseus-core's `lockedFigureFillStyles`. */
 const FILL_OPACITY: Record<LockedFigureFillType, number> = {
@@ -74,7 +69,8 @@ const LABEL_SIZE: Record<LockedLabelType["size"], number> = {
     large: 20,
 };
 
-const WHITE = "#ffffff";
+/** A "white" fill, which is the background colour in dark mode. */
+const WHITE = BACKGROUND_COLOR;
 
 /** A dashed figure's dashes, longer for heavier strokes, as on the web. */
 function dash(dashed: boolean, weight: StrokeWeight): ReadonlyArray<number> {

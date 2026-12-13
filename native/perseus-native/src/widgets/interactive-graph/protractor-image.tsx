@@ -1,5 +1,15 @@
-import {Canvas, ImageSVG, Skia} from "@shopify/react-native-skia";
+import {
+    Canvas,
+    ColorMatrix,
+    Group,
+    ImageSVG,
+    Paint,
+    Skia,
+} from "@shopify/react-native-skia";
 import * as React from "react";
+
+import {DARK_IMAGE_COLOR_MATRIX} from "../../ui/dark-images";
+import {usePerseusTheme} from "../../ui/theme";
 
 import {PROTRACTOR_IMAGE_URL, PROTRACTOR_SIZE} from "./protractor";
 
@@ -24,9 +34,11 @@ function loadProtractorSvg(): Promise<string> {
 
 /**
  * The web's protractor image, drawn by Skia's SVG module, at its full
- * size. Nothing shows until it loads, or if it can't.
+ * size, and inverted in dark mode as web Perseus inverts SVG images.
+ * Nothing shows until it loads, or if it can't.
  */
 export function ProtractorImage() {
+    const {scheme} = usePerseusTheme();
     const [svg, setSvg] = React.useState<string | null>(null);
     React.useEffect(() => {
         let cancelled = false;
@@ -50,7 +62,25 @@ export function ProtractorImage() {
     return (
         <Canvas style={{width, height}}>
             {dom == null ? null : (
-                <ImageSVG svg={dom} x={0} y={0} width={width} height={height} />
+                <Group
+                    layer={
+                        scheme === "dark" ? (
+                            <Paint>
+                                <ColorMatrix
+                                    matrix={[...DARK_IMAGE_COLOR_MATRIX]}
+                                />
+                            </Paint>
+                        ) : undefined
+                    }
+                >
+                    <ImageSVG
+                        svg={dom}
+                        x={0}
+                        y={0}
+                        width={width}
+                        height={height}
+                    />
+                </Group>
             )}
         </Canvas>
     );
