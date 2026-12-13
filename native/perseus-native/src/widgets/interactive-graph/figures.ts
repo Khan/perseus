@@ -31,6 +31,14 @@ import {
     distanceToSegment,
     isInsidePolygon,
 } from "./figure-parts";
+import {
+    absoluteValueGraph,
+    exponentialGraph,
+    logarithmGraph,
+    quadraticGraph,
+    sinusoidGraph,
+    tangentGraph,
+} from "./function-figures";
 import {vectorGraph} from "./vector-figure";
 
 import type {Handle, GraphFigures, FigureOptions} from "./figure-parts";
@@ -477,7 +485,7 @@ function polygonGraph(
     };
 }
 
-/** The graph types Perseus Native can draw and move so far. */
+/** The graph types Perseus Native can draw and move. */
 export const SUPPORTED_GRAPH_TYPES: ReadonlySet<InteractiveGraphState["type"]> =
     new Set([
         "point",
@@ -489,6 +497,13 @@ export const SUPPORTED_GRAPH_TYPES: ReadonlySet<InteractiveGraphState["type"]> =
         "circle",
         "vector",
         "angle",
+        "quadratic",
+        "sinusoid",
+        "absolute-value",
+        "tangent",
+        "exponential",
+        "logarithm",
+        "none",
     ]);
 
 /**
@@ -520,6 +535,18 @@ export function buildFigures(
             return vectorGraph(state, layout, options);
         case "angle":
             return angleGraph(state, layout, options);
+        case "quadratic":
+            return quadraticGraph(state, layout, options);
+        case "sinusoid":
+            return sinusoidGraph(state, layout, options);
+        case "absolute-value":
+            return absoluteValueGraph(state, layout, options);
+        case "tangent":
+            return tangentGraph(state, layout, options);
+        case "exponential":
+            return exponentialGraph(state, layout, options);
+        case "logarithm":
+            return logarithmGraph(state, layout, options);
         default:
             return {scene: group("figures", []), handles: []};
     }

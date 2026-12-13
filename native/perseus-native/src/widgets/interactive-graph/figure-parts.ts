@@ -223,3 +223,51 @@ export function stadiumPath(
         .close()
         .build();
 }
+
+/**
+ * The web's pill drag handle, turned `rotation` degrees clockwise: small
+ * at rest, and bigger with grip dots while it's held.
+ */
+export function pillHandle(
+    id: string,
+    active: boolean,
+    center: vec.Vector2,
+    rotation: number,
+    color: string,
+): SceneNode {
+    const size: vec.Vector2 = active ? [22, 12] : [16, 6];
+    const radians = (rotation * Math.PI) / 180;
+    return group(id, [
+        {
+            kind: "path",
+            id: `${id}-halo`,
+            d: stadiumPath(center, vec.add(size, [10, 10]), rotation),
+            paint: {fill: color, opacity: 0.25},
+        },
+        {
+            kind: "path",
+            id: `${id}-ring`,
+            d: stadiumPath(center, vec.add(size, [4, 4]), rotation),
+            paint: {fill: KNOCKOUT},
+        },
+        {
+            kind: "path",
+            id: `${id}-pill`,
+            d: stadiumPath(center, size, rotation),
+            paint: {fill: color},
+        },
+        ...(active
+            ? [-3, 0, 3].flatMap((x) =>
+                  [-2, 2].map(
+                      (y): SceneNode => ({
+                          kind: "circle",
+                          id: `${id}-dot-${x}-${y}`,
+                          center: vec.add(vec.rotate([x, y], radians), center),
+                          radius: 1,
+                          paint: {fill: KNOCKOUT},
+                      }),
+                  ),
+              )
+            : []),
+    ]);
+}

@@ -303,6 +303,42 @@ const samples: Sample[] = [
     },
     {
         group: "interactive-graph",
+        name: "quadratic",
+        title: "Quadratic",
+        data: interactiveGraph.quadraticQuestion,
+    },
+    {
+        group: "interactive-graph",
+        name: "sinusoid",
+        title: "Sinusoid",
+        data: interactiveGraph.sinusoidQuestion,
+    },
+    {
+        group: "interactive-graph",
+        name: "absolute-value",
+        title: "Absolute value",
+        data: interactiveGraph.absoluteValueQuestion,
+    },
+    {
+        group: "interactive-graph",
+        name: "tangent",
+        title: "Tangent",
+        data: interactiveGraph.tangentQuestion,
+    },
+    {
+        group: "interactive-graph",
+        name: "exponential",
+        title: "Exponential",
+        data: interactiveGraph.exponentialQuestion,
+    },
+    {
+        group: "interactive-graph",
+        name: "logarithm",
+        title: "Logarithm",
+        data: interactiveGraph.logarithmQuestion,
+    },
+    {
+        group: "interactive-graph",
         name: "locked-figures",
         title: "Locked figures",
         // One of each kind of locked figure, from the web's test data.

@@ -133,6 +133,23 @@
         "1": {},
         "7": {}
     },
+    "interactive-graph/absolute-value": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "absolute-value"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "absolute-value"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "absolute-value"
+            }
+        }
+    },
     "interactive-graph/angle": {
         "0": {
             "interactive-graph 1": {
@@ -173,6 +190,23 @@
         "7": {
             "interactive-graph 1": {
                 "type": "circle"
+            }
+        }
+    },
+    "interactive-graph/exponential": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "exponential"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "exponential"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "exponential"
             }
         }
     },
@@ -227,6 +261,23 @@
             }
         }
     },
+    "interactive-graph/logarithm": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "logarithm"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "logarithm"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "logarithm"
+            }
+        }
+    },
     "interactive-graph/point": {
         "0": {
             "interactive-graph 1": {
@@ -273,6 +324,23 @@
             }
         }
     },
+    "interactive-graph/quadratic": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "quadratic"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "quadratic"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "quadratic"
+            }
+        }
+    },
     "interactive-graph/ray": {
         "0": {
             "interactive-graph 1": {
@@ -307,6 +375,40 @@
             "interactive-graph 1": {
                 "type": "segment",
                 "numSegments": 1
+            }
+        }
+    },
+    "interactive-graph/sinusoid": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "sinusoid"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "sinusoid"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "sinusoid"
+            }
+        }
+    },
+    "interactive-graph/tangent": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "tangent"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "tangent"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "tangent"
             }
         }
     },

@@ -212,6 +212,25 @@ describe("interactive-graph widget", () => {
         expect((Math.round(degrees) - 1) % 4).toBe(0);
     });
 
+    it("moves an exponential's asymptote when it's dragged", async () => {
+        // Arrange: the asymptote starts at y = 0.
+        const store = await renderGraph(
+            sample("interactive-graph/exponential"),
+        );
+        const drag = createGestureController(`${WIDGET}-pan`);
+
+        // Act
+        await act(() => {
+            drag.begin(at(-6, 0));
+            drag.activate(at(-6, 0));
+            drag.update(at(-6, -3));
+            drag.end(at(-6, -3));
+        });
+
+        // Assert
+        expect(graphInput(store)).toMatchObject({asymptote: -3});
+    });
+
     it("moves a point a snap step for a screen reader's action", async () => {
         // Arrange
         const store = await renderGraph(sample("interactive-graph/linear"));
@@ -298,33 +317,5 @@ describe("interactive-graph widget", () => {
         expect(
             screen.getByTestId(`${WIDGET}-polygon-point-1`),
         ).toHaveAccessibleName("Point 2 at 3.5 comma 5.");
-    });
-
-    it("says when the graph type isn't ported yet", async () => {
-        // Arrange
-        const item = sample("interactive-graph/segment");
-        const widget = item.question.widgets[WIDGET];
-
-        // Act
-        await renderGraph({
-            ...item,
-            question: {
-                ...item.question,
-                widgets: {
-                    [WIDGET]: {
-                        ...widget,
-                        options: {
-                            ...widget.options,
-                            graph: {type: "quadratic"},
-                        },
-                    },
-                },
-            },
-        });
-
-        // Assert
-        expect(
-            screen.getByText("This kind of graph can't be shown here yet."),
-        ).toBeTruthy();
     });
 });

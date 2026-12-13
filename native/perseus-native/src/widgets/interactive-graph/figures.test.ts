@@ -252,3 +252,60 @@ describe("buildFigures", () => {
         expect(findNode(scene, "angle-right-angle")).not.toBeNull();
     });
 });
+
+describe("buildFigures for function graphs", () => {
+    it("draws a quadratic through its three points", () => {
+        // Arrange, Act
+        const {scene, handles} = figures({
+            type: "quadratic",
+            coords: [
+                [-5, 5],
+                [0, -5],
+                [5, 5],
+            ],
+        });
+
+        // Assert
+        expect(findNode(scene, "quadratic")).toMatchObject({kind: "path"});
+        expect(handles.map((h) => h.id)).toEqual([
+            "control-point-0",
+            "control-point-1",
+            "control-point-2",
+        ]);
+    });
+
+    it("draws a tangent's asymptotes where it has them", () => {
+        // Arrange, Act: tan(x) has asymptotes at ±π/2, ±3π/2 and ±5π/2
+        // between -10 and 10.
+        const {scene} = figures({
+            type: "tangent",
+            coords: [
+                [0, 0],
+                [Math.PI / 4, 1],
+            ],
+        });
+
+        // Assert
+        expect(findNode(scene, "tangent-asymptote-5")).not.toBeNull();
+        expect(findNode(scene, "tangent-asymptote-6")).toBeNull();
+    });
+
+    it("moves an exponential's asymptote past a point in its way", () => {
+        // Arrange: the asymptote is at y = -1, below a point at (0, 0)
+        // where its handle would land.
+        const {handles} = figures({
+            type: "exponential",
+            coords: [
+                [0, 0],
+                [2, 4],
+            ],
+            asymptote: -1,
+        });
+
+        // Act
+        const asymptote = handles.find((h) => h.id === "asymptote");
+
+        // Assert
+        expect(asymptote?.keyboardMoves?.up).toEqual([0, 1]);
+    });
+});

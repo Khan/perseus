@@ -11,8 +11,8 @@ import {
     i18n,
     LINE_WIDTH,
     KNOCKOUT,
+    pillHandle,
     pointHandle,
-    stadiumPath,
     distanceToSegment,
 } from "./figure-parts";
 
@@ -77,48 +77,6 @@ function arrowheadControl(
             d: chevron,
             paint: {...stroke, stroke: color, strokeWidth: 4},
         },
-    ]);
-}
-
-/** The web's pill handle, shown on a vector while it's held. */
-function pillHandle(
-    id: string,
-    center: vec.Vector2,
-    rotation: number,
-    color: string,
-): SceneNode {
-    const size: vec.Vector2 = [22, 12];
-    const radians = (rotation * Math.PI) / 180;
-    return group(id, [
-        {
-            kind: "path",
-            id: `${id}-halo`,
-            d: stadiumPath(center, vec.add(size, [10, 10]), rotation),
-            paint: {fill: color, opacity: 0.25},
-        },
-        {
-            kind: "path",
-            id: `${id}-ring`,
-            d: stadiumPath(center, vec.add(size, [4, 4]), rotation),
-            paint: {fill: KNOCKOUT},
-        },
-        {
-            kind: "path",
-            id: `${id}-pill`,
-            d: stadiumPath(center, size, rotation),
-            paint: {fill: color},
-        },
-        ...[-3, 0, 3].flatMap((x) =>
-            [-2, 2].map(
-                (y): SceneNode => ({
-                    kind: "circle",
-                    id: `${id}-dot-${x}-${y}`,
-                    center: vec.add(vec.rotate([x, y], radians), center),
-                    radius: 1,
-                    paint: {fill: KNOCKOUT},
-                }),
-            ),
-        ),
     ]);
 }
 
@@ -188,6 +146,7 @@ export function vectorGraph(
             activeHandle === "vector" &&
                 pillHandle(
                     "vector-handle",
+                    true,
                     vec.midpoint(tailPx, tipPx),
                     angle,
                     theme.interactive,

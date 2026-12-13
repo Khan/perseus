@@ -26,23 +26,29 @@ import item22 from "../items/interactive-graph/linear-system.json";
 import item23 from "../items/interactive-graph/circle.json";
 import item24 from "../items/interactive-graph/vector.json";
 import item25 from "../items/interactive-graph/angle.json";
-import item26 from "../items/interactive-graph/locked-figures.json";
-import item27 from "../items/dropdown/basic.json";
-import item28 from "../items/dropdown/with-math.json";
-import item29 from "../items/definition/basic.json";
-import item30 from "../items/graded-group/basic.json";
-import item31 from "../items/graded-group/with-dropdown.json";
-import item32 from "../items/graded-group-set/radio-rationale.json";
-import item33 from "../items/video/basic.json";
-import item34 from "../items/categorizer/basic.json";
-import item35 from "../items/number-line/basic.json";
-import item36 from "../items/number-line/inequality.json";
-import item37 from "../items/sorter/basic.json";
-import item38 from "../items/sorter/tex.json";
-import item39 from "../items/stress/fifty-numeric-inputs.json";
-import item40 from "../items/stress/dense-math.json";
-import item41 from "../items/stress/markdown.json";
-import item42 from "../items/stress/many-cards.json";
+import item26 from "../items/interactive-graph/quadratic.json";
+import item27 from "../items/interactive-graph/sinusoid.json";
+import item28 from "../items/interactive-graph/absolute-value.json";
+import item29 from "../items/interactive-graph/tangent.json";
+import item30 from "../items/interactive-graph/exponential.json";
+import item31 from "../items/interactive-graph/logarithm.json";
+import item32 from "../items/interactive-graph/locked-figures.json";
+import item33 from "../items/dropdown/basic.json";
+import item34 from "../items/dropdown/with-math.json";
+import item35 from "../items/definition/basic.json";
+import item36 from "../items/graded-group/basic.json";
+import item37 from "../items/graded-group/with-dropdown.json";
+import item38 from "../items/graded-group-set/radio-rationale.json";
+import item39 from "../items/video/basic.json";
+import item40 from "../items/categorizer/basic.json";
+import item41 from "../items/number-line/basic.json";
+import item42 from "../items/number-line/inequality.json";
+import item43 from "../items/sorter/basic.json";
+import item44 from "../items/sorter/tex.json";
+import item45 from "../items/stress/fifty-numeric-inputs.json";
+import item46 from "../items/stress/dense-math.json";
+import item47 from "../items/stress/markdown.json";
+import item48 from "../items/stress/many-cards.json";
 
 import type {SampleItem} from "./types";
 
@@ -204,95 +210,131 @@ export const sampleItems: ReadonlyArray<SampleItem> = [
         item: item25 as any,
     },
     {
+        id: "interactive-graph/quadratic",
+        group: "interactive-graph",
+        title: "Quadratic",
+        item: item26 as any,
+    },
+    {
+        id: "interactive-graph/sinusoid",
+        group: "interactive-graph",
+        title: "Sinusoid",
+        item: item27 as any,
+    },
+    {
+        id: "interactive-graph/absolute-value",
+        group: "interactive-graph",
+        title: "Absolute value",
+        item: item28 as any,
+    },
+    {
+        id: "interactive-graph/tangent",
+        group: "interactive-graph",
+        title: "Tangent",
+        item: item29 as any,
+    },
+    {
+        id: "interactive-graph/exponential",
+        group: "interactive-graph",
+        title: "Exponential",
+        item: item30 as any,
+    },
+    {
+        id: "interactive-graph/logarithm",
+        group: "interactive-graph",
+        title: "Logarithm",
+        item: item31 as any,
+    },
+    {
         id: "interactive-graph/locked-figures",
         group: "interactive-graph",
         title: "Locked figures",
-        item: item26 as any,
+        item: item32 as any,
     },
     {
         id: "dropdown/basic",
         group: "dropdown",
         title: "Basic",
-        item: item27 as any,
+        item: item33 as any,
     },
     {
         id: "dropdown/with-math",
         group: "dropdown",
         title: "Math in choices",
-        item: item28 as any,
+        item: item34 as any,
     },
     {
         id: "definition/basic",
         group: "definition",
         title: "Definition",
-        item: item29 as any,
+        item: item35 as any,
     },
     {
         id: "graded-group/basic",
         group: "graded-group",
         title: "Graded group",
-        item: item30 as any,
+        item: item36 as any,
     },
     {
         id: "graded-group/with-dropdown",
         group: "graded-group",
         title: "Graded group with a dropdown",
-        item: item31 as any,
+        item: item37 as any,
     },
     {
         id: "graded-group-set/radio-rationale",
         group: "graded-group-set",
         title: "Graded group set",
-        item: item32 as any,
+        item: item38 as any,
     },
-    {id: "video/basic", group: "video", title: "Video", item: item33 as any},
+    {id: "video/basic", group: "video", title: "Video", item: item39 as any},
     {
         id: "categorizer/basic",
         group: "categorizer",
         title: "Categorizer",
-        item: item34 as any,
+        item: item40 as any,
     },
     {
         id: "number-line/basic",
         group: "number-line",
         title: "Number line",
-        item: item35 as any,
+        item: item41 as any,
     },
     {
         id: "number-line/inequality",
         group: "number-line",
         title: "Inequality",
-        item: item36 as any,
+        item: item42 as any,
     },
-    {id: "sorter/basic", group: "sorter", title: "Sorter", item: item37 as any},
+    {id: "sorter/basic", group: "sorter", title: "Sorter", item: item43 as any},
     {
         id: "sorter/tex",
         group: "sorter",
         title: "Sorter with math",
-        item: item38 as any,
+        item: item44 as any,
     },
     {
         id: "stress/fifty-numeric-inputs",
         group: "stress",
         title: "50 numeric inputs",
-        item: item39 as any,
+        item: item45 as any,
     },
     {
         id: "stress/dense-math",
         group: "stress",
         title: "30 pieces of math in a paragraph",
-        item: item40 as any,
+        item: item46 as any,
     },
     {
         id: "stress/markdown",
         group: "stress",
         title: "Every kind of markdown",
-        item: item41 as any,
+        item: item47 as any,
     },
     {
         id: "stress/many-cards",
         group: "stress",
         title: "Sorter with 20 cards",
-        item: item42 as any,
+        item: item48 as any,
     },
 ];
