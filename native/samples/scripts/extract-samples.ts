@@ -339,6 +339,15 @@ const samples: Sample[] = [
     },
     {
         group: "interactive-graph",
+        name: "protractor",
+        title: "Protractor",
+        data: generateInteractiveGraphQuestion({
+            correct: generateIGSegmentGraph(),
+            showProtractor: true,
+        }),
+    },
+    {
+        group: "interactive-graph",
         name: "locked-figures",
         title: "Locked figures",
         // One of each kind of locked figure, from the web's test data.

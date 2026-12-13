@@ -299,6 +299,32 @@ describe("interactive-graph widget", () => {
         );
     });
 
+    it("moves the protractor by its middle, without changing the answer", async () => {
+        // Arrange: the protractor starts centered on (0, -5).
+        const store = await renderGraph(sample("interactive-graph/protractor"));
+        const before = graphInput(store);
+        const image = () =>
+            StyleSheet.flatten(
+                screen.getByTestId(`${WIDGET}-protractor-image`, {
+                    includeHiddenElements: true,
+                }).props.style,
+            );
+        const left = image().left;
+        const drag = createGestureController(`${WIDGET}-pan`);
+
+        // Act: drag it 3 units right from just above its center.
+        await act(() => {
+            drag.begin(at(0, -3));
+            drag.activate(at(0, -3));
+            drag.update(at(3, -3));
+            drag.end(at(3, -3));
+        });
+
+        // Assert
+        expect(Number(image().left) - Number(left)).toBe(60);
+        expect(graphInput(store)).toEqual(before);
+    });
+
     it("shows the correct answer when static", async () => {
         // Arrange
         const item = sample("interactive-graph/polygon");

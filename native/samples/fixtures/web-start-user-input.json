@@ -324,6 +324,23 @@
             }
         }
     },
+    "interactive-graph/protractor": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "segment"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "segment"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "segment"
+            }
+        }
+    },
     "interactive-graph/quadratic": {
         "0": {
             "interactive-graph 1": {

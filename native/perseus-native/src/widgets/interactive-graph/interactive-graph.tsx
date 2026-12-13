@@ -12,6 +12,7 @@ import {
     group,
     lightTheme,
     toGraph,
+    toPixels,
 } from "@khanacademy/perseus-graph-scene";
 import * as React from "react";
 import {AccessibilityInfo, StyleSheet, Text, View} from "react-native";
@@ -40,9 +41,22 @@ import {
 } from "./figures";
 import {GRAPH_MARGIN, getGraphLayout} from "./graph-layout";
 import {buildLockedFigures} from "./locked-figures";
+import {
+    CENTER_TO_TOP_LEFT,
+    PROTRACTOR_SIZE,
+    initialProtractor,
+    moveProtractor,
+    protractorAngle,
+    protractorHandle,
+    protractorScale,
+    protractorTarget,
+    turnProtractor,
+} from "./protractor";
+import {ProtractorImage} from "./protractor-image";
 
 import type {Handle, KeyboardMoves} from "./figure-parts";
 import type {GraphLayout} from "./graph-layout";
+import type {ProtractorState} from "./protractor";
 import type {NativeWidget, NativeWidgetProps} from "../registry";
 import type {
     PerseusGraphType,
@@ -55,12 +69,26 @@ import type {
 } from "@khanacademy/perseus-graph-logic";
 import type {AccessibilityActionEvent} from "react-native";
 
-/** A handle being dragged: where the finger and the handle started. */
-type Grab = {
-    readonly handle: Handle;
-    /** Where the finger went down, in graph units. */
-    readonly pickup: vec.Vector2;
-};
+/**
+ * What's being dragged, and where the finger went down: a handle or the
+ * protractor (moved, in graph units, or turned, in pixels).
+ */
+type Grab =
+    | {
+          readonly kind: "handle";
+          readonly handle: Handle;
+          readonly pickup: vec.Vector2;
+      }
+    | {
+          readonly kind: "move-protractor";
+          readonly start: ProtractorState;
+          readonly pickup: vec.Vector2;
+      }
+    | {
+          readonly kind: "turn-protractor";
+          readonly start: ProtractorState;
+          readonly pickup: vec.Vector2;
+      };
 
 const MOVES: ReadonlyArray<{
     name: string;
@@ -156,6 +184,11 @@ function InteractiveGraph({
     stateRef.current = state;
 
     const [grab, setGrab] = React.useState<Grab | null>(null);
+    const [protractor, setProtractor] = React.useState(() =>
+        initialProtractor(layout),
+    );
+    const protractorRef = React.useRef(protractor);
+    protractorRef.current = protractor;
     const grabRef = React.useRef<Grab | null>(null);
 
     const theme = lightTheme;
@@ -172,7 +205,7 @@ function InteractiveGraph({
         () =>
             buildFigures(state, layout, {
                 theme,
-                activeHandle: grab?.handle.id ?? null,
+                activeHandle: grab?.kind === "handle" ? grab.handle.id : null,
                 disabled,
             }),
         [state, layout, theme, grab, disabled],
@@ -202,6 +235,24 @@ function InteractiveGraph({
     function startGrab(x: number, y: number, handlerTag: number) {
         const pixel = toScene(x, y);
         const handle = grabHandle(handlesRef.current, pixel);
+        const protractorPart =
+            handle == null && options.showProtractor
+                ? protractorTarget(protractorRef.current, layout, pixel)
+                : null;
+        if (protractorPart != null) {
+            const start = protractorRef.current;
+            const next: Grab =
+                protractorPart === "move"
+                    ? {
+                          kind: "move-protractor",
+                          start,
+                          pickup: toGraph(layout.viewport, pixel),
+                      }
+                    : {kind: "turn-protractor", start, pickup: pixel};
+            grabRef.current = next;
+            setGrab(next);
+            return;
+        }
         if (handle == null) {
             // Let the page scroll. Jest has no native gesture state to set.
             try {
@@ -211,7 +262,11 @@ function InteractiveGraph({
             }
             return;
         }
-        const next: Grab = {handle, pickup: toGraph(layout.viewport, pixel)};
+        const next: Grab = {
+            kind: "handle",
+            handle,
+            pickup: toGraph(layout.viewport, pixel),
+        };
         grabRef.current = next;
         setGrab(next);
     }
@@ -221,16 +276,45 @@ function InteractiveGraph({
         if (current == null) {
             return;
         }
-        const at = toGraph(layout.viewport, toScene(x, y));
-        apply(
-            current.handle.moveTo(
-                vec.add(current.handle.origin, vec.sub(at, current.pickup)),
-            ),
-        );
+        const pixel = toScene(x, y);
+        const at = toGraph(layout.viewport, pixel);
+        switch (current.kind) {
+            case "handle":
+                apply(
+                    current.handle.moveTo(
+                        vec.add(
+                            current.handle.origin,
+                            vec.sub(at, current.pickup),
+                        ),
+                    ),
+                );
+                return;
+            case "move-protractor":
+                setProtractor(
+                    moveProtractor(
+                        current.start,
+                        layout,
+                        vec.add(
+                            current.start.center,
+                            vec.sub(at, current.pickup),
+                        ),
+                    ),
+                );
+                return;
+            case "turn-protractor":
+                setProtractor(
+                    turnProtractor(
+                        current.start,
+                        layout,
+                        vec.sub(pixel, current.pickup),
+                    ),
+                );
+                return;
+        }
     }
 
     function endGrab() {
-        if (grabRef.current != null) {
+        if (grabRef.current?.kind === "handle") {
             commit(stateRef.current);
             announce(stateRef.current);
         }
@@ -307,6 +391,11 @@ function InteractiveGraph({
     }
 
     const supported = SUPPORTED_GRAPH_TYPES.has(state.type);
+    // The protractor image's top left corner, from the graph's.
+    const protractorTopLeft = vec.add(
+        vec.sub(toPixels(layout.viewport, protractor.center), [box.x, box.y]),
+        CENTER_TO_TOP_LEFT,
+    );
     const {width: side, height} = layout.viewport;
     return (
         <View
@@ -334,6 +423,44 @@ function InteractiveGraph({
                             overflow={GRAPH_MARGIN}
                         />
                     </View>
+                    {options.showProtractor ? (
+                        <View
+                            style={styles.protractorLayer}
+                            importantForAccessibility="no-hide-descendants"
+                            accessibilityElementsHidden
+                            pointerEvents="none"
+                            testID={`${widgetId}-protractor`}
+                        >
+                            <View
+                                testID={`${widgetId}-protractor-image`}
+                                style={[
+                                    styles.protractorImage,
+                                    {
+                                        left: protractorTopLeft[0],
+                                        top: protractorTopLeft[1],
+                                        transform: [
+                                            {
+                                                rotate: `${protractorAngle(
+                                                    protractor,
+                                                )}deg`,
+                                            },
+                                            {scale: protractorScale(layout)},
+                                        ],
+                                    },
+                                ]}
+                            >
+                                <ProtractorImage />
+                            </View>
+                            <SceneDrawing
+                                scene={protractorHandle(
+                                    protractor,
+                                    layout,
+                                    theme.interactive,
+                                )}
+                                viewport={layout.viewport}
+                            />
+                        </View>
+                    ) : null}
                     <View style={StyleSheet.absoluteFill}>
                         <SceneDrawing
                             scene={figures.scene}
@@ -436,4 +563,20 @@ const styles = StyleSheet.create({
         height: HANDLE_SIZE,
     },
     message: {color: colors.subtle, fontSize: 15},
+    // The protractor is clipped to the graph, as on the web.
+    protractorLayer: {
+        position: "absolute",
+        left: 0,
+        top: 0,
+        right: 0,
+        bottom: 0,
+        overflow: "hidden",
+    },
+    protractorImage: {
+        position: "absolute",
+        width: PROTRACTOR_SIZE[0],
+        height: PROTRACTOR_SIZE[1],
+        // It turns about its center.
+        transformOrigin: [-CENTER_TO_TOP_LEFT[0], -CENTER_TO_TOP_LEFT[1], 0],
+    },
 });
