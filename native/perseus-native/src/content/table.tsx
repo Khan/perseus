@@ -3,25 +3,35 @@ import {ScrollView, View} from "react-native";
 
 import {createThemedStyles, spacing} from "../ui/theme";
 
-import {MixedContent} from "./block-content";
-
 import type {ContentContext, MarkdownNode} from "./types";
 
 type Cell = ReadonlyArray<MarkdownNode>;
+
+type CellContentProps = {
+    nodes: ReadonlyArray<MarkdownNode>;
+    context: ContentContext;
+    contentKey: string;
+};
 
 /**
  * A markdown table. React Native has no table layout, so each cell reports
  * its width after the first layout and every column takes the width of its
  * widest cell. Wide tables scroll sideways, as on the web.
+ *
+ * Cells hold block content, which itself renders tables, so the caller passes
+ * the component that renders a cell (`MixedContent`) rather than this module
+ * importing it: that would be a require cycle with block-content.tsx.
  */
 export function Table({
     node,
     context,
     contentKey,
+    CellContent,
 }: {
     node: MarkdownNode;
     context: ContentContext;
     contentKey: string;
+    CellContent: React.ComponentType<CellContentProps>;
 }) {
     const styles = useStyles();
     const header: ReadonlyArray<Cell> = node.header ?? [];
@@ -84,7 +94,7 @@ export function Table({
                                 : undefined
                         }
                     >
-                        <MixedContent
+                        <CellContent
                             nodes={
                                 r === 0
                                     ? [{type: "strong", content: cell}]
