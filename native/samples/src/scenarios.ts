@@ -566,4 +566,93 @@ export const scenarios: ReadonlyArray<Scenario> = [
         expectedEmptyWidgets: ["label-image 1"],
         expectedScore: {type: "invalid"},
     },
+    {
+        id: "interactive-graph/segment/correct",
+        description: "Moving both endpoints onto the answer scores full points",
+        itemId: "interactive-graph/segment",
+        steps: [
+            {
+                widgetId: "interactive-graph 1",
+                action: {type: "move-point", pointIndex: 0, to: [-7, 7]},
+            },
+            {
+                widgetId: "interactive-graph 1",
+                action: {type: "move-point", pointIndex: 1, to: [2, 5]},
+            },
+        ],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "interactive-graph/segment/one-end",
+        description: "Moving one endpoint leaves the segment wrong",
+        itemId: "interactive-graph/segment",
+        steps: [
+            {
+                widgetId: "interactive-graph 1",
+                action: {type: "move-point", pointIndex: 1, to: [2, 5]},
+            },
+        ],
+        expectedScore: {type: "points", earned: 0, total: 1},
+    },
+    {
+        id: "interactive-graph/linear/correct",
+        description: "Moving both points onto the line scores full points",
+        itemId: "interactive-graph/linear",
+        steps: [
+            {
+                widgetId: "interactive-graph 1",
+                action: {type: "move-point", pointIndex: 0, to: [-1, 1]},
+            },
+            {
+                widgetId: "interactive-graph 1",
+                action: {type: "move-point", pointIndex: 1, to: [0, -2]},
+            },
+        ],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "interactive-graph/ray/correct",
+        description:
+            "Moving the endpoint and the through point scores full points",
+        itemId: "interactive-graph/ray",
+        steps: [
+            {
+                widgetId: "interactive-graph 1",
+                action: {type: "move-point", pointIndex: 1, to: [-5, -5]},
+            },
+            {
+                widgetId: "interactive-graph 1",
+                action: {type: "move-point", pointIndex: 0, to: [5, 3]},
+            },
+        ],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "interactive-graph/polygon/correct",
+        description: "A triangle congruent to the answer scores full points",
+        itemId: "interactive-graph/polygon",
+        steps: [
+            {
+                widgetId: "interactive-graph 1",
+                action: {type: "move-point", pointIndex: 1, to: [3.5, 5]},
+            },
+            {
+                widgetId: "interactive-graph 1",
+                action: {type: "move-point", pointIndex: 2, to: [-0.5, 2]},
+            },
+        ],
+        expectedScore: {type: "points", earned: 1, total: 1},
+    },
+    {
+        id: "interactive-graph/circle/radius",
+        description: "Dragging the radius point changes only the radius",
+        itemId: "interactive-graph/circle",
+        steps: [
+            {
+                widgetId: "interactive-graph 1",
+                action: {type: "move-point", pointIndex: 0, to: [3, 0]},
+            },
+        ],
+        expectedScore: {type: "points", earned: 0, total: 1},
+    },
 ];

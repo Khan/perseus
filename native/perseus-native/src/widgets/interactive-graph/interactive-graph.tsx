@@ -26,7 +26,12 @@ import {
 import {SceneDrawing} from "../../graph-scene/scene-drawing";
 import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
-import {createThemedStyles, spacing, usePerseusTheme} from "../../ui/theme";
+import {
+    createThemedStyles,
+    lightTheme,
+    spacing,
+    usePerseusTheme,
+} from "../../ui/theme";
 import {useStableConfig} from "../../ui/use-stable-config";
 
 import {buildBackground} from "./background";
@@ -39,7 +44,7 @@ import {
     grabHandle,
 } from "./figures";
 import {describeGraph} from "./graph-description";
-import {GRAPH_MARGIN, getGraphLayout} from "./graph-layout";
+import {GRAPH_MARGIN, MAX_GRAPH_SIZE, getGraphLayout} from "./graph-layout";
 import {buildLockedFigures} from "./locked-figures";
 import {
     CENTER_TO_TOP_LEFT,
@@ -572,6 +577,28 @@ export const interactiveGraphWidget: NativeWidget<PerseusInteractiveGraphWidgetO
     {
         type: "interactive-graph",
         component: InteractiveGraph,
+        // A drag that ends at the target: the point's handle turns the
+        // target into the graph's own move, as it does mid-drag.
+        applyAction: (input: PerseusGraphType, action, options) => {
+            if (action.type !== "move-point") {
+                throw new Error(`interactive-graph can't ${action.type}`);
+            }
+            const layout = getGraphLayout(options, MAX_GRAPH_SIZE);
+            const state = initialize(input, layout);
+            const points = buildFigures(state, layout, {
+                theme: lightTheme.graph,
+                activeHandle: null,
+                disabled: false,
+            }).handles.filter((handle) => handle.kind === "point");
+            const point = points.at(action.pointIndex);
+            if (point == null) {
+                throw new Error(`The graph has no point ${action.pointIndex}`);
+            }
+            return mafsStateToInteractiveGraph(
+                interactiveGraphReducer(state, point.moveTo(action.to)),
+                input,
+            );
+        },
     };
 
 const useStyles = createThemedStyles((colors) => ({

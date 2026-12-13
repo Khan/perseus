@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import {initializeGraphState} from "@khanacademy/perseus-graph-logic";
 import {
     emptyWidgetsFunctional,
     scorePerseusItem,
@@ -31,6 +32,10 @@ import type {
     PerseusWidget,
     UserInputMap,
 } from "@khanacademy/perseus-core";
+import type {
+    Coord,
+    InteractiveGraphState,
+} from "@khanacademy/perseus-graph-logic";
 import type {UserEvent} from "@testing-library/user-event";
 
 const samplesDir = path.join(__dirname, "../../../../native/samples");
@@ -74,6 +79,28 @@ function mouseEventAt(type: string, pageX: number, pageY: number) {
         pageY: {value: pageY},
     });
     return event;
+}
+
+/**
+ * A graph's movable points, in the order the scenarios count them and
+ * web Perseus focuses them.
+ */
+function movablePoints(state: InteractiveGraphState): ReadonlyArray<Coord> {
+    switch (state.type) {
+        case "segment":
+            return state.coords.flat();
+        case "linear":
+        case "ray":
+        case "polygon":
+        case "point":
+            return state.coords;
+        case "linear-system":
+            return state.coords.flat();
+        case "circle":
+            return [state.radiusPoint];
+        default:
+            throw new Error(`Moving ${state.type} points isn't supported`);
+    }
 }
 
 async function play(
@@ -235,8 +262,61 @@ async function play(
             }
             return;
         }
-        case "move-point":
-            throw new Error("Interactive graph scenarios aren't recorded yet");
+        case "move-point": {
+            if (widget.type !== "interactive-graph") {
+                throw new Error(`move-point on ${widget.type}`);
+            }
+            // Move the point with the arrow keys, one snap step a press,
+            // from where web Perseus's graph state puts it now.
+            const {options} = widget;
+            const current = userInput[widgetId];
+            const state = initializeGraphState({
+                graph:
+                    current != null && "type" in current
+                        ? current
+                        : options.graph,
+                range: options.range,
+                step: options.step,
+                snapStep: options.snapStep ?? options.step,
+            });
+            const from = movablePoints(state)[action.pointIndex];
+            const [snapX, snapY] = options.snapStep ?? options.step;
+            const presses = (
+                delta: number,
+                step: number,
+                plus: string,
+                minus: string,
+            ) =>
+                Array<string>(Math.round(Math.abs(delta) / step)).fill(
+                    delta > 0 ? plus : minus,
+                );
+            // Up and down first: scenarios pick targets whose vertical
+            // path is clear, since the keys jump over another point.
+            const keys = [
+                ...presses(
+                    action.to[1] - from[1],
+                    snapY,
+                    "{ArrowUp}",
+                    "{ArrowDown}",
+                ),
+                ...presses(
+                    action.to[0] - from[0],
+                    snapX,
+                    "{ArrowRight}",
+                    "{ArrowLeft}",
+                ),
+            ];
+            for (const key of keys) {
+                // A move can redraw the point, so find and focus it anew.
+                const handle = screen.getAllByTestId(
+                    "movable-point__focusable-handle",
+                )[action.pointIndex];
+                act(() => handle.focus());
+                await userEvent.keyboard(key);
+                act(() => rs.runOnlyPendingTimers());
+            }
+            return;
+        }
     }
 }
 
@@ -294,9 +374,6 @@ describe("Perseus Native scenario traces", () => {
         // Arrange
         const recorded: Record<string, Trace> = {};
         for (const scenario of scenarios) {
-            if (scenario.steps.some((s) => s.action.type === "move-point")) {
-                continue;
-            }
             recorded[scenario.id] = await record(scenario);
         }
         if (process.env.UPDATE_NATIVE_FIXTURES) {

@@ -836,5 +836,287 @@
                 }
             }
         }
+    },
+    "interactive-graph/segment/correct": {
+        "steps": [
+            {
+                "interactive-graph 1": {
+                    "type": "segment",
+                    "numSegments": 1,
+                    "coords": [
+                        [
+                            [
+                                -7,
+                                7
+                            ],
+                            [
+                                5,
+                                5
+                            ]
+                        ]
+                    ]
+                }
+            },
+            {
+                "interactive-graph 1": {
+                    "type": "segment",
+                    "numSegments": 1,
+                    "coords": [
+                        [
+                            [
+                                -7,
+                                7
+                            ],
+                            [
+                                2,
+                                5
+                            ]
+                        ]
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "interactive-graph 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "interactive-graph/segment/one-end": {
+        "steps": [
+            {
+                "interactive-graph 1": {
+                    "type": "segment",
+                    "numSegments": 1,
+                    "coords": [
+                        [
+                            [
+                                -5,
+                                5
+                            ],
+                            [
+                                2,
+                                5
+                            ]
+                        ]
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 0,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "interactive-graph 1": {
+                    "type": "points",
+                    "earned": 0,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "interactive-graph/linear/correct": {
+        "steps": [
+            {
+                "interactive-graph 1": {
+                    "type": "linear",
+                    "coords": [
+                        [
+                            -1,
+                            1
+                        ],
+                        [
+                            5,
+                            5
+                        ]
+                    ]
+                }
+            },
+            {
+                "interactive-graph 1": {
+                    "type": "linear",
+                    "coords": [
+                        [
+                            -1,
+                            1
+                        ],
+                        [
+                            0,
+                            -2
+                        ]
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "interactive-graph 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "interactive-graph/ray/correct": {
+        "steps": [
+            {
+                "interactive-graph 1": {
+                    "type": "ray",
+                    "coords": [
+                        [
+                            -5,
+                            5
+                        ],
+                        [
+                            -5,
+                            -5
+                        ]
+                    ]
+                }
+            },
+            {
+                "interactive-graph 1": {
+                    "type": "ray",
+                    "coords": [
+                        [
+                            5,
+                            3
+                        ],
+                        [
+                            -5,
+                            -5
+                        ]
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "interactive-graph 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "interactive-graph/polygon/correct": {
+        "steps": [
+            {
+                "interactive-graph 1": {
+                    "type": "polygon",
+                    "numSides": 3,
+                    "showSides": true,
+                    "snapTo": "grid",
+                    "coords": [
+                        [
+                            3.5,
+                            2
+                        ],
+                        [
+                            3.5,
+                            5
+                        ],
+                        [
+                            1.5,
+                            2
+                        ]
+                    ]
+                }
+            },
+            {
+                "interactive-graph 1": {
+                    "type": "polygon",
+                    "numSides": 3,
+                    "showSides": true,
+                    "snapTo": "grid",
+                    "coords": [
+                        [
+                            3.5,
+                            2
+                        ],
+                        [
+                            3.5,
+                            5
+                        ],
+                        [
+                            -0.5,
+                            2
+                        ]
+                    ]
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 1,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "interactive-graph 1": {
+                    "type": "points",
+                    "earned": 1,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
+    },
+    "interactive-graph/circle/radius": {
+        "steps": [
+            {
+                "interactive-graph 1": {
+                    "type": "circle",
+                    "center": [
+                        0,
+                        0
+                    ],
+                    "radius": 3
+                }
+            }
+        ],
+        "emptyWidgets": [],
+        "score": {
+            "type": "points",
+            "earned": 0,
+            "total": 1,
+            "message": null,
+            "widgetScores": {
+                "interactive-graph 1": {
+                    "type": "points",
+                    "earned": 0,
+                    "total": 1,
+                    "message": null
+                }
+            }
+        }
     }
 }

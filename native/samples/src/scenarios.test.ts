@@ -4,6 +4,8 @@ import {
     scorePerseusItem,
 } from "@khanacademy/perseus-score";
 
+import webTraces from "../fixtures/web-scenario-traces.json";
+
 import {getSampleItem} from "./lookup";
 import {sampleItems} from "./sample-items";
 import {scenarios} from "./scenarios";
@@ -43,9 +45,11 @@ describe.each(scenarios.map((s) => [s.id, s] as const))(
                 scenario.problemNum ?? 0,
             );
             for (const step of scenario.steps) {
-                if (step.expectedUserInput !== undefined) {
-                    userInput[step.widgetId] = step.expectedUserInput;
-                }
+                // A step that leaves its input out takes web Perseus's,
+                // from the recorded trace.
+                userInput[step.widgetId] =
+                    step.expectedUserInput ??
+                    webTraces[scenario.id].steps.at(-1)![step.widgetId];
             }
 
             // Act
