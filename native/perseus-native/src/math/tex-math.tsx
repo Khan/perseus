@@ -24,11 +24,16 @@ type Props = {
  * Draws content TeX with math-blocks, sitting on the baseline of the text
  * around it.
  *
- * The view's first child is a spacer as tall as the math's ascent, so the
- * layout (Yoga on phones, CSS on the web) takes the view's baseline from
- * the bottom of the spacer. In a row with `alignItems: "baseline"`, the
- * math then sits on the same baseline as the text beside it. The drawing
- * is positioned over both spacers.
+ * The view is as tall as the math's ascent, with its descent as a margin
+ * below it. A view with no children in its flow has its baseline at its
+ * bottom, in Yoga on phones and in CSS on the web, so in a row with
+ * `alignItems: "baseline"` the math sits on the same baseline as the text
+ * beside it, and the margin makes room for its descent. The drawing is
+ * positioned over both.
+ *
+ * Yoga can't take a baseline from a view's children while it measures a
+ * row (they aren't measured yet), and then leaves the view out of the
+ * row's height, so the math would overlap the lines after it.
  */
 export function TeXMath({
     tex,
@@ -44,8 +49,11 @@ export function TeXMath({
         () =>
             parsed.row == null
                 ? null
-                : typesetMath(parsed.row, fontData, {fontSize, display: false}),
-        [parsed.row, fontData, fontSize],
+                : typesetMath(parsed.row, fontData, {
+                      fontSize,
+                      display: startsInDisplayStyle(tex),
+                  }),
+        [parsed.row, fontData, fontSize, tex],
     );
 
     if (math == null) {
@@ -60,9 +68,15 @@ export function TeXMath({
     }
 
     const drawing = (
-        <View role="img" aria-label={tex} style={{width: math.width}}>
-            <View style={{height: math.ascent}} />
-            <View style={{height: math.descent}} />
+        <View
+            role="img"
+            aria-label={tex}
+            style={{
+                width: math.width,
+                height: math.ascent,
+                marginBottom: math.descent,
+            }}
+        >
             <View style={styles.drawing} pointerEvents="none">
                 <MathDrawing
                     math={math}
@@ -88,6 +102,16 @@ export function TeXMath({
             {drawing}
         </ScrollView>
     );
+}
+
+/**
+ * Whether TeX asks for display style from its start, as `\dfrac{1}{2}` or
+ * `\displaystyle x^2` do. math-blocks' parser reads `\dfrac` as `\frac`
+ * and drops `\displaystyle`, so the whole math is typeset in display style
+ * instead, as MathJax draws it on the web.
+ */
+function startsInDisplayStyle(tex: string): boolean {
+    return /^\s*\\(?:dfrac|displaystyle)(?![a-zA-Z])/.test(tex);
 }
 
 const useStyles = createThemedStyles((colors) => ({
