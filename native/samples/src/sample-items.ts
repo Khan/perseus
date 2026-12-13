@@ -21,327 +21,89 @@ import item17 from "../items/interactive-graph/point.json";
 import item18 from "../items/interactive-graph/segment.json";
 import item19 from "../items/interactive-graph/linear.json";
 import item20 from "../items/interactive-graph/polygon.json";
-import item21 from "../items/interactive-graph/ray.json";
-import item22 from "../items/interactive-graph/linear-system.json";
-import item23 from "../items/interactive-graph/circle.json";
-import item24 from "../items/interactive-graph/vector.json";
-import item25 from "../items/interactive-graph/angle.json";
-import item26 from "../items/interactive-graph/quadratic.json";
-import item27 from "../items/interactive-graph/sinusoid.json";
-import item28 from "../items/interactive-graph/absolute-value.json";
-import item29 from "../items/interactive-graph/tangent.json";
-import item30 from "../items/interactive-graph/exponential.json";
-import item31 from "../items/interactive-graph/logarithm.json";
-import item32 from "../items/interactive-graph/protractor.json";
-import item33 from "../items/interactive-graph/locked-figures.json";
-import item34 from "../items/dropdown/basic.json";
-import item35 from "../items/dropdown/with-math.json";
-import item36 from "../items/definition/basic.json";
-import item37 from "../items/graded-group/basic.json";
-import item38 from "../items/graded-group/with-dropdown.json";
-import item39 from "../items/graded-group-set/radio-rationale.json";
-import item40 from "../items/video/basic.json";
-import item41 from "../items/categorizer/basic.json";
-import item42 from "../items/number-line/basic.json";
-import item43 from "../items/number-line/inequality.json";
-import item44 from "../items/sorter/basic.json";
-import item45 from "../items/sorter/tex.json";
-import item46 from "../items/stress/fifty-numeric-inputs.json";
-import item47 from "../items/stress/dense-math.json";
-import item48 from "../items/stress/markdown.json";
-import item49 from "../items/stress/many-cards.json";
+import item21 from "../items/interactive-graph/polygon-angles.json";
+import item22 from "../items/interactive-graph/ray.json";
+import item23 from "../items/interactive-graph/linear-system.json";
+import item24 from "../items/interactive-graph/circle.json";
+import item25 from "../items/interactive-graph/vector.json";
+import item26 from "../items/interactive-graph/angle.json";
+import item27 from "../items/interactive-graph/quadratic.json";
+import item28 from "../items/interactive-graph/sinusoid.json";
+import item29 from "../items/interactive-graph/absolute-value.json";
+import item30 from "../items/interactive-graph/tangent.json";
+import item31 from "../items/interactive-graph/exponential.json";
+import item32 from "../items/interactive-graph/logarithm.json";
+import item33 from "../items/interactive-graph/protractor.json";
+import item34 from "../items/interactive-graph/locked-figures.json";
+import item35 from "../items/dropdown/basic.json";
+import item36 from "../items/dropdown/with-math.json";
+import item37 from "../items/definition/basic.json";
+import item38 from "../items/graded-group/basic.json";
+import item39 from "../items/graded-group/with-dropdown.json";
+import item40 from "../items/graded-group-set/radio-rationale.json";
+import item41 from "../items/video/basic.json";
+import item42 from "../items/categorizer/basic.json";
+import item43 from "../items/number-line/basic.json";
+import item44 from "../items/number-line/inequality.json";
+import item45 from "../items/sorter/basic.json";
+import item46 from "../items/sorter/tex.json";
+import item47 from "../items/stress/fifty-numeric-inputs.json";
+import item48 from "../items/stress/dense-math.json";
+import item49 from "../items/stress/markdown.json";
+import item50 from "../items/stress/many-cards.json";
 
 import type {SampleItem} from "./types";
 
 export const sampleItems: ReadonlyArray<SampleItem> = [
-    {
-        id: "expression/fraction",
-        group: "expression",
-        title: "Fraction answer",
-        item: item0 as any,
-    },
-    {
-        id: "expression/multiple-equivalent-answers",
-        group: "expression",
-        title: "Equivalent answers",
-        item: item1 as any,
-    },
-    {
-        id: "expression/kitchen-sink",
-        group: "expression",
-        title: "Kitchen sink",
-        item: item2 as any,
-    },
-    {
-        id: "radio/single-select",
-        group: "radio",
-        title: "Single select",
-        item: item3 as any,
-    },
-    {
-        id: "radio/multiple-select",
-        group: "radio",
-        title: "Multiple select",
-        item: item4 as any,
-    },
-    {
-        id: "radio/shuffled",
-        group: "radio",
-        title: "Shuffled choices",
-        item: item5 as any,
-    },
-    {
-        id: "numeric-input/basic",
-        group: "numeric-input",
-        title: "Basic",
-        item: item6 as any,
-    },
-    {
-        id: "numeric-input/improper-fraction",
-        group: "numeric-input",
-        title: "Improper fraction",
-        item: item7 as any,
-    },
-    {
-        id: "numeric-input/mixed-number",
-        group: "numeric-input",
-        title: "Mixed number",
-        item: item8 as any,
-    },
-    {
-        id: "image/basic",
-        group: "image",
-        title: "Image with caption",
-        item: item9 as any,
-    },
-    {
-        id: "image/photo",
-        group: "image",
-        title: "Photo with title and caption",
-        item: item10 as any,
-    },
-    {
-        id: "image/long-description",
-        group: "image",
-        title: "Long description",
-        item: item11 as any,
-    },
-    {
-        id: "image/diagram",
-        group: "image",
-        title: "Diagram in a sentence",
-        item: item12 as any,
-    },
-    {
-        id: "explanation/basic",
-        group: "explanation",
-        title: "Explanation",
-        item: item13 as any,
-    },
-    {
-        id: "explanation/table-in-content",
-        group: "explanation",
-        title: "Table in an explanation",
-        item: item14 as any,
-    },
-    {
-        id: "label-image/text",
-        group: "label-image",
-        title: "Text labels",
-        item: item15 as any,
-    },
-    {
-        id: "label-image/math",
-        group: "label-image",
-        title: "Math labels",
-        item: item16 as any,
-    },
-    {
-        id: "interactive-graph/point",
-        group: "interactive-graph",
-        title: "Point",
-        item: item17 as any,
-    },
-    {
-        id: "interactive-graph/segment",
-        group: "interactive-graph",
-        title: "Segment",
-        item: item18 as any,
-    },
-    {
-        id: "interactive-graph/linear",
-        group: "interactive-graph",
-        title: "Linear",
-        item: item19 as any,
-    },
-    {
-        id: "interactive-graph/polygon",
-        group: "interactive-graph",
-        title: "Polygon",
-        item: item20 as any,
-    },
-    {
-        id: "interactive-graph/ray",
-        group: "interactive-graph",
-        title: "Ray",
-        item: item21 as any,
-    },
-    {
-        id: "interactive-graph/linear-system",
-        group: "interactive-graph",
-        title: "Linear system",
-        item: item22 as any,
-    },
-    {
-        id: "interactive-graph/circle",
-        group: "interactive-graph",
-        title: "Circle",
-        item: item23 as any,
-    },
-    {
-        id: "interactive-graph/vector",
-        group: "interactive-graph",
-        title: "Vector",
-        item: item24 as any,
-    },
-    {
-        id: "interactive-graph/angle",
-        group: "interactive-graph",
-        title: "Angle",
-        item: item25 as any,
-    },
-    {
-        id: "interactive-graph/quadratic",
-        group: "interactive-graph",
-        title: "Quadratic",
-        item: item26 as any,
-    },
-    {
-        id: "interactive-graph/sinusoid",
-        group: "interactive-graph",
-        title: "Sinusoid",
-        item: item27 as any,
-    },
-    {
-        id: "interactive-graph/absolute-value",
-        group: "interactive-graph",
-        title: "Absolute value",
-        item: item28 as any,
-    },
-    {
-        id: "interactive-graph/tangent",
-        group: "interactive-graph",
-        title: "Tangent",
-        item: item29 as any,
-    },
-    {
-        id: "interactive-graph/exponential",
-        group: "interactive-graph",
-        title: "Exponential",
-        item: item30 as any,
-    },
-    {
-        id: "interactive-graph/logarithm",
-        group: "interactive-graph",
-        title: "Logarithm",
-        item: item31 as any,
-    },
-    {
-        id: "interactive-graph/protractor",
-        group: "interactive-graph",
-        title: "Protractor",
-        item: item32 as any,
-    },
-    {
-        id: "interactive-graph/locked-figures",
-        group: "interactive-graph",
-        title: "Locked figures",
-        item: item33 as any,
-    },
-    {
-        id: "dropdown/basic",
-        group: "dropdown",
-        title: "Basic",
-        item: item34 as any,
-    },
-    {
-        id: "dropdown/with-math",
-        group: "dropdown",
-        title: "Math in choices",
-        item: item35 as any,
-    },
-    {
-        id: "definition/basic",
-        group: "definition",
-        title: "Definition",
-        item: item36 as any,
-    },
-    {
-        id: "graded-group/basic",
-        group: "graded-group",
-        title: "Graded group",
-        item: item37 as any,
-    },
-    {
-        id: "graded-group/with-dropdown",
-        group: "graded-group",
-        title: "Graded group with a dropdown",
-        item: item38 as any,
-    },
-    {
-        id: "graded-group-set/radio-rationale",
-        group: "graded-group-set",
-        title: "Graded group set",
-        item: item39 as any,
-    },
-    {id: "video/basic", group: "video", title: "Video", item: item40 as any},
-    {
-        id: "categorizer/basic",
-        group: "categorizer",
-        title: "Categorizer",
-        item: item41 as any,
-    },
-    {
-        id: "number-line/basic",
-        group: "number-line",
-        title: "Number line",
-        item: item42 as any,
-    },
-    {
-        id: "number-line/inequality",
-        group: "number-line",
-        title: "Inequality",
-        item: item43 as any,
-    },
-    {id: "sorter/basic", group: "sorter", title: "Sorter", item: item44 as any},
-    {
-        id: "sorter/tex",
-        group: "sorter",
-        title: "Sorter with math",
-        item: item45 as any,
-    },
-    {
-        id: "stress/fifty-numeric-inputs",
-        group: "stress",
-        title: "50 numeric inputs",
-        item: item46 as any,
-    },
-    {
-        id: "stress/dense-math",
-        group: "stress",
-        title: "30 pieces of math in a paragraph",
-        item: item47 as any,
-    },
-    {
-        id: "stress/markdown",
-        group: "stress",
-        title: "Every kind of markdown",
-        item: item48 as any,
-    },
-    {
-        id: "stress/many-cards",
-        group: "stress",
-        title: "Sorter with 20 cards",
-        item: item49 as any,
-    },
+    {id: "expression/fraction", group: "expression", title: "Fraction answer", item: item0 as any},
+    {id: "expression/multiple-equivalent-answers", group: "expression", title: "Equivalent answers", item: item1 as any},
+    {id: "expression/kitchen-sink", group: "expression", title: "Kitchen sink", item: item2 as any},
+    {id: "radio/single-select", group: "radio", title: "Single select", item: item3 as any},
+    {id: "radio/multiple-select", group: "radio", title: "Multiple select", item: item4 as any},
+    {id: "radio/shuffled", group: "radio", title: "Shuffled choices", item: item5 as any},
+    {id: "numeric-input/basic", group: "numeric-input", title: "Basic", item: item6 as any},
+    {id: "numeric-input/improper-fraction", group: "numeric-input", title: "Improper fraction", item: item7 as any},
+    {id: "numeric-input/mixed-number", group: "numeric-input", title: "Mixed number", item: item8 as any},
+    {id: "image/basic", group: "image", title: "Image with caption", item: item9 as any},
+    {id: "image/photo", group: "image", title: "Photo with title and caption", item: item10 as any},
+    {id: "image/long-description", group: "image", title: "Long description", item: item11 as any},
+    {id: "image/diagram", group: "image", title: "Diagram in a sentence", item: item12 as any},
+    {id: "explanation/basic", group: "explanation", title: "Explanation", item: item13 as any},
+    {id: "explanation/table-in-content", group: "explanation", title: "Table in an explanation", item: item14 as any},
+    {id: "label-image/text", group: "label-image", title: "Text labels", item: item15 as any},
+    {id: "label-image/math", group: "label-image", title: "Math labels", item: item16 as any},
+    {id: "interactive-graph/point", group: "interactive-graph", title: "Point", item: item17 as any},
+    {id: "interactive-graph/segment", group: "interactive-graph", title: "Segment", item: item18 as any},
+    {id: "interactive-graph/linear", group: "interactive-graph", title: "Linear", item: item19 as any},
+    {id: "interactive-graph/polygon", group: "interactive-graph", title: "Polygon", item: item20 as any},
+    {id: "interactive-graph/polygon-angles", group: "interactive-graph", title: "Polygon with angles and sides", item: item21 as any},
+    {id: "interactive-graph/ray", group: "interactive-graph", title: "Ray", item: item22 as any},
+    {id: "interactive-graph/linear-system", group: "interactive-graph", title: "Linear system", item: item23 as any},
+    {id: "interactive-graph/circle", group: "interactive-graph", title: "Circle", item: item24 as any},
+    {id: "interactive-graph/vector", group: "interactive-graph", title: "Vector", item: item25 as any},
+    {id: "interactive-graph/angle", group: "interactive-graph", title: "Angle", item: item26 as any},
+    {id: "interactive-graph/quadratic", group: "interactive-graph", title: "Quadratic", item: item27 as any},
+    {id: "interactive-graph/sinusoid", group: "interactive-graph", title: "Sinusoid", item: item28 as any},
+    {id: "interactive-graph/absolute-value", group: "interactive-graph", title: "Absolute value", item: item29 as any},
+    {id: "interactive-graph/tangent", group: "interactive-graph", title: "Tangent", item: item30 as any},
+    {id: "interactive-graph/exponential", group: "interactive-graph", title: "Exponential", item: item31 as any},
+    {id: "interactive-graph/logarithm", group: "interactive-graph", title: "Logarithm", item: item32 as any},
+    {id: "interactive-graph/protractor", group: "interactive-graph", title: "Protractor", item: item33 as any},
+    {id: "interactive-graph/locked-figures", group: "interactive-graph", title: "Locked figures", item: item34 as any},
+    {id: "dropdown/basic", group: "dropdown", title: "Basic", item: item35 as any},
+    {id: "dropdown/with-math", group: "dropdown", title: "Math in choices", item: item36 as any},
+    {id: "definition/basic", group: "definition", title: "Definition", item: item37 as any},
+    {id: "graded-group/basic", group: "graded-group", title: "Graded group", item: item38 as any},
+    {id: "graded-group/with-dropdown", group: "graded-group", title: "Graded group with a dropdown", item: item39 as any},
+    {id: "graded-group-set/radio-rationale", group: "graded-group-set", title: "Graded group set", item: item40 as any},
+    {id: "video/basic", group: "video", title: "Video", item: item41 as any},
+    {id: "categorizer/basic", group: "categorizer", title: "Categorizer", item: item42 as any},
+    {id: "number-line/basic", group: "number-line", title: "Number line", item: item43 as any},
+    {id: "number-line/inequality", group: "number-line", title: "Inequality", item: item44 as any},
+    {id: "sorter/basic", group: "sorter", title: "Sorter", item: item45 as any},
+    {id: "sorter/tex", group: "sorter", title: "Sorter with math", item: item46 as any},
+    {id: "stress/fifty-numeric-inputs", group: "stress", title: "50 numeric inputs", item: item47 as any},
+    {id: "stress/dense-math", group: "stress", title: "30 pieces of math in a paragraph", item: item48 as any},
+    {id: "stress/markdown", group: "stress", title: "Every kind of markdown", item: item49 as any},
+    {id: "stress/many-cards", group: "stress", title: "Sorter with 20 cards", item: item50 as any},
 ];

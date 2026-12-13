@@ -64,6 +64,45 @@ export const strings = {
     moveLeft: "Move left",
     moveRight: "Move right",
     removePoint: "Remove Point",
+    // Not on the web, whose instructions are for a keyboard.
+    srGraphInstructions:
+        "Select an interactive element in the graph, then use its actions " +
+        "to move it.",
+    srAngleInteractiveElements: ({
+        vertexX,
+        vertexY,
+        startingSideX,
+        startingSideY,
+        endingSideX,
+        endingSideY,
+    }: {
+        vertexX: string;
+        vertexY: string;
+        startingSideX: string;
+        startingSideY: string;
+        endingSideX: string;
+        endingSideY: string;
+    }) =>
+        `An angle formed by 3 points. The vertex is at ${vertexX} comma ` +
+        `${vertexY}. The starting side point is at ${startingSideX} comma ` +
+        `${startingSideY}. The ending side point is at ${endingSideX} ` +
+        `comma ${endingSideY}.`,
+    srAbsoluteValueInteractiveElements: ({
+        point1X,
+        point1Y,
+        point2X,
+        point2Y,
+        slope,
+    }: {
+        point1X: string;
+        point1Y: string;
+        point2X: string;
+        point2Y: string;
+        slope: string;
+    }) =>
+        `Absolute value graph with vertex point at ${point1X} comma ` +
+        `${point1Y}, arm point at ${point2X} comma ${point2Y} and slope of ` +
+        `${slope}.`,
     closePolygon: "Close shape",
     graphNotSupported: "This kind of graph can't be shown here yet.",
     numberLinePoint: "Point on the number line",

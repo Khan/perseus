@@ -299,6 +299,36 @@ describe("interactive-graph widget", () => {
         );
     });
 
+    it("describes the graph and its interactive elements", async () => {
+        // Arrange
+        const item = sample("interactive-graph/segment");
+        const widget = item.question.widgets[WIDGET];
+
+        // Act
+        await renderGraph({
+            ...item,
+            question: {
+                ...item.question,
+                widgets: {
+                    [WIDGET]: {
+                        ...widget,
+                        options: {
+                            ...widget.options,
+                            fullGraphAriaLabel: "A segment graph.",
+                            fullGraphAriaDescription: "Move the segment.",
+                        },
+                    },
+                },
+            },
+        });
+
+        // Assert
+        const description = screen.getByTestId(`${WIDGET}-description`);
+        expect(description).toHaveAccessibleName(
+            /^A segment graph\. Move the segment\. Interactive elements: /,
+        );
+    });
+
     it("moves the protractor by its middle, without changing the answer", async () => {
         // Arrange: the protractor starts centered on (0, -5).
         const store = await renderGraph(sample("interactive-graph/protractor"));

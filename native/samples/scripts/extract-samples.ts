@@ -273,6 +273,12 @@ const samples: Sample[] = [
     },
     {
         group: "interactive-graph",
+        name: "polygon-angles",
+        title: "Polygon with angles and sides",
+        data: interactiveGraph.polygonWithCustomLabelsQuestion,
+    },
+    {
+        group: "interactive-graph",
         name: "ray",
         title: "Ray",
         data: interactiveGraph.rayQuestion,

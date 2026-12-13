@@ -39,6 +39,7 @@ import {
     sinusoidGraph,
     tangentGraph,
 } from "./function-figures";
+import {polygonAngles} from "./polygon-angles";
 import {vectorGraph} from "./vector-figure";
 
 import type {Handle, GraphFigures, FigureOptions} from "./figure-parts";
@@ -470,6 +471,7 @@ function polygonGraph(
     return {
         scene: group("figures", [
             outline,
+            ...(closed ? polygonAngles(state, viewport, theme) : []),
             ...sideLabels,
             ...coords.map((at, i) =>
                 movablePoint(

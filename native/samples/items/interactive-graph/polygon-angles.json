@@ -1,0 +1,114 @@
+{
+    "question": {
+        "content": "**Drag the vertices $A$, $B$, and $C$ to form a triangle with a right angle at vertex $B$.**\n\n[[☃ interactive-graph 1]]",
+        "widgets": {
+            "interactive-graph 1": {
+                "type": "interactive-graph",
+                "static": false,
+                "graded": true,
+                "alignment": "block",
+                "options": {
+                    "step": [
+                        1,
+                        1
+                    ],
+                    "gridStep": [
+                        1,
+                        1
+                    ],
+                    "snapStep": [
+                        1,
+                        1
+                    ],
+                    "backgroundImage": {
+                        "url": null
+                    },
+                    "markings": "graph",
+                    "labels": [
+                        "$x$",
+                        "$y$"
+                    ],
+                    "labelLocation": "onAxis",
+                    "showProtractor": false,
+                    "showTooltips": false,
+                    "range": [
+                        [
+                            -6,
+                            6
+                        ],
+                        [
+                            -6,
+                            6
+                        ]
+                    ],
+                    "showAxisArrows": {
+                        "xMin": true,
+                        "xMax": true,
+                        "yMin": true,
+                        "yMax": true
+                    },
+                    "showAxisTicks": {
+                        "x": true,
+                        "y": true
+                    },
+                    "graph": {
+                        "type": "polygon",
+                        "numSides": 3,
+                        "showAngles": true,
+                        "showSides": true,
+                        "snapTo": "grid",
+                        "pointLabels": [
+                            "A",
+                            "B",
+                            "C"
+                        ],
+                        "showPointLabels": true
+                    },
+                    "correct": {
+                        "type": "polygon",
+                        "numSides": 3,
+                        "showAngles": true,
+                        "showSides": true,
+                        "snapTo": "grid",
+                        "match": "congruent",
+                        "coords": [
+                            [
+                                -2,
+                                -1
+                            ],
+                            [
+                                2,
+                                -1
+                            ],
+                            [
+                                2,
+                                3
+                            ]
+                        ],
+                        "pointLabels": [
+                            "A",
+                            "B",
+                            "C"
+                        ],
+                        "showPointLabels": true
+                    },
+                    "lockedFigures": []
+                },
+                "version": {
+                    "major": 0,
+                    "minor": 0
+                }
+            }
+        },
+        "images": {}
+    },
+    "hints": [],
+    "answerArea": {
+        "calculator": false,
+        "financialCalculatorMonthlyPayment": false,
+        "financialCalculatorTotalAmount": false,
+        "financialCalculatorTimeToPayOff": false,
+        "periodicTable": false,
+        "periodicTableWithKey": false
+    }
+}

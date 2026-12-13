@@ -39,6 +39,7 @@ import {
     closesPolygon,
     grabHandle,
 } from "./figures";
+import {describeGraph} from "./graph-description";
 import {GRAPH_MARGIN, getGraphLayout} from "./graph-layout";
 import {buildLockedFigures} from "./locked-figures";
 import {
@@ -214,6 +215,12 @@ function InteractiveGraph({
     handlesRef.current = figures.handles;
 
     const box = getViewBox(layout.viewport);
+    const graphDescription = describeGraph(
+        state,
+        layout.markings,
+        options.fullGraphAriaLabel,
+        options.fullGraphAriaDescription,
+    );
     const toScene = (x: number, y: number): vec.Vector2 => [
         x + box.x,
         y + box.y,
@@ -473,6 +480,21 @@ function InteractiveGraph({
                             style={StyleSheet.absoluteFill}
                             testID={`${widgetId}-graph`}
                         >
+                            {graphDescription !== "" ? (
+                                <View
+                                    testID={`${widgetId}-description`}
+                                    accessible
+                                    role="img"
+                                    aria-label={graphDescription}
+                                    accessibilityHint={
+                                        state.type === "none" || disabled
+                                            ? undefined
+                                            : strings.srGraphInstructions
+                                    }
+                                    pointerEvents="none"
+                                    style={StyleSheet.absoluteFill}
+                                />
+                            ) : null}
                             {(lockedFigures ?? []).map((figure, i) =>
                                 "ariaLabel" in figure &&
                                 figure.ariaLabel != null &&
