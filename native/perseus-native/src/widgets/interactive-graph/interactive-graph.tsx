@@ -409,6 +409,8 @@ function InteractiveGraph({
         CENTER_TO_TOP_LEFT,
     );
     const {width: side, height} = layout.viewport;
+    // From the graph to the widget's sides, which is at least the margin.
+    const protractorOverflow = Math.max(GRAPH_MARGIN, (width - side) / 2);
     return (
         <View
             style={styles.container}
@@ -470,6 +472,10 @@ function InteractiveGraph({
                                     theme.interactive,
                                 )}
                                 viewport={layout.viewport}
+                                // The handle goes wherever the protractor
+                                // does: past the graph to the widget's edges.
+                                overflow={protractorOverflow}
+                                testID={`${widgetId}-protractor-handle`}
                             />
                         </View>
                     ) : null}

@@ -12,6 +12,7 @@ type Props = {
     readonly scene: SceneNode;
     readonly viewport: Viewport;
     readonly overflow?: number;
+    readonly testID?: string;
 };
 
 /**
@@ -19,7 +20,7 @@ type Props = {
  * ratio, into one image. Each Skia canvas on the web takes one of the
  * browser's few WebGL contexts (math-blocks #1510), so none is used.
  */
-export function SceneDrawing({scene, viewport, overflow = 0}: Props) {
+export function SceneDrawing({scene, viewport, overflow = 0, testID}: Props) {
     const box = getViewBox(viewport);
     const bounds = {
         x: box.x - overflow,
@@ -46,7 +47,7 @@ export function SceneDrawing({scene, viewport, overflow = 0}: Props) {
                         width: bounds.width,
                         height: bounds.height,
                     }}
-                    testID="graph-scene"
+                    testID={testID ?? "graph-scene"}
                 />
             )}
         </View>

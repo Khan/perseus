@@ -355,6 +355,23 @@ describe("interactive-graph widget", () => {
         expect(graphInput(store)).toEqual(before);
     });
 
+    it("draws the protractor's handle out to the widget's sides", async () => {
+        // Arrange
+        await renderGraph(sample("interactive-graph/protractor"));
+
+        // Act: a 600px widget around a graph at its largest, 400px, leaves
+        // 100px on each side.
+        await fireEvent(screen.getByTestId(`${WIDGET}-container`), "layout", {
+            nativeEvent: {layout: {width: 600, height: 0}},
+        });
+
+        // Assert: the handle's canvas reaches 100px past the graph.
+        const handle = screen.getByTestId(`${WIDGET}-protractor-handle`, {
+            includeHiddenElements: true,
+        });
+        expect(handle).toHaveStyle({left: -100});
+    });
+
     it("shows the correct answer when static", async () => {
         // Arrange
         const item = sample("interactive-graph/polygon");

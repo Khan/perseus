@@ -15,13 +15,14 @@ type Props = {
      * and arrows that stick out of the range. Default 0.
      */
     readonly overflow?: number;
+    readonly testID?: string;
 };
 
 /**
  * A scene in one Skia canvas, the viewport's size, with the graph's range
  * filling it. The canvas reaches `overflow` past the view on each side.
  */
-export function SceneDrawing({scene, viewport, overflow = 0}: Props) {
+export function SceneDrawing({scene, viewport, overflow = 0, testID}: Props) {
     const box = getViewBox(viewport);
     const bounds = {
         x: box.x - overflow,
@@ -33,6 +34,7 @@ export function SceneDrawing({scene, viewport, overflow = 0}: Props) {
     return (
         <View style={{width: viewport.width, height: viewport.height}}>
             <Canvas
+                testID={testID}
                 style={{
                     position: "absolute",
                     left: -overflow,
