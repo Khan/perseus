@@ -10,7 +10,9 @@ import {
     Spacing,
     DefaultTheme,
 } from '../core';
-import {Spinner, useTheme} from '..';
+// Perseus Native change: direct imports, not the '..' barrel (require cycle).
+import Spinner from '../Spinner';
+import {useTheme} from '../core/use-theme';
 import Icon from '../Icon';
 
 const Button = (props: ButtonProps): React.ReactElement => {

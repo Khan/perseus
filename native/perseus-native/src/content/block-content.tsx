@@ -187,6 +187,7 @@ export function Block({
                         node={node}
                         context={context}
                         contentKey={contentKey}
+                        CellContent={MixedContent}
                     />
                 </View>
             );
@@ -202,6 +203,7 @@ export function Block({
                         node={node.table}
                         context={context}
                         contentKey={contentKey}
+                        CellContent={MixedContent}
                     />
                 </View>
             );

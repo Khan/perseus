@@ -1,4 +1,5 @@
-import {_Color as Color} from '../color';
+// Perseus Native change: the palette, not color.ts, to avoid a require cycle.
+import {Color} from '../palette';
 
 /**
  * A tiny color manipulation library.
