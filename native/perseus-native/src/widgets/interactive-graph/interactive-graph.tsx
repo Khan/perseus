@@ -226,9 +226,17 @@ function InteractiveGraph({
         options.fullGraphAriaLabel,
         options.fullGraphAriaDescription,
     );
+    // From the graph to the widget's sides, which is at least the margin.
+    // Touches are taken across all of it, not only on the graph, so the
+    // protractor's handle can still be turned when it's past the graph.
+    const sideMargin = Math.max(
+        GRAPH_MARGIN,
+        (width - layout.viewport.width) / 2,
+    );
+    // Touches are reported from the touch area's top left.
     const toScene = (x: number, y: number): vec.Vector2 => [
-        x + box.x,
-        y + box.y,
+        x - sideMargin + box.x,
+        y - GRAPH_MARGIN + box.y,
     ];
 
     function apply(action: InteractiveGraphAction): InteractiveGraphState {
@@ -409,8 +417,6 @@ function InteractiveGraph({
         CENTER_TO_TOP_LEFT,
     );
     const {width: side, height} = layout.viewport;
-    // From the graph to the widget's sides, which is at least the margin.
-    const protractorOverflow = Math.max(GRAPH_MARGIN, (width - side) / 2);
     return (
         <View
             style={styles.container}
@@ -421,156 +427,168 @@ function InteractiveGraph({
                 <Text style={styles.message}>{strings.graphNotSupported}</Text>
             ) : null}
             {supported && side > 0 ? (
-                <View style={{margin: GRAPH_MARGIN, width: side, height}}>
-                    <GraphBackgroundImage
-                        image={options.backgroundImage}
-                        graphWidth={side}
-                    />
+                <GestureDetector gesture={gesture}>
                     <View
-                        style={StyleSheet.absoluteFill}
-                        importantForAccessibility="no-hide-descendants"
-                        accessibilityElementsHidden
+                        style={{
+                            paddingHorizontal: sideMargin,
+                            paddingVertical: GRAPH_MARGIN,
+                        }}
+                        testID={`${widgetId}-touch-area`}
                     >
-                        <SceneDrawing
-                            scene={background}
-                            viewport={layout.viewport}
-                            overflow={GRAPH_MARGIN}
-                        />
-                    </View>
-                    {options.showProtractor ? (
-                        <View
-                            style={styles.protractorLayer}
-                            importantForAccessibility="no-hide-descendants"
-                            accessibilityElementsHidden
-                            pointerEvents="none"
-                            testID={`${widgetId}-protractor`}
-                        >
-                            <View
-                                testID={`${widgetId}-protractor-image`}
-                                style={[
-                                    styles.protractorImage,
-                                    {
-                                        left: protractorTopLeft[0],
-                                        top: protractorTopLeft[1],
-                                        transform: [
-                                            {
-                                                rotate: `${protractorAngle(
-                                                    protractor,
-                                                )}deg`,
-                                            },
-                                            {scale: protractorScale(layout)},
-                                        ],
-                                    },
-                                ]}
-                            >
-                                <ProtractorImage />
-                            </View>
-                            <SceneDrawing
-                                scene={protractorHandle(
-                                    protractor,
-                                    layout,
-                                    theme.interactive,
-                                )}
-                                viewport={layout.viewport}
-                                // The handle goes wherever the protractor
-                                // does: past the graph to the widget's edges.
-                                overflow={protractorOverflow}
-                                testID={`${widgetId}-protractor-handle`}
+                        <View style={{width: side, height}}>
+                            <GraphBackgroundImage
+                                image={options.backgroundImage}
+                                graphWidth={side}
                             />
-                        </View>
-                    ) : null}
-                    <View style={StyleSheet.absoluteFill}>
-                        <SceneDrawing
-                            scene={figures.scene}
-                            viewport={layout.viewport}
-                            overflow={GRAPH_MARGIN}
-                        />
-                    </View>
-                    <GestureDetector gesture={gesture}>
-                        <View
-                            style={StyleSheet.absoluteFill}
-                            testID={`${widgetId}-graph`}
-                        >
-                            {graphDescription !== "" ? (
-                                <View
-                                    testID={`${widgetId}-description`}
-                                    accessible
-                                    role="img"
-                                    aria-label={graphDescription}
-                                    accessibilityHint={
-                                        state.type === "none" || disabled
-                                            ? undefined
-                                            : strings.srGraphInstructions
-                                    }
-                                    pointerEvents="none"
-                                    style={StyleSheet.absoluteFill}
+                            <View
+                                style={StyleSheet.absoluteFill}
+                                importantForAccessibility="no-hide-descendants"
+                                accessibilityElementsHidden
+                            >
+                                <SceneDrawing
+                                    scene={background}
+                                    viewport={layout.viewport}
+                                    overflow={GRAPH_MARGIN}
                                 />
-                            ) : null}
-                            {(lockedFigures ?? []).map((figure, i) =>
-                                "ariaLabel" in figure &&
-                                figure.ariaLabel != null &&
-                                figure.ariaLabel !== "" ? (
+                            </View>
+                            {options.showProtractor ? (
+                                <View
+                                    style={styles.protractorLayer}
+                                    importantForAccessibility="no-hide-descendants"
+                                    accessibilityElementsHidden
+                                    pointerEvents="none"
+                                    testID={`${widgetId}-protractor`}
+                                >
                                     <View
-                                        key={`locked-${i}`}
-                                        testID={`${widgetId}-locked-${i}`}
+                                        testID={`${widgetId}-protractor-image`}
+                                        style={[
+                                            styles.protractorImage,
+                                            {
+                                                left: protractorTopLeft[0],
+                                                top: protractorTopLeft[1],
+                                                transform: [
+                                                    {
+                                                        rotate: `${protractorAngle(
+                                                            protractor,
+                                                        )}deg`,
+                                                    },
+                                                    {
+                                                        scale: protractorScale(
+                                                            layout,
+                                                        ),
+                                                    },
+                                                ],
+                                            },
+                                        ]}
+                                    >
+                                        <ProtractorImage />
+                                    </View>
+                                    <SceneDrawing
+                                        scene={protractorHandle(
+                                            protractor,
+                                            layout,
+                                            theme.interactive,
+                                        )}
+                                        viewport={layout.viewport}
+                                        // The handle goes wherever the protractor
+                                        // does: past the graph to the widget's edges.
+                                        overflow={sideMargin}
+                                        testID={`${widgetId}-protractor-handle`}
+                                    />
+                                </View>
+                            ) : null}
+                            <View style={StyleSheet.absoluteFill}>
+                                <SceneDrawing
+                                    scene={figures.scene}
+                                    viewport={layout.viewport}
+                                    overflow={GRAPH_MARGIN}
+                                />
+                            </View>
+                            <View
+                                style={StyleSheet.absoluteFill}
+                                testID={`${widgetId}-graph`}
+                            >
+                                {graphDescription !== "" ? (
+                                    <View
+                                        testID={`${widgetId}-description`}
                                         accessible
                                         role="img"
-                                        aria-label={figure.ariaLabel}
+                                        aria-label={graphDescription}
+                                        accessibilityHint={
+                                            state.type === "none" || disabled
+                                                ? undefined
+                                                : strings.srGraphInstructions
+                                        }
                                         pointerEvents="none"
                                         style={StyleSheet.absoluteFill}
                                     />
-                                ) : null,
-                            )}
-                            {figures.handles.map((handle) => (
-                                <View
-                                    key={handle.id}
-                                    testID={`${widgetId}-${handle.id}`}
-                                    accessible
-                                    role="button"
-                                    aria-label={handle.label}
-                                    aria-disabled={disabled}
-                                    accessibilityActions={
-                                        disabled
-                                            ? []
-                                            : [
-                                                  ...MOVES.map(
-                                                      ({name, label}) => ({
-                                                          name,
-                                                          label,
-                                                      }),
-                                                  ),
-                                                  ...(handle.remove == null
-                                                      ? []
-                                                      : [
-                                                            {
-                                                                name: "remove",
-                                                                label: strings.removePoint,
-                                                            },
-                                                        ]),
-                                              ]
-                                    }
-                                    onAccessibilityAction={(e) =>
-                                        onAccessibilityAction(handle, e)
-                                    }
-                                    pointerEvents="none"
-                                    style={[
-                                        styles.handle,
-                                        {
-                                            left:
-                                                handle.center[0] -
-                                                box.x -
-                                                HANDLE_SIZE / 2,
-                                            top:
-                                                handle.center[1] -
-                                                box.y -
-                                                HANDLE_SIZE / 2,
-                                        },
-                                    ]}
-                                />
-                            ))}
+                                ) : null}
+                                {(lockedFigures ?? []).map((figure, i) =>
+                                    "ariaLabel" in figure &&
+                                    figure.ariaLabel != null &&
+                                    figure.ariaLabel !== "" ? (
+                                        <View
+                                            key={`locked-${i}`}
+                                            testID={`${widgetId}-locked-${i}`}
+                                            accessible
+                                            role="img"
+                                            aria-label={figure.ariaLabel}
+                                            pointerEvents="none"
+                                            style={StyleSheet.absoluteFill}
+                                        />
+                                    ) : null,
+                                )}
+                                {figures.handles.map((handle) => (
+                                    <View
+                                        key={handle.id}
+                                        testID={`${widgetId}-${handle.id}`}
+                                        accessible
+                                        role="button"
+                                        aria-label={handle.label}
+                                        aria-disabled={disabled}
+                                        accessibilityActions={
+                                            disabled
+                                                ? []
+                                                : [
+                                                      ...MOVES.map(
+                                                          ({name, label}) => ({
+                                                              name,
+                                                              label,
+                                                          }),
+                                                      ),
+                                                      ...(handle.remove == null
+                                                          ? []
+                                                          : [
+                                                                {
+                                                                    name: "remove",
+                                                                    label: strings.removePoint,
+                                                                },
+                                                            ]),
+                                                  ]
+                                        }
+                                        onAccessibilityAction={(e) =>
+                                            onAccessibilityAction(handle, e)
+                                        }
+                                        pointerEvents="none"
+                                        style={[
+                                            styles.handle,
+                                            {
+                                                left:
+                                                    handle.center[0] -
+                                                    box.x -
+                                                    HANDLE_SIZE / 2,
+                                                top:
+                                                    handle.center[1] -
+                                                    box.y -
+                                                    HANDLE_SIZE / 2,
+                                            },
+                                        ]}
+                                    />
+                                ))}
+                            </View>
                         </View>
-                    </GestureDetector>
-                </View>
+                    </View>
+                </GestureDetector>
             ) : null}
         </View>
     );

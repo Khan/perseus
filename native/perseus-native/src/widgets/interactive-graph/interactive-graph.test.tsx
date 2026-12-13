@@ -62,11 +62,12 @@ function graphInput(store: ItemStore) {
 }
 
 /**
- * Where a point in graph units is on a 400px graph of -10 to 10, from its
- * top left, as touches report it.
+ * Where a point in graph units on a 400px graph of -10 to 10 is touched, as
+ * touches report it: from the top left of the graph's touch area, which
+ * reaches GRAPH_MARGIN past the graph on each side.
  */
 function at(x: number, y: number) {
-    return {x: x * 20 + 200, y: -y * 20 + 200};
+    return {x: x * 20 + 200 + GRAPH_MARGIN, y: -y * 20 + 200 + GRAPH_MARGIN};
 }
 
 describe("interactive-graph widget", () => {
@@ -164,9 +165,11 @@ describe("interactive-graph widget", () => {
         const tip = screen.getByTestId(`${WIDGET}-vector-tip`);
         const drag = createGestureController(`${WIDGET}-pan`);
         const box = StyleSheet.flatten(tip.props.style);
+        // The tip's box is placed on the graph; touches come from the touch
+        // area around it.
         const [x, y] = [
-            Number(box.left) + Number(box.width) / 2,
-            Number(box.top) + Number(box.height) / 2,
+            Number(box.left) + Number(box.width) / 2 + GRAPH_MARGIN,
+            Number(box.top) + Number(box.height) / 2 + GRAPH_MARGIN,
         ];
 
         // Act: drag the tip to (-3, 4).
@@ -255,11 +258,12 @@ describe("interactive-graph widget", () => {
         const store = await renderGraph(sample("interactive-graph/point"));
         const tap = createGestureController(`${WIDGET}-tap`);
 
-        // Act: tap at (1, 2).
+        // Act: tap at (1, 2), 250px and 100px into the graph.
+        const point = {x: 250 + GRAPH_MARGIN, y: 100 + GRAPH_MARGIN};
         await act(() => {
-            tap.begin({x: 250, y: 100});
-            tap.activate({x: 250, y: 100});
-            tap.end({x: 250, y: 100});
+            tap.begin(point);
+            tap.activate(point);
+            tap.end(point);
         });
 
         // Assert
@@ -353,6 +357,48 @@ describe("interactive-graph widget", () => {
         // Assert
         expect(Number(image().left) - Number(left)).toBe(60);
         expect(graphInput(store)).toEqual(before);
+    });
+
+    it("turns the protractor by its handle when the handle is past the graph", async () => {
+        // Arrange: a 600px widget around a 400px graph leaves 100px on each
+        // side, and touches come from the widget's left edge and from
+        // GRAPH_MARGIN above the graph.
+        await renderGraph(sample("interactive-graph/protractor"));
+        await fireEvent(screen.getByTestId(`${WIDGET}-container`), "layout", {
+            nativeEvent: {layout: {width: 600, height: 0}},
+        });
+        const touch = (x: number, y: number) => ({
+            x: x + 100,
+            y: y + GRAPH_MARGIN,
+        });
+        const angle = () =>
+            StyleSheet.flatten(
+                screen.getByTestId(`${WIDGET}-protractor-image`, {
+                    includeHiddenElements: true,
+                }).props.style,
+            ).transform[0].rotate;
+        const drag = createGestureController(`${WIDGET}-pan`);
+        // Move the protractor 3 units left, from (0, -5) to (-3, -5), which
+        // puts its handle, 190px left of its center, 50px past the graph.
+        await act(() => {
+            drag.begin(touch(200, 260));
+            drag.activate(touch(200, 260));
+            drag.update(touch(140, 260));
+            drag.end(touch(140, 260));
+        });
+        const before = angle();
+
+        // Act: drag the handle down.
+        await act(() => {
+            drag.begin(touch(-50, 285));
+            drag.activate(touch(-50, 285));
+            drag.update(touch(-50, 325));
+            drag.end(touch(-50, 325));
+        });
+
+        // Assert
+        expect(before).toBe("0deg");
+        expect(angle()).not.toBe("0deg");
     });
 
     it("draws the protractor's handle out to the widget's sides", async () => {
