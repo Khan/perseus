@@ -649,6 +649,9 @@ importers:
       '@khanacademy/perseus-core':
         specifier: workspace:*
         version: link:../../packages/perseus-core
+      '@khanacademy/perseus-graph-logic':
+        specifier: workspace:*
+        version: link:../../packages/perseus-graph-logic
       '@khanacademy/perseus-native':
         specifier: workspace:*
         version: link:../perseus-native

@@ -25,13 +25,19 @@ import type {PerseusScore, UserInputMap} from "@khanacademy/perseus-core";
  * /item/numeric-input/basic, so tests can open it directly.
  */
 export default function ItemScreen() {
-    const params = useLocalSearchParams<{id: string[]}>();
+    const params = useLocalSearchParams<{
+        id: string[];
+        problemNum?: string;
+    }>();
     const id = Array.isArray(params.id) ? params.id.join("/") : params.id;
+    // ?problemNum=3 seeds the widgets that shuffle, as scenarios can.
+    const seed = Number(params.problemNum ?? 0);
+    const problemNum = Number.isInteger(seed) ? seed : 0;
     const styles = useStyles();
     const sample = getSampleItem(id);
     const store = React.useMemo(
-        () => (sample ? createItemStore(sample.item) : null),
-        [sample],
+        () => (sample ? createItemStore(sample.item, {problemNum}) : null),
+        [sample, problemNum],
     );
 
     if (!sample || !store) {
