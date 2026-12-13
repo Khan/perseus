@@ -58,6 +58,14 @@ export const strings = {
     divisions: (divRangeString: string) =>
         "Please make sure the number of divisions is in the range " +
         `${divRangeString}.`,
+    // Not on the web, whose graph moves points with the arrow keys.
+    moveUp: "Move up",
+    moveDown: "Move down",
+    moveLeft: "Move left",
+    moveRight: "Move right",
+    removePoint: "Remove Point",
+    closePolygon: "Close shape",
+    graphNotSupported: "This kind of graph can't be shown here yet.",
     numberLinePoint: "Point on the number line",
     blankLabel: (num: number) => `Blank ${num}`,
     moveToTarget: (target: string) => `Move to ${target}`,

@@ -6,6 +6,7 @@ import {expressionWidget} from "./expression/expression";
 import {gradedGroupWidget} from "./graded-group/graded-group";
 import {gradedGroupSetWidget} from "./graded-group-set/graded-group-set";
 import {imageWidget} from "./image/image";
+import {interactiveGraphWidget} from "./interactive-graph/interactive-graph";
 import {labelImageWidget} from "./label-image/label-image";
 import {numberLineWidget} from "./number-line/number-line";
 import {numericInputWidget} from "./numeric-input/numeric-input";
@@ -30,4 +31,5 @@ export function registerAllWidgets(): void {
     registerWidget(categorizerWidget);
     registerWidget(numberLineWidget);
     registerWidget(sorterWidget);
+    registerWidget(interactiveGraphWidget);
 }

@@ -1,0 +1,394 @@
+import {
+    actions,
+    englishGraphStrings,
+    getAnnouncementText,
+    initializeGraphState,
+    interactiveGraphReducer,
+    mafsStateToInteractiveGraph,
+    vec,
+} from "@khanacademy/perseus-graph-logic";
+import {
+    getViewBox,
+    lightTheme,
+    toGraph,
+} from "@khanacademy/perseus-graph-scene";
+import * as React from "react";
+import {AccessibilityInfo, StyleSheet, Text, View} from "react-native";
+import {
+    GestureDetector,
+    GestureStateManager,
+    usePanGesture,
+    useSimultaneousGestures,
+    useTapGesture,
+} from "react-native-gesture-handler";
+
+import {SceneDrawing} from "../../graph-scene/scene-drawing";
+import {useWidgetInput, useWidgetMode} from "../../store/hooks";
+import {strings} from "../../strings";
+import {colors, spacing} from "../../ui/theme";
+import {useStableConfig} from "../../ui/use-stable-config";
+
+import {buildBackground} from "./background";
+import {
+    SUPPORTED_GRAPH_TYPES,
+    buildFigures,
+    canAddPoints,
+    closesPolygon,
+    grabHandle,
+} from "./figures";
+import {GRAPH_MARGIN, getGraphLayout} from "./graph-layout";
+
+import type {Handle} from "./figures";
+import type {GraphLayout} from "./graph-layout";
+import type {NativeWidget, NativeWidgetProps} from "../registry";
+import type {
+    PerseusGraphType,
+    PerseusInteractiveGraphUserInput,
+    PerseusInteractiveGraphWidgetOptions,
+} from "@khanacademy/perseus-core";
+import type {
+    InteractiveGraphAction,
+    InteractiveGraphState,
+} from "@khanacademy/perseus-graph-logic";
+import type {AccessibilityActionEvent} from "react-native";
+
+/** A handle being dragged: where the finger and the handle started. */
+type Grab = {
+    readonly handle: Handle;
+    /** Where the finger went down, in graph units. */
+    readonly pickup: vec.Vector2;
+};
+
+const MOVES: ReadonlyArray<{
+    name: string;
+    label: string;
+    direction: vec.Vector2;
+}> = [
+    {name: "moveUp", label: strings.moveUp, direction: [0, 1]},
+    {name: "moveDown", label: strings.moveDown, direction: [0, -1]},
+    {name: "moveLeft", label: strings.moveLeft, direction: [-1, 0]},
+    {name: "moveRight", label: strings.moveRight, direction: [1, 0]},
+];
+
+function initialize(
+    graph: PerseusGraphType,
+    layout: GraphLayout,
+): InteractiveGraphState {
+    return initializeGraphState({
+        graph,
+        range: layout.range,
+        step: layout.tickStep,
+        snapStep: layout.snapStep,
+    });
+}
+
+function announce(state: InteractiveGraphState) {
+    if (state.stateAnnouncement != null) {
+        AccessibilityInfo.announceForAccessibility(
+            getAnnouncementText(
+                state.stateAnnouncement,
+                englishGraphStrings,
+                "en",
+            ),
+        );
+    }
+}
+
+/**
+ * The interactive graph widget: the web's graph drawn with
+ * perseus-graph-scene and Skia, for the graph types Perseus Native has
+ * ported. The graph's state and every move are the web's own, from
+ * perseus-graph-logic, so it snaps and keeps points in range the same way.
+ *
+ * A drag moves the graph's local state and the store gets the user input
+ * when the finger lifts, so a drag renders only this widget. Each point and
+ * figure has a box screen readers can find, with actions that move it a
+ * snap step at a time, as the arrow keys do on the web.
+ */
+function InteractiveGraph({
+    widgetId,
+    options,
+    isStatic,
+}: NativeWidgetProps<PerseusInteractiveGraphWidgetOptions>) {
+    const {input, updateInput} =
+        useWidgetInput<PerseusInteractiveGraphUserInput>(widgetId);
+    const {readOnly} = useWidgetMode();
+    const disabled = isStatic || readOnly;
+    const [width, setWidth] = React.useState(0);
+    const layout = React.useMemo(
+        () => getGraphLayout(options, Math.max(width - GRAPH_MARGIN * 2, 0)),
+        [options, width],
+    );
+
+    // A static graph shows the correct answer, as on the web.
+    const graph: PerseusGraphType = isStatic
+        ? options.correct
+        : input ?? options.graph;
+
+    const [state, setState] = React.useState(() => initialize(graph, layout));
+    // Start again from the store's input when it changes from outside, as
+    // when the item is reset.
+    const [syncedGraph, setSyncedGraph] = React.useState(graph);
+    if (syncedGraph !== graph) {
+        setSyncedGraph(graph);
+        setState(initialize(graph, layout));
+    }
+    const stateRef = React.useRef(state);
+    stateRef.current = state;
+
+    const [grab, setGrab] = React.useState<Grab | null>(null);
+    const grabRef = React.useRef<Grab | null>(null);
+
+    const theme = lightTheme;
+    const background = React.useMemo(
+        () => buildBackground(layout, theme),
+        [layout, theme],
+    );
+    const figures = React.useMemo(
+        () =>
+            buildFigures(state, layout, {
+                theme,
+                activeHandle: grab?.handle.id ?? null,
+                disabled,
+            }),
+        [state, layout, theme, grab, disabled],
+    );
+    const handlesRef = React.useRef(figures.handles);
+    handlesRef.current = figures.handles;
+
+    const box = getViewBox(layout.viewport);
+    const toScene = (x: number, y: number): vec.Vector2 => [
+        x + box.x,
+        y + box.y,
+    ];
+
+    function apply(action: InteractiveGraphAction): InteractiveGraphState {
+        const next = interactiveGraphReducer(stateRef.current, action);
+        stateRef.current = next;
+        setState(next);
+        return next;
+    }
+
+    function commit(next: InteractiveGraphState) {
+        const userInput = mafsStateToInteractiveGraph(next, graph);
+        setSyncedGraph(userInput);
+        updateInput(() => userInput);
+    }
+
+    function startGrab(x: number, y: number, handlerTag: number) {
+        const pixel = toScene(x, y);
+        const handle = grabHandle(handlesRef.current, pixel);
+        if (handle == null) {
+            // Let the page scroll. Jest has no native gesture state to set.
+            try {
+                GestureStateManager.fail(handlerTag);
+            } catch {
+                // Nothing to do.
+            }
+            return;
+        }
+        const next: Grab = {handle, pickup: toGraph(layout.viewport, pixel)};
+        grabRef.current = next;
+        setGrab(next);
+    }
+
+    function dragTo(x: number, y: number) {
+        const current = grabRef.current;
+        if (current == null) {
+            return;
+        }
+        const at = toGraph(layout.viewport, toScene(x, y));
+        apply(
+            current.handle.moveTo(
+                vec.add(current.handle.origin, vec.sub(at, current.pickup)),
+            ),
+        );
+    }
+
+    function endGrab() {
+        if (grabRef.current != null) {
+            commit(stateRef.current);
+            announce(stateRef.current);
+        }
+        grabRef.current = null;
+        setGrab(null);
+    }
+
+    const pan = usePanGesture(
+        useStableConfig({
+            runOnJS: true,
+            disableReanimated: true,
+            enabled: !disabled,
+            minDistance: 2,
+            testID: `${widgetId}-pan`,
+            onBegin: (e: {x: number; y: number; handlerTag: number}) =>
+                startGrab(e.x, e.y, e.handlerTag),
+            onUpdate: (e: {x: number; y: number}) => dragTo(e.x, e.y),
+            onFinalize: () => endGrab(),
+        }),
+    );
+
+    function tapAt(x: number, y: number) {
+        const pixel = toScene(x, y);
+        const current = stateRef.current;
+        const handle = grabHandle(handlesRef.current, pixel);
+        let next: InteractiveGraphState | null = null;
+        if (handle != null && closesPolygon(current, handle)) {
+            next = apply(actions.polygon.closePolygon());
+        } else if (handle == null && canAddPoints(current)) {
+            next = apply(
+                actions.pointGraph.addPoint(toGraph(layout.viewport, pixel)),
+            );
+        }
+        if (next != null) {
+            commit(next);
+            announce(next);
+        }
+    }
+
+    const tap = useTapGesture(
+        useStableConfig({
+            runOnJS: true,
+            disableReanimated: true,
+            enabled: !disabled,
+            testID: `${widgetId}-tap`,
+            onActivate: (e: {x: number; y: number}) => tapAt(e.x, e.y),
+        }),
+    );
+    const gesture = useSimultaneousGestures(pan, tap);
+
+    function onAccessibilityAction(
+        handle: Handle,
+        e: AccessibilityActionEvent,
+    ) {
+        if (e.nativeEvent.actionName === "remove" && handle.remove != null) {
+            const next = apply(handle.remove);
+            commit(next);
+            announce(next);
+            return;
+        }
+        const move = MOVES.find((m) => m.name === e.nativeEvent.actionName);
+        if (move == null) {
+            return;
+        }
+        const step: vec.Vector2 = [
+            move.direction[0] * layout.snapStep[0],
+            move.direction[1] * layout.snapStep[1],
+        ];
+        const next = apply(handle.moveTo(vec.add(handle.origin, step)));
+        commit(next);
+        announce(next);
+    }
+
+    const supported = SUPPORTED_GRAPH_TYPES.has(state.type);
+    const {width: side, height} = layout.viewport;
+    return (
+        <View
+            style={styles.container}
+            onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+            testID={`${widgetId}-container`}
+        >
+            {!supported ? (
+                <Text style={styles.message}>{strings.graphNotSupported}</Text>
+            ) : null}
+            {supported && side > 0 ? (
+                <View style={{margin: GRAPH_MARGIN, width: side, height}}>
+                    <View
+                        style={StyleSheet.absoluteFill}
+                        importantForAccessibility="no-hide-descendants"
+                        accessibilityElementsHidden
+                    >
+                        <SceneDrawing
+                            scene={background}
+                            viewport={layout.viewport}
+                            overflow={GRAPH_MARGIN}
+                        />
+                    </View>
+                    <View style={StyleSheet.absoluteFill}>
+                        <SceneDrawing
+                            scene={figures.scene}
+                            viewport={layout.viewport}
+                            overflow={GRAPH_MARGIN}
+                        />
+                    </View>
+                    <GestureDetector gesture={gesture}>
+                        <View
+                            style={StyleSheet.absoluteFill}
+                            testID={`${widgetId}-graph`}
+                        >
+                            {figures.handles.map((handle) => (
+                                <View
+                                    key={handle.id}
+                                    testID={`${widgetId}-${handle.id}`}
+                                    accessible
+                                    role="button"
+                                    aria-label={handle.label}
+                                    aria-disabled={disabled}
+                                    accessibilityActions={
+                                        disabled
+                                            ? []
+                                            : [
+                                                  ...MOVES.map(
+                                                      ({name, label}) => ({
+                                                          name,
+                                                          label,
+                                                      }),
+                                                  ),
+                                                  ...(handle.remove == null
+                                                      ? []
+                                                      : [
+                                                            {
+                                                                name: "remove",
+                                                                label: strings.removePoint,
+                                                            },
+                                                        ]),
+                                              ]
+                                    }
+                                    onAccessibilityAction={(e) =>
+                                        onAccessibilityAction(handle, e)
+                                    }
+                                    pointerEvents="none"
+                                    style={[
+                                        styles.handle,
+                                        {
+                                            left:
+                                                handle.center[0] -
+                                                box.x -
+                                                HANDLE_SIZE / 2,
+                                            top:
+                                                handle.center[1] -
+                                                box.y -
+                                                HANDLE_SIZE / 2,
+                                        },
+                                    ]}
+                                />
+                            ))}
+                        </View>
+                    </GestureDetector>
+                </View>
+            ) : null}
+        </View>
+    );
+}
+
+/** The size of a handle's box for screen readers, the web's touch target. */
+const HANDLE_SIZE = 44;
+
+export const interactiveGraphWidget: NativeWidget<PerseusInteractiveGraphWidgetOptions> =
+    {
+        type: "interactive-graph",
+        component: InteractiveGraph,
+    };
+
+const styles = StyleSheet.create({
+    container: {
+        alignItems: "center",
+        marginVertical: spacing.xSmall,
+    },
+    handle: {
+        position: "absolute",
+        width: HANDLE_SIZE,
+        height: HANDLE_SIZE,
+    },
+    message: {color: colors.subtle, fontSize: 15},
+});

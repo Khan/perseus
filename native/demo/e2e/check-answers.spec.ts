@@ -197,6 +197,53 @@ test.describe("sorter", () => {
     }
 });
 
+/**
+ * Drags on a graph with the mouse, from and to points in graph units. The
+ * graph is square, with `range` across each side.
+ */
+async function dragOnGraph(
+    page: Page,
+    range: [number, number],
+    from: [number, number],
+    to: [number, number],
+) {
+    const box = await byTestId(page, "interactive-graph 1-graph").boundingBox();
+    if (box == null) {
+        throw new Error("The graph isn't on the page");
+    }
+    const [min, max] = range;
+    const toPage = ([x, y]: [number, number]) => [
+        box.x + ((x - min) / (max - min)) * box.width,
+        box.y + ((max - y) / (max - min)) * box.height,
+    ];
+    const [x0, y0] = toPage(from);
+    const [x1, y1] = toPage(to);
+    await page.mouse.move(x0, y0);
+    await page.mouse.down();
+    await page.mouse.move((x0 + x1) / 2, (y0 + y1) / 2, {steps: 5});
+    await page.mouse.move(x1, y1, {steps: 5});
+    await page.mouse.up();
+}
+
+test.describe("interactive graph", () => {
+    // The segment starts from (-5, 5) to (5, 5); the answer is from
+    // (-7, 7) to (2, 5).
+    for (const [end, expected] of [
+        [[2, 5], RIGHT],
+        [[3, 5], WRONG],
+    ] as const) {
+        test(`scores a segment to (${end.join(", ")}) as ${
+            expected.earned
+        }`, async ({page}) => {
+            const errors = await openItem(page, "interactive-graph/segment");
+            await dragOnGraph(page, [-10, 10], [-5, 5], [-7, 7]);
+            await dragOnGraph(page, [-10, 10], [5, 5], [...end]);
+            expect(await checkScore(page)).toEqual(expected);
+            expect(errors).toEqual([]);
+        });
+    }
+});
+
 test.describe("graded group", () => {
     // A graded group isn't scored with the item: its own Check button
     // says whether its widgets are right.
