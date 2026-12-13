@@ -81,7 +81,7 @@ function ItemScreenContent({id}: {id: string}) {
         >
             <Text style={styles.id}>{id}</Text>
 
-            <View style={styles.card}>
+            <View style={styles.card} testID="item-card">
                 <ItemRenderer />
             </View>
 
