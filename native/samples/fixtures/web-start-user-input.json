@@ -133,6 +133,49 @@
         "1": {},
         "7": {}
     },
+    "interactive-graph/angle": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "angle",
+                "allowReflexAngles": false,
+                "angleOffsetDeg": 1,
+                "snapDegrees": 4
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "angle",
+                "allowReflexAngles": false,
+                "angleOffsetDeg": 1,
+                "snapDegrees": 4
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "angle",
+                "allowReflexAngles": false,
+                "angleOffsetDeg": 1,
+                "snapDegrees": 4
+            }
+        }
+    },
+    "interactive-graph/circle": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "circle"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "circle"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "circle"
+            }
+        }
+    },
     "interactive-graph/linear": {
         "0": {
             "interactive-graph 1": {
@@ -147,6 +190,23 @@
         "7": {
             "interactive-graph 1": {
                 "type": "linear"
+            }
+        }
+    },
+    "interactive-graph/linear-system": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "linear-system"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "linear-system"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "linear-system"
             }
         }
     },
@@ -196,6 +256,23 @@
             }
         }
     },
+    "interactive-graph/ray": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "ray"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "ray"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "ray"
+            }
+        }
+    },
     "interactive-graph/segment": {
         "0": {
             "interactive-graph 1": {
@@ -213,6 +290,23 @@
             "interactive-graph 1": {
                 "type": "segment",
                 "numSegments": 1
+            }
+        }
+    },
+    "interactive-graph/vector": {
+        "0": {
+            "interactive-graph 1": {
+                "type": "vector"
+            }
+        },
+        "1": {
+            "interactive-graph 1": {
+                "type": "vector"
+            }
+        },
+        "7": {
+            "interactive-graph 1": {
+                "type": "vector"
             }
         }
     },

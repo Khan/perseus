@@ -2,6 +2,7 @@ import {getSampleItem} from "@internal/perseus-native-samples";
 import {FontDataContext} from "@math-blocks/react-common";
 import {act, fireEvent, render, screen} from "@testing-library/react-native";
 import * as React from "react";
+import {StyleSheet} from "react-native";
 import {GestureHandlerRootView} from "react-native-gesture-handler";
 import {createGestureController} from "react-native-gesture-handler/jest-utils";
 
@@ -135,6 +136,81 @@ describe("interactive-graph widget", () => {
         });
     });
 
+    it("moves a circle when its inside is dragged", async () => {
+        // Arrange: the circle starts at (0, 0) with radius 2.
+        const store = await renderGraph(sample("interactive-graph/circle"));
+        const drag = createGestureController(`${WIDGET}-pan`);
+
+        // Act
+        await act(() => {
+            drag.begin(at(-1, 1));
+            drag.activate(at(-1, 1));
+            drag.update(at(2, 3));
+            drag.end(at(2, 3));
+        });
+
+        // Assert
+        expect(graphInput(store)).toMatchObject({
+            center: [3, 2],
+            radius: 2,
+        });
+    });
+
+    it("turns a vector by dragging its tip", async () => {
+        // Arrange
+        const store = await renderGraph(sample("interactive-graph/vector"));
+        const before = graphInput(store);
+        const tip = screen.getByTestId(`${WIDGET}-vector-tip`);
+        const drag = createGestureController(`${WIDGET}-pan`);
+        const box = StyleSheet.flatten(tip.props.style);
+        const [x, y] = [
+            Number(box.left) + Number(box.width) / 2,
+            Number(box.top) + Number(box.height) / 2,
+        ];
+
+        // Act: drag the tip to (-3, 4).
+        await act(() => {
+            drag.begin({x, y});
+            drag.activate({x, y});
+            drag.update(at(-3, 4));
+            drag.end(at(-3, 4));
+        });
+
+        // Assert
+        expect(before).toEqual({type: "vector"});
+        expect(graphInput(store)).toMatchObject({
+            coords: [expect.anything(), [-3, 4]],
+        });
+    });
+
+    it("turns an angle's side to a snap angle for a screen reader", async () => {
+        // Arrange
+        const store = await renderGraph(sample("interactive-graph/angle"));
+        const side = screen.getByTestId(`${WIDGET}-angle-point-0`);
+
+        // Act
+        await fireEvent(side, "accessibilityAction", {
+            nativeEvent: {actionName: "moveUp"},
+        });
+
+        // Assert: the side keeps to the graph's angles, 1 degree more than
+        // a multiple of 4.
+        const input = graphInput(store);
+        if (
+            typeof input !== "object" ||
+            input == null ||
+            !("coords" in input) ||
+            !Array.isArray(input.coords)
+        ) {
+            throw new Error("The graph has no angle");
+        }
+        const [point, vertex] = input.coords;
+        const degrees =
+            (Math.atan2(point[1] - vertex[1], point[0] - vertex[0]) * 180) /
+            Math.PI;
+        expect((Math.round(degrees) - 1) % 4).toBe(0);
+    });
+
     it("moves a point a snap step for a screen reader's action", async () => {
         // Arrange
         const store = await renderGraph(sample("interactive-graph/linear"));
@@ -203,7 +279,10 @@ describe("interactive-graph widget", () => {
                 widgets: {
                     [WIDGET]: {
                         ...widget,
-                        options: {...widget.options, graph: {type: "circle"}},
+                        options: {
+                            ...widget.options,
+                            graph: {type: "quadratic"},
+                        },
                     },
                 },
             },

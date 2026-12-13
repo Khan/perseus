@@ -261,6 +261,36 @@ const samples: Sample[] = [
         title: "Polygon",
         data: interactiveGraph.polygonQuestion,
     },
+    {
+        group: "interactive-graph",
+        name: "ray",
+        title: "Ray",
+        data: interactiveGraph.rayQuestion,
+    },
+    {
+        group: "interactive-graph",
+        name: "linear-system",
+        title: "Linear system",
+        data: interactiveGraph.linearSystemQuestion,
+    },
+    {
+        group: "interactive-graph",
+        name: "circle",
+        title: "Circle",
+        data: interactiveGraph.circleQuestion,
+    },
+    {
+        group: "interactive-graph",
+        name: "vector",
+        title: "Vector",
+        data: interactiveGraph.vectorQuestion,
+    },
+    {
+        group: "interactive-graph",
+        name: "angle",
+        title: "Angle",
+        data: interactiveGraph.angleQuestion,
+    },
 
     // Wave B: Recommended
     {

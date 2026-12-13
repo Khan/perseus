@@ -38,7 +38,7 @@ import {
 } from "./figures";
 import {GRAPH_MARGIN, getGraphLayout} from "./graph-layout";
 
-import type {Handle} from "./figures";
+import type {Handle, KeyboardMoves} from "./figure-parts";
 import type {GraphLayout} from "./graph-layout";
 import type {NativeWidget, NativeWidgetProps} from "../registry";
 import type {
@@ -62,12 +62,28 @@ type Grab = {
 const MOVES: ReadonlyArray<{
     name: string;
     label: string;
+    key: keyof KeyboardMoves;
     direction: vec.Vector2;
 }> = [
-    {name: "moveUp", label: strings.moveUp, direction: [0, 1]},
-    {name: "moveDown", label: strings.moveDown, direction: [0, -1]},
-    {name: "moveLeft", label: strings.moveLeft, direction: [-1, 0]},
-    {name: "moveRight", label: strings.moveRight, direction: [1, 0]},
+    {name: "moveUp", label: strings.moveUp, key: "up", direction: [0, 1]},
+    {
+        name: "moveDown",
+        label: strings.moveDown,
+        key: "down",
+        direction: [0, -1],
+    },
+    {
+        name: "moveLeft",
+        label: strings.moveLeft,
+        key: "left",
+        direction: [-1, 0],
+    },
+    {
+        name: "moveRight",
+        label: strings.moveRight,
+        key: "right",
+        direction: [1, 0],
+    },
 ];
 
 function initialize(
@@ -275,7 +291,9 @@ function InteractiveGraph({
             move.direction[0] * layout.snapStep[0],
             move.direction[1] * layout.snapStep[1],
         ];
-        const next = apply(handle.moveTo(vec.add(handle.origin, step)));
+        const destination =
+            handle.keyboardMoves?.[move.key] ?? vec.add(handle.origin, step);
+        const next = apply(handle.moveTo(destination));
         commit(next);
         announce(next);
     }

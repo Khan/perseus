@@ -244,6 +244,30 @@ test.describe("interactive graph", () => {
     }
 });
 
+test.describe("interactive graph circle", () => {
+    // The circle starts at (0, 0) with radius 2; the answer is at (-2, -4)
+    // with radius 2.
+    for (const [center, expected] of [
+        [[-2, -4], RIGHT],
+        [[-2, -3], WRONG],
+    ] as const) {
+        test(`scores a circle at (${center.join(", ")}) as ${
+            expected.earned
+        }`, async ({page}) => {
+            const errors = await openItem(page, "interactive-graph/circle");
+            // Grab the circle inside, away from its center handle.
+            await dragOnGraph(
+                page,
+                [-10, 10],
+                [-1, 1],
+                [center[0] - 1, center[1] + 1],
+            );
+            expect(await checkScore(page)).toEqual(expected);
+            expect(errors).toEqual([]);
+        });
+    }
+});
+
 test.describe("graded group", () => {
     // A graded group isn't scored with the item: its own Check button
     // says whether its widgets are right.

@@ -1,11 +1,10 @@
 import {
     actions,
-    buildPointAriaLabel,
     describeLinearGraph,
+    describeLinearSystemGraph,
+    describeRayGraph,
     describeSegmentGraph,
-    englishGraphStrings,
     isUnlimitedGraphState,
-    srFormatNumber,
     srPolygonLabel,
     TARGET_SIZE,
     vec,
@@ -20,190 +19,37 @@ import {
     toPixels,
 } from "@khanacademy/perseus-graph-scene";
 
+import {angleGraph} from "./angle-figure";
+import {circleGraph} from "./circle-figure";
+import {
+    i18n,
+    LINE_WIDTH,
+    ACTIVE_LINE_WIDTH,
+    movablePoint,
+    pointHandle,
+    pointLabel,
+    distanceToSegment,
+    isInsidePolygon,
+} from "./figure-parts";
+import {vectorGraph} from "./vector-figure";
+
+import type {Handle, GraphFigures, FigureOptions} from "./figure-parts";
 import type {GraphLayout} from "./graph-layout";
 import type {
     InteractiveGraphAction,
     InteractiveGraphState,
     LinearGraphState,
+    LinearSystemGraphState,
     PointGraphState,
     PolygonGraphState,
+    RayGraphState,
     SegmentGraphState,
 } from "@khanacademy/perseus-graph-logic";
 import type {
-    GraphTheme,
     SceneNode,
     TextNode,
     Viewport,
 } from "@khanacademy/perseus-graph-scene";
-
-const i18n = {strings: englishGraphStrings, locale: "en"};
-
-/** The web's movable point: a dot in a white ring in a faint halo. */
-const CENTER_RADIUS = 6;
-const RING_RADIUS = 8;
-const HALO_RADIUS = 11;
-/** How much bigger a point gets while it's held, as on hover. */
-const ACTIVE_GROWTH = 2;
-/** The web's movable line widths, at rest and while held. */
-const LINE_WIDTH = 2;
-const ACTIVE_LINE_WIDTH = 4;
-const KNOCKOUT = "#ffffff";
-
-/**
- * Something on the graph a finger or a screen reader can move: a point, or
- * a whole figure.
- */
-export type Handle = {
-    readonly id: string;
-    readonly kind: "point" | "figure";
-    /** What a screen reader says it is. */
-    readonly label: string;
-    /**
-     * The point, in graph units, that the handle's action moves: the point
-     * itself, or the figure's first point.
-     */
-    readonly origin: vec.Vector2;
-    /** Where the handle is, in scene pixels, for its accessibility box. */
-    readonly center: vec.Vector2;
-    /**
-     * How far, in pixels, a touch at a scene pixel is from the handle, or
-     * null when it misses.
-     */
-    readonly distance: (pixel: vec.Vector2) => number | null;
-    /** The action that moves `origin` to a point in graph units. */
-    readonly moveTo: (destination: vec.Vector2) => InteractiveGraphAction;
-    /** The action that takes the point off the graph, where it can be. */
-    readonly remove?: InteractiveGraphAction;
-};
-
-/** A graph's moving parts, drawn, and the handles that move them. */
-export type GraphFigures = {
-    readonly scene: SceneNode;
-    readonly handles: ReadonlyArray<Handle>;
-};
-
-/** Which handle is held or focused, to draw it bigger. */
-export type FigureOptions = {
-    readonly theme: GraphTheme;
-    readonly activeHandle: string | null;
-    readonly disabled: boolean;
-};
-
-function movablePoint(
-    viewport: Viewport,
-    id: string,
-    at: vec.Vector2,
-    color: string,
-    active: boolean,
-): SceneNode {
-    const center = toPixels(viewport, at);
-    const grow = active ? ACTIVE_GROWTH : 0;
-    return group(id, [
-        {
-            kind: "circle",
-            id: `${id}-halo`,
-            center,
-            radius: HALO_RADIUS + grow,
-            paint: {fill: color, opacity: 0.25},
-        },
-        {
-            kind: "circle",
-            id: `${id}-ring`,
-            center,
-            radius: RING_RADIUS + grow,
-            paint: {fill: KNOCKOUT},
-        },
-        {
-            kind: "circle",
-            id: `${id}-center`,
-            center,
-            radius: CENTER_RADIUS + grow,
-            paint: {fill: color},
-        },
-    ]);
-}
-
-function pointHandle(
-    viewport: Viewport,
-    id: string,
-    at: vec.Vector2,
-    label: string,
-    moveTo: (destination: vec.Vector2) => InteractiveGraphAction,
-    remove?: InteractiveGraphAction,
-): Handle {
-    const center = toPixels(viewport, at);
-    return {
-        id,
-        kind: "point",
-        label,
-        origin: at,
-        center,
-        distance: (pixel) => {
-            const d = vec.dist(pixel, center);
-            return d <= TARGET_SIZE / 2 ? d : null;
-        },
-        moveTo,
-        remove,
-    };
-}
-
-/** How far a pixel is from the segment from `a` to `b`. */
-export function distanceToSegment(
-    pixel: vec.Vector2,
-    a: vec.Vector2,
-    b: vec.Vector2,
-): number {
-    const ab = vec.sub(b, a);
-    const lengthSquared = vec.dot(ab, ab);
-    const t =
-        lengthSquared === 0
-            ? 0
-            : Math.max(
-                  0,
-                  Math.min(1, vec.dot(vec.sub(pixel, a), ab) / lengthSquared),
-              );
-    return vec.dist(pixel, vec.add(a, vec.scale(ab, t)));
-}
-
-/** Whether a pixel is inside a polygon, by the even-odd rule. */
-export function isInsidePolygon(
-    pixel: vec.Vector2,
-    points: ReadonlyArray<vec.Vector2>,
-): boolean {
-    let inside = false;
-    for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
-        const [xi, yi] = points[i];
-        const [xj, yj] = points[j];
-        if (
-            yi > pixel[1] !== yj > pixel[1] &&
-            pixel[0] < ((xj - xi) * (pixel[1] - yi)) / (yj - yi) + xi
-        ) {
-            inside = !inside;
-        }
-    }
-    return inside;
-}
-
-function pointLabel(
-    state: {pointLabels?: ReadonlyArray<string>},
-    index: number,
-    at: vec.Vector2,
-): string {
-    return (
-        buildPointAriaLabel(
-            state.pointLabels,
-            index,
-            at,
-            i18n.strings,
-            i18n.locale,
-        ) ??
-        i18n.strings.srPointAtCoordinates({
-            pointLabel: `${index + 1}`,
-            x: srFormatNumber(at[0], i18n.locale),
-            y: srFormatNumber(at[1], i18n.locale),
-        })
-    );
-}
 
 function pointGraph(
     state: PointGraphState,
@@ -238,14 +84,15 @@ function pointGraph(
 }
 
 /**
- * A line through two points, or a segment between them, with the web's
- * arrowheads where a line leaves the graph.
+ * A line through two points, a ray from the first through the second, or a
+ * segment between them, with the web's arrowheads where a line or ray
+ * leaves the graph.
  */
 function movableLine(
     viewport: Viewport,
     id: string,
     [a, b]: readonly [vec.Vector2, vec.Vector2],
-    kind: "segment" | "line",
+    kind: "segment" | "ray" | "line",
     color: string,
     active: boolean,
 ): SceneNode {
@@ -258,13 +105,13 @@ function movableLine(
         const node = line(viewport, `${id}-line`, a, b, "segment", paint);
         return group(id, node == null ? [] : [node]);
     }
-    // A line runs to the graph's edges, with an arrowhead at each, as on
-    // the web.
+    // A line runs to the graph's edges, and a ray to one edge, with an
+    // arrowhead at each, as on the web.
     const ends = clipLine(
         toPixels(viewport, a),
         toPixels(viewport, b),
         getViewBox(viewport),
-        "both",
+        kind === "line" ? "both" : "end",
     );
     if (ends == null) {
         return group(id, []);
@@ -278,13 +125,14 @@ function movableLine(
             color,
             strokeWidth: LINE_WIDTH,
         }),
-        arrowhead(
-            viewport,
-            `${id}-arrow-start`,
-            toGraph(viewport, from),
-            degrees + 180,
-            {color, strokeWidth: LINE_WIDTH},
-        ),
+        kind === "line" &&
+            arrowhead(
+                viewport,
+                `${id}-arrow-start`,
+                toGraph(viewport, from),
+                degrees + 180,
+                {color, strokeWidth: LINE_WIDTH},
+            ),
     ]);
 }
 
@@ -352,63 +200,161 @@ function segmentGraph(
     return {scene: group("figures", nodes), handles};
 }
 
-function linearGraph(
-    state: LinearGraphState,
-    layout: GraphLayout,
+/** What a line figure's handles say and do. */
+type LineFigureParts = {
+    readonly id: string;
+    readonly kind: "ray" | "line";
+    readonly label: string;
+    readonly pointLabels: readonly [string, string];
+    readonly moveLine: (newStart: vec.Vector2) => InteractiveGraphAction;
+    readonly movePoint: (
+        index: number,
+        destination: vec.Vector2,
+    ) => InteractiveGraphAction;
+};
+
+/**
+ * A line or ray and its two points, drawn, with a handle for the figure
+ * and one for each point. Points' ids are the figure's with `-point-i`.
+ */
+function lineFigure(
+    viewport: Viewport,
+    coords: readonly [vec.Vector2, vec.Vector2],
+    parts: LineFigureParts,
     {theme, activeHandle}: FigureOptions,
-): GraphFigures {
-    const {viewport} = layout;
-    const coords = state.coords;
-    if (coords == null) {
-        return {scene: group("figures", []), handles: []};
-    }
+): {nodes: ReadonlyArray<SceneNode>; handles: ReadonlyArray<Handle>} {
+    const {id} = parts;
     const pixels = coords.map((p) => toPixels(viewport, p));
-    const {srLinearGrabHandle} = describeLinearGraph(state, i18n);
-    const handles: Array<Handle> = [
-        {
-            id: "line",
-            kind: "figure",
-            label: srLinearGrabHandle,
-            origin: coords[0],
-            center: vec.midpoint(pixels[0], pixels[1]),
-            distance: (pixel) => {
-                const d = distanceToSegment(pixel, pixels[0], pixels[1]);
-                return d <= TARGET_SIZE / 2 ? d : null;
-            },
-            moveTo: (to) => actions.linear.moveLine(to),
-        },
-        ...coords.map((at, i) =>
-            pointHandle(
-                viewport,
-                `line-point-${i}`,
-                at,
-                pointLabel(state, i, at),
-                (to) => actions.linear.movePoint(i, to),
-            ),
-        ),
-    ];
+    const pointId = (i: number) => `${id}-point-${i}`;
     return {
-        scene: group("figures", [
+        nodes: [
             movableLine(
                 viewport,
-                "line",
+                id,
                 coords,
-                "line",
+                parts.kind,
                 theme.interactive,
-                activeHandle === "line",
+                activeHandle === id,
             ),
             ...coords.map((at, i) =>
                 movablePoint(
                     viewport,
-                    `line-point-${i}`,
+                    pointId(i),
                     at,
                     theme.interactive,
-                    activeHandle === `line-point-${i}`,
+                    activeHandle === pointId(i),
                 ),
             ),
-        ]),
-        handles,
+        ],
+        handles: [
+            {
+                id,
+                kind: "figure",
+                label: parts.label,
+                origin: coords[0],
+                center: vec.midpoint(pixels[0], pixels[1]),
+                distance: (pixel) => {
+                    const d = distanceToSegment(pixel, pixels[0], pixels[1]);
+                    return d <= TARGET_SIZE / 2 ? d : null;
+                },
+                moveTo: parts.moveLine,
+            },
+            ...coords.map((at, i) =>
+                pointHandle(
+                    viewport,
+                    pointId(i),
+                    at,
+                    parts.pointLabels[i],
+                    (to) => parts.movePoint(i, to),
+                ),
+            ),
+        ],
     };
+}
+
+function linearGraph(
+    state: LinearGraphState,
+    layout: GraphLayout,
+    options: FigureOptions,
+): GraphFigures {
+    const coords = state.coords;
+    if (coords == null) {
+        return {scene: group("figures", []), handles: []};
+    }
+    const {srLinearGrabHandle} = describeLinearGraph(state, i18n);
+    const {nodes, handles} = lineFigure(
+        layout.viewport,
+        coords,
+        {
+            id: "line",
+            kind: "line",
+            label: srLinearGrabHandle,
+            pointLabels: [
+                pointLabel(state, 0, coords[0]),
+                pointLabel(state, 1, coords[1]),
+            ],
+            moveLine: actions.linear.moveLine,
+            movePoint: actions.linear.movePoint,
+        },
+        options,
+    );
+    return {scene: group("figures", nodes), handles};
+}
+
+function rayGraph(
+    state: RayGraphState,
+    layout: GraphLayout,
+    options: FigureOptions,
+): GraphFigures {
+    const {srRayEndpoint, srRayTerminalPoint, srRayGrabHandle} =
+        describeRayGraph(state, i18n);
+    const {nodes, handles} = lineFigure(
+        layout.viewport,
+        state.coords,
+        {
+            id: "ray",
+            kind: "ray",
+            label: srRayGrabHandle,
+            pointLabels: [srRayEndpoint, srRayTerminalPoint],
+            moveLine: actions.ray.moveRay,
+            movePoint: actions.ray.movePoint,
+        },
+        options,
+    );
+    return {scene: group("figures", nodes), handles};
+}
+
+function linearSystemGraph(
+    state: LinearSystemGraphState,
+    layout: GraphLayout,
+    options: FigureOptions,
+): GraphFigures {
+    const {srLines} = describeLinearSystemGraph(state, i18n);
+    const nodes: Array<SceneNode> = [];
+    const handles: Array<Handle> = [];
+    state.coords.forEach((coords, l) => {
+        const description = srLines[l];
+        const figure = lineFigure(
+            layout.viewport,
+            coords,
+            {
+                id: `line-${l}`,
+                kind: "line",
+                label: description?.grabHandleAriaLabel ?? "",
+                pointLabels: [
+                    description?.point1AriaLabel ?? "",
+                    description?.point2AriaLabel ?? "",
+                ],
+                moveLine: (to) => actions.linearSystem.moveLine(l, to),
+                movePoint: (i, to) =>
+                    actions.linearSystem.movePointInFigure(l, i, to),
+            },
+            options,
+        );
+        nodes.push(...figure.nodes);
+        handles.push(...figure.handles);
+    });
+    return {scene: group("figures", nodes), handles};
 }
 
 /** The web's side length label: exact, or rounded with "≈". */
@@ -533,7 +479,17 @@ function polygonGraph(
 
 /** The graph types Perseus Native can draw and move so far. */
 export const SUPPORTED_GRAPH_TYPES: ReadonlySet<InteractiveGraphState["type"]> =
-    new Set(["point", "segment", "linear", "polygon"]);
+    new Set([
+        "point",
+        "segment",
+        "linear",
+        "polygon",
+        "ray",
+        "linear-system",
+        "circle",
+        "vector",
+        "angle",
+    ]);
 
 /**
  * A graph's moving parts and their handles, for the graph types in
@@ -554,6 +510,16 @@ export function buildFigures(
             return linearGraph(state, layout, options);
         case "polygon":
             return polygonGraph(state, layout, options);
+        case "ray":
+            return rayGraph(state, layout, options);
+        case "linear-system":
+            return linearSystemGraph(state, layout, options);
+        case "circle":
+            return circleGraph(state, layout, options);
+        case "vector":
+            return vectorGraph(state, layout, options);
+        case "angle":
+            return angleGraph(state, layout, options);
         default:
             return {scene: group("figures", []), handles: []};
     }

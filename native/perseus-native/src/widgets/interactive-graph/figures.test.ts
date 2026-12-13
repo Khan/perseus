@@ -1,13 +1,8 @@
 import {initializeGraphState} from "@khanacademy/perseus-graph-logic";
-import {lightTheme} from "@khanacademy/perseus-graph-scene";
+import {findNode, lightTheme} from "@khanacademy/perseus-graph-scene";
 
-import {
-    buildFigures,
-    canAddPoints,
-    distanceToSegment,
-    grabHandle,
-    isInsidePolygon,
-} from "./figures";
+import {distanceToSegment, isInsidePolygon} from "./figure-parts";
+import {buildFigures, canAddPoints, grabHandle} from "./figures";
 
 import type {GraphLayout} from "./graph-layout";
 import type {PerseusGraphType} from "@khanacademy/perseus-core";
@@ -159,5 +154,101 @@ describe("canAddPoints", () => {
 
         // Assert
         expect(canAddPoints(state)).toBe(false);
+    });
+});
+
+describe("buildFigures", () => {
+    it("draws a ray's arrowhead at its far end only", () => {
+        // Arrange, Act
+        const {scene} = figures({
+            type: "ray",
+            coords: [
+                [0, 0],
+                [5, 0],
+            ],
+        });
+
+        // Assert
+        expect(findNode(scene, "ray-arrow-end")).not.toBeNull();
+        expect(findNode(scene, "ray-arrow-start")).toBeNull();
+    });
+
+    it("gives each line of a linear system its own handles", () => {
+        // Arrange, Act
+        const {handles} = figures({type: "linear-system"});
+
+        // Assert
+        expect(handles.map((h) => h.id)).toEqual([
+            "line-0",
+            "line-0-point-0",
+            "line-0-point-1",
+            "line-1",
+            "line-1-point-0",
+            "line-1-point-1",
+        ]);
+    });
+
+    it("grabs a circle by its inside", () => {
+        // Arrange
+        const {handles} = figures({
+            type: "circle",
+            center: [0, 0],
+            radius: 5,
+        });
+
+        // Act
+        const handle = grabHandle(handles, [20, 20]);
+
+        // Assert
+        expect(handle?.id).toBe("circle");
+    });
+
+    it("moves a circle's radius point past the center", () => {
+        // Arrange
+        const {handles} = figures({
+            type: "circle",
+            center: [0, 0],
+            radius: 1,
+        });
+
+        // Act
+        const radiusPoint = handles.find((h) => h.id === "circle-radius-point");
+
+        // Assert
+        expect(radiusPoint?.keyboardMoves?.left).toEqual([-1, 0]);
+    });
+
+    it("grabs a vector's tip before its body", () => {
+        // Arrange
+        const {handles} = figures({
+            type: "vector",
+            coords: [
+                [0, 0],
+                [5, 0],
+            ],
+        });
+
+        // Act
+        const handle = grabHandle(handles, [48, 0]);
+
+        // Assert
+        expect(handle?.id).toBe("vector-tip");
+    });
+
+    it("shows an angle's measure when the graph shows angles", () => {
+        // Arrange, Act
+        const {scene} = figures({
+            type: "angle",
+            showAngles: true,
+            coords: [
+                [5, 0],
+                [0, 0],
+                [0, 5],
+            ],
+        });
+
+        // Assert: a right angle is drawn as a square.
+        expect(findNode(scene, "angle-measure")).toMatchObject({text: "90°"});
+        expect(findNode(scene, "angle-right-angle")).not.toBeNull();
     });
 });
