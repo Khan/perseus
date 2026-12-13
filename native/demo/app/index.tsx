@@ -1,4 +1,5 @@
 import {sampleGroups} from "@internal/perseus-native-samples";
+import {createThemedStyles} from "@khanacademy/perseus-native";
 import {Link} from "expo-router";
 import * as React from "react";
 import {Pressable, SectionList, StyleSheet, Text, View} from "react-native";
@@ -10,6 +11,7 @@ const sections = sampleGroups.map(({group, items}) => ({
 
 /** The list of sample items, grouped by widget. */
 export default function ItemList() {
+    const styles = useStyles();
     return (
         <SectionList
             sections={sections}
@@ -47,20 +49,20 @@ export default function ItemList() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     header: {
-        backgroundColor: "#f3f4f6",
+        backgroundColor: colors.offWhite,
         paddingHorizontal: 16,
         paddingVertical: 6,
     },
-    headerText: {fontWeight: "600", color: "#21242c"},
+    headerText: {fontWeight: "600", color: colors.text},
     row: {
         paddingHorizontal: 16,
         paddingVertical: 12,
         borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: "#d6d8da",
-        backgroundColor: "white",
+        borderBottomColor: colors.faintBorder,
+        backgroundColor: colors.background,
     },
-    title: {fontSize: 16, color: "#21242c"},
-    subtitle: {fontSize: 12, color: "#5d5f66", marginBlockStart: 2},
-});
+    title: {fontSize: 16, color: colors.text},
+    subtitle: {fontSize: 12, color: colors.subtle, marginBlockStart: 2},
+}));

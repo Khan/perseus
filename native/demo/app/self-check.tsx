@@ -1,5 +1,6 @@
+import {createThemedStyles} from "@khanacademy/perseus-native";
 import * as React from "react";
-import {ScrollView, StyleSheet, Text, View} from "react-native";
+import {ScrollView, Text, View} from "react-native";
 
 import {runSelfCheck} from "../src/self-check";
 
@@ -8,6 +9,7 @@ import {runSelfCheck} from "../src/self-check";
  * phone in Expo Go shows whether they work under Hermes.
  */
 export default function SelfCheckScreen() {
+    const styles = useStyles();
     const results = React.useMemo(() => runSelfCheck(), []);
     const failures = results.filter((r) => !r.ok).length;
     return (
@@ -29,11 +31,11 @@ export default function SelfCheckScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const useStyles = createThemedStyles((colors) => ({
     content: {padding: 16, gap: 12},
-    summary: {fontSize: 18, fontWeight: "600", color: "#21242c"},
+    summary: {fontSize: 18, fontWeight: "600", color: colors.text},
     row: {gap: 2},
-    ok: {color: "#447a53", fontWeight: "600"},
-    failed: {color: "#d92916", fontWeight: "600"},
-    detail: {color: "#5d5f66", fontSize: 12, fontFamily: "monospace"},
-});
+    ok: {color: colors.green, fontWeight: "600"},
+    failed: {color: colors.red, fontWeight: "600"},
+    detail: {color: colors.subtle, fontSize: 12, fontFamily: "monospace"},
+}));

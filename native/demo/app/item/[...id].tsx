@@ -3,11 +3,13 @@ import {
     ItemRenderer,
     ItemStoreProvider,
     createItemStore,
+    createThemedStyles,
     scoreItem,
     Toggle,
     WonderBlocks,
     useItemStore,
     useItemStoreApi,
+    usePerseusTheme,
 } from "@khanacademy/perseus-native";
 import {MathScrollView} from "@math-blocks/react-native";
 import {Stack, useLocalSearchParams} from "expo-router";
@@ -25,6 +27,7 @@ import type {PerseusScore, UserInputMap} from "@khanacademy/perseus-core";
 export default function ItemScreen() {
     const params = useLocalSearchParams<{id: string[]}>();
     const id = Array.isArray(params.id) ? params.id.join("/") : params.id;
+    const styles = useStyles();
     const sample = getSampleItem(id);
     const store = React.useMemo(
         () => (sample ? createItemStore(sample.item) : null),
@@ -47,6 +50,7 @@ export default function ItemScreen() {
 }
 
 function ItemScreenContent({id}: {id: string}) {
+    const styles = useStyles();
     const store = useItemStoreApi();
     const hintCount = useItemStore((s) => s.item.hints.length);
     const ui = useItemStore((s) => s.ui);
@@ -140,6 +144,8 @@ function ItemScreenContent({id}: {id: string}) {
  * it, and edits that parse are put in the store with `restore`.
  */
 function UserInputEditor() {
+    const styles = useStyles();
+    const {colors} = usePerseusTheme();
     const store = useItemStoreApi();
     const userInput = useItemStore((s) => s.userInput);
     const [text, setText] = React.useState(() =>
@@ -177,6 +183,7 @@ function UserInputEditor() {
                 onChangeText={onChangeText}
                 autoCapitalize="none"
                 autoCorrect={false}
+                placeholderTextColor={colors.subtle}
                 accessibilityLabel="User input as JSON"
                 testID="user-input"
             />
@@ -185,21 +192,21 @@ function UserInputEditor() {
     );
 }
 
-const styles = StyleSheet.create({
-    screen: {flex: 1, backgroundColor: "#f7f8fa"},
+const useStyles = createThemedStyles((colors) => ({
+    screen: {flex: 1, backgroundColor: colors.offWhite},
     content: {padding: 16, gap: 12},
-    id: {color: "#5d5f66", fontSize: 12},
+    id: {color: colors.subtle, fontSize: 12},
     card: {
-        backgroundColor: "white",
+        backgroundColor: colors.background,
         borderRadius: 8,
         padding: 16,
         borderWidth: StyleSheet.hairlineWidth,
-        borderColor: "#d6d8da",
+        borderColor: colors.faintBorder,
     },
     row: {flexDirection: "row", flexWrap: "wrap", gap: 8},
-    heading: {fontWeight: "600", marginBlockEnd: 8, color: "#21242c"},
-    code: {fontFamily: "monospace", fontSize: 12, color: "#21242c"},
+    heading: {fontWeight: "600", marginBlockEnd: 8, color: colors.text},
+    code: {fontFamily: "monospace", fontSize: 12, color: colors.text},
     editor: {minHeight: 80, textAlignVertical: "top"},
-    error: {color: "#d92916", marginBlockStart: 4},
-    note: {color: "#5d5f66", fontSize: 12},
-});
+    error: {color: colors.red, marginBlockStart: 4},
+    note: {color: colors.subtle, fontSize: 12},
+}));
