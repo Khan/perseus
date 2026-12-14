@@ -135,8 +135,7 @@ describe("collectReach", () => {
 
     it("doesn't look up built-in types", () => {
         // Arrange
-        const schema =
-            "type A = Partial<Record<string, ReadonlyArray<number>>>;";
+        const schema = "type A = Array<Record<string, ReadonlyArray<number>>>;";
 
         // Act
         const result = reach(schema, ["A"]);
@@ -170,6 +169,20 @@ describe("collectReach", () => {
 
         // Assert
         expect(underTest).toThrow('schema.ts:2: unresolved name "Missing"');
+    });
+
+    it("tells how to add a built-in type when a name doesn't resolve", () => {
+        // Arrange
+        const schema = "type A = {when: Date};";
+
+        // Act
+        const underTest = () => reach(schema, ["A"]);
+
+        // Assert
+        expect(underTest).toThrow(
+            'schema.ts:1: unresolved name "Date". If it\'s a TypeScript ' +
+                "built-in type, add it to BUILT_IN_TYPES in reach.ts",
+        );
     });
 
     it("throws on a root that isn't declared", () => {
