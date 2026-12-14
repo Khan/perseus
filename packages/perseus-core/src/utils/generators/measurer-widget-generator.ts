@@ -20,7 +20,7 @@ export function generateMeasurerWidget(
     return {
         type: "measurer",
         graded: true,
-        version: {major: 0, minor: 0},
+        version: measurerWidgetLogic.version,
         static: false,
         alignment: "block",
         options: generateMeasurerOptions(),

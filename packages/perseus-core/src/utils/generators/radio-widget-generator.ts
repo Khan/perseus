@@ -26,7 +26,7 @@ export function generateRadioWidget(
     return {
         type: "radio",
         graded: true,
-        version: {major: 0, minor: 0},
+        version: radioWidgetLogic.version,
         static: false,
         alignment: "block",
         options: generateRadioOptions(), // default options
