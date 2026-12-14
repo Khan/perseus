@@ -89,10 +89,10 @@ describe("generateCoreReference", () => {
           // edit.
 
           /**
-           * A map of widget IDs to widget options, such as \`radio 1\` or
-           * \`interactive-graph 2\`. Each ID is a widget type and a number, and has
-           * exactly one \`[[☃ <widget-id>]]\` in the renderer's \`content\`. The shape of
-           * \`options\` depends on \`type\`; see the reference for that widget.
+           * A map of widget IDs to widget options. Each ID is a widget type and a
+           * number, such as \`radio 1\`, and appears exactly once in the renderer's
+           * \`content\` string as \`[[☃ radio 1]]\`. The shape of \`options\` depends on
+           * \`type\`; see the reference for that widget.
            */
           export type PerseusWidgetsMap = {
               [widgetId: string]: WidgetOptions<string, Record<string, any>>;
