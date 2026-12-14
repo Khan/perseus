@@ -5,28 +5,14 @@ import {location} from "./declaration-index";
 import type {DeclarationIndex} from "./declaration-index";
 
 /**
- * Global types a schema may reference without declaring them.
+ * Global types a schema may reference without declaring them. The compiler
+ * API has no list of them without loading TypeScript's lib files, so a new
+ * built-in type that the schema starts to use has to be added here.
  */
 const BUILT_IN_TYPES: ReadonlySet<string> = new Set([
     "Array",
     "ReadonlyArray",
     "Record",
-    "Partial",
-    "Required",
-    "Readonly",
-    "Pick",
-    "Omit",
-    "Exclude",
-    "Extract",
-    "NonNullable",
-    "ReturnType",
-    "Parameters",
-    "Awaited",
-    "Promise",
-    "Map",
-    "Set",
-    "Date",
-    "RegExp",
 ]);
 
 /**
@@ -61,7 +47,8 @@ export function collectReach(
             }
             throw new Error(
                 `${from ? location(sourceFile, from) : sourceFile.fileName}: ` +
-                    `unresolved name "${name}"`,
+                    `unresolved name "${name}". If it's a TypeScript ` +
+                    "built-in type, add it to BUILT_IN_TYPES in reach.ts",
             );
         }
         reached.add(name);
@@ -152,6 +139,9 @@ function withTypeParameters(
     return names.length === 0 ? scope : new Set([...scope, ...names]);
 }
 
+/**
+ * The names declared by `infer` types within `node`.
+ */
 function inferredNames(node: ts.Node): string[] {
     const names: string[] = [];
     if (ts.isInferTypeNode(node)) {
@@ -214,6 +204,9 @@ function isUnsupportedExpression(node: ts.Node): boolean {
     );
 }
 
+/**
+ * The first identifier of a qualified name: `A` for `A.B.C`.
+ */
 function leftmost(name: ts.EntityName): ts.Identifier {
     return ts.isIdentifier(name) ? name : leftmost(name.left);
 }
