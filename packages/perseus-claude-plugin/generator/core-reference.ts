@@ -4,34 +4,39 @@ import type {DeclarationIndex} from "./declaration-index";
 import type ts from "typescript";
 
 /**
- * The types an agent needs to write any item, whatever its widgets.
+ * The data types the core reference starts from: an item, an article and a
+ * renderer. Everything else in it is reached from these.
  */
-const CORE_ROOTS = [
-    "PerseusItem",
-    "PerseusArticle",
-    "PerseusRenderer",
-    "Hint",
-    "PerseusAnswerArea",
-    "WidgetOptions",
-];
+const CORE_ROOTS = ["PerseusItem", "PerseusArticle", "PerseusRenderer"];
 
 /**
- * `PerseusWidgetsMap` is built from every widget's options, which would pull
- * every widget into the core reference. The core reference declares it as the
- * generic shape instead, and each widget's reference describes its own
- * options.
+ * The core reference declares `PerseusWidgetsMap` itself instead of slicing
+ * it from the schema. The real one is built from `PerseusWidgetTypes`, which
+ * refers to every widget's options, so reaching it would pull every widget
+ * into the core reference. Slicing copies a declaration whole, so there's no
+ * way to keep the declaration and cut what it refers to.
+ *
+ * The JSDoc below is written for agents. The real one is addressed to code
+ * that consumes the type, and links to `PerseusWidgetTypes`, which this
+ * reference doesn't contain.
  */
 const WIDGETS_MAP = "PerseusWidgetsMap";
 
 const WIDGETS_MAP_DECLARATION = `/**
- * A map of widget IDs to widget options, such as \`radio 1\` or
- * \`interactive-graph 2\`. Each ID is a widget type and a number, and has
- * exactly one \`[[☃ <widget-id>]]\` in the renderer's \`content\`. The shape of
- * \`options\` depends on \`type\`; see the reference for that widget.
+ * A map of widget IDs to widget options. Each ID is a widget type and a
+ * number, such as \`radio 1\`, and appears exactly once in the renderer's
+ * \`content\` string as \`[[☃ radio 1]]\`. The shape of \`options\` depends on
+ * \`type\`; see the reference for that widget.
  */
 export type ${WIDGETS_MAP} = {
     [widgetId: string]: WidgetOptions<string, Record<string, any>>;
 };`;
+
+/**
+ * The names `WIDGETS_MAP_DECLARATION` refers to. The walk stops at the real
+ * `PerseusWidgetsMap`, so they have to be roots too.
+ */
+const WIDGETS_MAP_REFERENCES = ["WidgetOptions"];
 
 const HEADER =
     "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not\n" +
@@ -39,8 +44,7 @@ const HEADER =
 
 /**
  * Returns the source of the core reference: the declarations that the item,
- * article, renderer, hint, answer area and widget options reach, in the order
- * they appear in the schema.
+ * article and renderer reach, in the order they appear in the schema.
  */
 export function generateCoreReference(
     sourceFile: ts.SourceFile,
@@ -49,11 +53,12 @@ export function generateCoreReference(
     const names = collectReach(
         sourceFile,
         index,
-        CORE_ROOTS,
+        [...CORE_ROOTS, ...WIDGETS_MAP_REFERENCES],
         new Set([WIDGETS_MAP]),
     );
 
-    // A `const` statement that declares several names is emitted once.
+    // The index lists a `const` statement once per name it declares, so emit
+    // each statement once.
     const statements = new Set(names.map((name) => index.get(name)!));
     const declarations = [...statements].map((statement) =>
         statement === index.get(WIDGETS_MAP)
