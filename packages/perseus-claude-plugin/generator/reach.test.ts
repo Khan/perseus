@@ -190,4 +190,96 @@ describe("collectReach", () => {
         // Assert
         expect(result).toEqual(["A"]);
     });
+
+    it("follows a name that a generic function's type parameter shadows elsewhere", () => {
+        // Arrange
+        const schema = [
+            "type T = string;",
+            "type A = {map: <T>(value: T) => T; other: T};",
+        ].join("\n");
+
+        // Act
+        const result = reach(schema, ["A"]);
+
+        // Assert
+        expect(result).toEqual(["T", "A"]);
+    });
+
+    it("doesn't follow mapped and inferred type parameters", () => {
+        // Arrange
+        const schema = [
+            'type Keys = {[K in "a" | "b"]: K};',
+            "type Item<L> = L extends (infer U)[] ? U : never;",
+            "type A = {keys: Keys; item: Item<string[]>};",
+        ].join("\n");
+
+        // Act
+        const result = reach(schema, ["A"]);
+
+        // Assert
+        expect(result).toEqual(["Keys", "Item", "A"]);
+    });
+
+    it("follows the values a const initializer uses", () => {
+        // Arrange
+        const schema = [
+            'const base = ["a"] as const;',
+            "const items = [...base] as const;",
+            "type A = (typeof items)[number];",
+        ].join("\n");
+
+        // Act
+        const result = reach(schema, ["A"]);
+
+        // Assert
+        expect(result).toEqual(["base", "items", "A"]);
+    });
+
+    it("doesn't treat property names in a const initializer as references", () => {
+        // Arrange
+        const schema = [
+            "const palette = {red: 1};",
+            "const red = palette.red;",
+            "const colors = {green: palette};",
+            "type A = typeof colors;",
+        ].join("\n");
+
+        // Act
+        const result = reach(schema, ["A"]);
+
+        // Assert
+        expect(result).toEqual(["palette", "colors", "A"]);
+    });
+
+    it("throws on a const initializer that runs code", () => {
+        // Arrange
+        const schema = [
+            'const base = ["a"] as const;',
+            "const items = base.map((x) => x);",
+            "type A = typeof items;",
+        ].join("\n");
+
+        // Act
+        const underTest = () => reach(schema, ["A"]);
+
+        // Assert
+        expect(underTest).toThrow(
+            "schema.ts:2: unsupported expression in a const initializer",
+        );
+    });
+
+    it("prefers a declared type over a built-in type of the same name", () => {
+        // Arrange
+        const schema = [
+            "type Other = string;",
+            "type Record<K, V> = {key: Other};",
+            "type A = Record<string, number>;",
+        ].join("\n");
+
+        // Act
+        const result = reach(schema, ["A"]);
+
+        // Assert
+        expect(result).toEqual(["Other", "Record", "A"]);
+    });
 });
