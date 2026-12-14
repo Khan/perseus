@@ -19,9 +19,9 @@ export type DeclarationIndex = ReadonlyMap<string, IndexedDeclaration>;
  * `data-schema.ts`.
  *
  * Throws on any import or re-export, including an inline `import("./x")`
- * type anywhere in the file, and on a name declared twice. Other
- * statements, such as functions and enums, are left out of the index; a
- * reference to one then fails to resolve when the generator looks it up.
+ * type anywhere in the file, on a name declared twice and on any statement
+ * that isn't a type, an interface or a `const`: the file holds data
+ * definitions only, with no behavior.
  */
 export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
     const index = new Map<string, IndexedDeclaration>();
@@ -59,7 +59,10 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
             ts.isInterfaceDeclaration(statement)
         ) {
             add(statement.name.text, statement);
-        } else if (ts.isVariableStatement(statement)) {
+        } else if (
+            ts.isVariableStatement(statement) &&
+            (statement.declarationList.flags & ts.NodeFlags.Const) !== 0
+        ) {
             for (const declaration of statement.declarationList.declarations) {
                 if (!ts.isIdentifier(declaration.name)) {
                     throw new Error(
@@ -69,6 +72,12 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
                 }
                 add(declaration.name.text, statement);
             }
+        } else {
+            throw new Error(
+                `${location(sourceFile, statement)}: ` +
+                    `${baseName(sourceFile)} may only declare types, ` +
+                    "interfaces and consts",
+            );
         }
     }
 
