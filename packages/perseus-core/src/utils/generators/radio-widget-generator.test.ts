@@ -1,3 +1,5 @@
+import radioWidgetLogic from "../../widgets/radio";
+
 import {
     generateRadioChoice,
     generateRadioOptions,
@@ -58,7 +60,7 @@ describe("generateRadioWidget", () => {
         // Assert
         expect(widget.type).toBe("radio");
         expect(widget.graded).toBe(true);
-        expect(widget.version).toEqual({major: 3, minor: 0});
+        expect(widget.version).toEqual(radioWidgetLogic.version);
         expect(widget.static).toBe(false);
         expect(widget.alignment).toBe("block");
         expect(widget.options).toEqual({
@@ -212,7 +214,7 @@ describe("generateSimpleRadioQuestion", () => {
                     type: "radio",
                     static: false,
                     graded: true,
-                    version: {major: 3, minor: 0},
+                    version: radioWidgetLogic.version,
                     alignment: "block",
                     options: options,
                 },
@@ -272,7 +274,7 @@ describe("generateSimpleRadioItem", () => {
                         type: "radio",
                         static: false,
                         graded: true,
-                        version: {major: 3, minor: 0},
+                        version: radioWidgetLogic.version,
                         alignment: "block",
                         options: options,
                     },

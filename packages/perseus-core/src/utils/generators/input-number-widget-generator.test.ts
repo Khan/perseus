@@ -2,6 +2,7 @@ import {describe, expect, it} from "@rstest/core";
 
 import {parse} from "../../parse-perseus-json/parse";
 import {parseInputNumberWidget} from "../../parse-perseus-json/perseus-parsers/input-number-widget";
+import inputNumberWidgetLogic from "../../widgets/input-number";
 
 import {generateInputNumberWidget} from "./input-number-widget-generator";
 
@@ -19,6 +20,6 @@ describe("generateInputNumberWidget", () => {
         const widget = generateInputNumberWidget();
 
         // Assert
-        expect(widget.version).toEqual({major: 1, minor: 0});
+        expect(widget.version).toEqual(inputNumberWidgetLogic.version);
     });
 });
