@@ -209,7 +209,11 @@ function SorterEditor({
             {layout === "horizontal" && exceedsHorizontalCards && (
                 <Banner
                     kind="warning"
-                    text={`Sorter widget with more than ${maxHorizontalCards} options will display vertically, even if the layout is set to horizontal.`}
+                    text={
+                        `A ${variant} Sorter with more than ` +
+                        `${maxHorizontalCards} options will display ` +
+                        "vertically, even if the layout is set to horizontal."
+                    }
                 />
             )}
             <PerseusEditorAccordion

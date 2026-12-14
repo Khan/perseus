@@ -101,7 +101,10 @@ describe("sorter-editor", () => {
     });
 
     describe("layout warning", () => {
-        const warningText = `Sorter widget with more than ${SORTER_SCALE_MAX_HORIZONTAL_CARDS} options will display vertically, even if the layout is set to horizontal.`;
+        const warningText =
+            "A scale sorter with more than " +
+            `${SORTER_SCALE_MAX_HORIZONTAL_CARDS} options will display ` +
+            "vertically, even if the layout is set to horizontal.";
 
         function cards(count: number): string[] {
             return Array.from({length: count}, (_, i) => `Card ${i + 1}`);
