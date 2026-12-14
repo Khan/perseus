@@ -78,19 +78,24 @@ describe("indexDeclarations", () => {
         expect(underTest).toThrow('data-schema.ts:2: "A" is already declared');
     });
 
-    it("leaves out statements that aren't declarations", () => {
+    it.each([
+        ["a function", "export function f() {}"],
+        ["an enum", "enum E {A}"],
+        ["a class", "class C {}"],
+        ["a let", "let x = 1;"],
+        ["an expression", "console.log(1);"],
+    ])("throws on %s", (_, statement) => {
         // Arrange
-        const sourceFile = parse(`
-            export function f() {}
-            enum E {A}
-            type T = string;
-        `);
+        const sourceFile = parse(`type A = string;\n${statement}`);
 
         // Act
-        const index = indexDeclarations(sourceFile);
+        const underTest = () => indexDeclarations(sourceFile);
 
         // Assert
-        expect([...index.keys()]).toEqual(["T"]);
+        expect(underTest).toThrow(
+            "data-schema.ts:2: data-schema.ts may only declare types, " +
+                "interfaces and consts",
+        );
     });
 
     it("throws on a destructuring declaration", () => {
