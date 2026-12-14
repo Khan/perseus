@@ -229,6 +229,8 @@ export {
     getSorterMaxHorizontalCards,
     shuffleSorter,
     SORTER_MAX_CARDS,
+    SORTER_TIMELINE_MAX_CARDS,
+    SORTER_TIMELINE_MIN_CARDS,
 } from "./widgets/sorter/sorter-util";
 /** @hidden */
 export type {BlankPublicWidgetOptions} from "./widgets/blank/blank-util";
