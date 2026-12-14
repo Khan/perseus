@@ -199,7 +199,7 @@ playtesting and adjust with Design afterwards.
 
 Each PR is small, reviewable on its own and leaves `main` shippable.
 The PRs are stacked, each one based on the branch of the PR before it.
-Matthew creates the branches and adds the changesets.
+Branches and changesets are created by hand, not by an agent.
 
 ### 1. Core: per-variant card limits
 
