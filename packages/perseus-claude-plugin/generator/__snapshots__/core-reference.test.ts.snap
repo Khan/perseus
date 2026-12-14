@@ -1,0 +1,43 @@
+// Rstest Snapshot v1
+
+exports[`generateCoreReference > emits the core types and what they reach in schema order 1`] = `
+"// Generated from data-schema.ts in @khanacademy/perseus-core. Do not
+// edit.
+
+/**
+ * A map of widget IDs to widget options, such as \`radio 1\` or
+ * \`interactive-graph 2\`. Each ID is a widget type and a number, and has
+ * exactly one \`[[☃ <widget-id>]]\` in the renderer's \`content\`. The shape of
+ * \`options\` depends on \`type\`; see the reference for that widget.
+ */
+export type PerseusWidgetsMap = {
+    [widgetId: string]: WidgetOptions<string, Record<string, any>>;
+};
+
+export type PerseusRenderer = {
+    /** The Markdown. */
+    content: string;
+    widgets: PerseusWidgetsMap;
+};
+
+export type Hint = PerseusRenderer & {replace?: boolean};
+
+export type PerseusItem = {
+    question: PerseusRenderer;
+    hints: Hint[];
+    answerArea?: PerseusAnswerArea;
+};
+
+export type PerseusArticle = PerseusRenderer | PerseusRenderer[];
+
+export const ItemExtras = ["calculator"] as const;
+
+export type PerseusAnswerArea = Record<(typeof ItemExtras)[number], boolean>;
+
+/** The shape shared by all widgets. */
+export type WidgetOptions<Type extends string, Options> = {
+    type: Type;
+    options: Options;
+};
+"
+`;

@@ -43,14 +43,14 @@ PR.
     - [x] Fail on names that aren't a declaration, a type parameter or a
           TypeScript built-in
     - [x] Tests on small fixtures
-- [ ] **4. Core `index.ts`**
-    - [ ] Emit core types from `PerseusItem`, `PerseusArticle`,
+- [x] **4. Core `index.ts`**
+    - [x] Emit core types from `PerseusItem`, `PerseusArticle`,
           `PerseusRenderer`, `Hint`, `PerseusAnswerArea`, `WidgetOptions`
-    - [ ] Cut at `WidgetOptions.options`; describe `PerseusRenderer.widgets`
+    - [x] Cut at `WidgetOptions.options`; describe `PerseusRenderer.widgets`
           as widget ID → `WidgetOptions`
-    - [ ] Emit by slicing original source text
-    - [ ] Hand-written top-level `SKILL.md` points to `index.ts`
-    - [ ] Snapshot test of the core output
+    - [x] Emit by slicing original source text
+    - [x] Hand-written top-level `SKILL.md` points to `index.ts`
+    - [x] Snapshot test of the core output
 - [ ] **5. Comments**
     - [ ] Strip `//` comments
     - [ ] Keep all JSDoc and every `@deprecated` field
