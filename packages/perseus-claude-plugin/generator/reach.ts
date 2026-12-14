@@ -24,11 +24,15 @@ const BUILT_IN_TYPES: ReadonlySet<string> = new Set([
  * `const` initializer may hold only literal values. A name in the index takes precedence over a built-in type of the
  * same name. Throws on a name that isn't declared in the index, isn't in
  * scope as a type parameter and isn't a built-in type.
+ *
+ * A name in `stopAt` is returned when reached, but the names it refers to
+ * aren't followed from it.
  */
 export function collectReach(
     sourceFile: ts.SourceFile,
     index: DeclarationIndex,
     roots: ReadonlyArray<string>,
+    stopAt: ReadonlySet<string> = new Set(),
 ): string[] {
     const reached = new Set<string>();
     const pending: Array<{name: string; from: ts.Node | null}> = roots.map(
@@ -52,6 +56,9 @@ export function collectReach(
             );
         }
         reached.add(name);
+        if (stopAt.has(name)) {
+            continue;
+        }
         for (const reference of referencesIn(sourceFile, declaration)) {
             pending.push({name: reference.text, from: reference});
         }
