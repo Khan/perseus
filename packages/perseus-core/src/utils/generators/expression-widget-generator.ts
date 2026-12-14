@@ -33,7 +33,7 @@ export function generateExpressionWidget(
     return {
         type: "expression",
         graded: true,
-        version: {major: 0, minor: 0},
+        version: expressionWidgetLogic.version,
         static: false,
         alignment: "inline-block",
         options: generateExpressionOptions(),

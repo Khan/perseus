@@ -13,4 +13,12 @@ describe("generateInputNumberWidget", () => {
 
         expect(parsed).toEqual(expect.objectContaining({type: "success"}));
     });
+
+    it("builds the latest widget version", () => {
+        // Arrange, Act
+        const widget = generateInputNumberWidget();
+
+        // Assert
+        expect(widget.version).toEqual({major: 1, minor: 0});
+    });
 });
