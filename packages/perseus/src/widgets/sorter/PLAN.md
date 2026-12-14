@@ -203,15 +203,13 @@ Branches and changesets are created by hand, not by an agent.
 
 ### 1. Core: per-variant card limits
 
-- `perseus-core/src/widgets/sorter/sorter-util.ts`: add
-  - `SORTER_TIMELINE_MIN_CARDS = 3`
-  - `SORTER_TIMELINE_MAX_CARDS = 7`
-  - `SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS = 4`
-  - `getSorterMaxHorizontalCards(variant)`, which returns 5 for scale and 7
-    for timeline
-
-  Export them from `perseus-core/src/index.ts`. Keep
-  `SORTER_MAX_HORIZONTAL_CARDS` as the scale value.
+- `perseus-core/src/widgets/sorter/sorter-util.ts`:
+  - Rename `SORTER_MAX_HORIZONTAL_CARDS` to
+    `SORTER_SCALE_MAX_HORIZONTAL_CARDS`.
+  - Add `SORTER_TIMELINE_MAX_HORIZONTAL_CARDS = 7`.
+  - Add `getSorterMaxHorizontalCards(variant)`, which returns the matching
+    constant. Export it from `perseus-core/src/index.ts`.
+- Each PR adds and exports only the constants it uses.
 - Use the helper in `sorter.tsx` (forced vertical) and `sorter-editor.tsx`
   (`displaysVertically`, the banner condition and its text).
   `legend-editor.tsx`'s InfoTip uses `getSorterMaxHorizontalCards(variant)`.
@@ -221,6 +219,8 @@ Branches and changesets are created by hand, not by an agent.
 
 ### 2. Linter: timeline card count
 
+- `perseus-core`: add and export `SORTER_TIMELINE_MIN_CARDS = 3` and
+  `SORTER_TIMELINE_MAX_CARDS = 7`.
 - `perseus-linter/src/rules/sorter-widget-warning.ts`:
   - When `variant === "timeline"`, warn
     `"Timeline Sorter needs at least 3 cards."` below
@@ -299,6 +299,8 @@ Branches and changesets are created by hand, not by an agent.
   - Uncomment the Variant `LabeledField` above Layout.
   - Remove both `eslint-disable` lines and the three TODO comments.
   - Un-skip the three variant tests in `sorter-editor.test.tsx`.
+- `perseus-core`: add and export
+  `SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS = 4`.
 - Position control: rename `LegendEditor`'s `displaysVertically` prop to
   `isPositionFixed`. Set it to `displaysVertically || (variant ===
   "timeline" && correct.length > SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS)`.
