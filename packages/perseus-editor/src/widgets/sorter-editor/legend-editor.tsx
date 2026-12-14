@@ -1,5 +1,5 @@
 import {
-    SORTER_MAX_HORIZONTAL_CARDS,
+    getSorterMaxHorizontalCards,
     type SorterLegend,
     type SorterLegendCap,
     type SorterVariant,
@@ -93,7 +93,8 @@ function LegendEditor({legend, variant, displaysVertically, onChange}: Props) {
                                 Position only applies to sorters that display
                                 horizontally. This sorter displays vertically
                                 because of its layout or because it has more
-                                than {SORTER_MAX_HORIZONTAL_CARDS} cards.
+                                than {getSorterMaxHorizontalCards(variant)}{" "}
+                                cards.
                             </p>
                         </InfoTip>
                     )

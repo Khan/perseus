@@ -1,6 +1,6 @@
 import {
+    getSorterMaxHorizontalCards,
     sorterLogic,
-    SORTER_MAX_HORIZONTAL_CARDS,
     SORTER_MAX_CARDS,
     type PerseusSorterWidgetOptions,
     type SorterVariant,
@@ -58,8 +58,9 @@ function SorterEditor({
     onChange,
 }: Props) {
     const [isLegendExpanded, setIsLegendExpanded] = React.useState(true);
-    const displaysVertically =
-        layout === "vertical" || correct.length > SORTER_MAX_HORIZONTAL_CARDS;
+    const maxHorizontalCards = getSorterMaxHorizontalCards(variant);
+    const exceedsHorizontalCards = correct.length > maxHorizontalCards;
+    const displaysVertically = layout === "vertical" || exceedsHorizontalCards;
 
     function handleChange(changes: Partial<PerseusSorterWidgetOptions>) {
         onChange({
@@ -205,13 +206,12 @@ function SorterEditor({
                     },
                 }}
             />
-            {layout === "horizontal" &&
-                correct.length > SORTER_MAX_HORIZONTAL_CARDS && (
-                    <Banner
-                        kind="warning"
-                        text={`Sorter widget with more than ${SORTER_MAX_HORIZONTAL_CARDS} options will display vertically, even if the layout is set to horizontal.`}
-                    />
-                )}
+            {layout === "horizontal" && exceedsHorizontalCards && (
+                <Banner
+                    kind="warning"
+                    text={`Sorter widget with more than ${maxHorizontalCards} options will display vertically, even if the layout is set to horizontal.`}
+                />
+            )}
             <PerseusEditorAccordion
                 header={
                     <BodyText size="medium" weight="bold" tag="span">

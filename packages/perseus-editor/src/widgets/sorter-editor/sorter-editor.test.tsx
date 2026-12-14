@@ -135,6 +135,36 @@ describe("sorter-editor", () => {
             expect(screen.queryByRole("alert")).not.toBeInTheDocument();
         });
 
+        it("warns when a horizontal scale has 6 cards", () => {
+            // Arrange
+            const options = generateSorterOptions({
+                correct: cards(6),
+                layout: "horizontal",
+                variant: "scale",
+            });
+
+            // Act
+            render(<SorterEditor onChange={() => {}} {...options} />);
+
+            // Assert
+            expect(screen.getByRole("alert")).toBeInTheDocument();
+        });
+
+        it("does not warn when a horizontal timeline has 6 cards", () => {
+            // Arrange
+            const options = generateSorterOptions({
+                correct: cards(6),
+                layout: "horizontal",
+                variant: "timeline",
+            });
+
+            // Act
+            render(<SorterEditor onChange={() => {}} {...options} />);
+
+            // Assert
+            expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+        });
+
         it("does not warn when the layout is already vertical", () => {
             // Arrange
             const options = generateSorterOptions({

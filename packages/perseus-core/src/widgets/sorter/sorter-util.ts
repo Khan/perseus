@@ -1,6 +1,9 @@
 import {constrainedShuffle, type RNG, seededRNG} from "../../utils/random-util";
 
-import type {PerseusSorterWidgetOptions} from "../../data-schema";
+import type {
+    PerseusSorterWidgetOptions,
+    SorterVariant,
+} from "../../data-schema";
 
 export const SORTER_MAX_CARDS = 10;
 
@@ -14,6 +17,16 @@ export function exceedsCardLimit(correct: readonly string[]): boolean {
  * the layout is set to horizontal.
  */
 export const SORTER_MAX_HORIZONTAL_CARDS = 5;
+
+export const SORTER_TIMELINE_MIN_CARDS = 3;
+export const SORTER_TIMELINE_MAX_CARDS = 7;
+export const SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS = 4;
+
+export function getSorterMaxHorizontalCards(variant: SorterVariant): number {
+    return variant === "timeline"
+        ? SORTER_TIMELINE_MAX_CARDS
+        : SORTER_MAX_HORIZONTAL_CARDS;
+}
 
 /**
  * For details on the individual options, see the
