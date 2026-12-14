@@ -25,6 +25,7 @@ if (positionals.length !== 1) {
     );
 }
 
+// TODO(PER-4761): Use the index to generate the widget references.
 indexDeclarations(
     ts.createSourceFile(
         DATA_SCHEMA_PATH,
