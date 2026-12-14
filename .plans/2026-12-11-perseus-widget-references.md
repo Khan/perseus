@@ -12,10 +12,10 @@ PR.
 
 - The generator lives in `packages/perseus-claude-plugin/generator/`.
   `build.sh` runs it and writes its output into
-  `dist/perseus-claude-plugin/skills/perseus-widgets/`. Output is never
+  `dist/perseus-claude-plugin/skills/perseus-authoring/schema/`. Output is never
   committed.
 - Every PR is safe to land and release on its own. The hand-written
-  `skills/perseus-widgets/SKILL.md` only describes what the output contains
+  `skills/perseus-authoring/SKILL.md` only describes what the output contains
   at that point.
 - The widget coverage test lists the widgets that aren't covered yet. Each
   PR that adds coverage shrinks that list.
@@ -49,7 +49,8 @@ PR.
     - [x] Cut at `WidgetOptions.options`; describe `PerseusRenderer.widgets`
           as widget ID → `WidgetOptions`
     - [x] Emit by slicing original source text
-    - [x] Hand-written top-level `SKILL.md` points to `index.ts`
+    - [x] Hand-written `perseus-authoring` `SKILL.md` points to
+          `schema/index.ts`
     - [x] Snapshot test of the core output
 - [ ] **5. Comments**
     - [ ] Strip `//` comments
@@ -97,11 +98,9 @@ PR.
     - [ ] `input-number` is a one-line pointer to `numeric-input`
     - [ ] `PerseusBlankWidgetOptions` JSDoc says `blank` is only valid inside
           `fill-in-the-blank`
-    - [ ] Top-level `SKILL.md` tells agents never to write deprecated fields
-          in new items
+    - [ ] `perseus-authoring` SKILL.md tells agents never to write
+          deprecated fields in new items
 - [ ] **13. Docs and cleanup**
-    - [ ] `perseus-authoring` SKILL.md points to `perseus-widgets` and its
-          core `index.ts`
     - [ ] `packages/perseus-claude-plugin/README.md`: how references are
           generated and how to inspect them locally
     - [ ] `data-schema.ts` header notes that the plugin's references are
