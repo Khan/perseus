@@ -18,7 +18,8 @@ export type DeclarationIndex = ReadonlyMap<string, IndexedDeclaration>;
  * Indexes the top-level declarations of a file that must stand alone, such as
  * `data-schema.ts`.
  *
- * Throws on any import or re-export and on a name declared twice. Other
+ * Throws on any import or re-export, including an inline `import("./x")`
+ * type anywhere in the file, and on a name declared twice. Other
  * statements, such as functions and enums, are left out of the index; a
  * reference to one then fails to resolve when the generator looks it up.
  */
@@ -35,19 +36,24 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
         index.set(name, statement);
     }
 
-    for (const statement of sourceFile.statements) {
+    function rejectImports(node: ts.Node) {
         if (
-            ts.isImportDeclaration(statement) ||
-            ts.isImportEqualsDeclaration(statement) ||
-            ts.isExportDeclaration(statement)
+            ts.isImportDeclaration(node) ||
+            ts.isImportEqualsDeclaration(node) ||
+            ts.isExportDeclaration(node) ||
+            ts.isImportTypeNode(node)
         ) {
             throw new Error(
-                `${location(sourceFile, statement)}: ` +
+                `${location(sourceFile, node)}: ` +
                     `${baseName(sourceFile)} must not import or re-export ` +
                     "anything",
             );
         }
+        ts.forEachChild(node, rejectImports);
+    }
+    rejectImports(sourceFile);
 
+    for (const statement of sourceFile.statements) {
         if (
             ts.isTypeAliasDeclaration(statement) ||
             ts.isInterfaceDeclaration(statement)
