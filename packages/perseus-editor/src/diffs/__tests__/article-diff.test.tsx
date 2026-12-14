@@ -1,4 +1,3 @@
-import {Dependencies} from "@khanacademy/perseus";
 import {
     generateExpressionOptions,
     generateExpressionWidget,
@@ -7,10 +6,7 @@ import {
 import {render} from "@testing-library/react";
 import * as React from "react";
 
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "../../testing/test-dependencies";
+import {testDependenciesV2} from "../../testing/test-dependencies";
 import {registerAllWidgetsAndEditorsForTesting} from "../../util/register-all-widgets-and-editors.testutils";
 import ArticleDiff from "../article-diff";
 
@@ -19,12 +15,6 @@ import type {PerseusArticle} from "@khanacademy/perseus-core";
 describe("ArticleDiff", () => {
     beforeAll(() => {
         registerAllWidgetsAndEditorsForTesting();
-    });
-
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     afterEach(() => {

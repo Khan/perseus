@@ -1,8 +1,6 @@
 import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -26,12 +24,6 @@ const baseRayState: InteractiveGraphState = {
 const overallGraphLabel = "A ray on a coordinate plane.";
 
 describe("Ray graph screen reader", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     test("should have aria label and describedby for overall ray graph", () => {
         // Arrange
         render(<MafsGraph {...baseMafsGraphProps} state={baseRayState} />);
@@ -118,12 +110,6 @@ describe("Ray graph screen reader", () => {
 });
 
 describe("Ray graph pointLabels", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("uses custom pointLabels with the Endpoint / Through point roles", () => {
         // Arrange, Act
         render(

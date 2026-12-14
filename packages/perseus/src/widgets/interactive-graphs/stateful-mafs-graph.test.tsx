@@ -4,9 +4,6 @@ import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import React from "react";
 
-import * as Dependencies from "../../dependencies";
-import {testDependencies} from "../../testing/test-dependencies";
-
 import {initializeGraphState} from "./reducer/initialize-graph-state";
 import * as InteractiveGraphAction from "./reducer/interactive-graph-action";
 import {MOVE_POINT_IN_FIGURE} from "./reducer/interactive-graph-action";
@@ -55,9 +52,6 @@ function getBaseStatefulMafsGraphProps(): StatefulMafsGraphProps {
 describe("StatefulMafsGraph", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });

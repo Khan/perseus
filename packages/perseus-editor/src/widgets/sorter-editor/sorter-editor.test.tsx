@@ -1,4 +1,3 @@
-import {Dependencies} from "@khanacademy/perseus";
 import {
     generateSorterLegend,
     generateSorterOptions,
@@ -8,8 +7,6 @@ import {
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
-
-import {testDependencies} from "../../testing/test-dependencies";
 
 import SorterEditor from "./sorter-editor";
 
@@ -48,10 +45,6 @@ describe("sorter-editor", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("renders", async () => {

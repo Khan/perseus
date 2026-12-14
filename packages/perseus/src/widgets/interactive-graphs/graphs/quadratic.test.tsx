@@ -1,8 +1,6 @@
 import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -30,12 +28,6 @@ const baseQuadraticState: InteractiveGraphState = {
 const overallGraphLabel = "A parabola on a 4-quadrant coordinate plane.";
 
 describe("Quadratic graph screen reader", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     test.each<any>`
         case                                           | points                         | direction     | vertex             | xIntercepts        | yIntercept
         ${"default - up, y-axis vertex, 2 intercepts"} | ${[[-5, 5], [0, -5], [5, 5]]}  | ${"upward"}   | ${"on the Y-axis"} | ${[3.536, -3.536]} | ${-5}
@@ -253,12 +245,6 @@ describe("Quadratic graph screen reader", () => {
 
 // TODO(LEMS-3995, post-PR-7): route the curve SR-tree summaries through buildPointAriaLabel once new locale string keys land.
 describe("Quadratic graph pointLabels", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("uses custom pointLabels in each point's accessible name", () => {
         // Arrange, Act
         render(

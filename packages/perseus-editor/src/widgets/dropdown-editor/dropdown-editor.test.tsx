@@ -1,10 +1,7 @@
-import {Dependencies} from "@khanacademy/perseus";
 import {generateDropdownOptions} from "@khanacademy/perseus-core";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
-
-import {testDependencies} from "../../testing/test-dependencies";
 
 import DropdownEditor from "./dropdown-editor";
 
@@ -16,10 +13,6 @@ describe("dropdown-editor", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("should be possible to modify placeholder text", async () => {

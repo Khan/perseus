@@ -5,8 +5,6 @@ import {
 import {render} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -64,12 +62,6 @@ function queryCircles(figure: Element) {
 describe.each(["segment", "line", "ray"] as const)(
     "LockedLine with kind %s",
     (kind) => {
-        beforeEach(() => {
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
-        });
-
         it("draws strokes given distinct points", () => {
             // Arrange, Act
             const figure = renderLockedLine(

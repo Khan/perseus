@@ -1,9 +1,6 @@
 import $ from "jquery";
 import Raphael from "raphael";
 
-import * as Dependencies from "../dependencies";
-import {testDependencies} from "../testing/test-dependencies";
-
 import GraphUtils, {normalizeRange} from "./graphie";
 
 import type {Graphie} from "./graphie";
@@ -1011,9 +1008,6 @@ describe("Graphie drawing tools", () => {
 
     describe("label", () => {
         it("creates a span containing the text", () => {
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
             const graphie = createAndInitGraphie();
 
             const $span = graphie.label(
@@ -1027,9 +1021,6 @@ describe("Graphie drawing tools", () => {
         });
 
         it("puts the specified amount of padding around the label", () => {
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
             const graphie = createAndInitGraphie();
 
             const $span = graphie.label(
@@ -1044,9 +1035,6 @@ describe("Graphie drawing tools", () => {
         });
 
         it("defaults the padding to 7px if not specified", () => {
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
             const graphie = createAndInitGraphie();
 
             const $span = graphie.label(
@@ -1077,9 +1065,6 @@ describe("Graphie drawing tools", () => {
                     },
                 } as unknown as FontFaceSet;
                 rs.spyOn(document, "fonts", "get").mockReturnValue(fonts);
-                rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                    testDependencies,
-                );
                 const graphie = createAndInitGraphie();
 
                 // Act
@@ -1101,9 +1086,6 @@ describe("Graphie drawing tools", () => {
         });
 
         it("resets the padding to the default after each call", () => {
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
             const graphie = createAndInitGraphie();
 
             graphie.label([0, 0], "this is the text", "center", false, {

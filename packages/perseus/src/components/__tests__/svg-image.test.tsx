@@ -31,9 +31,6 @@ describe("SvgImage", () => {
 
     it("should render a spinner initially", () => {
         // Arrange
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
 
         // Act
         const {container} = render(
@@ -54,9 +51,6 @@ describe("SvgImage", () => {
 
     it("should load and render a png", () => {
         // Arrange
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
 
         // Act
         const {container} = render(
@@ -77,9 +71,6 @@ describe("SvgImage", () => {
 
     it("should load and render a normal graphie svg", async () => {
         // Arrange
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
 
         // Act
         const {container} = render(
@@ -169,9 +160,6 @@ describe("SvgImage", () => {
                 });
 
         beforeEach(() => {
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
             // The <img> never finishes loading, so imageLoaded stays false
             // for the whole test while the label data is already loaded.
             unmockImageLoading();
@@ -260,9 +248,6 @@ describe("SvgImage", () => {
 
         it("should have default label size when no scale is provided", () => {
             // Arrange
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
             rs.spyOn(GraphieUtils, "loadGraphie").mockImplementation(
                 (url, onDataLoaded) => {
                     onDataLoaded(
@@ -309,9 +294,6 @@ describe("SvgImage", () => {
             "should have scaled label size when scale is %s",
             (scale, expectedFontSize) => {
                 // Arrange
-                rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                    testDependencies,
-                );
                 rs.spyOn(GraphieUtils, "loadGraphie").mockImplementation(
                     (url, onDataLoaded) => {
                         onDataLoaded(
@@ -353,9 +335,6 @@ describe("SvgImage", () => {
 
         it("should have default label padding when no scale is provided", () => {
             // Arrange
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
             rs.spyOn(GraphieUtils, "loadGraphie").mockImplementation(
                 (url, onDataLoaded) => {
                     onDataLoaded(
@@ -401,9 +380,6 @@ describe("SvgImage", () => {
             "should have scaled label padding when scale is %s",
             (scale, expectedPadding) => {
                 // Arrange
-                rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                    testDependencies,
-                );
                 rs.spyOn(GraphieUtils, "loadGraphie").mockImplementation(
                     (url, onDataLoaded) => {
                         onDataLoaded(
@@ -447,9 +423,6 @@ describe("SvgImage", () => {
     describe("infinite loop prevention", () => {
         it("should only call loadGraphie once even if component re-renders during loading", () => {
             // Arrange
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
 
             const loadGraphieSpy = rs.spyOn(GraphieUtils, "loadGraphie");
 
@@ -487,9 +460,6 @@ describe("SvgImage", () => {
 
         it("should reset loading flag when src changes", () => {
             // Arrange
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
 
             const loadGraphieSpy = rs.spyOn(GraphieUtils, "loadGraphie");
 
@@ -517,9 +487,6 @@ describe("SvgImage", () => {
 
         it("should allow loadGraphie to be called again after loading completes", () => {
             // Arrange
-            rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-                testDependencies,
-            );
 
             const loadGraphieSpy = rs.spyOn(GraphieUtils, "loadGraphie");
 

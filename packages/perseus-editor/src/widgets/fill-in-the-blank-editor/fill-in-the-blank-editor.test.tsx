@@ -1,4 +1,4 @@
-import {ApiOptions, Dependencies} from "@khanacademy/perseus";
+import {ApiOptions} from "@khanacademy/perseus";
 import {
     generateBlankWidget,
     generateFillInTheBlankOptions,
@@ -9,7 +9,6 @@ import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
 import {getFeatureFlags} from "../../testing/feature-flags-util";
-import {testDependencies} from "../../testing/test-dependencies";
 import {registerAllWidgetsAndEditorsForTesting} from "../../util/register-all-widgets-and-editors.testutils";
 import * as WidgetEditorRegistry from "../../widget-editor-registry";
 
@@ -85,9 +84,6 @@ describe("fill-in-the-blank-editor", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     // TODO(LEMS-4396): clean up feature flag

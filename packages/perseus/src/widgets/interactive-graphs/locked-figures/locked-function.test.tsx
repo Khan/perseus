@@ -1,8 +1,6 @@
 import {render} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -24,12 +22,6 @@ const baseLockedFunctionProps = {
 } satisfies LockedFunctionType;
 
 describe("LockedFunction", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     test("calls clampedDomain with the x range correct arguments when in x direction", () => {
         // Arrange
         const clampSpy = rs.spyOn(Utils, "clampDomain");

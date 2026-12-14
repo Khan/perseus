@@ -108,10 +108,12 @@ For any React work, apply the `react` skill (`.agents/skills/react/`).
   Prefer verbs like `returns`, `renders`, `disables`, `throws` over vague phrases like "should handle".
   A failing test title should tell you which requirement broke without reading the test body.
   ❌ `"should handle empty input"` → ✅ `"returns null when input is empty"`
-- `renderQuestion`, `renderItem` and `renderArticle` set up test
+- Tests in `perseus` and `perseus-editor` get `testDependencies` from a
+  global setup file (`config/test/rstest/perseus-dependencies.ts`), and
+  `renderQuestion`, `renderItem` and `renderArticle` also provide the V2
   dependencies. Spy on `Dependencies.getDependencies` / `useDependencies` only
-  to override a dependency the test depends on, or when rendering without
-  these helpers.
+  to override a dependency the test depends on, never just to supply the
+  defaults.
 - Test Perseus's behavior, not the libraries it wraps (e.g. Wonder Blocks
   components). One assertion that a wrapped component did its job is enough.
 

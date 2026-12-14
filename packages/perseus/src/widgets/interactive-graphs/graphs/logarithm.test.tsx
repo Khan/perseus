@@ -1,8 +1,6 @@
 import {render, screen} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {getBaseMafsGraphPropsForTests} from "../graph.testutils";
 import {MafsGraph} from "../mafs-graph";
 
@@ -39,12 +37,6 @@ function renderLogarithmGraph(overrides?: Partial<LogarithmGraphState>) {
 }
 
 describe("Logarithm graph screen reader", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("has the correct aria-label on the graph element", () => {
         // Arrange, Act
         renderLogarithmGraph();
@@ -257,12 +249,6 @@ describe("Logarithm graph screen reader", () => {
 
 // TODO(LEMS-3995, post-PR-7): route the curve SR-tree summaries through buildPointAriaLabel once new locale string keys land.
 describe("Logarithm graph pointLabels", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("uses custom pointLabels in each point's accessible name", () => {
         // Arrange, Act
         renderLogarithmGraph({pointLabels: ["A", "B"]});

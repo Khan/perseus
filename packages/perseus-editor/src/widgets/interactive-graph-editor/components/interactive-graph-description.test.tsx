@@ -1,10 +1,7 @@
-import {Dependencies} from "@khanacademy/perseus";
 import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
-
-import {testDependencies} from "../../../testing/test-dependencies";
 
 import InteractiveGraphDescription from "./interactive-graph-description";
 
@@ -22,9 +19,6 @@ describe("InteractiveGraphSettings", () => {
     let userEvent: UserEvent;
     beforeEach(() => {
         userEvent = userEventForFakeTimers();
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("renders", () => {

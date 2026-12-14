@@ -15,12 +15,8 @@ import {
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
-import * as Dependencies from "../../dependencies";
 import WrappedServerItemRenderer from "../../server-item-renderer";
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "../../testing/test-dependencies";
+import {testDependenciesV2} from "../../testing/test-dependencies";
 import {registerWidget} from "../../widgets";
 
 import ExpressionExport from "./expression";
@@ -89,10 +85,6 @@ describe("expression mobile", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     afterEach(() => {

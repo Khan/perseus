@@ -7,9 +7,7 @@ import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
 import {ApiOptions} from "../../../perseus-api";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {containerSizeClass} from "../../../util/sizing-utils";
 import Radio from "../radio-widget";
 
@@ -101,9 +99,6 @@ describe("Radio widget", () => {
     let userEvent: ReturnType<typeof userEventLib.setup>;
 
     beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
@@ -167,12 +162,6 @@ describe("Radio widget", () => {
 });
 
 describe("required state", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("labels the choices as required when scorable and interactive", () => {
         // Arrange, Act
         render(<Radio {...getBaseProps({isScorable: true})} />);

@@ -31,9 +31,6 @@ describe("EditorPage", () => {
             advanceTimers: rs.advanceTimersByTime,
         });
 
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
         Dependencies.setDependencies(testDependencies);
     });
 

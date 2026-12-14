@@ -6,10 +6,7 @@ import React from "react";
 import invariant from "tiny-invariant";
 
 import * as Dependencies from "../../dependencies";
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "../../testing/test-dependencies";
+import {testDependenciesV2} from "../../testing/test-dependencies";
 
 import {getBaseMafsGraphPropsForTests} from "./graph.testutils";
 import {MafsGraph} from "./mafs-graph";
@@ -73,9 +70,6 @@ describe("MafsGraph", () => {
         userEvent = userEventLib.setup({
             advanceTimers: rs.advanceTimersByTime,
         });
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
     });
 
     it("renders", () => {
@@ -1513,12 +1507,6 @@ describe("MafsGraph", () => {
 });
 
 describe("keyboard interaction invitation", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     const unlimitedPolygonState: InteractiveGraphState = {
         type: "polygon",
         numSides: "unlimited",

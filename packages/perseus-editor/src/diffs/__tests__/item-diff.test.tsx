@@ -1,4 +1,3 @@
-import {Dependencies} from "@khanacademy/perseus";
 import {
     generateImageOptions,
     generateImageWidget,
@@ -11,10 +10,7 @@ import {act, render, screen} from "@testing-library/react";
 import * as React from "react";
 
 import {mockImageLoading} from "../../testing/image-loader-utils";
-import {
-    testDependencies,
-    testDependenciesV2,
-} from "../../testing/test-dependencies";
+import {testDependenciesV2} from "../../testing/test-dependencies";
 import {registerAllWidgetsAndEditorsForTesting} from "../../util/register-all-widgets-and-editors.testutils";
 import ItemDiff from "../item-diff";
 
@@ -26,9 +22,6 @@ describe("ItemDiff", () => {
     });
 
     beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
         unmockImageLoading = mockImageLoading();
     });
 

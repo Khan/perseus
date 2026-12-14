@@ -2,17 +2,9 @@ import {RenderStateRoot} from "@khanacademy/wonder-blocks-core";
 import {render} from "@testing-library/react";
 import * as React from "react";
 
-import * as Dependencies from "../../../dependencies";
-import {testDependencies} from "../../../testing/test-dependencies";
 import {AnswerPill} from "../answer-pill";
 
 describe("AnswerPill", () => {
-    beforeEach(() => {
-        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
-            testDependencies,
-        );
-    });
-
     it("should display the correct answer string when there is only one selected answer", () => {
         const selectedAnswers = ["Answer 1"];
         const screen = render(
