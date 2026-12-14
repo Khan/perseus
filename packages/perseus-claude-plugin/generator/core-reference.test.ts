@@ -73,6 +73,7 @@ const SCHEMA = [
     "export type PerseusItem = {",
     "    question: PerseusRenderer;",
     "    hints: Hint[];",
+    "    // TODO: Remove the `| undefined` once the parser never returns it.",
     "    answerArea?: PerseusAnswerArea;",
     "};",
     "",
@@ -136,6 +137,25 @@ describe("generateCoreReference", () => {
           };
           "
         `);
+    });
+
+    it("emits no // comments from the real schema", () => {
+        // Arrange
+        const dataSchemaPath = path.join(
+            ancesdir(import.meta.dirname, "pnpm-workspace.yaml"),
+            "packages/perseus-core/src/data-schema.ts",
+        );
+        const headerLines = 2;
+
+        // Act
+        const lines = coreReference(fs.readFileSync(dataSchemaPath, "utf8"))
+            .split("\n")
+            .slice(headerLines);
+
+        // Assert
+        expect(lines.filter((line) => line.trim().startsWith("//"))).toEqual(
+            [],
+        );
     });
 
     it("emits declarations that type-check on their own, from the real schema", () => {

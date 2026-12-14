@@ -52,9 +52,9 @@ PR.
     - [x] Hand-written `perseus-authoring` `SKILL.md` points to
           `schema/index.ts`
     - [x] Snapshot test of the core output
-- [ ] **5. Comments**
-    - [ ] Strip `//` comments
-    - [ ] Keep all JSDoc and every `@deprecated` field
+- [x] **5. Comments**
+    - [x] Strip `//` comments
+    - [x] Keep all JSDoc and every `@deprecated` field
 - [ ] **6. Widget options types**
     - [ ] Read widget type → options type from `PerseusWidgetTypes`
     - [ ] Emit `<widget>/index.ts` for widgets with no nested renderer
