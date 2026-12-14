@@ -51,6 +51,8 @@ describe("indexDeclarations", () => {
         ['import keypad from "./keypad";'],
         ['export {KeypadKey} from "./keypad";'],
         ['export * from "./keypad";'],
+        ['type B = import("./keypad").KeypadKey;'],
+        ['type B = {key: typeof import("./keypad")};'],
     ])("throws on an import or re-export: %s", (statement) => {
         // Arrange
         const sourceFile = parse(`type A = string;\n${statement}`);
