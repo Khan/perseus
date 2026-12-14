@@ -34,6 +34,15 @@ import type {GraphDimensions} from "../types";
  */
 const LABEL_OFFSET_PX = 10;
 
+/* NOTE ABOUT EXPORTS:
+ * Callers use `getAutoLabelPlacements`; it is the only entry point this
+ * module is meant to be driven through. The other exports below are here so
+ * their own behavior can be tested directly — placement composes them into a
+ * single scored result, which makes each one's contribution hard to pin down
+ * from the outside. Treat them as internal: nothing outside this module and
+ * its tests should import them.
+ */
+
 /**
  * Adjusts a label's offset so the label stays within the graph, moving it to
  * the other side of its point depending upon which graph edge is breached.
@@ -49,7 +58,7 @@ const LABEL_OFFSET_PX = 10;
  * Uses the label's real dimensions, so it reacts to how wide the text renders
  * rather than guessing from the point's coordinate.
  */
-function fitOffsetWithinGraph(
+export function fitOffsetWithinGraph(
     pointPx: [number, number],
     offsetPx: [number, number],
     size: LabelSize,
@@ -83,7 +92,7 @@ function fitOffsetWithinGraph(
     return [horizontalOffset, verticalOffset];
 }
 
-function getCandidates(
+export function getCandidates(
     label: LabelToPlacePx,
     referencePointPx: [number, number],
     graphInfo: AutoLabelGraphInfo,
@@ -206,7 +215,7 @@ function getCandidates(
  * pushed up and to the right, which is clear of the tick numbers on both axes
  * when the reference is the origin.
  */
-function getLabelOffsetInPixels(
+export function getLabelOffsetInPixels(
     pointPx: [number, number],
     referencePointPx: [number, number],
 ): [number, number] {
@@ -297,7 +306,7 @@ function getPerpendicularCandidate(
  * excludes the origin — or puts it right on an edge — has no such center, so
  * the middle of the visible area stands in for it.
  */
-function getReferencePointInPixels(
+export function getReferencePointInPixels(
     graphInfo: AutoLabelGraphInfo,
 ): [number, number] {
     const [[xMin, xMax], [yMin, yMax]] = graphInfo.range;
@@ -319,7 +328,7 @@ function getReferencePointInPixels(
  * strip to its left. Both start at the outer edge of the tick marks, which
  * overhang the axis line itself.
  */
-function getTickZones(graphInfo: AutoLabelGraphInfo): Rect[] {
+export function getTickZones(graphInfo: AutoLabelGraphInfo): Rect[] {
     // Half a tick mark. Ticks are centered on their axis, so they stick out by
     // this much on the far side, and the zones start there rather than at the
     // axis itself.
@@ -363,7 +372,7 @@ function getTickZones(graphInfo: AutoLabelGraphInfo): Rect[] {
  * The tick values are known from the range and step, so the widest can be
  * worked out arithmetically — no text measurement needed.
  */
-function getYTickZoneWidth(graphInfo: AutoLabelGraphInfo): number {
+export function getYTickZoneWidth(graphInfo: AutoLabelGraphInfo): number {
     // Derived from measurements of the rendered ticks: a positive single digit
     // occupies 27px, each additional digit adds 6px, and a minus sign adds
     // 5px. A decimal point or comma is narrower, adding half what a digit
@@ -408,7 +417,7 @@ function getYTickZoneWidth(graphInfo: AutoLabelGraphInfo): number {
  * render when the markings include axes, and then only for the axes
  * `showAxisTicks` enables.
  */
-function hasTickLabels(
+export function hasTickLabels(
     graphInfo: AutoLabelGraphInfo,
     axis: "x" | "y",
 ): boolean {
@@ -429,7 +438,7 @@ function labelClearance(size: LabelSize): number {
 
 // The unit vector at right angles to a segment. A zero-length segment has no
 // direction to turn from, so it reports straight up.
-function perpendicularTo([a, b]: Segment): [number, number] {
+export function perpendicularTo([a, b]: Segment): [number, number] {
     const dx = b[X] - a[X];
     const dy = b[Y] - a[Y];
     const length = Math.hypot(dx, dy);
@@ -457,7 +466,7 @@ function rectToBox(rect: Rect): Box {
  * stays on a comparable scale to the overlap terms, all of which are
  * normalized by the same area.
  */
-function getCandidateCost(
+export function getCandidateCost(
     candidateRect: Rect,
     label: LabelToPlacePx,
     idealRect: Rect,
@@ -618,7 +627,7 @@ function getCandidateCost(
  * line — has stroke running past it on both sides, and that stroke is a real
  * obstacle, so the whole line is measured.
  */
-function strokeDistanceIgnoringAnchor(
+export function strokeDistanceIgnoringAnchor(
     segment: SegmentObstacle,
     box: Box,
     anchorPx: [number, number],
