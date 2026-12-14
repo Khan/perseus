@@ -59,6 +59,9 @@ PR.
     - [ ] Read widget type → options type from `PerseusWidgetTypes`
     - [ ] Emit `<widget>/index.ts` for widgets with no nested renderer
     - [ ] Stub `<widget>/SKILL.md` pointing to its `index.ts`
+    - [ ] `perseus-authoring` SKILL.md: look up a widget's options in
+          `schema/<widget>/index.ts`, replacing the line that says to copy
+          options from an existing item
     - [ ] Coverage test, with the not-yet-covered widgets listed
 - [ ] **7. Stop at `PerseusRenderer`**
     - [ ] Leave any field typed as (or containing) `PerseusRenderer` as that
