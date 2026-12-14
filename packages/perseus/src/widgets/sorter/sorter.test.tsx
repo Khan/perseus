@@ -14,6 +14,8 @@ import {userEvent as userEventLib} from "@testing-library/user-event";
 
 import {renderQuestion} from "../../__testutils__/render-question";
 
+import {generateTimelineQuestion} from "./sorter.testdata";
+
 import type {PerseusRenderer, SorterLegend} from "@khanacademy/perseus-core";
 import type {UserEvent} from "@testing-library/user-event";
 
@@ -489,6 +491,116 @@ describe("new sorter widget", () => {
             // Assert
             expect(screen.queryByTestId("legend-bar")).not.toBeInTheDocument();
             expect(screen.queryByText("Lowest")).not.toBeInTheDocument();
+        });
+    });
+
+    describe("timeline", () => {
+        it("names the list of blanks with the legend's aria label", () => {
+            // Arrange, Act
+            renderQuestion(
+                generateTimelineQuestion(3, {
+                    legend: {ariaLabel: "Events, from 1944 to 1946"},
+                }),
+            );
+
+            // Assert
+            expect(
+                screen.getByRole("list", {name: "Events, from 1944 to 1946"}),
+            ).toBeInTheDocument();
+        });
+
+        it("renders the blanks in blank order", async () => {
+            // Arrange
+            renderQuestion(generateTimelineQuestion(3));
+
+            // Act
+            await moveTileToBlank(userEvent, "Yalta Conference", 1);
+            await moveTileToBlank(userEvent, "Normandy invasion", 3);
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            expect(items).toHaveLength(3);
+            expect(
+                within(items[0]).getByRole("button", {
+                    name: "Yalta Conference",
+                }),
+            ).toBeVisible();
+            expect(
+                within(items[2]).getByRole("button", {
+                    name: "Normandy invasion",
+                }),
+            ).toBeVisible();
+        });
+
+        it("places every blank above the line when the legend is below", () => {
+            // Arrange, Act
+            renderQuestion(
+                generateTimelineQuestion(4, {legend: {position: "below"}}),
+            );
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            items.forEach((item) => expect(item).toHaveClass("above"));
+        });
+
+        it("places every blank below the line when the legend is above", () => {
+            // Arrange, Act
+            renderQuestion(
+                generateTimelineQuestion(4, {legend: {position: "above"}}),
+            );
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            items.forEach((item) => expect(item).toHaveClass("below"));
+        });
+
+        it("renders the legend labels", () => {
+            // Arrange, Act
+            renderQuestion(
+                generateTimelineQuestion(3, {
+                    legend: {startLabel: "1944", endLabel: "1946"},
+                }),
+            );
+
+            // Assert
+            expect(screen.getByText("1944")).toBeInTheDocument();
+            expect(screen.getByText("1946")).toBeInTheDocument();
+        });
+
+        it("renders a horizontal legend bar", () => {
+            // Arrange, Act
+            renderQuestion(generateTimelineQuestion(3));
+
+            // Assert
+            expect(screen.getByTestId("legend-bar")).toHaveAttribute(
+                "data-orientation",
+                "horizontal",
+            );
+        });
+
+        it("renders the scale layout when the timeline has no legend", () => {
+            // Arrange
+            const options = generateSorterOptions({
+                variant: "timeline",
+                layout: "horizontal",
+                correct: ["Apple", "Banana", "Cherry"],
+                legend: undefined,
+            });
+
+            // Act
+            renderQuestion(
+                generateTestPerseusRenderer({
+                    content: "[[☃ sorter 1]]",
+                    widgets: {"sorter 1": generateSorterWidget({options})},
+                }),
+            );
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            items.forEach((item) => {
+                expect(item).not.toHaveClass("above");
+                expect(item).toHaveClass("blankItem");
+            });
         });
     });
 

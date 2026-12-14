@@ -22,6 +22,8 @@ import {getPromptJSON as _getPromptJSON} from "../../widget-ai-utils/sorter/sort
 import {LegendBar} from "./legend/legend-bar/legend-bar";
 import {LegendLabel} from "./legend/legend-label/legend-label";
 import styles from "./sorter.module.css";
+import {TimelineAnswerZone} from "./timeline/timeline-answer-zone";
+import {getTimelineLayout} from "./timeline/timeline-layout";
 import {useIsNarrow} from "./use-is-narrow";
 
 import type {MoveTarget} from "../../components/drag-and-drop/dnd-action-menu";
@@ -184,55 +186,67 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
         isTileInBank(placements, tileId, 1),
     );
 
-    const blankList = (
-        <ol
-            aria-label={legend?.ariaLabel}
-            className={classNames(
-                styles.blanks,
-                layout === "vertical" && styles.vertical,
-            )}
-        >
-            {blankIds.map((blankId) => {
-                const tileId = placements[blankId];
-                return (
-                    <li key={blankId} className={styles.blankItem}>
-                        <BlankComponent
-                            blankId={blankId}
-                            displayType="normal"
-                            className={styles.blank}
-                        >
-                            {tileId != null && (
-                                <AnswerTile
-                                    tileId={tileId}
-                                    fromBlankId={blankId}
-                                    content={getTileContent(tileId)}
-                                    label={getTileLabel(tileId)}
-                                    moveTargets={getMoveTargets(blankId)}
-                                    onMove={(targetId) =>
-                                        handleMove(
-                                            {tileId, fromBlankId: blankId},
-                                            targetId,
-                                        )
-                                    }
-                                    clearFromLabel={getBlankLabel(blankId)}
-                                    onClear={() => handleClear(blankId)}
-                                    menuRef={placedMenuRef(blankId)}
-                                    fillsBlank={true}
-                                />
-                            )}
-                        </BlankComponent>
-                    </li>
-                );
-            })}
-        </ol>
-    );
+    const blanks = blankIds.map((blankId) => {
+        const tileId = placements[blankId];
+        return (
+            <BlankComponent
+                key={blankId}
+                blankId={blankId}
+                displayType="normal"
+                className={styles.blank}
+            >
+                {tileId != null && (
+                    <AnswerTile
+                        tileId={tileId}
+                        fromBlankId={blankId}
+                        content={getTileContent(tileId)}
+                        label={getTileLabel(tileId)}
+                        moveTargets={getMoveTargets(blankId)}
+                        onMove={(targetId) =>
+                            handleMove({tileId, fromBlankId: blankId}, targetId)
+                        }
+                        clearFromLabel={getBlankLabel(blankId)}
+                        onClear={() => handleClear(blankId)}
+                        menuRef={placedMenuRef(blankId)}
+                        fillsBlank={true}
+                    />
+                )}
+            </BlankComponent>
+        );
+    });
+
+    const timelineLayout = getTimelineLayout({
+        count: options.correct.length,
+        layout: options.layout,
+    });
+
+    const answerZone =
+        options.variant === "timeline" &&
+        legend != null &&
+        timelineLayout === "single-row" ? (
+            <TimelineAnswerZone legend={legend} blanks={blanks} />
+        ) : (
+            <AnswerZone legend={legend} layout={layout}>
+                <ol
+                    aria-label={legend?.ariaLabel}
+                    className={classNames(
+                        styles.blanks,
+                        layout === "vertical" && styles.vertical,
+                    )}
+                >
+                    {blanks.map((blank) => (
+                        <li key={blank.key} className={styles.blankItem}>
+                            {blank}
+                        </li>
+                    ))}
+                </ol>
+            </AnswerZone>
+        );
 
     return (
         <PerseusDndProvider onDragEnd={handleDragEnd}>
             <div ref={sorterRef} className={styles.sorter}>
-                <AnswerZone legend={legend} layout={layout}>
-                    {blankList}
-                </AnswerZone>
+                {answerZone}
                 <ChoiceBank label={tempDndStrings.choices}>
                     {bankTiles.map((tileId, index) => (
                         <AnswerTile

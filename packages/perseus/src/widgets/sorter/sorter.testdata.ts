@@ -1,11 +1,17 @@
 import {
+    generateSorterLegend,
     generateSorterOptions,
     generateSorterWidget,
     generateTestPerseusItem,
     generateTestPerseusRenderer,
 } from "@khanacademy/perseus-core";
 
-import type {PerseusItem, PerseusRenderer} from "@khanacademy/perseus-core";
+import type {
+    PerseusItem,
+    PerseusRenderer,
+    PerseusSorterWidgetOptions,
+    SorterLegend,
+} from "@khanacademy/perseus-core";
 
 export const basicQuestion: PerseusRenderer = {
     content: "[[\u2603 sorter 1]]",
@@ -107,3 +113,42 @@ export const longTextWithTeX: PerseusItem = generateTestPerseusItem({
         },
     }),
 });
+
+const timelineEvents = [
+    "Normandy invasion",
+    "Battle of the Bulge",
+    "Yalta Conference",
+    "Germany surrenders",
+    "Atom bombs dropped",
+    "Japan surrenders",
+    "Nuremberg trials begin",
+];
+
+export function generateTimelineQuestion(
+    count: number,
+    overrides?: Partial<Omit<PerseusSorterWidgetOptions, "legend">> & {
+        legend?: Partial<SorterLegend>;
+    },
+): PerseusRenderer {
+    const {legend, ...rest} = overrides ?? {};
+    const options = generateSorterOptions({
+        variant: "timeline",
+        layout: "horizontal",
+        correct: timelineEvents.slice(0, count),
+        legend: generateSorterLegend({
+            startCap: "bar",
+            endCap: "bar",
+            startLabel: "1944",
+            endLabel: "1946",
+            ariaLabel: "Events, from 1944 at the start to 1946 at the end",
+            position: "below",
+            ...legend,
+        }),
+        ...rest,
+    });
+
+    return generateTestPerseusRenderer({
+        content: "Put the events in the order they happened. [[☃ sorter 1]]",
+        widgets: {"sorter 1": generateSorterWidget({options})},
+    });
+}

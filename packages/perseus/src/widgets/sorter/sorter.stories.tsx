@@ -11,6 +11,7 @@ import {articleDecorator} from "../__testutils__/story-decorators";
 
 import {
     basicQuestion,
+    generateTimelineQuestion,
     longTextWithTeX,
     simpleTexQuestion,
     texQuestion,
@@ -72,6 +73,28 @@ export const SimpleTexInArticle: Story = {
     decorators: [articleDecorator],
     args: {
         item: generateTestPerseusItem({question: simpleTexQuestion}),
+    },
+};
+
+export const Timeline3: Story = {
+    args: {
+        item: generateTestPerseusItem({question: generateTimelineQuestion(3)}),
+    },
+};
+
+export const Timeline4: Story = {
+    args: {
+        item: generateTestPerseusItem({question: generateTimelineQuestion(4)}),
+    },
+};
+
+export const TimelineLegendAbove: Story = {
+    args: {
+        item: generateTestPerseusItem({
+            question: generateTimelineQuestion(4, {
+                legend: {position: "above"},
+            }),
+        }),
     },
 };
 
