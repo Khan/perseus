@@ -33,35 +33,47 @@ describe("sourceTextWithoutComments", () => {
 
     it("removes a // comment after code, with the spaces before it", () => {
         // Arrange
-        const source = "type A = {\n    a: string; // the name\n};";
+        const source = ["type A = {", "    a: string; // the name", "};"].join(
+            "\n",
+        );
 
         // Act
         const result = textOf(source);
 
         // Assert
-        expect(result).toBe("type A = {\n    a: string;\n};");
+        expect(result).toBe(["type A = {", "    a: string;", "};"].join("\n"));
     });
 
     it("removes a // comment before a closing brace", () => {
         // Arrange
-        const source = "type A = {\n    a: string;\n    // b: number;\n};";
+        const source = [
+            "type A = {",
+            "    a: string;",
+            "    // b: number;",
+            "};",
+        ].join("\n");
 
         // Act
         const result = textOf(source);
 
         // Assert
-        expect(result).toBe("type A = {\n    a: string;\n};");
+        expect(result).toBe(["type A = {", "    a: string;", "};"].join("\n"));
     });
 
     it("removes a block comment that isn't JSDoc", () => {
         // Arrange
-        const source = "type A = {\n    /* old */\n    a: string;\n};";
+        const source = [
+            "type A = {",
+            "    /* old */",
+            "    a: string;",
+            "};",
+        ].join("\n");
 
         // Act
         const result = textOf(source);
 
         // Assert
-        expect(result).toBe("type A = {\n    a: string;\n};");
+        expect(result).toBe(["type A = {", "    a: string;", "};"].join("\n"));
     });
 
     it("keeps JSDoc on the declaration and on its members", () => {
@@ -133,6 +145,8 @@ describe("sourceTextWithoutComments", () => {
         const result = textOf(source);
 
         // Assert
-        expect(result).toBe("/** The shape. */\ntype A = string;");
+        expect(result).toBe(
+            ["/** The shape. */", "type A = string;"].join("\n"),
+        );
     });
 });
