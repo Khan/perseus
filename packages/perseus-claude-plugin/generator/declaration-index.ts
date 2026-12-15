@@ -89,13 +89,20 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
 /**
  * Returns the statements that declare the given names, each once, in the order
  * of the first name that refers to it. A `const` statement that declares
- * several names is returned once. Every name must be in the index.
+ * several names is returned once. Throws on a name that isn't in the index.
  */
 export function statementsDeclaring(
     index: DeclarationIndex,
     names: ReadonlyArray<string>,
 ): IndexedDeclaration[] {
-    return [...new Set(names.map((name) => index.get(name)!))];
+    const statements = names.map((name) => {
+        const statement = index.get(name);
+        if (statement == null) {
+            throw new Error(`"${name}" isn't in the declaration index`);
+        }
+        return statement;
+    });
+    return [...new Set(statements)];
 }
 
 function baseName(sourceFile: ts.SourceFile): string {
