@@ -27,6 +27,9 @@ import type {
 
 const MARKER_SIZE = 28;
 const PILL_FONT_SIZE = 16;
+// The height of the box that centres a pill on its dot: more than any
+// pill's, so it never limits one.
+const PILL_BOX_HEIGHT = 200;
 
 /**
  * The label image widget: an image with dots on it. Tapping a dot opens a
@@ -313,11 +316,15 @@ const useStyles = createThemedStyles((colors) => ({
         elevation: 3,
     },
     check: {color: colors.knockout, fontWeight: "bold", fontSize: 14},
-    // No width: a zero width squeezed the pill's answers to nothing on iOS
-    // and Android, where text wraps to its container's width.
+    // On iOS and Android, text is clipped to the size its container allows,
+    // so a zero-size box here squeezes the pill's answers to nothing (the
+    // web lets them overflow instead). The box has no width, so it's as
+    // wide as the pill, and a height that fits any answer, centred on the
+    // dot.
     pillAnchor: {
         position: "absolute",
-        height: 0,
+        height: PILL_BOX_HEIGHT,
+        marginTop: -PILL_BOX_HEIGHT / 2,
         flexDirection: "row",
         alignItems: "center",
     },

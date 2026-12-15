@@ -99,15 +99,17 @@ describe("label image widget", () => {
         await fireEvent.press(choice(0));
 
         // Assert
-        // A set width squeezes the answers on iOS and Android, where text
-        // wraps to its container's width; the web lets it overflow.
+        // A zero width or height squeezes the answers on iOS and Android,
+        // where text is clipped to its container; the web lets it overflow.
         // The pill is hidden from screen readers, which hear the answers
         // from the dot.
         const answers = screen.getByTestId(
             "label-image-label-image 1-marker-1-answers",
             {includeHiddenElements: true},
         );
-        expect(StyleSheet.flatten(answers.props.style).width).toBeUndefined();
+        const style = StyleSheet.flatten(answers.props.style);
+        expect(style.width).toBeUndefined();
+        expect(style.height).toBeGreaterThan(0);
     });
 
     it("replaces the answer of a single-answer dot", async () => {
