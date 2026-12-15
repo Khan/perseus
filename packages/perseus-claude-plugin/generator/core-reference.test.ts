@@ -147,4 +147,23 @@ describe("generateCoreReference", () => {
         // Assert
         expect(errors).toEqual([]);
     });
+
+    it("declares the core types and the widget map, from the real schema", () => {
+        // Arrange, Act
+        const result = coreReference(fs.readFileSync(DATA_SCHEMA_PATH, "utf8"));
+        const declared = [
+            ...result.matchAll(/^export (?:type|interface|const) (\w+)/gm),
+        ].map((match) => match[1]);
+
+        // Assert
+        expect(declared).toEqual(
+            expect.arrayContaining([
+                "PerseusItem",
+                "PerseusArticle",
+                "PerseusRenderer",
+                "PerseusWidgetsMap",
+                "WidgetOptions",
+            ]),
+        );
+    });
 });
