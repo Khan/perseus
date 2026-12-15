@@ -102,7 +102,7 @@ describe("sorter-editor", () => {
 
     describe("layout warning", () => {
         const warningText =
-            "A scale sorter with more than " +
+            "A scale Sorter with more than " +
             `${SORTER_SCALE_MAX_HORIZONTAL_CARDS} options will display ` +
             "vertically, even if the layout is set to horizontal.";
 
