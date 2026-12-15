@@ -76,15 +76,13 @@ export const SimpleTexInArticle: Story = {
     },
 };
 
-export const Timeline3: Story = {
+export const TimelineLegendBelow: Story = {
     args: {
-        item: generateTestPerseusItem({question: generateTimelineQuestion(3)}),
-    },
-};
-
-export const Timeline4: Story = {
-    args: {
-        item: generateTestPerseusItem({question: generateTimelineQuestion(4)}),
+        item: generateTestPerseusItem({
+            question: generateTimelineQuestion(4, {
+                legend: {position: "below"},
+            }),
+        }),
     },
 };
 

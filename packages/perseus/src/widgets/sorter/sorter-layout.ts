@@ -2,18 +2,23 @@ import {getSorterMaxHorizontalCards} from "@khanacademy/perseus-core";
 
 import type {PerseusSorterWidgetOptions} from "@khanacademy/perseus-core";
 
-export type TimelineLayout = "single-row" | "vertical";
+export type SorterLayout = "single-row" | "vertical";
 
-export function getTimelineLayout({
-    count,
+export function getSorterLayout({
+    variant,
     layout,
+    count,
+    isNarrow,
 }: {
-    count: number;
+    variant: PerseusSorterWidgetOptions["variant"];
     layout: PerseusSorterWidgetOptions["layout"];
-}): TimelineLayout {
+    count: number;
+    isNarrow: boolean;
+}): SorterLayout {
     if (
         layout === "vertical" ||
-        count > getSorterMaxHorizontalCards("timeline")
+        count > getSorterMaxHorizontalCards(variant) ||
+        isNarrow
     ) {
         return "vertical";
     }
