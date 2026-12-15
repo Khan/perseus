@@ -17698,7 +17698,9 @@ table: [[☃ table 1]]
             </g>
           </g>
         </svg>
-        Style warnings
+        <span>
+          Style warnings
+        </span>
       </button>
     </div>
   </div>

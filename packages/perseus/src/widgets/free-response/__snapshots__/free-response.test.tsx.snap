@@ -72,7 +72,9 @@ exports[`free-response widget > should snapshot > first render 1`] = `
                 <p
                   style="color: var(--wb-semanticColor-core-foreground-neutral-default); font-size: var(--wb-font-body-size-small); margin: 0px;"
                 >
-                  0 / 500 Characters
+                  <span>
+                    0 / 500 Characters
+                  </span>
                 </p>
               </div>
               <div
@@ -162,7 +164,9 @@ exports[`free-response widget > should snapshot on mobile > first mobile render 
                 <p
                   style="color: var(--wb-semanticColor-core-foreground-neutral-default); font-size: var(--wb-font-body-size-small); margin: 0px;"
                 >
-                  0 / 500 Characters
+                  <span>
+                    0 / 500 Characters
+                  </span>
                 </p>
               </div>
               <div
