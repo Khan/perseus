@@ -141,14 +141,10 @@ describe("generateCoreReference", () => {
 
     it("emits no // comments from the real schema", () => {
         // Arrange
-        const dataSchemaPath = path.join(
-            ancesdir(import.meta.dirname, "pnpm-workspace.yaml"),
-            "packages/perseus-core/src/data-schema.ts",
-        );
         const headerLines = 2;
 
         // Act
-        const lines = coreReference(fs.readFileSync(dataSchemaPath, "utf8"))
+        const lines = coreReference(fs.readFileSync(DATA_SCHEMA_PATH, "utf8"))
             .split("\n")
             .slice(headerLines);
 
