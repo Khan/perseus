@@ -2,6 +2,7 @@ import {getSampleItem} from "@internal/perseus-native-samples";
 import {FontDataContext} from "@math-blocks/react-common";
 import {act, fireEvent, render, screen} from "@testing-library/react-native";
 import * as React from "react";
+import {StyleSheet} from "react-native";
 
 import {registerAllWidgets} from "..";
 import {loadTestFont} from "../../__testutils__/font";
@@ -87,6 +88,26 @@ describe("label image widget", () => {
         // Assert
         expect(selectedFor(store, 1)).toEqual(["Trucks"]);
         expect(selectedFor(store, 0)).toBeUndefined();
+    });
+
+    it("sizes a dot's answer pill to its answers", async () => {
+        // Arrange
+        await renderLabelImage();
+        await fireEvent.press(marker(1));
+
+        // Act
+        await fireEvent.press(choice(0));
+
+        // Assert
+        // A set width squeezes the answers on iOS and Android, where text
+        // wraps to its container's width; the web lets it overflow.
+        // The pill is hidden from screen readers, which hear the answers
+        // from the dot.
+        const answers = screen.getByTestId(
+            "label-image-label-image 1-marker-1-answers",
+            {includeHiddenElements: true},
+        );
+        expect(StyleSheet.flatten(answers.props.style).width).toBeUndefined();
     });
 
     it("replaces the answer of a single-answer dot", async () => {

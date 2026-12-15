@@ -26,7 +26,7 @@ import type {
 } from "@khanacademy/perseus-core";
 
 const MARKER_SIZE = 28;
-const PILL_FONT_SIZE = 15;
+const PILL_FONT_SIZE = 16;
 
 /**
  * The label image widget: an image with dots on it. Tapping a dot opens a
@@ -225,10 +225,15 @@ function MarkerDot({
             </View>
             {showAnswers && hasAnswers ? (
                 <View
+                    testID={`${testID}-answers`}
                     style={[
                         styles.pillAnchor,
-                        {left: `${x}%`, top: `${y}%`},
-                        pillRight ? styles.pillRight : styles.pillLeft,
+                        // Pinned by the edge nearest the dot, with no
+                        // width, so the pill is as wide as its answers.
+                        pillRight
+                            ? [styles.pillRight, {left: `${x}%`}]
+                            : [styles.pillLeft, {right: `${100 - x}%`}],
+                        {top: `${y}%`},
                     ]}
                     pointerEvents="none"
                     aria-hidden
@@ -308,15 +313,16 @@ const useStyles = createThemedStyles((colors) => ({
         elevation: 3,
     },
     check: {color: colors.knockout, fontWeight: "bold", fontSize: 14},
+    // No width: a zero width squeezed the pill's answers to nothing on iOS
+    // and Android, where text wraps to its container's width.
     pillAnchor: {
         position: "absolute",
-        width: 0,
         height: 0,
         flexDirection: "row",
         alignItems: "center",
     },
-    pillRight: {justifyContent: "flex-start", paddingLeft: MARKER_SIZE / 2 + 6},
-    pillLeft: {justifyContent: "flex-end", paddingRight: MARKER_SIZE / 2 + 6},
+    pillRight: {paddingLeft: MARKER_SIZE / 2 + 6},
+    pillLeft: {paddingRight: MARKER_SIZE / 2 + 6},
     pill: {
         flexDirection: "row",
         alignItems: "center",
@@ -325,6 +331,6 @@ const useStyles = createThemedStyles((colors) => ({
         borderWidth: 2,
         borderRadius: 16,
         paddingHorizontal: spacing.small,
-        paddingVertical: 2,
+        paddingVertical: 4,
     },
 }));
