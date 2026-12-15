@@ -17,9 +17,10 @@ import {getPromptJSON as _getPromptJSON} from "../../widget-ai-utils/sorter/sort
 
 import {ScaleAnswerZone} from "./scale/scale-answer-zone";
 import {
+    getScaleLayout,
     getSingleRowMinWidth,
-    getSorterLayout,
     getStaggeredMinWidth,
+    getTimelineLayout,
 } from "./sorter-layout";
 import styles from "./sorter.module.css";
 import {TimelineAnswerZone} from "./timeline/timeline-answer-zone";
@@ -97,22 +98,15 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
     );
 
     const blankIds = options.correct.map((_, index) => getBlankId(index));
-    const layout = getSorterLayout(
+    const layout =
         options.variant === "timeline"
-            ? {
-                  variant: "timeline",
+            ? getTimelineLayout({
                   layout: options.layout,
                   count,
                   fitsSingleRow: !isNarrowerThanSingleRow,
                   fitsStaggered: !isNarrowerThanStaggered,
-              }
-            : {
-                  variant: "scale",
-                  layout: options.layout,
-                  count,
-                  isNarrow,
-              },
-    );
+              })
+            : getScaleLayout({layout: options.layout, count, isNarrow});
 
     const tileIds = bankOrder.map((_, index) => getTileId(index));
 
