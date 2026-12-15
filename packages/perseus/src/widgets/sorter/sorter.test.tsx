@@ -6,6 +6,7 @@ import {
     generateTestPerseusRenderer,
     SORTER_MAX_CARDS,
     SORTER_SCALE_MAX_HORIZONTAL_CARDS,
+    SORTER_TIMELINE_MAX_CARDS,
     splitPerseusItem,
 } from "@khanacademy/perseus-core";
 import {scoreQuestion} from "@khanacademy/perseus-score";
@@ -630,6 +631,69 @@ describe("new sorter widget", () => {
             const items = within(getBlankList()).getAllByRole("listitem");
             expect(items[0]).toHaveClass("above");
             expect(items[1]).toHaveClass("below");
+        });
+
+        it("renders a vertical legend bar when the timeline layout is vertical", () => {
+            // Arrange, Act
+            renderQuestion(generateTimelineQuestion(3, {layout: "vertical"}));
+
+            // Assert
+            expect(screen.getByTestId("legend-bar")).toHaveAttribute(
+                "data-orientation",
+                "vertical",
+            );
+        });
+
+        it("renders a vertical legend bar when a horizontal timeline has more cards than the maximum", () => {
+            // Arrange
+            const correct = Array.from(
+                {length: SORTER_TIMELINE_MAX_CARDS + 1},
+                (_, index) => `Card ${index}`,
+            );
+
+            // Act
+            renderQuestion(generateTimelineQuestion(correct.length, {correct}));
+
+            // Assert
+            expect(screen.getByTestId("legend-bar")).toHaveAttribute(
+                "data-orientation",
+                "vertical",
+            );
+        });
+
+        it("renders the timeline layout, not the scale layout, when vertical", () => {
+            // Arrange, Act
+            renderQuestion(generateTimelineQuestion(3, {layout: "vertical"}));
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            items.forEach((item) => {
+                expect(item).toHaveClass("item");
+                expect(item).not.toHaveClass("blankItem");
+            });
+        });
+
+        it("renders vertical blanks in blank order", async () => {
+            // Arrange
+            renderQuestion(generateTimelineQuestion(3, {layout: "vertical"}));
+
+            // Act
+            await moveTileToBlank(userEvent, "Shoot sprouts", 1);
+            await moveTileToBlank(userEvent, "Seed is planted", 3);
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            expect(items).toHaveLength(3);
+            expect(
+                within(items[0]).getByRole("button", {
+                    name: "Shoot sprouts",
+                }),
+            ).toBeVisible();
+            expect(
+                within(items[2]).getByRole("button", {
+                    name: "Seed is planted",
+                }),
+            ).toBeVisible();
         });
 
         it("renders the scale layout when the timeline has no legend", () => {
