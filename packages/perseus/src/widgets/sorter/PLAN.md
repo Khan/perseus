@@ -348,3 +348,33 @@ Check these in Storybook after PR 6 and bring the results to Design:
 - [ ] Screen reader and keyboard order follow blank number in all three
       layouts.
 - [ ] Scale stories are unchanged in Chromatic.
+
+## PR descriptions
+
+### 1. Core: per-variant card limits
+
+A scale switches to the vertical layout above 5 cards, but a timeline can show up to 7 cards horizontally. This PR renames `SORTER_MAX_HORIZONTAL_CARDS` to `SORTER_SCALE_MAX_HORIZONTAL_CARDS` and adds `getSorterMaxHorizontalCards(variant)`, which returns 5 for a scale and 7 for a timeline. The renderer's forced-vertical check, the editor's "will display vertically" banner and the legend editor's Position InfoTip all use it, so a 6-card timeline no longer counts as vertical. Authors can't pick Timeline yet, so nothing changes for learners or authors.
+
+### 2. Linter: timeline card count
+
+The `sorter-widget-warning` rule assumed every sorter is a scale, so it would warn about valid 6–7 card timelines. This PR adds `SORTER_TIMELINE_MIN_CARDS` (3) and `SORTER_TIMELINE_MAX_CARDS` (7) to `perseus-core`, warns when a timeline has fewer or more cards than that, and only checks the scale's "more than 5 cards" warnings on scales. The 10-card limit still applies to both variants, and the scale's warnings are unchanged.
+
+### 3. Renderer: single-row timeline with connectors
+
+This is the first PR that draws a timeline. `sorter.tsx` now only picks a variant: the scale's legend and blanks move unchanged into `ScaleAnswerZone`, and the new `TimelineAnswerZone` renders the blanks in a single row joined to the legend line by connectors, with the legend above or below. `sorter-layout.ts` adds `getSorterLayout`, which chooses between `"single-row"` and `"vertical"`. Vertical timelines and timelines without a legend still render as a scale for now. The PR also adds `SorterLegendPosition` to the schema, `generateTimelineQuestion` test data, tests, and `LegendBelow` and `LegendAbove` stories.
+
+### 4. Renderer: staggered timeline (5–7 blanks)
+
+A timeline with 5 to 7 cards is too wide for one row, so this PR staggers it: blanks 1, 3, 5 and 7 sit above the legend line and the rest sit below, each spanning two of `N + 1` grid tracks so the rows interlock. The labels sit under the line at each end, and `legend.position` is ignored. The staggering is visual only: the list, reading order and tab order still follow blank number. Adds `SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS` (4), `sorter-layout` tests, a Playwright test that checks which side of the line each blank lands on, and a `Staggered` story.
+
+### 5. Renderer: vertical timeline
+
+Vertical timelines (from `layout: "vertical"` or more than 7 cards) now render as a timeline instead of falling back to the scale. The layout matches the scale's vertical one, with the legend bar at the inline start and the labels and blanks in one column, plus a horizontal connector from the bar to the middle of each blank. Timeline stories move to their own `sorter-timeline.stories.tsx`, and the scale stories to `sorter-scale.stories.tsx`. Adds tests and a `Vertical` story.
+
+### 6. Renderer: responsive timeline
+
+Timelines now pick their layout from the space they have. The layout code splits into `getScaleLayout` and `getTimelineLayout`, and `sorter.tsx` measures the container against two widths: the narrowest a single row can be and the narrowest a staggered layout can be, both based on a 112px minimum blank width. A timeline that's too narrow for one row staggers, and one too narrow to stagger goes vertical. The scale's behavior is unchanged. Tests cover each breakpoint for 3–7 cards, and Playwright checks real layouts at those widths.
+
+### 7. Editor: turn on the Variant dropdown
+
+This PR lets authors create timelines by showing the Variant dropdown and re-enabling its skipped tests. The legend's Position control now follows the timeline's layouts: it's disabled whenever the sorter isn't a single horizontal row, which includes timelines with more than 4 cards. The `LegendEditor` prop is renamed from `displaysVertically` to `isPositionFixed` to match, and the InfoTip explains which sorters the Position setting applies to. Adds tests and a `Timeline` editor story. Once this merges, the feature is live for authors, so playtest it before announcing.
