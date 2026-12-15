@@ -39,6 +39,14 @@ Build the plugin and load it into one session:
 claude --plugin-dir ./dist/perseus-claude-plugin
 ```
 
+### Update Node
+
+`launch.sh` downloads the Node version in `node-version.json` and checks it
+against the SHA-256s there. To change it, set `version` to Khan's standard
+Node version (the `node` version in khan-dotfiles' `mise_config.toml`) and
+copy the `darwin-arm64.tar.gz` and `darwin-x64.tar.gz` hashes from
+`https://nodejs.org/dist/v<version>/SHASUMS256.txt`.
+
 ## Release (Engineers)
 
 A Perseus release that bumps this package's version publishes the plugin to

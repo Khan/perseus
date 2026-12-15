@@ -43,7 +43,7 @@ function install_node() {
     mkdir -p "$CLAUDE_PLUGIN_DATA"
     tmp_dir=$(mktemp -d "$CLAUDE_PLUGIN_DATA/download.XXXXXX")
     # shellcheck disable=SC2064 # Expand now: tmp_dir is local.
-    trap "rm -rf '$tmp_dir'" EXIT
+    trap "rm -rf '${tmp_dir:?}'" EXIT
 
     log "Downloading Node $NODE_VERSION"
     curl -fsSL "$tarball_url" -o "$tmp_dir/node.tar.gz"
@@ -57,7 +57,10 @@ function install_node() {
 
     tar -xzf "$tmp_dir/node.tar.gz" -C "$tmp_dir"
     # Another session may have installed it meanwhile.
-    [ -e "$NODE_DIR" ] || mv "$tmp_dir/$NODE_NAME" "$NODE_DIR"
+    if [ ! -x "$NODE_DIR/bin/node" ]; then
+        rm -rf "$NODE_DIR"
+        mv "$tmp_dir/$NODE_NAME" "$NODE_DIR"
+    fi
 
     rm -rf "$tmp_dir"
     trap - EXIT
