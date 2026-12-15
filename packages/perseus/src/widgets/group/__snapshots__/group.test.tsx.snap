@@ -100,11 +100,12 @@ exports[`group widget > should snapshot > initial render 1`] = `
                       class="container"
                     >
                       <legend
-                        aria-hidden="true"
                         class="instructions"
                         id=":r1:"
                       >
-                        Choose 1 answer:
+                        <span>
+                          Choose 1 answer:
+                        </span>
                       </legend>
                       <div
                         id=":r2:-scroll"
