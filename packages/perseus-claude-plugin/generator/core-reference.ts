@@ -23,6 +23,8 @@ const CORE_ROOTS = [
     "WidgetOptions",
 ];
 
+const WIDGETS_MAP = "PerseusWidgetsMap";
+
 /**
  * The core reference declares `PerseusWidgetsMap` itself instead of slicing
  * it from the schema. The real one is built from `PerseusWidgetTypes`, which
@@ -30,12 +32,10 @@ const CORE_ROOTS = [
  * into the core reference. Slicing copies a declaration whole, so there's no
  * way to keep the declaration and cut what it refers to.
  *
- * The JSDoc below is written for agents. The real one is addressed to code
- * that consumes the type, and links to `PerseusWidgetTypes`, which this
+ * The JSDoc inside it is written for agents. The real one is addressed to
+ * code that consumes the type, and links to `PerseusWidgetTypes`, which this
  * reference doesn't contain.
  */
-const WIDGETS_MAP = "PerseusWidgetsMap";
-
 const WIDGETS_MAP_DECLARATION = `/**
  * A map of widget IDs to widget options. Each ID is a widget type and a
  * number, such as \`radio 1\`, and appears exactly once in the renderer's
