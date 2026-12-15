@@ -1,3 +1,4 @@
+import {statementsDeclaring} from "./declaration-index";
 import {collectReach} from "./reach";
 
 import type {DeclarationIndex} from "./declaration-index";
@@ -64,10 +65,7 @@ export function generateCoreReference(
         new Set([WIDGETS_MAP]),
     );
 
-    // The index lists a `const` statement once per name it declares, so emit
-    // each statement once.
-    const statements = new Set(names.map((name) => index.get(name)!));
-    const declarations = [...statements].map((statement) =>
+    const declarations = statementsDeclaring(index, names).map((statement) =>
         statement === index.get(WIDGETS_MAP)
             ? WIDGETS_MAP_DECLARATION
             : sourceText(sourceFile, statement),

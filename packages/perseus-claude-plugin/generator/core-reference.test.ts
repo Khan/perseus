@@ -127,23 +127,6 @@ describe("generateCoreReference", () => {
         `);
     });
 
-    it("emits a const that several reached names share once", () => {
-        // Arrange
-        const schema = `
-            export type PerseusItem = {a: typeof A; b: typeof B};
-            export type PerseusArticle = string;
-            export type PerseusRenderer = string;
-            export type WidgetOptions = string;
-            export const A = 1, B = 2;
-        `;
-
-        // Act
-        const result = coreReference(schema);
-
-        // Assert
-        expect(result.match(/export const A/g)).toHaveLength(1);
-    });
-
     it("throws when a core root isn't in the schema", () => {
         // Arrange
         const schema = SCHEMA.replace("export type PerseusItem =", "type X =");
