@@ -6,6 +6,7 @@ import {LegendLabel} from "../legend/legend-label/legend-label";
 
 import styles from "./timeline-answer-zone.module.css";
 
+import type {SorterLayout} from "../sorter-layout";
 import type {
     SorterLegend,
     SorterLegendPosition,
@@ -13,26 +14,47 @@ import type {
 
 export function TimelineAnswerZone(props: {
     legend: SorterLegend;
+    layout: Exclude<SorterLayout, "vertical">;
     blanks: React.ReactElement[];
 }) {
-    const {legend, blanks} = props;
-    const labelSide = legend.position;
-    const blankSide: SorterLegendPosition =
-        labelSide === "above" ? "below" : "above";
+    const {legend, layout, blanks} = props;
+    const isStaggered = layout === "staggered";
+    const labelSide: SorterLegendPosition = isStaggered
+        ? "below"
+        : legend.position;
+    const tracks = isStaggered ? blanks.length + 1 : blanks.length;
+
+    function getBlankSide(index: number): SorterLegendPosition {
+        if (isStaggered) {
+            return index % 2 === 0 ? "above" : "below";
+        }
+        return labelSide === "above" ? "below" : "above";
+    }
 
     return (
         <div
-            className={styles.timeline}
-            style={{gridTemplateColumns: `repeat(${blanks.length}, 1fr)`}}
+            className={classNames(
+                styles.timeline,
+                isStaggered && styles.staggered,
+            )}
+            style={{gridTemplateColumns: `repeat(${tracks}, 1fr)`}}
         >
             {labelSide === "above" && (
                 <TimelineLabels legend={legend} side={labelSide} />
             )}
             <ol aria-label={legend.ariaLabel} className={styles.list}>
-                {blanks.map((blank) => (
+                {blanks.map((blank, index) => (
                     <li
                         key={blank.key}
-                        className={classNames(styles.item, styles[blankSide])}
+                        className={classNames(
+                            styles.item,
+                            styles[getBlankSide(index)],
+                        )}
+                        style={
+                            isStaggered
+                                ? {gridColumn: `${index + 1} / span 2`}
+                                : undefined
+                        }
                     >
                         {blank}
                     </li>
@@ -52,7 +74,10 @@ export function TimelineAnswerZone(props: {
     );
 }
 
-function TimelineLabels(props: {legend: SorterLegend; side}) {
+function TimelineLabels(props: {
+    legend: SorterLegend;
+    side: SorterLegendPosition;
+}) {
     const {legend, side} = props;
 
     if (!legend.startLabel && !legend.endLabel) {

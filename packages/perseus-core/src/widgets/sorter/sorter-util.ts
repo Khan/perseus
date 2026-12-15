@@ -13,6 +13,7 @@ export function exceedsCardLimit(correct: readonly string[]): boolean {
 
 export const SORTER_TIMELINE_MIN_CARDS = 3;
 export const SORTER_TIMELINE_MAX_CARDS = 7;
+export const SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS = 4;
 
 const SORTER_SCALE_MAX_HORIZONTAL_CARDS = 5;
 const SORTER_TIMELINE_MAX_HORIZONTAL_CARDS = 7;
