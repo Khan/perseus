@@ -265,6 +265,8 @@ Branches and changesets are created by hand, not by an agent.
 
 ### 4. Renderer: staggered timeline (5–7 blanks)
 
+- `perseus-core`: add and export
+  `SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS = 4`.
 - `getSorterLayout` returns `"staggered"` for 5–7 timeline cards.
   `TimelineAnswerZone` adds the staggered grid (`N + 1` tracks, span 2,
   alternating rows) with labels below the line, and ignores `position`.
@@ -311,8 +313,8 @@ Branches and changesets are created by hand, not by an agent.
   - Uncomment the Variant `LabeledField` above Layout.
   - Remove both `eslint-disable` lines and the three TODO comments.
   - Un-skip the three variant tests in `sorter-editor.test.tsx`.
-- `perseus-core`: add and export
-  `SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS = 4`.
+- `perseus-core` already exports
+  `SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS = 4` (added in PR 4).
 - Position control: rename `LegendEditor`'s `displaysVertically` prop to
   `isPositionFixed`. Set it to `displaysVertically || (variant ===
   "timeline" && correct.length > SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS)`.

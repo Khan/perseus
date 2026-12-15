@@ -580,6 +580,58 @@ describe("new sorter widget", () => {
             );
         });
 
+        it.each([5, 6, 7])(
+            "alternates %i staggered blanks above and below the line",
+            (count) => {
+                // Arrange, Act
+                renderQuestion(generateTimelineQuestion(count));
+
+                // Assert
+                const items = within(getBlankList()).getAllByRole("listitem");
+                items.forEach((item, index) => {
+                    const blankNumber = index + 1;
+                    expect(item).toHaveClass(
+                        blankNumber % 2 === 1 ? "above" : "below",
+                    );
+                });
+            },
+        );
+
+        it("renders staggered blanks in blank order", async () => {
+            // Arrange
+            renderQuestion(generateTimelineQuestion(5));
+
+            // Act
+            await moveTileToBlank(userEvent, "Flower blooms", 1);
+            await moveTileToBlank(userEvent, "Seed is planted", 2);
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            expect(items).toHaveLength(5);
+            expect(
+                within(items[0]).getByRole("button", {
+                    name: "Flower blooms",
+                }),
+            ).toBeVisible();
+            expect(
+                within(items[1]).getByRole("button", {
+                    name: "Seed is planted",
+                }),
+            ).toBeVisible();
+        });
+
+        it("ignores the legend position when the blanks are staggered", () => {
+            // Arrange, Act
+            renderQuestion(
+                generateTimelineQuestion(5, {legend: {position: "above"}}),
+            );
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            expect(items[0]).toHaveClass("above");
+            expect(items[1]).toHaveClass("below");
+        });
+
         it("renders the scale layout when the timeline has no legend", () => {
             // Arrange
             const options = generateSorterOptions({

@@ -212,8 +212,12 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
     const answerZone =
         options.variant === "timeline" &&
         legend != null &&
-        layout === "single-row" ? (
-            <TimelineAnswerZone legend={legend} blanks={blanks} />
+        layout !== "vertical" ? (
+            <TimelineAnswerZone
+                legend={legend}
+                layout={layout}
+                blanks={blanks}
+            />
         ) : (
             <ScaleAnswerZone legend={legend} layout={layout} blanks={blanks} />
         );

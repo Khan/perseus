@@ -231,6 +231,7 @@ export {
     SORTER_SCALE_MAX_HORIZONTAL_CARDS,
     SORTER_MAX_CARDS,
     SORTER_TIMELINE_MAX_CARDS,
+    SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
     SORTER_TIMELINE_MIN_CARDS,
 } from "./widgets/sorter/sorter-util";
 /** @hidden */
