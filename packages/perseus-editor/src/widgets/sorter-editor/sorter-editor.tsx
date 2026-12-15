@@ -2,6 +2,7 @@ import {
     getSorterMaxHorizontalCards,
     sorterLogic,
     SORTER_MAX_CARDS,
+    SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
     type PerseusSorterWidgetOptions,
     type SorterVariant,
 } from "@khanacademy/perseus-core";
@@ -32,8 +33,6 @@ const layoutOptions = {
     vertical: "Vertical",
 } satisfies Record<PerseusSorterWidgetOptions["layout"], string>;
 
-// TODO: Remove the disable when the variant dropdown ships.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const variantOptions = {
     scale: "Scale",
     timeline: "Timeline",
@@ -61,6 +60,10 @@ function SorterEditor({
     const maxHorizontalCards = getSorterMaxHorizontalCards(variant);
     const exceedsHorizontalCards = correct.length > maxHorizontalCards;
     const displaysVertically = layout === "vertical" || exceedsHorizontalCards;
+    const isPositionFixed =
+        displaysVertically ||
+        (variant === "timeline" &&
+            correct.length > SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS);
 
     function handleChange(changes: Partial<PerseusSorterWidgetOptions>) {
         onChange({
@@ -72,8 +75,6 @@ function SorterEditor({
         });
     }
 
-    // TODO: Remove the disable when the variant dropdown ships.
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     function handleVariantChange(newVariant: SorterVariant) {
         if (legend == null) {
             handleChange({variant: newVariant});
@@ -169,9 +170,6 @@ function SorterEditor({
                     Add a card
                 </Button>
             </View>
-            {/* TODO: Show the variant dropdown when the timeline variant ships.
-                Until then, timeline looks the same as scale, so authors could
-                pick it without knowing what it will change.
             <LabeledField
                 label="Variant"
                 field={
@@ -181,7 +179,7 @@ function SorterEditor({
                         onChange={handleVariantChange}
                     />
                 }
-            /> */}
+            />
             <LabeledField
                 label="Layout"
                 field={
@@ -228,7 +226,7 @@ function SorterEditor({
                 <LegendEditor
                     legend={legend}
                     variant={variant}
-                    displaysVertically={displaysVertically}
+                    isPositionFixed={isPositionFixed}
                     onChange={(legend) => handleChange({legend})}
                 />
             </PerseusEditorAccordion>
