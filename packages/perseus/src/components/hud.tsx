@@ -111,7 +111,7 @@ const HUD = ({message, enabled, onClick, fixedPosition = true}: Props) => {
             }}
         >
             {icon}
-            {message}
+            <span>{message}</span>
         </button>
     );
 };
