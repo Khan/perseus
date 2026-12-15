@@ -20,6 +20,14 @@ PR.
 - The widget coverage test lists the widgets that aren't covered yet. Each
   PR that adds coverage shrinks that list.
 - The generator uses the repo's own `typescript`.
+- The generator emits TypeScript only. Every generated fact about a widget
+  (types, version, alignments, defaults, example, avoid note) goes in its
+  `schema/<widget>/index.ts`.
+- Every widget has a hand-written guide, and the build fails when one is
+  missing. It is written for agents and lives next to the widget's code, at
+  `packages/perseus/src/widgets/<widget>/authoring.md`. The build copies it
+  to `schema/<widget>/authoring.md`, beside the generated `index.ts`. It
+  holds public guidance only: no Khan Academy content rules.
 
 ## PRs
 
@@ -58,10 +66,15 @@ PR.
 - [ ] **6. Widget options types**
     - [ ] Read widget type → options type from `PerseusWidgetTypes`
     - [ ] Emit `<widget>/index.ts` for widgets with no nested renderer
-    - [ ] Stub `<widget>/SKILL.md` pointing to its `index.ts`
     - [ ] `perseus-authoring` SKILL.md: look up a widget's options in
-          `schema/<widget>/index.ts`, replacing the line that says to copy
-          options from an existing item
+          `schema/<widget>/index.ts` and read the `authoring.md` beside it,
+          replacing the line that says to copy options from an existing item
+    - [ ] Add an `authoring.md` for every widget in
+          `packages/perseus/src/widgets/<widget>/`
+    - [ ] Copy each widget's `authoring.md` to `schema/<widget>/`, and fail
+          the build when a widget has none. The folder matches the widget
+          type except `interactive-graph`, whose folder is
+          `interactive-graphs`
     - [ ] Coverage test, with the not-yet-covered widgets listed
 - [ ] **7. Stop at `PerseusRenderer`**
     - [ ] Leave any field typed as (or containing) `PerseusRenderer` as that
@@ -79,9 +92,9 @@ PR.
     - [ ] Add `@khanacademy/perseus-core` to the plugin's dependencies once
           the generator first depends on it, so Changesets bumps the plugin
           when core changes
-    - [ ] Write them into each widget's `SKILL.md`
-    - [ ] `SKILL.md` tells agents to always write `version`, even
-          `{major: 0, minor: 0}`
+    - [ ] Emit them as typed consts in each widget's `index.ts`
+    - [ ] `perseus-authoring` SKILL.md tells agents to always write
+          `version`, even `{major: 0, minor: 0}`
 - [ ] **10. Defaults**
     - [ ] `getDefaultWidgetOptions` as a typed `defaultWidgetOptions` const in
           each widget's `index.ts`
@@ -94,11 +107,15 @@ PR.
     - [ ] Decide: add generators for `cs-program`, `iframe`, `interaction`
           and `python-program`, or ship them without an example
     - [ ] Stamp each example with `getCurrentVersion(type)`
+    - [ ] Emit each example as a typed `example` const in the widget's
+          `index.ts`
 - [ ] **12. Deprecated, aliased and child-only widgets**
     - [ ] Hand-written avoid-in-new-items list, based on `hidden: true` and
           the deprecation wording in `packages/perseus`
-    - [ ] One-line avoid stub at the top of each listed widget's `SKILL.md`
-    - [ ] `input-number` is a one-line pointer to `numeric-input`
+    - [ ] One-line avoid note in the header JSDoc of each listed widget's
+          `index.ts`
+    - [ ] The header JSDoc of `input-number`'s `index.ts` points to
+          `numeric-input`
     - [ ] `PerseusBlankWidgetOptions` JSDoc says `blank` is only valid inside
           `fill-in-the-blank`
     - [ ] `perseus-authoring` SKILL.md tells agents never to write
