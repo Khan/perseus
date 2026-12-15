@@ -1,4 +1,18 @@
-import {getSorterLayout} from "./sorter-layout";
+import {
+    getSingleRowMinWidth,
+    getSorterLayout,
+    getStaggeredMinWidth,
+} from "./sorter-layout";
+
+function getTimelineLayoutAtWidth(count: number, width: number) {
+    return getSorterLayout({
+        variant: "timeline",
+        layout: "horizontal",
+        count,
+        fitsSingleRow: width >= getSingleRowMinWidth(count),
+        fitsStaggered: width >= getStaggeredMinWidth(count),
+    });
+}
 
 describe("getSorterLayout", () => {
     describe("timeline", () => {
@@ -16,7 +30,8 @@ describe("getSorterLayout", () => {
                 variant: "timeline",
                 layout: "horizontal",
                 count,
-                isNarrow: false,
+                fitsSingleRow: true,
+                fitsStaggered: true,
             });
 
             // Assert
@@ -28,25 +43,93 @@ describe("getSorterLayout", () => {
             const result = getSorterLayout({
                 variant: "timeline",
                 layout: "vertical",
-                count: 5,
-                isNarrow: false,
+                count: 3,
+                fitsSingleRow: true,
+                fitsStaggered: true,
             });
 
             // Assert
             expect(result).toBe("vertical");
         });
 
-        it("returns vertical when the sorter is narrow", () => {
+        it("returns staggered when a single row doesn't fit", () => {
             // Arrange, Act
             const result = getSorterLayout({
                 variant: "timeline",
                 layout: "horizontal",
-                count: 5,
-                isNarrow: true,
+                count: 3,
+                fitsSingleRow: false,
+                fitsStaggered: true,
+            });
+
+            // Assert
+            expect(result).toBe("staggered");
+        });
+
+        it("returns vertical when the staggered layout doesn't fit", () => {
+            // Arrange, Act
+            const result = getSorterLayout({
+                variant: "timeline",
+                layout: "horizontal",
+                count: 3,
+                fitsSingleRow: false,
+                fitsStaggered: false,
             });
 
             // Assert
             expect(result).toBe("vertical");
+        });
+
+        it.each([
+            {count: 3, singleRow: 368, staggered: 240},
+            {count: 4, singleRow: 496, staggered: 304},
+        ])(
+            "switches $count cards from single row to staggered at " +
+                "$singleRow px and to vertical at $staggered px",
+            ({count, singleRow, staggered}) => {
+                // Arrange, Act
+                const results = [
+                    getTimelineLayoutAtWidth(count, singleRow),
+                    getTimelineLayoutAtWidth(count, singleRow - 1),
+                    getTimelineLayoutAtWidth(count, staggered),
+                    getTimelineLayoutAtWidth(count, staggered - 1),
+                ];
+
+                // Assert
+                expect(results).toEqual([
+                    "single-row",
+                    "staggered",
+                    "staggered",
+                    "vertical",
+                ]);
+            },
+        );
+
+        it.each([
+            {count: 5, staggered: 368},
+            {count: 6, staggered: 432},
+            {count: 7, staggered: 496},
+        ])(
+            "switches $count cards from staggered to vertical at " +
+                "$staggered px",
+            ({count, staggered}) => {
+                // Arrange, Act
+                const results = [
+                    getTimelineLayoutAtWidth(count, staggered),
+                    getTimelineLayoutAtWidth(count, staggered - 1),
+                ];
+
+                // Assert
+                expect(results).toEqual(["staggered", "vertical"]);
+            },
+        );
+
+        it.each([5, 6, 7])("never returns single row for %i cards", (count) => {
+            // Arrange, Act
+            const result = getTimelineLayoutAtWidth(count, 10000);
+
+            // Assert
+            expect(result).toBe("staggered");
         });
     });
 
@@ -66,6 +149,19 @@ describe("getSorterLayout", () => {
 
             // Assert
             expect(result).toBe(expected);
+        });
+
+        it("returns vertical when the sorter is narrow", () => {
+            // Arrange, Act
+            const result = getSorterLayout({
+                variant: "scale",
+                layout: "horizontal",
+                count: 3,
+                isNarrow: true,
+            });
+
+            // Assert
+            expect(result).toBe("vertical");
         });
     });
 });
