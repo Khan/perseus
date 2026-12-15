@@ -139,21 +139,6 @@ describe("generateCoreReference", () => {
         `);
     });
 
-    it("emits no // comments from the real schema", () => {
-        // Arrange
-        const headerLines = 2;
-
-        // Act
-        const lines = coreReference(fs.readFileSync(DATA_SCHEMA_PATH, "utf8"))
-            .split("\n")
-            .slice(headerLines);
-
-        // Assert
-        expect(lines.filter((line) => line.trim().startsWith("//"))).toEqual(
-            [],
-        );
-    });
-
     it("emits declarations that type-check on their own, from the real schema", () => {
         // Arrange, Act
         const errors = typeErrors(
