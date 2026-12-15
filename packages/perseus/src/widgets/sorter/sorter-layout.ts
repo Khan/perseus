@@ -1,5 +1,6 @@
 import {
     getSorterMaxHorizontalCards,
+    SORTER_SCALE_MAX_HORIZONTAL_CARDS,
     SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
 } from "@khanacademy/perseus-core";
 
@@ -22,29 +23,44 @@ export function getStaggeredMinWidth(count: number): number {
     return (count + 1) * trackWidth + count * TIMELINE_GAP;
 }
 
-type SorterLayoutInput = {
+export function getScaleLayout({
+    layout,
+    count,
+    isNarrow,
+}: {
     layout: PerseusSorterWidgetOptions["layout"];
     count: number;
-} & (
-    | {variant: "scale"; isNarrow: boolean}
-    | {variant: "timeline"; fitsSingleRow: boolean; fitsStaggered: boolean}
-);
-
-export function getSorterLayout(input: SorterLayoutInput): SorterLayout {
-    const {variant, layout, count} = input;
-
-    if (layout === "vertical" || count > getSorterMaxHorizontalCards(variant)) {
+    isNarrow: boolean;
+}): SorterLayout {
+    if (
+        layout === "vertical" ||
+        count > SORTER_SCALE_MAX_HORIZONTAL_CARDS ||
+        isNarrow
+    ) {
         return "vertical";
     }
+    return "single-row";
+}
 
-    if (input.variant === "scale") {
-        return input.isNarrow ? "vertical" : "single-row";
-    }
-
-    if (!input.fitsStaggered) {
+export function getTimelineLayout({
+    layout,
+    count,
+    fitsSingleRow,
+    fitsStaggered,
+}: {
+    layout: PerseusSorterWidgetOptions["layout"];
+    count: number;
+    fitsSingleRow: boolean;
+    fitsStaggered: boolean;
+}): SorterLayout {
+    if (
+        layout === "vertical" ||
+        count > getSorterMaxHorizontalCards("timeline") ||
+        !fitsStaggered
+    ) {
         return "vertical";
     }
-    if (count > SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS || !input.fitsSingleRow) {
+    if (count > SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS || !fitsSingleRow) {
         return "staggered";
     }
     return "single-row";
