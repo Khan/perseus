@@ -130,21 +130,24 @@ playtesting and adjust with Design afterwards.
 
 ## Implementation shape
 
-- **Files.** New code goes in `packages/perseus/src/widgets/sorter/timeline/`:
-  - `timeline-layout.ts`: pure functions with no React.
-    `TIMELINE_MIN_BLANK_WIDTH`, `TIMELINE_GAP` (16, must match
-    `--wb-sizing-size_160`), `getSingleRowMinWidth(count)`,
-    `getStaggeredMinWidth(count)` and
-    `getTimelineLayout({count, layout, fitsSingleRow, fitsStaggered})`,
-    which returns `"single-row" | "staggered" | "vertical"`.
-  - `timeline-answer-zone.tsx` and `timeline-answer-zone.module.css`: the
-    legend, connectors and blank list for every timeline layout.
+- **Files.**
+  - `sorter-layout.ts`: pure functions with no React, shared by both
+    variants. `getSorterLayout({variant, layout, count, isNarrow})` returns
+    a `SorterLayout`: `"single-row" | "vertical"`, plus `"staggered"` for
+    timelines from PR 4. PR 6 adds `TIMELINE_MIN_BLANK_WIDTH`,
+    `TIMELINE_GAP` (16, must match `--wb-sizing-size_160`),
+    `getSingleRowMinWidth(count)` and `getStaggeredMinWidth(count)`.
+  - `scale/scale-answer-zone.tsx` and its CSS module: the scale's legend
+    and blank list, moved out of `sorter.tsx` unchanged.
+  - `timeline/timeline-answer-zone.tsx` and its CSS module: the legend,
+    connectors and blank list for every timeline layout.
+  - `SorterLegendPosition` (`"above" | "below"`) in `data-schema.ts` is the
+    one type for a legend position and for the side a blank sits on.
 - **`sorter.tsx` picks a variant and nothing more.** It builds the blank
   elements (`BlankComponent` with its optional `AnswerTile`) as an array in
-  blank order. The scale wraps them in its existing `<ol>` and
-  `AnswerZone`. The timeline passes them to
-  `<TimelineAnswerZone legend layout blanks />`, which wraps each one in
-  its own `<li>`. The scale's markup and CSS don't change.
+  blank order and passes them to `<ScaleAnswerZone legend layout blanks />`
+  or `<TimelineAnswerZone legend layout blanks />`. Each wraps every blank
+  in its own `<li>`. The scale's markup and CSS don't change.
 - **Measuring.** Call `useIsNarrow(sorterRef, …)` twice, unconditionally,
   with `getSingleRowMinWidth(count)` and `getStaggeredMinWidth(count)`. That
   avoids changing the hook. jsdom reports width 0, so Rstest always gets the
@@ -180,19 +183,22 @@ playtesting and adjust with Design afterwards.
   labeled by `legend.ariaLabel`. Staggering is visual only, so reading
   order and tab order follow blank number.
 - **Testing.**
-  - Rstest (`sorter.test.tsx`, `timeline-layout.test.ts`) covers layout
+  - Rstest (`sorter.test.tsx`, `sorter-layout.test.ts`) covers layout
     choice, list order, row classes, labels and legend bar orientation.
   - Real geometry (which row is above the line, breakpoints, connectors
     touching the line) needs Playwright (`sorter.spec.ts`). Apply the
     `playwright-component-testing` skill.
+- **Stories** are named for what they show (`TimelineLegendAbove`,
+  `TimelineStaggered`), not for a card count.
 - **Test data.** Add `generateTimelineQuestion(count, overrides?)` to
   `sorter.testdata.ts`, shared by tests, stories and Playwright. It takes
-  the first `count` of these, in order: "Normandy invasion",
-  "Battle of the Bulge", "Yalta Conference", "Germany surrenders",
-  "Atom bombs dropped", "Japan surrenders", "Nuremberg trials begin". The
-  legend is `startLabel: "1944"`, `endLabel: "1946"`, bar caps,
-  `ariaLabel: "Events, from 1944 at the start to 1946 at the end"`,
-  `position: "below"`. Build it with `generateSorterOptions` and
+  the first `count` of these, in order: "Seed is planted", "Roots grow",
+  "Shoot sprouts", "Leaves unfold", "Flower blooms", "Fruit forms",
+  "Seeds scatter". The legend is `startLabel: "Spring"`,
+  `endLabel: "Autumn"`, bar caps,
+  `ariaLabel: "Stages, from spring at the start to autumn at the end"`,
+  `position: "below"`. A `legend` override is merged into that legend.
+  Build it with `generateSorterOptions` and
   `generateSorterLegend`.
 
 ## PRs
@@ -237,25 +243,29 @@ Branches and changesets are created by hand, not by an agent.
 
 ### 3. Renderer: single-row timeline with connectors
 
-- Add `timeline/timeline-layout.ts` (constants and both min-width functions;
-  `getTimelineLayout` returns `"single-row"` or `"vertical"` for now) and
-  `timeline/timeline-answer-zone.tsx` with its CSS module. Implement only
-  the single row, for both legend positions.
+- Add `sorter-layout.ts` with `getSorterLayout`, which returns
+  `"single-row"` or `"vertical"` for both variants (vertical for
+  `layout: "vertical"`, more cards than `getSorterMaxHorizontalCards`, or
+  narrow), and `timeline/timeline-answer-zone.tsx` with its CSS module.
+  Implement only the single row, for both legend positions.
+- Move the scale's answer zone to `scale/scale-answer-zone.tsx`.
+- Add `SorterLegendPosition` to `data-schema.ts`.
 - `sorter.tsx`: refactor the blank elements into an array (scale output
   unchanged). Render `TimelineAnswerZone` when
-  `variant === "timeline" && legend != null`.
+  `variant === "timeline" && legend != null` and the layout is
+  `"single-row"`. A vertical timeline renders the scale layout until PR 5.
 - Add `generateTimelineQuestion` to `sorter.testdata.ts`.
 - Rstest:
   - One list labeled by the aria label, with items in blank order.
   - Each item is `above` with legend below and `below` with legend above.
   - Labels render.
   - A timeline without a legend renders the scale layout.
-- Stories in `sorter.stories.tsx`: `Timeline3`, `Timeline4`,
+- Stories in `sorter.stories.tsx`: `TimelineLegendBelow` and
   `TimelineLegendAbove`.
 
 ### 4. Renderer: staggered timeline (5–7 blanks)
 
-- `getTimelineLayout` returns `"staggered"` for 5–7 cards.
+- `getSorterLayout` returns `"staggered"` for 5–7 timeline cards.
   `TimelineAnswerZone` adds the staggered grid (`N + 1` tracks, span 2,
   alternating rows) with labels below the line, and ignores `position`.
 - Rstest:
@@ -263,15 +273,16 @@ Branches and changesets are created by hand, not by an agent.
     cards.
   - List order is unchanged.
   - `position: "above"` doesn't change the placement.
-- `timeline-layout.test.ts`: layout choice for counts 2–8.
+- `sorter-layout.test.ts`: layout choice for counts 2–8.
 - Playwright: for 5 cards, each odd blank's box is above the legend bar's
   box and each even blank's is below it.
-- Stories: `Timeline5`, `Timeline6`, `Timeline7`.
+- Story: `TimelineStaggered` (7 cards).
 
 ### 5. Renderer: vertical timeline
 
-- `getTimelineLayout` returns `"vertical"` for `layout: "vertical"` and
-  for more than 7 cards. `TimelineAnswerZone` renders the vertical layout:
+- `sorter.tsx` renders `TimelineAnswerZone` for a vertical timeline too
+  (`getSorterLayout` already returns `"vertical"` for `layout: "vertical"`
+  and for more than 7 cards). It renders the vertical layout:
   a vertical `LegendBar` at the inline start, and a column with the start
   label, the list and the end label. That is the scale's structure. Each
   item gets a horizontal connector from the bar to its middle.
@@ -283,9 +294,10 @@ Branches and changesets are created by hand, not by an agent.
 ### 6. Renderer: responsive timeline
 
 - `sorter.tsx`: call `useIsNarrow` twice with the two min widths, and pass
-  `fitsSingleRow` and `fitsStaggered` to `getTimelineLayout`, which applies
+  `fitsSingleRow` and `fitsStaggered` to `getSorterLayout` for timelines in
+  place of `isNarrow`. It applies
   the full rule order from Decision 4.
-- `timeline-layout.test.ts`: the threshold table, checking each width at
+- `sorter-layout.test.ts`: the threshold table, checking each width at
   and 1px below its boundary for 3–7 cards.
 - Playwright in `sorter.spec.ts`, sizing the container to each width:
   - A 4-card timeline is one row at 496px, staggered at 495px, and vertical

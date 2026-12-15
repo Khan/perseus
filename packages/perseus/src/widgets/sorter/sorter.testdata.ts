@@ -114,14 +114,14 @@ export const longTextWithTeX: PerseusItem = generateTestPerseusItem({
     }),
 });
 
-const timelineEvents = [
-    "Normandy invasion",
-    "Battle of the Bulge",
-    "Yalta Conference",
-    "Germany surrenders",
-    "Atom bombs dropped",
-    "Japan surrenders",
-    "Nuremberg trials begin",
+const plantLifeStages = [
+    "Seed is planted",
+    "Roots grow",
+    "Shoot sprouts",
+    "Leaves unfold",
+    "Flower blooms",
+    "Fruit forms",
+    "Seeds scatter",
 ];
 
 export function generateTimelineQuestion(
@@ -134,13 +134,13 @@ export function generateTimelineQuestion(
     const options = generateSorterOptions({
         variant: "timeline",
         layout: "horizontal",
-        correct: timelineEvents.slice(0, count),
+        correct: plantLifeStages.slice(0, count),
         legend: generateSorterLegend({
             startCap: "bar",
             endCap: "bar",
-            startLabel: "1944",
-            endLabel: "1946",
-            ariaLabel: "Events, from 1944 at the start to 1946 at the end",
+            startLabel: "Spring",
+            endLabel: "Autumn",
+            ariaLabel: "Stages, from spring at the start to autumn at the end",
             position: "below",
             ...legend,
         }),
@@ -148,7 +148,7 @@ export function generateTimelineQuestion(
     });
 
     return generateTestPerseusRenderer({
-        content: "Put the events in the order they happened. [[☃ sorter 1]]",
+        content: "Put the stages of a plant's life in order. [[☃ sorter 1]]",
         widgets: {"sorter 1": generateSorterWidget({options})},
     });
 }

@@ -499,13 +499,15 @@ describe("new sorter widget", () => {
             // Arrange, Act
             renderQuestion(
                 generateTimelineQuestion(3, {
-                    legend: {ariaLabel: "Events, from 1944 to 1946"},
+                    legend: {ariaLabel: "Stages, from spring to autumn"},
                 }),
             );
 
             // Assert
             expect(
-                screen.getByRole("list", {name: "Events, from 1944 to 1946"}),
+                screen.getByRole("list", {
+                    name: "Stages, from spring to autumn",
+                }),
             ).toBeInTheDocument();
         });
 
@@ -514,20 +516,20 @@ describe("new sorter widget", () => {
             renderQuestion(generateTimelineQuestion(3));
 
             // Act
-            await moveTileToBlank(userEvent, "Yalta Conference", 1);
-            await moveTileToBlank(userEvent, "Normandy invasion", 3);
+            await moveTileToBlank(userEvent, "Shoot sprouts", 1);
+            await moveTileToBlank(userEvent, "Seed is planted", 3);
 
             // Assert
             const items = within(getBlankList()).getAllByRole("listitem");
             expect(items).toHaveLength(3);
             expect(
                 within(items[0]).getByRole("button", {
-                    name: "Yalta Conference",
+                    name: "Shoot sprouts",
                 }),
             ).toBeVisible();
             expect(
                 within(items[2]).getByRole("button", {
-                    name: "Normandy invasion",
+                    name: "Seed is planted",
                 }),
             ).toBeVisible();
         });
@@ -558,13 +560,13 @@ describe("new sorter widget", () => {
             // Arrange, Act
             renderQuestion(
                 generateTimelineQuestion(3, {
-                    legend: {startLabel: "1944", endLabel: "1946"},
+                    legend: {startLabel: "Spring", endLabel: "Autumn"},
                 }),
             );
 
             // Assert
-            expect(screen.getByText("1944")).toBeInTheDocument();
-            expect(screen.getByText("1946")).toBeInTheDocument();
+            expect(screen.getByText("Spring")).toBeInTheDocument();
+            expect(screen.getByText("Autumn")).toBeInTheDocument();
         });
 
         it("renders a horizontal legend bar", () => {

@@ -6,17 +6,19 @@ import {LegendLabel} from "../legend/legend-label/legend-label";
 
 import styles from "./timeline-answer-zone.module.css";
 
-import type {SorterLegend} from "@khanacademy/perseus-core";
-
-type Side = "above" | "below";
+import type {
+    SorterLegend,
+    SorterLegendPosition,
+} from "@khanacademy/perseus-core";
 
 export function TimelineAnswerZone(props: {
     legend: SorterLegend;
     blanks: React.ReactElement[];
 }) {
     const {legend, blanks} = props;
-    const labelSide: Side = legend.position;
-    const blankSide: Side = labelSide === "above" ? "below" : "above";
+    const labelSide = legend.position;
+    const blankSide: SorterLegendPosition =
+        labelSide === "above" ? "below" : "above";
 
     return (
         <div
@@ -50,7 +52,7 @@ export function TimelineAnswerZone(props: {
     );
 }
 
-function TimelineLabels(props: {legend: SorterLegend; side: Side}) {
+function TimelineLabels(props: {legend: SorterLegend; side}) {
     const {legend, side} = props;
 
     if (!legend.startLabel && !legend.endLabel) {
