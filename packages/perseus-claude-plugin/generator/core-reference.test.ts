@@ -133,8 +133,6 @@ describe("generateCoreReference", () => {
             export type PerseusItem = {a: typeof A; b: typeof B};
             export type PerseusArticle = string;
             export type PerseusRenderer = string;
-            export type Hint = string;
-            export type PerseusAnswerArea = string;
             export type WidgetOptions = string;
             export const A = 1, B = 2;
         `;
