@@ -1,10 +1,9 @@
 import fs from "node:fs";
-import path from "node:path";
 
-import ancesdir from "ancesdir";
 import ts from "typescript";
 
 import {generateCoreReference} from "./core-reference";
+import {DATA_SCHEMA_PATH} from "./data-schema-path";
 
 function coreReference(text: string): string {
     const sourceFile = ts.createSourceFile(
@@ -140,15 +139,9 @@ describe("generateCoreReference", () => {
     });
 
     it("emits declarations that type-check on their own, from the real schema", () => {
-        // Arrange
-        const dataSchemaPath = path.join(
-            ancesdir(import.meta.dirname, "pnpm-workspace.yaml"),
-            "packages/perseus-core/src/data-schema.ts",
-        );
-
-        // Act
+        // Arrange, Act
         const errors = typeErrors(
-            coreReference(fs.readFileSync(dataSchemaPath, "utf8")),
+            coreReference(fs.readFileSync(DATA_SCHEMA_PATH, "utf8")),
         );
 
         // Assert
