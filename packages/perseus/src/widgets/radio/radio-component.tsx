@@ -128,10 +128,7 @@ const RadioComponent = ({
                 ref={containerRef}
                 style={cssVariableDeclaration}
             >
-                <legend
-                    id={legendId}
-                    className={styles.instructions}
-                >
+                <legend id={legendId} className={styles.instructions}>
                     <span>{instructions}</span>
                     {isRequired && (
                         <span className={a11yStyles.srOnly}>
