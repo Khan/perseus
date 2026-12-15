@@ -119,6 +119,22 @@ jobs:
                   changed-files: ${{ steps.changed.outputs.files }}
                   files: "rstest.config.mts,package.json,pnpm-lock.yaml,config/test/"
 
+            # The plugin bundles every workspace package it depends on,
+            # directly or through other packages.
+            - id: claude-plugin-packages
+              name: Find the workspace packages the Claude plugin bundles
+              run: |
+                  dirs=$(pnpm --filter "@khanacademy/perseus-claude-plugin..." ls --depth -1 --json |
+                      jq -r --arg root "$PWD/" '[.[].path | ltrimstr($root) + "/"] | join(",")')
+                  echo "dirs=$dirs" >> "$GITHUB_OUTPUT"
+
+            - id: claude-plugin-files
+              uses: Khan/actions@069171ef7dea82ab80a8e499c4217d9b812f6af4 # filter-files-v3
+              name: Files the Claude plugin is built from
+              with:
+                  changed-files: ${{ steps.changed.outputs.files }}
+                  files: "${{ steps.claude-plugin-packages.outputs.dirs }},config/claude-plugin/,utils/stamp-claude-plugin-version.ts,utils/stamp-claude-plugin-node.ts"
+
             - parallel:
                   - name: Check formatting
                     run: pnpm prettier --check .
@@ -160,6 +176,10 @@ jobs:
                   - name: Build docs
                     if: steps.js-files.outputs.filtered != '[]'
                     run: pnpm build:docs
+
+                  - name: Build Claude plugin
+                    if: steps.claude-plugin-files.outputs.filtered != '[]'
+                    run: packages/perseus-claude-plugin/build.sh
 
                   - name: Unit tests
                     uses: Khan/actions@8b8506a789a5c2a4a90bd8da8b6801db6931ee2d # full-or-limited-v0
@@ -224,6 +244,9 @@ jobs:
 
                   - name: Build docs
                     run: pnpm build:docs
+
+                  - name: Build Claude plugin
+                    run: packages/perseus-claude-plugin/build.sh
 
                   - name: Test
                     run: pnpm test

@@ -1,0 +1,7 @@
+{
+    "version": "24.22.1",
+    "sha256": {
+        "darwin-arm64": "89c682593d76cd44233fa53b1563264e7de9cbb189cad169135c5b4fadfbc0a7",
+        "darwin-x64": "d132557e7ee2b85af08b0c8c34338e65c6430f2238d01f727728ef42dc83b035"
+    }
+}
