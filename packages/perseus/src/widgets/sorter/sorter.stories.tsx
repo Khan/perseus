@@ -7,7 +7,10 @@ import {
 import * as React from "react";
 
 import {ServerItemRendererWithDebugUI} from "../../testing/server-item-renderer-with-debug-ui";
-import {articleDecorator} from "../__testutils__/story-decorators";
+import {
+    articleDecorator,
+    rtlDecorator,
+} from "../__testutils__/story-decorators";
 
 import {
     basicQuestion,
@@ -100,6 +103,23 @@ export const TimelineStaggered: Story = {
     args: {
         item: generateTestPerseusItem({
             question: generateTimelineQuestion(7),
+        }),
+    },
+};
+
+export const TimelineVertical: Story = {
+    args: {
+        item: generateTestPerseusItem({
+            question: generateTimelineQuestion(5, {layout: "vertical"}),
+        }),
+    },
+};
+
+export const TimelineRtl: Story = {
+    decorators: [rtlDecorator],
+    args: {
+        item: generateTestPerseusItem({
+            question: generateTimelineQuestion(5, {layout: "vertical"}),
         }),
     },
 };

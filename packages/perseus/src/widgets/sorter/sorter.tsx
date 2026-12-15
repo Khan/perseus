@@ -210,9 +210,7 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
     });
 
     const answerZone =
-        options.variant === "timeline" &&
-        legend != null &&
-        layout !== "vertical" ? (
+        options.variant === "timeline" && legend != null ? (
             <TimelineAnswerZone
                 legend={legend}
                 layout={layout}
