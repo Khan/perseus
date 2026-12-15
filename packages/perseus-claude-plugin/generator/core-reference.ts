@@ -13,11 +13,12 @@ const CORE_ROOTS = [
     "PerseusArticle",
     "PerseusRenderer",
 
-    // Listed only because `WIDGETS_MAP_DECLARATION` below uses it. The walk
-    // stops at the real `PerseusWidgetsMap` and never reads our replacement's
-    // text, so nothing else reaches `WidgetOptions`. It is a plain wrapper, so
-    // it brings in only `Alignment` and `Version`. Remove it from this list if
-    // the replacement stops mentioning `WidgetOptions`.
+    // We cut the walk at `PerseusWidgetsMap` (see below), and the real
+    // `PerseusWidgetsMap` is the only route to `WidgetOptions`, so the walk
+    // never reaches it. We emit our own `PerseusWidgetsMap`, defined to make
+    // that cut, and it uses `WidgetOptions`, but the walk never reads that
+    // type either. So we restart the walk here, from the real `WidgetOptions`.
+    // Remove this entry if our `PerseusWidgetsMap` stops using `WidgetOptions`.
     "WidgetOptions",
 ];
 
