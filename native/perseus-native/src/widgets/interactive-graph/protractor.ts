@@ -1,15 +1,31 @@
-import {bound, lerp, TARGET_SIZE, vec} from "@khanacademy/perseus-graph-logic";
+import {lerp, TARGET_SIZE, vec} from "@khanacademy/perseus-graph-logic";
 import {group, pathBuilder, toPixels} from "@khanacademy/perseus-graph-scene";
 
 import {MAX_GRAPH_SIZE} from "./graph-layout";
 
 import type {GraphLayout} from "./graph-layout";
-import type {SceneNode} from "@khanacademy/perseus-graph-scene";
+import type {SceneNode, Viewport} from "@khanacademy/perseus-graph-scene";
 
 /** The web's protractor image, 390 by 200 pixels. */
 export const PROTRACTOR_IMAGE_URL =
     "https://cdn.kastatic.org/images/perseus/protractor.svg";
 export const PROTRACTOR_SIZE: vec.Vector2 = [390, 200];
+
+/**
+ * The protractor image's own frame as a scene: one pixel a unit, from its
+ * top left corner, so what's drawn in it turns and scales with the image.
+ */
+export const PROTRACTOR_VIEWPORT: Viewport = {
+    range: [
+        [0, PROTRACTOR_SIZE[0]],
+        [-PROTRACTOR_SIZE[1], 0],
+    ],
+    width: PROTRACTOR_SIZE[0],
+    height: PROTRACTOR_SIZE[1],
+};
+
+/** How far the handle reaches past the image's sides, in its pixels. */
+export const PROTRACTOR_HANDLE_OVERFLOW = 20;
 
 /**
  * How big the protractor is drawn: full size on the web's 400px graph, and
@@ -84,15 +100,11 @@ function imageToScene(
 
 /**
  * The rotation handle, as the web draws it: a curved arrow with a head at
- * each end, at the protractor's left end.
+ * each end, at the protractor's left end. It's in the image's own frame,
+ * PROTRACTOR_VIEWPORT, to be drawn over the image.
  */
-export function protractorHandle(
-    state: ProtractorState,
-    layout: GraphLayout,
-    color: string,
-): SceneNode {
-    const place = imageToScene(state, layout);
-    const at = (x: number, y: number) => place(vec.add(ARROW_ORIGIN, [x, y]));
+export function protractorHandle(color: string): SceneNode {
+    const at = (x: number, y: number) => vec.add(ARROW_ORIGIN, [x, y]);
     const radians = (ARROW_DEGREES * Math.PI) / 180;
     const end: vec.Vector2 = [
         ARROW_RADIUS * (1 - Math.cos(radians)),
@@ -119,7 +131,7 @@ export function protractorHandle(
                 .build(),
             paint: {
                 stroke: color,
-                strokeWidth: 8 * protractorScale(layout),
+                strokeWidth: 8,
                 lineCap: "square",
                 fill: "none",
             },
@@ -139,6 +151,12 @@ export function protractorHandle(
     ]);
 }
 
+/** Where touches turn the protractor, in the image's own frame. */
+export const PROTRACTOR_HANDLE_TARGET: vec.Vector2 = vec.add(
+    ARROW_ORIGIN,
+    [0, -15],
+);
+
 /**
  * What a touch at a scene pixel grabs: the rotation handle, the protractor
  * itself (its half disc, and the strip below its center line), or neither.
@@ -149,7 +167,7 @@ export function protractorTarget(
     pixel: vec.Vector2,
 ): "rotate" | "move" | null {
     const centerPx = toPixels(layout.viewport, state.center);
-    const handle = imageToScene(state, layout)(vec.add(ARROW_ORIGIN, [0, -15]));
+    const handle = imageToScene(state, layout)(PROTRACTOR_HANDLE_TARGET);
     if (vec.dist(pixel, handle) <= TARGET_SIZE / 2) {
         return "rotate";
     }
@@ -165,20 +183,16 @@ export function protractorTarget(
         : null;
 }
 
-/** The protractor moved to a center in graph units, kept in the graph. */
+/**
+ * The protractor moved to a center in graph units. Unlike points, it isn't
+ * kept in the graph or snapped: it can go anywhere on the page, as a real
+ * protractor could.
+ */
 export function moveProtractor(
     state: ProtractorState,
-    layout: GraphLayout,
     center: vec.Vector2,
 ): ProtractorState {
-    return {
-        ...state,
-        center: bound({
-            snapStep: layout.snapStep,
-            range: [layout.range[0], layout.range[1]],
-            point: center,
-        }),
-    };
+    return {...state, center};
 }
 
 /**

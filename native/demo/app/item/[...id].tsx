@@ -3,6 +3,7 @@ import {
     DragLayerHost,
     ItemRenderer,
     ItemStoreProvider,
+    OverlayHost,
     createItemStore,
     createThemedStyles,
     scoreItem,
@@ -83,71 +84,74 @@ function ItemScreenContent({id}: {id: string}) {
             // so the content has to be inset below it.
             contentInsetAdjustmentBehavior="automatic"
             style={styles.screen}
-            contentContainerStyle={styles.content}
             testID="item-screen"
         >
-            <Text style={styles.id}>{id}</Text>
+            {/* The page's top layer, which scrolls with it: the protractor
+                can be moved anywhere on the page, over everything in it. */}
+            <OverlayHost style={styles.content}>
+                <Text style={styles.id}>{id}</Text>
 
-            <View style={styles.card} testID="item-card">
-                <ItemRenderer />
-            </View>
+                <View style={styles.card} testID="item-card">
+                    <ItemRenderer />
+                </View>
 
-            <View style={styles.row}>
-                <WonderBlocks.Button
-                    title="Check"
-                    onPress={() => setScore(scoreItem(store))}
-                    testID="check"
-                />
-                <WonderBlocks.Button
-                    title="Reset"
-                    kind="secondary"
-                    onPress={() => {
-                        store.getState().reset();
-                        setScore(null);
-                    }}
-                />
-                {ui.hintsShown < hintCount && (
+                <View style={styles.row}>
                     <WonderBlocks.Button
-                        kind="secondary"
-                        title={`Show hint (${ui.hintsShown + 1} of ${hintCount})`}
-                        onPress={() => store.getState().showHint()}
+                        title="Check"
+                        onPress={() => setScore(scoreItem(store))}
+                        testID="check"
                     />
-                )}
-            </View>
+                    <WonderBlocks.Button
+                        title="Reset"
+                        kind="secondary"
+                        onPress={() => {
+                            store.getState().reset();
+                            setScore(null);
+                        }}
+                    />
+                    {ui.hintsShown < hintCount && (
+                        <WonderBlocks.Button
+                            kind="secondary"
+                            title={`Show hint (${ui.hintsShown + 1} of ${hintCount})`}
+                            onPress={() => store.getState().showHint()}
+                        />
+                    )}
+                </View>
 
-            {score && (
-                <View style={styles.card} testID="score">
-                    <Text style={styles.heading}>Score</Text>
-                    <Text style={styles.code}>
-                        {JSON.stringify(score, null, 2)}
+                {score && (
+                    <View style={styles.card} testID="score">
+                        <Text style={styles.heading}>Score</Text>
+                        <Text style={styles.code}>
+                            {JSON.stringify(score, null, 2)}
+                        </Text>
+                    </View>
+                )}
+
+                <View style={styles.card}>
+                    <Toggle
+                        label="Review mode"
+                        value={ui.reviewMode}
+                        onValueChange={(value) =>
+                            store.getState().setReviewMode(value)
+                        }
+                    />
+                    <Toggle
+                        label="Show solutions"
+                        value={ui.showSolutions === "all"}
+                        onValueChange={(value) =>
+                            store
+                                .getState()
+                                .setShowSolutions(value ? "all" : "none")
+                        }
+                    />
+                    <Text style={styles.note}>
+                        Widgets that aren't ported yet show as dashed boxes.
+                        Edit the user input below to try scoring them.
                     </Text>
                 </View>
-            )}
 
-            <View style={styles.card}>
-                <Toggle
-                    label="Review mode"
-                    value={ui.reviewMode}
-                    onValueChange={(value) =>
-                        store.getState().setReviewMode(value)
-                    }
-                />
-                <Toggle
-                    label="Show solutions"
-                    value={ui.showSolutions === "all"}
-                    onValueChange={(value) =>
-                        store
-                            .getState()
-                            .setShowSolutions(value ? "all" : "none")
-                    }
-                />
-                <Text style={styles.note}>
-                    Widgets that aren't ported yet show as dashed boxes. Edit
-                    the user input below to try scoring them.
-                </Text>
-            </View>
-
-            <UserInputEditor />
+                <UserInputEditor />
+            </OverlayHost>
         </MathScrollView>
     );
 }

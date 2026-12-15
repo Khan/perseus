@@ -5,6 +5,7 @@ import {
     initializeGraphState,
     interactiveGraphReducer,
     mafsStateToInteractiveGraph,
+    TARGET_SIZE,
     vec,
 } from "@khanacademy/perseus-graph-logic";
 import {
@@ -26,6 +27,7 @@ import {
 import {SceneDrawing} from "../../graph-scene/scene-drawing";
 import {useWidgetInput, useWidgetMode} from "../../store/hooks";
 import {strings} from "../../strings";
+import {Overlay, useHasOverlayHost} from "../../ui/overlay";
 import {
     createThemedStyles,
     lightTheme,
@@ -48,7 +50,10 @@ import {GRAPH_MARGIN, MAX_GRAPH_SIZE, getGraphLayout} from "./graph-layout";
 import {buildLockedFigures} from "./locked-figures";
 import {
     CENTER_TO_TOP_LEFT,
+    PROTRACTOR_HANDLE_OVERFLOW,
+    PROTRACTOR_HANDLE_TARGET,
     PROTRACTOR_SIZE,
+    PROTRACTOR_VIEWPORT,
     initialProtractor,
     moveProtractor,
     protractorAngle,
@@ -227,13 +232,14 @@ function InteractiveGraph({
         options.fullGraphAriaDescription,
     );
     // From the graph to the widget's sides, which is at least the margin.
-    // Touches are taken across all of it, not only on the graph, so the
-    // protractor's handle can still be turned when it's past the graph.
+    // Touches are taken across all of it, not only on the graph.
     const sideMargin = Math.max(
         GRAPH_MARGIN,
         (width - layout.viewport.width) / 2,
     );
-    // Touches are reported from the touch area's top left.
+    // Touches are reported from the touch area's top left. The protractor's
+    // layer is the touch area's size and in its place, so its touches are
+    // too.
     const toScene = (x: number, y: number): vec.Vector2 => [
         x - sideMargin + box.x,
         y - GRAPH_MARGIN + box.y,
@@ -313,7 +319,6 @@ function InteractiveGraph({
                 setProtractor(
                     moveProtractor(
                         current.start,
-                        layout,
                         vec.add(
                             current.start.center,
                             vec.sub(at, current.pickup),
@@ -385,6 +390,61 @@ function InteractiveGraph({
     );
     const gesture = useSimultaneousGestures(pan, tap);
 
+    // The protractor draws in the page's overlay layer when there is one,
+    // so it can be moved and turned anywhere on the page, over the content
+    // around the graph. Touches on it there don't reach the graph's own
+    // gestures, so it has the same ones: a point under the protractor is
+    // still grabbed before the protractor, as on the web.
+    //
+    // Its gestures are on the protractor itself, since gesture-handler
+    // only takes touches in its view's bounds. A touch there is in the
+    // protractor's turned frame on phones but not on the web, so it's
+    // taken from the screen's corner and the touch area's place instead.
+    const hasOverlayHost = useHasOverlayHost();
+    const touchAreaRef = React.useRef<React.ComponentRef<typeof View>>(null);
+    const [touchAreaLayout, setTouchAreaLayout] = React.useState("");
+    const touchAreaCorner = React.useRef<vec.Vector2>([0, 0]);
+    function measureTouchArea() {
+        // Without a layout, as in Jest, touches are from the touch area.
+        const rect = touchAreaRef.current?.getBoundingClientRect?.();
+        touchAreaCorner.current = rect == null ? [0, 0] : [rect.x, rect.y];
+    }
+    type ScreenTouch = {absoluteX: number; absoluteY: number};
+    function fromTouchArea(e: ScreenTouch): vec.Vector2 {
+        return vec.sub([e.absoluteX, e.absoluteY], touchAreaCorner.current);
+    }
+    const protractorPan = usePanGesture(
+        useStableConfig({
+            runOnJS: true,
+            disableReanimated: true,
+            enabled: !disabled,
+            minDistance: 2,
+            testID: `${widgetId}-protractor-pan`,
+            onBegin: (e: ScreenTouch & {handlerTag: number}) => {
+                measureTouchArea();
+                startGrab(...fromTouchArea(e), e.handlerTag);
+            },
+            onUpdate: (e: ScreenTouch) => dragTo(...fromTouchArea(e)),
+            onFinalize: () => endGrab(),
+        }),
+    );
+    const protractorTap = useTapGesture(
+        useStableConfig({
+            runOnJS: true,
+            disableReanimated: true,
+            enabled: !disabled,
+            testID: `${widgetId}-protractor-tap`,
+            onActivate: (e: ScreenTouch) => {
+                measureTouchArea();
+                tapAt(...fromTouchArea(e));
+            },
+        }),
+    );
+    const protractorGesture = useSimultaneousGestures(
+        protractorPan,
+        protractorTap,
+    );
+
     function onAccessibilityAction(
         handle: Handle,
         e: AccessibilityActionEvent,
@@ -417,6 +477,70 @@ function InteractiveGraph({
         CENTER_TO_TOP_LEFT,
     );
     const {width: side, height} = layout.viewport;
+    const scale = protractorScale(layout);
+    // How far the handle's touch target reaches past the image's left and
+    // bottom edges, in the image's pixels.
+    const handleReach = Math.max(
+        0,
+        TARGET_SIZE / scale / 2 - PROTRACTOR_HANDLE_TARGET[0],
+        PROTRACTOR_HANDLE_TARGET[1] +
+            TARGET_SIZE / scale / 2 -
+            PROTRACTOR_SIZE[1],
+    );
+    const protractorLayer = (
+        <View
+            style={StyleSheet.absoluteFill}
+            importantForAccessibility="no-hide-descendants"
+            accessibilityElementsHidden
+            // Without an overlay layer, it's inside the graph's touch area,
+            // whose gestures take its touches.
+            pointerEvents={hasOverlayHost ? "box-none" : "none"}
+            testID={`${widgetId}-protractor`}
+        >
+            <View
+                testID={`${widgetId}-protractor-image`}
+                style={[
+                    styles.protractorImage,
+                    {
+                        left: sideMargin + protractorTopLeft[0],
+                        top: GRAPH_MARGIN + protractorTopLeft[1],
+                        transform: [
+                            {rotate: `${protractorAngle(protractor)}deg`},
+                            {scale},
+                        ],
+                    },
+                ]}
+            >
+                <ProtractorImage />
+                <View style={StyleSheet.absoluteFill} pointerEvents="none">
+                    <SceneDrawing
+                        scene={protractorHandle(theme.interactive)}
+                        viewport={PROTRACTOR_VIEWPORT}
+                        overflow={PROTRACTOR_HANDLE_OVERFLOW}
+                        testID={`${widgetId}-protractor-handle`}
+                    />
+                </View>
+                {hasOverlayHost ? (
+                    <GestureDetector gesture={protractorGesture}>
+                        <View
+                            // Over the image and the handle's touch target,
+                            // which reaches past it. Touches that miss the
+                            // protractor let the page scroll.
+                            style={[
+                                styles.protractorTouchArea,
+                                {
+                                    left: -handleReach,
+                                    width: PROTRACTOR_SIZE[0] + handleReach,
+                                    height: PROTRACTOR_SIZE[1] + handleReach,
+                                },
+                            ]}
+                            testID={`${widgetId}-protractor-touch-area`}
+                        />
+                    </GestureDetector>
+                ) : null}
+            </View>
+        </View>
+    );
     return (
         <View
             style={styles.container}
@@ -429,6 +553,16 @@ function InteractiveGraph({
             {supported && side > 0 ? (
                 <GestureDetector gesture={gesture}>
                     <View
+                        ref={touchAreaRef}
+                        onLayout={(e) => {
+                            const {
+                                x,
+                                y,
+                                width: w,
+                                height: h,
+                            } = e.nativeEvent.layout;
+                            setTouchAreaLayout(`${x},${y},${w},${h}`);
+                        }}
                         style={{
                             paddingHorizontal: sideMargin,
                             paddingVertical: GRAPH_MARGIN,
@@ -451,52 +585,6 @@ function InteractiveGraph({
                                     overflow={GRAPH_MARGIN}
                                 />
                             </View>
-                            {options.showProtractor ? (
-                                <View
-                                    style={styles.protractorLayer}
-                                    importantForAccessibility="no-hide-descendants"
-                                    accessibilityElementsHidden
-                                    pointerEvents="none"
-                                    testID={`${widgetId}-protractor`}
-                                >
-                                    <View
-                                        testID={`${widgetId}-protractor-image`}
-                                        style={[
-                                            styles.protractorImage,
-                                            {
-                                                left: protractorTopLeft[0],
-                                                top: protractorTopLeft[1],
-                                                transform: [
-                                                    {
-                                                        rotate: `${protractorAngle(
-                                                            protractor,
-                                                        )}deg`,
-                                                    },
-                                                    {
-                                                        scale: protractorScale(
-                                                            layout,
-                                                        ),
-                                                    },
-                                                ],
-                                            },
-                                        ]}
-                                    >
-                                        <ProtractorImage />
-                                    </View>
-                                    <SceneDrawing
-                                        scene={protractorHandle(
-                                            protractor,
-                                            layout,
-                                            theme.interactive,
-                                        )}
-                                        viewport={layout.viewport}
-                                        // The handle goes wherever the protractor
-                                        // does: past the graph to the widget's edges.
-                                        overflow={sideMargin}
-                                        testID={`${widgetId}-protractor-handle`}
-                                    />
-                                </View>
-                            ) : null}
                             <View style={StyleSheet.absoluteFill}>
                                 <SceneDrawing
                                     scene={figures.scene}
@@ -587,6 +675,14 @@ function InteractiveGraph({
                                 ))}
                             </View>
                         </View>
+                        {options.showProtractor ? (
+                            <Overlay
+                                anchor={touchAreaRef}
+                                layoutKey={touchAreaLayout}
+                            >
+                                {protractorLayer}
+                            </Overlay>
+                        ) : null}
                     </View>
                 </GestureDetector>
             ) : null}
@@ -629,8 +725,8 @@ const useStyles = createThemedStyles((colors) => ({
     container: {
         alignItems: "center",
         marginVertical: spacing.xSmall,
-        // The protractor can go past the graph, but not past the widget,
-        // onto the content around it.
+        // Without an overlay layer, the protractor can go past the graph,
+        // but not past the widget, onto the content around it.
         overflow: "hidden",
     },
     handle: {
@@ -639,15 +735,7 @@ const useStyles = createThemedStyles((colors) => ({
         height: HANDLE_SIZE,
     },
     message: {color: colors.subtle, fontSize: 15},
-    // Unlike on the web, the protractor isn't clipped to the graph, so the
-    // whole of it can be used when it's moved near an edge.
-    protractorLayer: {
-        position: "absolute",
-        left: 0,
-        top: 0,
-        right: 0,
-        bottom: 0,
-    },
+    protractorTouchArea: {position: "absolute", top: 0},
     protractorImage: {
         position: "absolute",
         width: PROTRACTOR_SIZE[0],

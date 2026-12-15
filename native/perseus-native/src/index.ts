@@ -44,6 +44,7 @@ export {Toggle} from "./ui/toggle";
 export {ChoiceIndicator} from "./ui/choice-indicator";
 export {Sheet} from "./ui/sheet";
 export {DragLayerHost} from "./ui/drag-layer";
+export {OverlayHost} from "./ui/overlay";
 
 // Wonder Blocks components, copied from the mobile app.
 export * as WonderBlocks from "./wonderblocks-rn";

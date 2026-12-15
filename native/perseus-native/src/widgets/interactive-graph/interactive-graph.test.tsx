@@ -70,6 +70,27 @@ function at(x: number, y: number) {
     return {x: x * 20 + 200 + GRAPH_MARGIN, y: -y * 20 + 200 + GRAPH_MARGIN};
 }
 
+/**
+ * Drags on the protractor, which takes touches from the screen's corner.
+ * Jest has no layout, so the touch area's corner is the screen's.
+ */
+function protractorDrag() {
+    const drag = createGestureController(`${WIDGET}-protractor-pan`);
+    const screenTouch = (point: {x: number; y: number}) => ({
+        absoluteX: point.x,
+        absoluteY: point.y,
+    });
+    return {
+        begin: (point: {x: number; y: number}) =>
+            drag.begin(screenTouch(point)),
+        activate: (point: {x: number; y: number}) =>
+            drag.activate(screenTouch(point)),
+        update: (point: {x: number; y: number}) =>
+            drag.update(screenTouch(point)),
+        end: (point: {x: number; y: number}) => drag.end(screenTouch(point)),
+    };
+}
+
 describe("interactive-graph widget", () => {
     it("labels a segment's endpoints and the segment for screen readers", async () => {
         // Arrange, Act
@@ -344,7 +365,7 @@ describe("interactive-graph widget", () => {
                 }).props.style,
             );
         const left = image().left;
-        const drag = createGestureController(`${WIDGET}-pan`);
+        const drag = protractorDrag();
 
         // Act: drag it 3 units right from just above its center.
         await act(() => {
@@ -377,7 +398,7 @@ describe("interactive-graph widget", () => {
                     includeHiddenElements: true,
                 }).props.style,
             ).transform[0].rotate;
-        const drag = createGestureController(`${WIDGET}-pan`);
+        const drag = protractorDrag();
         // Move the protractor 3 units left, from (0, -5) to (-3, -5), which
         // puts its handle, 190px left of its center, 50px past the graph.
         await act(() => {
@@ -401,21 +422,69 @@ describe("interactive-graph widget", () => {
         expect(angle()).not.toBe("0deg");
     });
 
-    it("draws the protractor's handle out to the widget's sides", async () => {
-        // Arrange
+    it("moves the protractor past the graph's edges", async () => {
+        // Arrange: the protractor starts centered on (0, -5).
         await renderGraph(sample("interactive-graph/protractor"));
+        const image = () =>
+            StyleSheet.flatten(
+                screen.getByTestId(`${WIDGET}-protractor-image`, {
+                    includeHiddenElements: true,
+                }).props.style,
+            );
+        const before = image();
+        const drag = protractorDrag();
 
-        // Act: a 600px widget around a graph at its largest, 400px, leaves
-        // 100px on each side.
-        await fireEvent(screen.getByTestId(`${WIDGET}-container`), "layout", {
-            nativeEvent: {layout: {width: 600, height: 0}},
+        // Act: drag it 15 units right and 12 down, to (15, -17), well past
+        // the graph's right and bottom edges at 10 and -10.
+        await act(() => {
+            drag.begin(at(0, -3));
+            drag.activate(at(0, -3));
+            drag.update(at(15, -15));
+            drag.end(at(15, -15));
         });
 
-        // Assert: the handle's canvas reaches 100px past the graph.
-        const handle = screen.getByTestId(`${WIDGET}-protractor-handle`, {
-            includeHiddenElements: true,
+        // Assert
+        expect(Number(image().left) - Number(before.left)).toBe(300);
+        expect(Number(image().top) - Number(before.top)).toBe(240);
+    });
+
+    it("grabs a point under the protractor before the protractor", async () => {
+        // Arrange: the segment's endpoint is at (5, 5). Move the protractor
+        // up 9 units, to (0, 4), so its half disc covers the endpoint.
+        const store = await renderGraph(sample("interactive-graph/protractor"));
+        const drag = protractorDrag();
+        await act(() => {
+            drag.begin(at(0, -3));
+            drag.activate(at(0, -3));
+            drag.update(at(0, 6));
+            drag.end(at(0, 6));
         });
-        expect(handle).toHaveStyle({left: -100});
+        const image = () =>
+            StyleSheet.flatten(
+                screen.getByTestId(`${WIDGET}-protractor-image`, {
+                    includeHiddenElements: true,
+                }).props.style,
+            );
+        const before = image();
+
+        // Act: drag from the endpoint, through the protractor's layer.
+        await act(() => {
+            drag.begin(at(5, 5));
+            drag.activate(at(5, 5));
+            drag.update(at(6, 7));
+            drag.end(at(6, 7));
+        });
+
+        // Assert: the endpoint moved, and the protractor didn't.
+        expect(graphInput(store)).toMatchObject({
+            coords: [
+                [
+                    [-5, 5],
+                    [6, 7],
+                ],
+            ],
+        });
+        expect(image()).toEqual(before);
     });
 
     it("shows the correct answer when static", async () => {

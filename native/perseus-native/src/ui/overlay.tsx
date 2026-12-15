@@ -1,12 +1,20 @@
 import * as React from "react";
 import {StyleSheet, useWindowDimensions, View} from "react-native";
 
+import type {StyleProp, ViewStyle} from "react-native";
+
 type ViewRef = React.ComponentRef<typeof View>;
 
 type Host = {
     readonly ref: React.RefObject<ViewRef | null>;
     /** Puts a node in the layer under a key, or takes it out with null. */
     readonly set: (key: string, node: React.ReactNode | null) => void;
+    /**
+     * Counts the host's layouts, so overlays measure their anchors again
+     * when the content around them moves, such as when an image above
+     * them loads.
+     */
+    readonly layoutCount: number;
 };
 
 const HostContext = React.createContext<Host | null>(null);
@@ -18,40 +26,55 @@ const HostContext = React.createContext<Host | null>(null);
  * same parent, and an inline widget sits several views deep in its line.
  *
  * Only the outermost host keeps a layer; one inside it passes its
- * children through, so a widget's own Renderer uses the item's layer.
+ * children through, so a widget's own Renderer uses the item's layer. An
+ * app can put one around a whole page's content, inside its scroll view,
+ * so overlays can go anywhere on the page and scroll with it, such as the
+ * interactive graph's protractor.
  */
-export function OverlayHost({children}: {children: React.ReactNode}) {
+export function OverlayHost({
+    children,
+    style,
+}: {
+    children: React.ReactNode;
+    style?: StyleProp<ViewStyle>;
+}) {
     const outer = React.useContext(HostContext);
     const ref = React.useRef<ViewRef>(null);
     const [layers, setLayers] = React.useState<
         ReadonlyMap<string, React.ReactNode>
     >(() => new Map());
-    const host = React.useMemo<Host>(
-        () => ({
-            ref,
-            set: (key, node) =>
-                setLayers((prev) => {
-                    if (node == null && !prev.has(key)) {
-                        return prev;
-                    }
-                    const next = new Map(prev);
-                    if (node == null) {
-                        next.delete(key);
-                    } else {
-                        next.set(key, node);
-                    }
-                    return next;
-                }),
-        }),
+    const [layoutCount, setLayoutCount] = React.useState(0);
+    const set = React.useCallback(
+        (key: string, node: React.ReactNode | null) =>
+            setLayers((prev) => {
+                if (node == null && !prev.has(key)) {
+                    return prev;
+                }
+                const next = new Map(prev);
+                if (node == null) {
+                    next.delete(key);
+                } else {
+                    next.set(key, node);
+                }
+                return next;
+            }),
         [],
+    );
+    const host = React.useMemo<Host>(
+        () => ({ref, set, layoutCount}),
+        [set, layoutCount],
     );
 
     if (outer != null) {
-        return children;
+        return style == null ? children : <View style={style}>{children}</View>;
     }
     return (
         <HostContext.Provider value={host}>
-            <View ref={ref}>
+            <View
+                ref={ref}
+                style={style}
+                onLayout={() => setLayoutCount((count) => count + 1)}
+            >
                 {children}
                 <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
                     {[...layers].map(([key, node]) => (
@@ -63,6 +86,11 @@ export function OverlayHost({children}: {children: React.ReactNode}) {
     );
 }
 
+/** Whether there's an OverlayHost around this, for Overlay to draw in. */
+export function useHasOverlayHost(): boolean {
+    return React.useContext(HostContext) != null;
+}
+
 type Rect = {left: number; top: number; width: number; height: number};
 
 /**
@@ -72,15 +100,18 @@ type Rect = {left: number; top: number; width: number; height: number};
  * anchor. Without a host, the children are drawn where this is, as
  * before.
  *
- * The anchor is measured when this mounts and when the window changes
- * size, so this suits things that are open briefly, like a hint box
- * while an input has the focus.
+ * The anchor is measured from the host when this mounts, when the window
+ * changes size, when the host's layout changes, and when `layoutKey`
+ * changes, which an anchor can tie to its own layout. Since the host is
+ * around the content, the box scrolls with it.
  */
 export function Overlay({
     anchor,
+    layoutKey,
     children,
 }: {
     anchor: React.RefObject<ViewRef | null>;
+    layoutKey?: unknown;
     children: React.ReactNode;
 }) {
     const host = React.useContext(HostContext);
@@ -96,26 +127,38 @@ export function Overlay({
             return;
         }
         let live = true;
-        hostView.measureInWindow((hx, hy) =>
-            anchorView.measureInWindow((x, y, width, height) => {
+        anchorView.measureLayout(
+            hostView,
+            (left, top, width, height) => {
                 if (live) {
-                    setRect({left: x - hx, top: y - hy, width, height});
+                    setRect((prev) =>
+                        prev != null &&
+                        prev.left === left &&
+                        prev.top === top &&
+                        prev.width === width &&
+                        prev.height === height
+                            ? prev
+                            : {left, top, width, height},
+                    );
                 }
-            }),
+            },
+            () => {},
         );
         return () => {
             live = false;
         };
-    }, [host, anchor, windowWidth, windowHeight]);
+    }, [host, anchor, windowWidth, windowHeight, layoutKey]);
 
-    // The layer is the host's state, outside this component.
-    React.useEffect(() => {
-        if (host == null) {
+    const set = host?.set;
+    // The layer is the host's state, outside this component. It's set
+    // before the screen is drawn, so what's in it keeps up with a drag.
+    React.useLayoutEffect(() => {
+        if (set == null) {
             return;
         }
         // Until the anchor is measured, the children are laid out but not
         // shown, so they don't flash in the wrong place.
-        host.set(
+        set(
             key,
             <View
                 style={[styles.box, rect ?? styles.unmeasured]}
@@ -124,8 +167,8 @@ export function Overlay({
                 {children}
             </View>,
         );
-    }, [host, key, rect, children]);
-    React.useEffect(() => () => host?.set(key, null), [host, key]);
+    }, [set, key, rect, children]);
+    React.useEffect(() => () => set?.(key, null), [set, key]);
 
     return host == null ? children : null;
 }
