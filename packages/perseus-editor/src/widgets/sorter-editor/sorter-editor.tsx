@@ -2,6 +2,7 @@ import {
     getSorterMaxHorizontalCards,
     sorterLogic,
     SORTER_MAX_CARDS,
+    SORTER_SCALE_MAX_HORIZONTAL_CARDS,
     SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
     type PerseusSorterWidgetOptions,
     type SorterVariant,
@@ -38,6 +39,13 @@ const variantOptions = {
     timeline: "Timeline",
 } satisfies Record<SorterVariant, string>;
 
+// Timelines with more cards than this stagger them around the legend line, so
+// only a single row lets the author put the legend above or below.
+const maxSingleRowCards = {
+    scale: SORTER_SCALE_MAX_HORIZONTAL_CARDS,
+    timeline: SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
+} satisfies Record<SorterVariant, number>;
+
 // TODO(benchristel): Define Props in terms of WidgetEditorProps. We can't do
 //  this currently because `pnpm build:types` fails with a cryptic error. The
 //  cause seems to be a combination of WidgetEditorProps' use of APIOptions and
@@ -58,12 +66,8 @@ function SorterEditor({
 }: Props) {
     const [isLegendExpanded, setIsLegendExpanded] = React.useState(true);
     const maxHorizontalCards = getSorterMaxHorizontalCards(variant);
-    const exceedsHorizontalCards = correct.length > maxHorizontalCards;
-    const displaysVertically = layout === "vertical" || exceedsHorizontalCards;
     const isPositionFixed =
-        displaysVertically ||
-        (variant === "timeline" &&
-            correct.length > SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS);
+        layout === "vertical" || correct.length > maxSingleRowCards[variant];
 
     function handleChange(changes: Partial<PerseusSorterWidgetOptions>) {
         onChange({
@@ -204,7 +208,7 @@ function SorterEditor({
                     },
                 }}
             />
-            {layout === "horizontal" && exceedsHorizontalCards && (
+            {layout === "horizontal" && correct.length > maxHorizontalCards && (
                 <Banner
                     kind="warning"
                     text={
