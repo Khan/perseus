@@ -123,4 +123,17 @@ describe("statementsDeclaring", () => {
             "const a = 1, b = 2;",
         ]);
     });
+
+    it("throws on a name that isn't in the index", () => {
+        // Arrange
+        const index = indexDeclarations(parse("type A = string;"));
+
+        // Act
+        const underTest = () => statementsDeclaring(index, ["A", "Missing"]);
+
+        // Assert
+        expect(underTest).toThrow(
+            new Error('"Missing" isn\'t in the declaration index'),
+        );
+    });
 });
