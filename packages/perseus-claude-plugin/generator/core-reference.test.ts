@@ -5,7 +5,6 @@ import ancesdir from "ancesdir";
 import ts from "typescript";
 
 import {generateCoreReference} from "./core-reference";
-import {indexDeclarations} from "./declaration-index";
 
 function coreReference(text: string): string {
     const sourceFile = ts.createSourceFile(
@@ -13,7 +12,7 @@ function coreReference(text: string): string {
         text,
         ts.ScriptTarget.Latest,
     );
-    return generateCoreReference(sourceFile, indexDeclarations(sourceFile));
+    return generateCoreReference(sourceFile);
 }
 
 function typeErrors(source: string): string[] {
