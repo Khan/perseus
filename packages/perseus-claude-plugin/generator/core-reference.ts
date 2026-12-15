@@ -4,10 +4,22 @@ import type {DeclarationIndex} from "./declaration-index";
 import type ts from "typescript";
 
 /**
- * The data types the core reference starts from: an item, an article and a
- * renderer. Everything else in it is reached from these.
+ * The types the core reference starts from. Everything else in it is reached
+ * from these.
  */
-const CORE_ROOTS = ["PerseusItem", "PerseusArticle", "PerseusRenderer"];
+const CORE_ROOTS = [
+    // The data entry points.
+    "PerseusItem",
+    "PerseusArticle",
+    "PerseusRenderer",
+
+    // Listed only because `WIDGETS_MAP_DECLARATION` below uses it. The walk
+    // stops at the real `PerseusWidgetsMap` and never reads our replacement's
+    // text, so nothing else reaches `WidgetOptions`. It is a plain wrapper, so
+    // it brings in only `Alignment` and `Version`. Remove it from this list if
+    // the replacement stops mentioning `WidgetOptions`.
+    "WidgetOptions",
+];
 
 /**
  * The core reference declares `PerseusWidgetsMap` itself instead of slicing
@@ -32,12 +44,6 @@ export type ${WIDGETS_MAP} = {
     [widgetId: string]: WidgetOptions<string, Record<string, any>>;
 };`;
 
-/**
- * The names `WIDGETS_MAP_DECLARATION` refers to. The walk stops at the real
- * `PerseusWidgetsMap`, so they have to be roots too.
- */
-const WIDGETS_MAP_REFERENCES = ["WidgetOptions"];
-
 const HEADER =
     "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not\n" +
     "// edit.\n";
@@ -53,7 +59,7 @@ export function generateCoreReference(
     const names = collectReach(
         sourceFile,
         index,
-        [...CORE_ROOTS, ...WIDGETS_MAP_REFERENCES],
+        CORE_ROOTS,
         new Set([WIDGETS_MAP]),
     );
 
