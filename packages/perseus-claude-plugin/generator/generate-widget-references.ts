@@ -1,7 +1,8 @@
 #!/usr/bin/env -S node -r @swc-node/register
 /**
- * Generates the plugin's per-widget schema references into the given output
- * directory.
+ * Generates the plugin's schema references into the given output directory:
+ * the core reference as `index.ts`, and each widget's as
+ * `<widget-type>/index.ts`.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -13,6 +14,7 @@ import {generateCoreReference} from "./core-reference";
 import {DATA_SCHEMA_PATH} from "./data-schema-path";
 import {indexDeclarations} from "./declaration-index";
 import {checkEveryNameResolves} from "./reach";
+import {generateWidgetReferences} from "./widget-references";
 
 const {positionals} = parseArgs({allowPositionals: true, strict: true});
 if (positionals.length !== 1) {
@@ -30,10 +32,15 @@ const index = indexDeclarations(sourceFile);
 // Fails the build on an unresolved name even before a reference needs it.
 checkEveryNameResolves(sourceFile, index);
 
-// TODO(PER-4761): Generate the per-widget references too.
 const outputDir = positionals[0];
 fs.mkdirSync(outputDir, {recursive: true});
 fs.writeFileSync(
     path.join(outputDir, "index.ts"),
     generateCoreReference(sourceFile),
 );
+
+for (const [widgetType, reference] of generateWidgetReferences(sourceFile)) {
+    const widgetDir = path.join(outputDir, widgetType);
+    fs.mkdirSync(widgetDir, {recursive: true});
+    fs.writeFileSync(path.join(widgetDir, "index.ts"), reference);
+}
