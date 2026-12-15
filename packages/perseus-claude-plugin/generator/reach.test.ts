@@ -190,7 +190,9 @@ describe("collectReach", () => {
         const underTest = () => reach("type A = string;", ["Nope"]);
 
         // Assert
-        expect(underTest).toThrow('schema.ts: unresolved name "Nope"');
+        expect(underTest).toThrow(
+            new Error('schema.ts: root "Nope" isn\'t declared'),
+        );
     });
 
     it("ignores unresolved names in declarations it doesn't reach", () => {
