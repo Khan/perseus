@@ -41,5 +41,5 @@ const outputDir = positionals[0];
 fs.mkdirSync(outputDir, {recursive: true});
 fs.writeFileSync(
     path.join(outputDir, "index.ts"),
-    generateCoreReference(sourceFile, index),
+    generateCoreReference(sourceFile),
 );

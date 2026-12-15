@@ -1,7 +1,6 @@
-import {statementsDeclaring} from "./declaration-index";
+import {indexDeclarations, statementsDeclaring} from "./declaration-index";
 import {collectReach} from "./reach";
 
-import type {DeclarationIndex} from "./declaration-index";
 import type ts from "typescript";
 
 /**
@@ -54,10 +53,8 @@ const HEADER =
  * Returns the source of the core reference: the declarations that the item,
  * article and renderer reach, in the order they appear in the schema.
  */
-export function generateCoreReference(
-    sourceFile: ts.SourceFile,
-    index: DeclarationIndex,
-): string {
+export function generateCoreReference(sourceFile: ts.SourceFile): string {
+    const index = indexDeclarations(sourceFile);
     const names = collectReach(
         sourceFile,
         index,
