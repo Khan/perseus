@@ -188,8 +188,10 @@ playtesting and adjust with Design afterwards.
   - Real geometry (which row is above the line, breakpoints, connectors
     touching the line) needs Playwright (`sorter.spec.ts`). Apply the
     `playwright-component-testing` skill.
-- **Stories** are named for what they show (`TimelineLegendAbove`,
-  `TimelineStaggered`), not for a card count.
+- **Stories** go in `sorter-timeline.stories.tsx` (Storybook title
+  `Widgets/Sorter/Drag and Drop/Timeline`); scale stories are in
+  `sorter-scale.stories.tsx`. Stories are named for what they show
+  (`LegendAbove`, `Staggered`), not for a card count.
 - **Test data.** Add `generateTimelineQuestion(count, overrides?)` to
   `sorter.testdata.ts`, shared by tests, stories and Playwright. It takes
   the first `count` of these, in order: "Seed is planted", "Roots grow",
@@ -260,8 +262,8 @@ Branches and changesets are created by hand, not by an agent.
   - Each item is `above` with legend below and `below` with legend above.
   - Labels render.
   - A timeline without a legend renders the scale layout.
-- Stories in `sorter.stories.tsx`: `TimelineLegendBelow` and
-  `TimelineLegendAbove`.
+- Stories in `sorter-timeline.stories.tsx`: `LegendBelow` and
+  `LegendAbove`.
 
 ### 4. Renderer: staggered timeline (5–7 blanks)
 
@@ -278,7 +280,7 @@ Branches and changesets are created by hand, not by an agent.
 - `sorter-layout.test.ts`: layout choice for counts 2–8.
 - Playwright: for 5 cards, each odd blank's box is above the legend bar's
   box and each even blank's is below it.
-- Story: `TimelineStaggered` (7 cards).
+- Story: `Staggered` (7 cards).
 
 ### 5. Renderer: vertical timeline
 
@@ -290,8 +292,7 @@ Branches and changesets are created by hand, not by an agent.
   item gets a horizontal connector from the bar to its middle.
 - Rstest: the vertical legend bar renders for `layout: "vertical"` and for
   8 cards, and the list order is unchanged.
-- Stories: `TimelineVertical` and `TimelineRtl` (5 cards, `rtlDecorator`;
-  the legend is on the right and connectors point right).
+- Story: `Vertical`.
 
 ### 6. Renderer: responsive timeline
 
