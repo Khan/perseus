@@ -68,7 +68,6 @@ exports[`Marker > component rendering > renders an empty marker 1`] = `
         data-placement="top"
       >
         <div
-          aria-labelledby=":r0:-title"
           class="wb-view-default-002e642c wb-scrollable-view-scrollableView-3bb17cf2 wb-popover-content-core-root-fc4cfe92"
           style="--wb-scrollable-view-fade-top-opacity: 0; --wb-scrollable-view-fade-bottom-opacity: 0;"
         >
@@ -229,7 +228,6 @@ exports[`Marker > component rendering > renders with answers and choices 1`] = `
         data-placement="top"
       >
         <div
-          aria-labelledby=":r8:-title"
           class="wb-view-default-002e642c wb-scrollable-view-scrollableView-3bb17cf2 wb-popover-content-core-root-fc4cfe92"
           style="--wb-scrollable-view-fade-top-opacity: 0; --wb-scrollable-view-fade-bottom-opacity: 0;"
         >

@@ -52,6 +52,7 @@ overrides:
     # browserslist <= 4.28.6 is vulnerable to GHSA-73wf-gq98-2v4g (DoS /
     # prototype pollution via a poisoned browserslist-stats.json).
     browserslist: ">=4.28.7"
+    "@khanacademy/wonder-blocks-layout": 0.0.0-PR3406-20261215144331
 allowBuilds:
     '@parcel/watcher': true
     '@swc/core': true
@@ -122,7 +123,7 @@ catalogs:
         "@khanacademy/wonder-blocks-icon-button": 13.0.0
         "@khanacademy/wonder-blocks-icon": 7.0.0
         "@khanacademy/wonder-blocks-labeled-field": 5.0.0
-        "@khanacademy/wonder-blocks-layout": 5.0.0
+        "@khanacademy/wonder-blocks-layout": 0.0.0-PR3406-20261215144331
         "@khanacademy/wonder-blocks-link": 11.0.0
         "@khanacademy/wonder-blocks-modal": 9.0.0
         "@khanacademy/wonder-blocks-popover": 0.0.0-PR3390-20261211203121
