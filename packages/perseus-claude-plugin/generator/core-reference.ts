@@ -13,12 +13,12 @@ const CORE_ROOTS = [
     "PerseusArticle",
     "PerseusRenderer",
 
-    // We cut the walk at `PerseusWidgetsMap` (see below), and the real
+    // We stop the walk at `PerseusWidgetsMap` (see below), and the real
     // `PerseusWidgetsMap` is the only route to `WidgetOptions`, so the walk
-    // never reaches it. We emit our own `PerseusWidgetsMap`, defined to make
-    // that cut, and it uses `WidgetOptions`, but the walk never reads that
-    // type either. So we restart the walk here, from the real `WidgetOptions`.
-    // Remove this entry if our `PerseusWidgetsMap` stops using `WidgetOptions`.
+    // never reaches it. We emit our own `PerseusWidgetsMap`, which uses
+    // `WidgetOptions`, but the walk never reads that type either. So we
+    // restart the walk here, from the real `WidgetOptions`. Remove this entry
+    // if our `PerseusWidgetsMap` stops using `WidgetOptions`.
     "WidgetOptions",
 ];
 
