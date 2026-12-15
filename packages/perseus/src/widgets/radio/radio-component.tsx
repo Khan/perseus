@@ -130,10 +130,9 @@ const RadioComponent = ({
             >
                 <legend
                     id={legendId}
-                    aria-hidden="true"
                     className={styles.instructions}
                 >
-                    {instructions}
+                    <span>{instructions}</span>
                     {isRequired && (
                         <span className={a11yStyles.srOnly}>
                             {` ${strings.required}`}
