@@ -119,26 +119,34 @@ function verticalGapTo(
     return Math.max(top - lineYPx, 0, lineYPx - bottom);
 }
 
-/** How much of a placed label's box lies inside the graph's tick zones. */
+/**
+ * How much of a placed label's box lies inside one axis's tick zone.
+ *
+ * The zone for an axis is asked for on its own, so a measurement of the
+ * x-axis zone never picks up the strip reserved along the y-axis.
+ */
 function tickZoneOverlap(
     placements: ReadonlyMap<string, {cornerPx: [number, number]}>,
     key: string,
     graphInfo: AutoLabelGraphInfo,
+    axis: "x" | "y",
 ): number {
     const [left, top, right, bottom] = boxOf(placements, key);
     const labelBox: Box = [
         [left, right],
         [top, bottom],
     ];
-    return getTickZones(graphInfo).reduce(
-        (total, zone) =>
-            total +
-            overlapArea(labelBox, [
-                [zone.left, zone.right],
-                [zone.top, zone.bottom],
-            ]),
-        0,
-    );
+    const [zone] = getTickZones({
+        ...graphInfo,
+        showAxisTicks: {x: axis === "x", y: axis === "y"},
+    });
+    if (zone == null) {
+        return 0;
+    }
+    return overlapArea(labelBox, [
+        [zone.left, zone.right],
+        [zone.top, zone.bottom],
+    ]);
 }
 
 function boxesOverlap(
@@ -149,9 +157,12 @@ function boxesOverlap(
 }
 
 describe("perpendicularTo", () => {
-    it.each<[string, Coord, Coord, [number, number]]>([
-        ["points up for a rightward segment", [0, 0], [10, 0], [0, 1]],
-        ["points down for a leftward segment", [10, 0], [0, 0], [0, -1]],
+    // Coordinates are in pixel space, so negative y values are upward from the
+    // origin of the graph.
+
+    it.each<[string, [number, number], [number, number], [number, number]]>([
+        ["points down for a rightward segment", [0, 0], [10, 0], [0, 1]],
+        ["points up for a leftward segment", [10, 0], [0, 0], [0, -1]],
         ["points left for a downward segment", [0, 0], [0, 10], [-1, 0]],
         ["points right for an upward segment", [0, 10], [0, 0], [1, 0]],
     ])("%s", (_, from, to, expected) => {
@@ -182,7 +193,8 @@ describe("perpendicularTo", () => {
             [5, 5],
         ]);
 
-        // Assert
+        // Assert: result is a unit vector pointing straight up, so its x is
+        // zero and its y is negative.
         expect(result).toEqual([0, -1]);
     });
 });
@@ -340,16 +352,26 @@ describe("fitOffsetWithinGraph", () => {
 });
 
 describe("hasTickLabels", () => {
-    it.each<[AutoLabelGraphInfo["markings"], boolean]>([
-        ["graph", true],
-        ["axes", true],
-        ["none", false],
-    ])("reports %s markings as drawing ticks: %s", (markings, expected) => {
+    it.each<[string, AutoLabelGraphInfo["markings"]]>([
+        ["a graph with axes and grid lines", "graph"],
+        ["a graph with axes only", "axes"],
+    ])("reports tick labels on %s", (_, markings) => {
         // Arrange, Act
         const result = hasTickLabels({...graph, markings}, "x");
 
         // Assert
-        expect(result).toBe(expected);
+        expect(result).toBe(true);
+    });
+
+    it.each<[string, AutoLabelGraphInfo["markings"]]>([
+        ["a graph with grid lines only", "grid"],
+        ["a graph with no markings", "none"],
+    ])("reports NO tick labels on %s", (_, markings) => {
+        // Arrange, Act
+        const result = hasTickLabels({...graph, markings}, "x");
+
+        // Assert
+        expect(result).toBe(false);
     });
 
     it.each<["x" | "y", boolean, boolean]>([
@@ -469,7 +491,7 @@ describe("getTickZones", () => {
         expect(zones).toHaveLength(2);
     });
 
-    it("returns no zones when the graph has no markings", () => {
+    it("returns no zones when the graph draws no tick labels", () => {
         // Arrange, Act
         const zones = getTickZones({...graph, markings: "none"});
 
@@ -693,6 +715,24 @@ describe("getCandidates", () => {
         // Assert: both sides at the midpoint, plus both sides at each of two
         // positions along the line.
         expect(candidates).toHaveLength(radialCandidateCount + 6);
+
+        // The perpendicular positions come first, in pairs: one above the
+        // stroke and one below it, at each of three points along the line.
+        const [
+            aboveMiddle,
+            belowMiddle,
+            aboveNearStart,
+            belowNearStart,
+            aboveNearEnd,
+            belowNearEnd,
+        ] = candidates;
+
+        // Since the segment tested is horizontal, we only need to test the
+        // x-coordinate to confirm that the positions differ.
+        expect(aboveNearStart.rect.left).toBeLessThan(aboveMiddle.rect.left);
+        expect(belowNearStart.rect.left).toBeLessThan(belowMiddle.rect.left);
+        expect(aboveNearEnd.rect.left).toBeGreaterThan(aboveMiddle.rect.left);
+        expect(belowNearEnd.rect.left).toBeGreaterThan(belowMiddle.rect.left);
     });
 });
 
@@ -1412,9 +1452,9 @@ describe("getAutoLabelPlacements", () => {
         });
 
         it("moves a label off the x-axis tick zone when ticks are shown", () => {
-            // Arrange: a point just above the x-axis, close enough that
-            // its label would reach the tick zone reserved below.
-            const labels = [label("a", [3, 0.2])];
+            // Arrange: a point close enough above the x-axis that its label
+            // would sit well inside the tick zone reserved below.
+            const labels = [label("a", [3, 0.1])];
 
             // Act
             const withTicks = getAutoLabelPlacements(labels, graph);
@@ -1425,10 +1465,10 @@ describe("getAutoLabelPlacements", () => {
 
             // Assert: clear of the zone entirely, and only because ticks
             // are shown — without them the label does sit on the zone.
-            expect(tickZoneOverlap(withTicks, "a", graph)).toBe(0);
-            expect(tickZoneOverlap(withoutTicks, "a", graph)).toBeGreaterThan(
-                0,
-            );
+            expect(tickZoneOverlap(withTicks, "a", graph, "x")).toBe(0);
+            expect(
+                tickZoneOverlap(withoutTicks, "a", graph, "x"),
+            ).toBeGreaterThan(0);
         });
     });
 

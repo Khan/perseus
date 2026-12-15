@@ -724,7 +724,7 @@ export function getAutoLabelPlacements(
     }
     const pointObstacles = [...pointsByCoord.values()];
 
-    // Furthest from the reference point first: those labels have the fewest
+    // Farthest from the reference point first: those labels have the fewest
     // directions open to them.
     const sortedLabels = [...labels].sort((a, b) => {
         const distance = (label: LabelToPlace) => {
