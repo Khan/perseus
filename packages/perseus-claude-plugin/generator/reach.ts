@@ -49,10 +49,15 @@ export function collectReach(
             if (BUILT_IN_TYPES.has(name)) {
                 continue;
             }
+            if (from == null) {
+                throw new Error(
+                    `${sourceFile.fileName}: root "${name}" isn't declared`,
+                );
+            }
             throw new Error(
-                `${from ? location(sourceFile, from) : sourceFile.fileName}: ` +
-                    `unresolved name "${name}". If it's a TypeScript ` +
-                    "built-in type, add it to BUILT_IN_TYPES in reach.ts",
+                `${location(sourceFile, from)}: unresolved name "${name}". ` +
+                    "If it's a TypeScript built-in type, add it to " +
+                    "BUILT_IN_TYPES in reach.ts",
             );
         }
         reached.add(name);
