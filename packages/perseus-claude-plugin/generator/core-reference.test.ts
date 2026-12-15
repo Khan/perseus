@@ -5,6 +5,10 @@ import ts from "typescript";
 import {generateCoreReference} from "./core-reference";
 import {DATA_SCHEMA_PATH} from "./data-schema-path";
 
+/**
+ * Generates the core reference from schema source text, as if it were
+ * `data-schema.ts`.
+ */
 function coreReference(text: string): string {
     const sourceFile = ts.createSourceFile(
         "schema.ts",
@@ -14,6 +18,10 @@ function coreReference(text: string): string {
     return generateCoreReference(sourceFile);
 }
 
+/**
+ * Type-checks the source on its own, with no other project files, and returns
+ * the messages of its type errors. An empty array means it type-checks.
+ */
 function typeErrors(source: string): string[] {
     const options: ts.CompilerOptions = {
         strict: true,
@@ -37,6 +45,11 @@ function typeErrors(source: string): string[] {
         .map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n"));
 }
 
+/**
+ * A small stand-in for `data-schema.ts`: the core types, a widget, the real
+ * `PerseusWidgetsMap` that reaches every widget, and a `const` that a type
+ * refers to with `typeof`.
+ */
 const SCHEMA = `
 export type MakeWidgetMap<T> = {[K in keyof T]: T[K]};
 
