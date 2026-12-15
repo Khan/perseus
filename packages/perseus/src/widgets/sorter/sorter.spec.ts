@@ -8,7 +8,7 @@ import {
     twoCardVerticalQuestion,
 } from "./sorter.testdata";
 
-import type {Locator} from "@playwright/test";
+import type {Locator, Page} from "@playwright/test";
 
 const BLANKS = '[data-blank="true"]';
 const BANK_TILES = "ul li";
@@ -26,6 +26,30 @@ async function box(
 async function center(locator: Locator): Promise<{x: number; y: number}> {
     const {x, y, width, height} = await box(locator);
     return {x: x + width / 2, y: y + height / 2};
+}
+
+async function setSorterWidth(page: Page, width: number): Promise<void> {
+    const sorter = page
+        .getByRole("list", {name: "Choices"})
+        .locator("xpath=../..");
+    await sorter.evaluate((element, px) => {
+        element.style.inlineSize = `${px}px`;
+    }, width);
+}
+
+async function getTimelineLayout(
+    page: Page,
+): Promise<"single-row" | "staggered" | "vertical"> {
+    const orientation = await page
+        .getByTestId("legend-bar")
+        .getAttribute("data-orientation");
+    if (orientation === "vertical") {
+        return "vertical";
+    }
+    const blanks = page.getByRole("list", {name: /^Stages/}).locator(BLANKS);
+    const first = await box(blanks.nth(0));
+    const second = await box(blanks.nth(1));
+    return second.y >= first.y + first.height ? "staggered" : "single-row";
 }
 
 // dnd-kit marks the tile being dragged with this attribute.
@@ -129,6 +153,27 @@ test.describe("Sorter widget (timeline)", () => {
         for (const index of [1, 3]) {
             const blank = await box(blanks.nth(index));
             expect(blank.y).toBeGreaterThanOrEqual(line.y + line.height);
+        }
+    });
+
+    test.describe("responsive layout", () => {
+        for (const {count, width, expected} of [
+            {count: 4, width: 496, expected: "single-row"},
+            {count: 4, width: 495, expected: "staggered"},
+            {count: 4, width: 303, expected: "vertical"},
+            {count: 7, width: 496, expected: "staggered"},
+            {count: 7, width: 495, expected: "vertical"},
+        ] as const) {
+            test(`renders ${count} cards as ${expected} at ${width}px`, async ({
+                mount,
+                page,
+            }) => {
+                await renderQuestion(mount, generateTimelineQuestion(count));
+
+                await setSorterWidth(page, width);
+
+                await expect.poll(() => getTimelineLayout(page)).toBe(expected);
+            });
         }
     });
 });
