@@ -1,19 +1,46 @@
 // @ts-check
 /**
- * Disallow JSX children that render as adjacent DOM text nodes.
+ * Disallow JSX children that render as DOM text nodes React can lose track
+ * of when the page is translated.
  *
- * React renders each string or number child as its own DOM text node, so
- * `<p>Hello {name}</p>` produces two sibling text nodes. Google Chrome's
- * translate feature wraps every text node it translates within a `<font>`
- * element. React still holds references to the original text nodes, so the
- * next time it needs to remove or insert next to one of them it throws
- * "Failed to execute 'removeChild' on 'Node': The node to be removed is not
- * a child of this node."
+ * Chrome's translate feature doesn't edit text in place. For each text node
+ * it inserts a `<font>` element holding the translation and then removes the
+ * original node. React still holds a reference to that detached node, so the
+ * next time it removes or inserts next to it, `removeChild` throws "Failed to
+ * execute 'removeChild' on 'Node': The node to be removed is not a child of
+ * this node." React only ever removes elements, which the translator leaves
+ * in place, so text wrapped in its own element is safe.
  *
- * A single text child is safe: React writes it with `textContent`, which
- * doesn't depend on the identity of the text node.
+ * What makes a text child safe is `shouldSetTextContent` in react-dom:
+ *
+ *     typeof props.children === 'string' || typeof props.children === 'number'
+ *
+ * `children` has to be a string or number *itself*. A lone text child meets
+ * that and is written with `textContent`, which doesn't depend on the
+ * identity of any text node. As soon as there is a sibling of any kind,
+ * `children` is an array, the check fails, and React builds a real text node
+ * it will later remove. So the hazard is text with *any* sibling, not only
+ * text beside text.
+ *
+ * Why only dynamic text:
+ *
+ * Applying the sibling rule literally would flag `<p>Hello <b>world</b></p>`,
+ * which is a large share of all JSX. Static text is exposed in principle, but
+ * the crash needs React to reach the delete path for that node, and text
+ * written literally in the JSX only does so when the subtree around it is
+ * removed or reordered. Dynamic text is where re-renders concentrate, so the
+ * element-sibling case is limited to text that comes from an expression.
+ *
+ * That makes this rule a risk-prioritized subset, not a soundness guarantee.
+ * Two known gaps: static text beside an element is left alone, and wrapping
+ * doesn't save ternaries whose branches render different numbers of text
+ * nodes. `translate="no"` on a subtree is the only complete mitigation.
+ *
+ * Text beside text is reported whether or not it is dynamic, since combining
+ * two literals is cheap and that case was the rule's original scope.
  *
  * See: https://github.com/facebook/react/issues/11538
+ * See: https://martijnhols.nl/blog/everything-about-google-translate-crashing-react
  */
 const ts = require("typescript");
 
@@ -134,12 +161,17 @@ function hasTextType(expression, context) {
 }
 
 /**
- * Classifies a JSX child as rendering text, rendering something else, or
+ * Classifies a JSX child as rendering text, rendering an element, or
  * rendering nothing at all (and so not separating its neighbours).
+ *
+ * "element" covers anything that isn't text and isn't nothing. Those children
+ * render as element nodes, which is what makes them relevant twice over: they
+ * don't merge with neighbouring text, and their presence is enough to put a
+ * sibling text node on React's unsafe path (see `checkChildren`).
  *
  * @param {any} child
  * @param {RuleContext} context
- * @returns {"text" | "other" | "nothing"}
+ * @returns {"text" | "element" | "nothing"}
  */
 function classifyChild(child, context) {
     switch (child.type) {
@@ -155,10 +187,26 @@ function classifyChild(child, context) {
             if (child.expression.type === "JSXEmptyExpression") {
                 return "nothing";
             }
-            return canRenderText(child.expression, context) ? "text" : "other";
+            return canRenderText(child.expression, context)
+                ? "text"
+                : "element";
         default:
-            return "other";
+            return "element";
     }
+}
+
+/**
+ * Returns true if `child` renders text whose content comes from an
+ * expression rather than being written literally in the JSX.
+ *
+ * Only dynamic text is reported for the element-sibling case; see the
+ * "Why only dynamic text" section of the file docblock.
+ *
+ * @param {any} child
+ * @returns {boolean}
+ */
+function isDynamicText(child) {
+    return child.type === "JSXExpressionContainer";
 }
 
 /** @type {RuleModule} */
@@ -167,17 +215,18 @@ module.exports = {
         type: "problem",
         docs: {
             description:
-                "Disallow JSX children that render as adjacent text nodes, " +
-                "which crash React when Chrome's translate feature is used",
+                "Disallow JSX children that render as text nodes beside a " +
+                "sibling, which crash React when Chrome's translate feature " +
+                "is used",
         },
         messages: {
             adjacentTextNodes:
-                "This renders a text node next to another text node. " +
-                "Chrome's translate feature wraps each text node in a " +
-                "<font> element, which makes React throw 'removeChild' " +
-                "errors when it updates them. Combine the text into a " +
-                "single string (for example, with a template literal) or " +
-                "wrap each piece in its own element.",
+                "This renders a text node beside a sibling. Chrome's " +
+                "translate feature replaces each text node with a <font> " +
+                "element, which makes React throw 'removeChild' errors when " +
+                "it updates them. Wrap this text in its own element, or " +
+                "combine it with adjacent text into a single string (for " +
+                "example, with a template literal).",
         },
         schema: [],
     },
@@ -185,17 +234,40 @@ module.exports = {
     create(context) {
         /** @param {any} node */
         function checkChildren(node) {
+            const rendered = node.children
+                .map((child) => ({
+                    child,
+                    kind: classifyChild(child, context),
+                }))
+                .filter(({kind}) => kind !== "nothing");
+
+            // A single text child is written with `textContent`, so it is
+            // safe no matter what it contains.
+            if (rendered.length < 2) {
+                return;
+            }
+
+            const hasElement = rendered.some(({kind}) => kind === "element");
+
             let previousIsText = false;
-            for (const child of node.children) {
-                const kind = classifyChild(child, context);
-                if (kind === "nothing") {
-                    continue;
-                }
-                if (kind === "text" && previousIsText) {
-                    context.report({
-                        node: child,
-                        messageId: "adjacentTextNodes",
-                    });
+            for (const {child, kind} of rendered) {
+                if (kind === "text") {
+                    // Text beside text: each piece renders as its own text
+                    // node. Reported on the second piece, which is the one
+                    // that needs combining or wrapping.
+                    //
+                    // Text beside an element: this text still renders as its
+                    // own text node, so translating it displaces a node React
+                    // is tracking.
+                    if (
+                        previousIsText ||
+                        (hasElement && isDynamicText(child))
+                    ) {
+                        context.report({
+                            node: child,
+                            messageId: "adjacentTextNodes",
+                        });
+                    }
                 }
                 previousIsText = kind === "text";
             }

@@ -52,11 +52,8 @@ ruleTester.run("no-adjacent-text-nodes", rule, {
             `declare const userName: string;
             const el = <p>{\`Hello \${userName}\`}</p>;`,
         ),
-        // Text separated by elements renders as separate DOM parents.
-        valid(
-            `declare const a: string; declare const b: string;
-            const el = <p>{a}<br />{b}</p>;`,
-        ),
+        // Static text is exempt from the element-sibling case; see the rule's
+        // docblock.
         valid(`const el = <p>Hello <b>world</b></p>;`),
         // Whitespace that contains a line break is removed by JSX.
         valid(
@@ -67,9 +64,21 @@ ruleTester.run("no-adjacent-text-nodes", rule, {
                 </div>
             );`,
         ),
+        // `Label ` is static, so only the element-sibling case could apply
+        // and static text is exempt from it.
         valid(
             `declare const isOpen: boolean;
             const el = <p>Label {isOpen && <span>open</span>}</p>;`,
+        ),
+        // Wrapping the dynamic text in its own element makes it safe.
+        valid(
+            `declare const a: string; declare const isOpen: boolean;
+            const el = (
+                <p>
+                    <span>{a}</span>
+                    {isOpen && <span>open</span>}
+                </p>
+            );`,
         ),
         valid(`const el = <p>Label {null}</p>;`),
         valid(`const el = <p>Label {""}</p>;`),
@@ -153,6 +162,28 @@ ruleTester.run("no-adjacent-text-nodes", rule, {
         invalid(
             `declare function format(n: number): string;
             const el = <p>Total: {format(3)}</p>;`,
+        ),
+        // Dynamic text beside an element renders as its own text node, even
+        // though the element can't merge with it.
+        invalid(
+            `declare const a: string; declare const b: string;
+            const el = <p>{a}<br />{b}</p>;`,
+            2,
+        ),
+        invalid(
+            `declare const userName: string;
+            const el = <p>{userName}<b>!</b></p>;`,
+        ),
+        // The shape this rule was extended to catch: dynamic text beside a
+        // conditionally rendered element.
+        invalid(
+            `declare const a: string; declare const isOpen: boolean;
+            const el = (
+                <p>
+                    {a}
+                    {isOpen && <span>open</span>}
+                </p>
+            );`,
         ),
     ],
 });
