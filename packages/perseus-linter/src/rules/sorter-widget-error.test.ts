@@ -170,34 +170,14 @@ describe("sorter-widget-error", () => {
         });
     });
 
-    it("reports an error when two cards have the same text", () => {
-        expectIssue(
-            sorterWidgetErrorRule,
-            "[[☃ sorter 1]]",
-            {
-                widgets: {
-                    "sorter 1": {
-                        options: {correct: ["Cat", "Dog", "Cat"]},
-                    },
+    it("passes for a sorter widget with duplicate cards", () => {
+        expectPass(sorterWidgetErrorRule, "[[☃ sorter 1]]", {
+            widgets: {
+                "sorter 1": {
+                    options: {correct: ["Cat", "Dog", "Cat"]},
                 },
             },
-            {messages: ["sorter 1: Sorter cannot have duplicate cards."]},
-        );
-    });
-
-    it("reports an error when cards differ only in surrounding whitespace", () => {
-        expectIssue(
-            sorterWidgetErrorRule,
-            "[[☃ sorter 1]]",
-            {
-                widgets: {
-                    "sorter 1": {
-                        options: {correct: ["Cat", " Cat "]},
-                    },
-                },
-            },
-            {messages: ["sorter 1: Sorter cannot have duplicate cards."]},
-        );
+        });
     });
 
     it("passes for a sorter widget whose cards all have text", () => {

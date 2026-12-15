@@ -4,7 +4,7 @@ import type {A11yIssue, IssueImpact} from "../../components/issues-panel";
 import type axe from "axe-core";
 
 export const assistanceNeededMessage =
-    "Developer assistance needed - Please send this exercise and warning info to the LEMS team for review.";
+    "Developer assistance needed - Please send this exercise and warning info to the Perseus team for review.";
 
 /**
  * Maps a scan's axe results (one category at a time) to both an issues list

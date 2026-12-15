@@ -1,3 +1,5 @@
+import expressionWidgetLogic from "../../widgets/expression";
+
 import {
     generateExpressionAnswerForm,
     generateExpressionOptions,
@@ -118,7 +120,7 @@ describe("generateExpressionWidget", () => {
         expect(widget.type).toBe("expression");
         expect(widget.graded).toBe(true);
         expect(widget.static).toBe(false);
-        expect(widget.version).toEqual({major: 0, minor: 0});
+        expect(widget.version).toEqual(expressionWidgetLogic.version);
         expect(widget.alignment).toBe("inline-block");
         expect(widget.options).toEqual({
             answerForms: [],

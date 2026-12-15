@@ -672,6 +672,35 @@ describe("new sorter widget", () => {
                 expect(score).toHaveBeenAnsweredIncorrectly();
             });
         });
+
+        it("scores two identical cards correctly in either blank", async () => {
+            // Arrange
+            const question = generateSorterQuestion(["Apple", "Apple"]);
+
+            // Act
+            const first = renderQuestion(question);
+            await moveFirstBankTileToBlank(userEvent, "Apple", 1);
+            await moveFirstBankTileToBlank(userEvent, "Apple", 2);
+            const inOrderScore = scoreQuestion(
+                question,
+                first.renderer.getUserInputMap(),
+                "en",
+            );
+            first.unmount();
+
+            const second = renderQuestion(question);
+            await moveFirstBankTileToBlank(userEvent, "Apple", 2);
+            await moveFirstBankTileToBlank(userEvent, "Apple", 1);
+            const reversedScore = scoreQuestion(
+                question,
+                second.renderer.getUserInputMap(),
+                "en",
+            );
+
+            // Assert
+            expect(inOrderScore).toHaveBeenAnsweredCorrectly();
+            expect(reversedScore).toHaveBeenAnsweredCorrectly();
+        });
     });
 
     describe("legacy sorters with too many cards", () => {

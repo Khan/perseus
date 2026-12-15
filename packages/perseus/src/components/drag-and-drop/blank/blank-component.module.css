@@ -10,7 +10,7 @@
     /* Center the slot on the text line; inline-flex defaults to
      * baseline. */
     vertical-align: middle;
-    min-width: var(--blank-min-inline-size, 65px);
+    min-width: var(--blank-min-width, 64px);
     min-height: 48px;
     padding: var(--wb-sizing-size_0);
     /* Breathing room between the slot and the surrounding text, per
@@ -71,7 +71,7 @@
 /* A filled blank that keeps its empty width, so the line does not
  * reflow on fill or hover. */
 .container.filled.keepsWidth {
-    min-width: var(--blank-min-inline-size, 65px);
+    min-width: var(--blank-min-width, 64px);
 }
 
 /* Drag-enter highlight. An outline adds no layout size, so the line
@@ -82,6 +82,23 @@
     outline-offset: calc(-1 * var(--wb-border-width-medium));
     border-radius: var(--wb-border-radius-radius_080);
     background: var(--wb-semanticColor-core-background-instructive-subtle);
+}
+
+/* Don't show the outline if the blank has a tile in it, since the padding
+ * causes it to have an awkward gap between the outline and the tile.
+ * The outline is moved to the child instead (below) to get the spacing
+ * right. */
+.container.filled.dropTarget {
+    outline: none;
+    background: transparent;
+}
+
+/* Move the outline to the dropTarget child so that it hugs the tile when
+ * occupied. */
+.container.filled.dropTarget > * {
+    outline: var(--wb-border-width-medium) dashed
+        var(--wb-semanticColor-core-border-instructive-default);
+    outline-offset: var(--wb-sizing-size_020);
 }
 
 /* Narrow mode: the blank fills the line. The named container only

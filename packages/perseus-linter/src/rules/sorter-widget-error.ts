@@ -25,13 +25,6 @@ function hasMixedContent(card: string): boolean {
     );
 }
 
-function hasDuplicateCards(correct: string[]): boolean {
-    const texts = correct
-        .map((card) => card.trim())
-        .filter((text) => text !== "");
-    return new Set(texts).size < texts.length;
-}
-
 export default Rule.makeWidgetRule({
     name: "sorter-widget-error",
     widgetType: "sorter",
@@ -49,10 +42,6 @@ export default Rule.makeWidgetRule({
 
         if (correct.some(hasMixedContent)) {
             issues.push("Sorter cards cannot mix images with other content.");
-        }
-
-        if (hasDuplicateCards(correct)) {
-            issues.push("Sorter cannot have duplicate cards.");
         }
 
         return issues.map((issue) => linterError(issue));

@@ -31,7 +31,7 @@ export function generateNumericInputWidget(
         type: "numeric-input",
         graded: true,
         static: false,
-        version: {major: 0, minor: 0},
+        version: numericInputWidgetLogic.version,
         alignment: "inline-block",
         options: generateNumericInputOptions(),
         ...numericInputWidgetProperties,

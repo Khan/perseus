@@ -71,7 +71,7 @@ describe("BlankComponent", () => {
         );
 
         expect(screen.getByTestId("blank").style.cssText).toContain(
-            "--blank-min-inline-size: 120px",
+            "--blank-min-width: 120px",
         );
     });
 
