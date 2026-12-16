@@ -8,6 +8,7 @@ import {assertNever} from "../ast/traversal";
 
 import type {Hints} from "../ast/hints";
 import type {ConstSymbol, EqType, ExprNode, Node} from "../ast/nodes";
+import type {ParseOptions} from "../parse/parse";
 
 export {Old};
 
@@ -241,4 +242,21 @@ export function oldParse(
     const result = Old.parse(input, options);
     const expr: unknown = result.expr;
     return result.parsed && isOldNode(expr) ? expr : null;
+}
+
+type OldParseResult =
+    | {parsed: true; expr: OldNode}
+    | {parsed: false; error: string};
+
+/** The old KAS's parse result, typed. */
+export function oldParseResult(
+    input: string,
+    options?: ParseOptions,
+): OldParseResult {
+    const result = Old.parse(input, options);
+    const expr: unknown = result.expr;
+    if (result.parsed && isOldNode(expr)) {
+        return {parsed: true, expr};
+    }
+    return {parsed: false, error: String(result.error)};
 }
