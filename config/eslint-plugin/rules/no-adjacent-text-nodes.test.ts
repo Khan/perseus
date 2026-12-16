@@ -163,19 +163,19 @@ ruleTester.run("no-adjacent-text-nodes", rule, {
             `declare function format(n: number): string;
             const el = <p>Total: {format(3)}</p>;`,
         ),
-        // Dynamic text beside an element renders as its own text node, even
-        // though the element can't merge with it.
+        // Dynamic text beside an element still renders as its own text node.
+        invalid(
+            `declare const userName: string;
+            const el = <p>{userName}<b>!</b></p>;`,
+        ),
+        // An element between two text nodes doesn't separate them - both remain
+        // children of the same `<p>` and each is reported.
         invalid(
             `declare const a: string; declare const b: string;
             const el = <p>{a}<br />{b}</p>;`,
             2,
         ),
-        invalid(
-            `declare const userName: string;
-            const el = <p>{userName}<b>!</b></p>;`,
-        ),
-        // The shape this rule was extended to catch: dynamic text beside a
-        // conditionally rendered element.
+        // Dynamic text beside a conditionally rendered element.
         invalid(
             `declare const a: string; declare const isOpen: boolean;
             const el = (
