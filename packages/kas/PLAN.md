@@ -727,3 +727,5 @@ gaps here, newest last.
 | --- | --- | --- | --- |
 | 2026-12-16 | — | `getConsts` (used by `derive-extra-keys.ts`) was missing from the consumer list and the A/B harness | Added to "Used by Perseus consumers", the consumer table, Phase 4's exit and Phase 9's operations |
 | 2026-12-16 | — | `Mul.handleDivide` also aliases `hints` (`nodes.ts:1397`) | Added to problem 9 |
+| 2026-12-16 | 1 | Every exhaustive `switch` ends in `default: return assertNever(x)`, which can't run, so those lines are never covered | Accepted coverage gap for all phases: the only uncovered lines allowed in a module are its `assertNever` defaults |
+| 2026-12-16 | 1 | `equals` (normalize, then print) is needed by `flatten` and `Trig.create`, which Phase 1 ports, so the plain-text `print` and `normalize` land in Phase 1 instead of Phases 3 and 5. `raiseToThe` needs `Pow.eval`, which needs `simplify`, so it lands with `collect` in Phase 5 | No plan edit: only the phase in which a module first appears changes |
