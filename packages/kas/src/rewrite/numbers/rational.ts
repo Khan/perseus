@@ -1,3 +1,4 @@
+import {NumOne, NumZero} from "../ast/constants";
 import {float, int, rational} from "../ast/nodes";
 import {assertNever, denominator, numValue} from "../ast/traversal";
 
@@ -160,4 +161,26 @@ export function minNumber(a: NumNode, b: NumNode): NumNode {
         }
     }
     return result ?? a;
+}
+
+/** The sum of a list of numbers, folded from 0 (the old `Add.reduce`). */
+export function sumNumbers(
+    nums: NumNode[],
+    options?: PrecisionOptions,
+): NumNode {
+    return nums.reduce<NumNode>(
+        (memo, num) => addNumbers(memo, num, options),
+        NumZero,
+    );
+}
+
+/** The product of a list of numbers, folded from 1 (the old `Mul.reduce`). */
+export function productNumbers(
+    nums: NumNode[],
+    options?: PrecisionOptions,
+): NumNode {
+    return nums.reduce<NumNode>(
+        (memo, num) => mulNumbers(memo, num, options),
+        NumOne,
+    );
 }

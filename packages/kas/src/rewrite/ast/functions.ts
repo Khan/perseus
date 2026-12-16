@@ -25,8 +25,8 @@ export type TrigFunction = {
     /** A prefix closed by `"))"`, or a function of the argument's code. */
     codegen: string | ((arg: string) => string);
     tex: string;
-    /** Inverse functions don't expand. */
-    expand: TrigExpansion | null;
+    /** Inverse functions don't expand, so they expand to themselves. */
+    expand: TrigExpansion;
 };
 
 function hyperbolic(sign: "+" | "-", arg: string): string {
@@ -88,7 +88,7 @@ export const trigFunctions: Record<string, TrigFunction> = {
         eval: Math.asin,
         codegen: "Math.asin((",
         tex: "\\arcsin",
-        expand: null,
+        expand: {kind: "self"},
     },
     arccos: {
         plainToken: "TRIGINV",
@@ -96,7 +96,7 @@ export const trigFunctions: Record<string, TrigFunction> = {
         eval: Math.acos,
         codegen: "Math.acos((",
         tex: "\\arccos",
-        expand: null,
+        expand: {kind: "self"},
     },
     arctan: {
         plainToken: "TRIGINV",
@@ -104,7 +104,7 @@ export const trigFunctions: Record<string, TrigFunction> = {
         eval: Math.atan,
         codegen: "Math.atan((",
         tex: "\\arctan",
-        expand: null,
+        expand: {kind: "self"},
     },
     arccsc: {
         plainToken: "TRIGINV",
@@ -112,7 +112,7 @@ export const trigFunctions: Record<string, TrigFunction> = {
         eval: (arg) => Math.asin(1 / arg),
         codegen: "Math.asin(1/(",
         tex: "\\operatorname{arccsc}",
-        expand: null,
+        expand: {kind: "self"},
     },
     arcsec: {
         plainToken: "TRIGINV",
@@ -120,7 +120,7 @@ export const trigFunctions: Record<string, TrigFunction> = {
         eval: (arg) => Math.acos(1 / arg),
         codegen: "Math.acos(1/(",
         tex: "\\operatorname{arcsec}",
-        expand: null,
+        expand: {kind: "self"},
     },
     arccot: {
         plainToken: "TRIGINV",
@@ -128,7 +128,7 @@ export const trigFunctions: Record<string, TrigFunction> = {
         eval: (arg) => Math.atan(1 / arg),
         codegen: "Math.atan(1/(",
         tex: "\\operatorname{arccot}",
-        expand: null,
+        expand: {kind: "self"},
     },
     sinh: {
         plainToken: "TRIG",

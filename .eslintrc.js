@@ -314,6 +314,12 @@ module.exports = {
             rules: storybookRulesOff,
         },
         {
+            // The KAS rewrite's `compile` is the one place allowed to build
+            // a function from generated code (see packages/kas/PLAN.md).
+            files: ["packages/kas/src/rewrite/print/codegen.ts"],
+            rules: {"no-new-func": "off"},
+        },
+        {
             // Defines the `test` and `expect` everything else imports.
             files: ["config/playwright/fixtures.ts"],
             rules: {
