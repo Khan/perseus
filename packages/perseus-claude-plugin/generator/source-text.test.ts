@@ -122,6 +122,24 @@ describe("sourceTextWithoutComments", () => {
         );
     });
 
+    it("keeps only the last JSDoc comment above the declaration", () => {
+        // Arrange
+        const source = [
+            "/** About the file. */",
+            "",
+            "/** The shape. */",
+            "type A = string;",
+        ].join("\n");
+
+        // Act
+        const result = textOf(source);
+
+        // Assert
+        expect(result).toBe(
+            ["/** The shape. */", "type A = string;"].join("\n"),
+        );
+    });
+
     it("keeps // inside a string", () => {
         // Arrange
         const source = 'const url = "https://example.com";';
