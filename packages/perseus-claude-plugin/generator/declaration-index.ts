@@ -1,5 +1,7 @@
 import ts from "typescript";
 
+import {location} from "./source-location";
+
 /**
  * A top-level statement that declares one or more names.
  */
@@ -86,11 +88,4 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
 
 function baseName(sourceFile: ts.SourceFile): string {
     return sourceFile.fileName.split("/").pop() ?? sourceFile.fileName;
-}
-
-export function location(sourceFile: ts.SourceFile, node: ts.Node): string {
-    const {line} = sourceFile.getLineAndCharacterOfPosition(
-        node.getStart(sourceFile),
-    );
-    return `${sourceFile.fileName}:${line + 1}`;
 }

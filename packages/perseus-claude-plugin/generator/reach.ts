@@ -1,6 +1,6 @@
 import ts from "typescript";
 
-import {location} from "./declaration-index";
+import {location} from "./source-location";
 
 import type {DeclarationIndex} from "./declaration-index";
 
