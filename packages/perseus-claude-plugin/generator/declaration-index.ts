@@ -87,9 +87,9 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
 }
 
 /**
- * Returns the statements that declare the given names, each once, in the order
- * of the first name that refers to it. A `const` statement that declares
- * several names is returned once. Throws on a name that isn't in the index.
+ * Returns the statements that declare the given names, in the order of the
+ * names. A `const` statement that declares several of the names is returned
+ * once, at the first of them. Throws on a name that isn't in the index.
  */
 export function statementsDeclaring(
     index: DeclarationIndex,
