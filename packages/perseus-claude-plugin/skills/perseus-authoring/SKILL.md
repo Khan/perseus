@@ -38,8 +38,6 @@ and what they refer to. Read it before writing the structure of an item.
 - Never invent widget fields. The type of a widget's `options` is in
   `schema/<widget-type>/index.ts` in this skill's folder, for example
   `schema/radio/index.ts`. Read it before writing a widget of that type.
-- A few widget types have no folder in `schema/` yet. For those, copy the
-  `options` from an existing item of the same type.
 - Every scored widget has a correct answer: no empty `answers`, no radio
   without a `correct: true` choice.
 
