@@ -3,13 +3,22 @@ import ts from "typescript";
 import {indexDeclarations} from "./declaration-index";
 import {checkEveryNameResolves, collectReach} from "./reach";
 
-function reach(text: string, roots: ReadonlyArray<string>): string[] {
+function reach(
+    text: string,
+    roots: ReadonlyArray<string>,
+    stopAt: ReadonlySet<string> = new Set(),
+): string[] {
     const sourceFile = ts.createSourceFile(
         "schema.ts",
         text,
         ts.ScriptTarget.Latest,
     );
-    return collectReach(sourceFile, indexDeclarations(sourceFile), roots);
+    return collectReach(
+        sourceFile,
+        indexDeclarations(sourceFile),
+        roots,
+        stopAt,
+    );
 }
 
 describe("collectReach", () => {
@@ -181,7 +190,9 @@ describe("collectReach", () => {
         const underTest = () => reach("type A = string;", ["Nope"]);
 
         // Assert
-        expect(underTest).toThrow('schema.ts: unresolved name "Nope"');
+        expect(underTest).toThrow(
+            new Error('schema.ts: root "Nope" isn\'t declared'),
+        );
     });
 
     it("ignores unresolved names in declarations it doesn't reach", () => {
@@ -271,6 +282,36 @@ describe("collectReach", () => {
 
         // Assert
         expect(result).toEqual(["Other", "Record", "A"]);
+    });
+
+    it("returns a stop name without following the names it refers to", () => {
+        // Arrange
+        const schema = [
+            "type Deep = string;",
+            "type Registry = {deep: Deep};",
+            "type A = {registry: Registry};",
+        ].join("\n");
+
+        // Act
+        const result = reach(schema, ["A"], new Set(["Registry"]));
+
+        // Assert
+        expect(result).toEqual(["Registry", "A"]);
+    });
+
+    it("follows a name below a stop name when another path reaches it", () => {
+        // Arrange
+        const schema = [
+            "type Deep = string;",
+            "type Registry = {deep: Deep};",
+            "type A = {registry: Registry; deep: Deep};",
+        ].join("\n");
+
+        // Act
+        const result = reach(schema, ["A"], new Set(["Registry"]));
+
+        // Assert
+        expect(result).toEqual(["Deep", "Registry", "A"]);
     });
 });
 
