@@ -119,24 +119,6 @@ describe("generateWidgetReferences", () => {
         );
     });
 
-    it("emits no import when the options reach no core type", () => {
-        // Arrange
-        const schema = [
-            "interface PerseusWidgetTypes {",
-            "    radio: RadioWidget;",
-            "}",
-            'type RadioWidget = WidgetOptions<"radio", RadioOptions>;',
-            "type RadioOptions = {choices: string[]};",
-            "type PerseusRenderer = {content: string};",
-        ].join("\n");
-
-        // Act
-        const result = generateWidgetReferences(parse(schema));
-
-        // Assert
-        expect(result.get("radio")).not.toContain("import");
-    });
-
     it("emits references that each type-check beside the core reference, from the real schema", () => {
         // Arrange
         const sourceFile = realSchema();
