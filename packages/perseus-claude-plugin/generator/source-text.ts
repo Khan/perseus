@@ -1,15 +1,23 @@
 import ts from "typescript";
 
 /**
- * A node's source, starting at the JSDoc comment above it, with every comment
- * that isn't JSDoc removed: `//` comments and plain block comments. A comment
- * on a line of its own takes the whole line with it.
+ * A node's source, starting at the JSDoc comment directly above it, with every
+ * comment that isn't JSDoc removed: `//` comments and plain block comments. A
+ * comment on a line of its own takes the whole line with it.
+ *
+ * When several JSDoc comments sit above the node, only the last one documents
+ * it, so the others are left out.
  */
 export function sourceTextWithoutComments(
     sourceFile: ts.SourceFile,
     node: ts.Node,
 ): string {
-    const start = node.getStart(sourceFile, true);
+    const ownJSDoc = (
+        ts.getLeadingCommentRanges(sourceFile.text, node.getFullStart()) ?? []
+    )
+        .filter(isJSDoc)
+        .pop();
+    const start = ownJSDoc?.pos ?? node.getStart(sourceFile);
     const text = sourceFile.text.slice(start, node.end);
 
     const removals = commentRanges(sourceFile, node)
