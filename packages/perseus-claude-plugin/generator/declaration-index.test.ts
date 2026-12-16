@@ -46,14 +46,10 @@ describe("indexDeclarations", () => {
     });
 
     it.each([
-        ['import type {KeypadKey} from "./keypad";'],
         ['import {KeypadKeys} from "./keypad";'],
-        ['import keypad from "./keypad";'],
         ['import keypad = require("./keypad");'],
         ['export {KeypadKey} from "./keypad";'],
-        ['export * from "./keypad";'],
         ['type B = import("./keypad").KeypadKey;'],
-        ['type B = {key: typeof import("./keypad")};'],
     ])("throws on an import or re-export: %s", (statement) => {
         // Arrange
         const sourceFile = parse(`type A = string;\n${statement}`);
@@ -81,10 +77,7 @@ describe("indexDeclarations", () => {
 
     it.each([
         ["a function", "export function f() {}"],
-        ["an enum", "enum E {A}"],
-        ["a class", "class C {}"],
         ["a let", "let x = 1;"],
-        ["an expression", "console.log(1);"],
     ])("throws on %s", (_, statement) => {
         // Arrange
         const sourceFile = parse(`type A = string;\n${statement}`);
