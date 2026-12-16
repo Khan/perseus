@@ -5,13 +5,10 @@ export type CompareOptions = {
     simplify?: boolean;
 };
 
-/** Why `compare` gave its answer; the messages are for showing to users. */
-export type CompareReason =
-    | "equal"
-    | "not-equal"
-    | "wrong-form"
-    | "not-simplified";
-
+/**
+ * The result of `compare`. `reason` says why; the messages are for showing to
+ * users.
+ */
 export type CompareResult =
     | {equal: true; message: null; reason: "equal"}
     | {equal: false; message: null; reason: "not-equal"}

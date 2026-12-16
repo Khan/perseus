@@ -1,21 +1,20 @@
-import {flatten} from "../ast/constructors";
 import {float, int, mul, pow, unit} from "../ast/nodes";
 
 import {getDerivedUnit, isBaseUnit, siPrefixes} from "./tables";
 import {parseUnitValue} from "./unit-parser";
 
 import type {UnitSpec} from "./unit-parser";
-import type {ExprNode, MulNode} from "../ast/nodes";
+import type {ExprNode, MulNode, PowNode} from "../ast/nodes";
 
 export type UnitParseResult =
     | {
           parsed: true;
           type: "unitMagnitude";
-          unit: ExprNode;
+          unit: MulNode | PowNode;
           expr: MulNode;
           coefficient: string;
       }
-    | {parsed: true; type: "unitStandalone"; unit: ExprNode}
+    | {parsed: true; type: "unitStandalone"; unit: MulNode | PowNode}
     | {parsed: false; error: string};
 
 /**
@@ -41,7 +40,7 @@ export function unprefixify(symbol: string): ExprNode {
     throw new Error(base + " does not allow prefixes");
 }
 
-function unitPower(spec: UnitSpec, sign: 1 | -1): ExprNode {
+function unitPower(spec: UnitSpec, sign: 1 | -1): PowNode {
     return pow(unprefixify(spec.name), int(sign * spec.pow));
 }
 
@@ -53,7 +52,8 @@ export function unitParse(input: string): UnitParseResult {
             ...result.unit.num.map((spec) => unitPower(spec, 1)),
             ...(result.unit.denom ?? []).map((spec) => unitPower(spec, -1)),
         ];
-        const unitExpr = flatten(mul(powers));
+        // A single power stands alone, as flattening the product did.
+        const unitExpr = powers.length === 1 ? powers[0] : mul(powers);
 
         if (result.type === "unitStandalone") {
             return {parsed: true, type: result.type, unit: unitExpr};

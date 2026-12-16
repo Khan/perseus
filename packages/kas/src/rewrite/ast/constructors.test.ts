@@ -16,7 +16,6 @@ import {
     naturalLogBase,
     negativeOne,
     nthroot,
-    partitionSeq,
     replaceTerm,
     sqrt,
 } from "./constructors";
@@ -253,18 +252,6 @@ describe("smart constructors match the old KAS", () => {
 
         // Assert
         expect(canonical(result)).toEqual(expected);
-    });
-
-    test.each(sequences)("partitionSeq(%j)", (node) => {
-        // Arrange
-        const [numbers, others] = oldMul(node).partition();
-        const expected = [fromOld(numbers), fromOld(others)];
-
-        // Act
-        const result = partitionSeq(node);
-
-        // Assert
-        expect(result.map(canonical)).toEqual(expected);
     });
 });
 

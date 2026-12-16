@@ -8,7 +8,10 @@ export function defaultRng(): number {
 
 /**
  * A seeded source (mulberry32), so tests and the A/B harness can make
- * random comparisons repeatable.
+ * random comparisons repeatable. Not used by the library itself, hence
+ * `@internal`.
+ *
+ * @internal
  */
 export function seededRng(seed: number): Rng {
     let state = seed >>> 0;

@@ -1,5 +1,5 @@
 import {NumNeg, NumOne} from "../ast/constants";
-import {flatten, handleNegative, replaceTerm} from "../ast/constructors";
+import {flatten, replaceTerm} from "../ast/constructors";
 import {add, int, mul, pow} from "../ast/nodes";
 import {assertNever, isNum, numValue} from "../ast/traversal";
 import {evaluate} from "../evaluate/evaluate";
@@ -150,18 +150,4 @@ export function negate(node: ExprNode): ExprNode {
 
 export function asMul(node: ExprNode): MulNode {
     return node.kind === "mul" ? node : mul([NumOne, node]);
-}
-
-/**
- * The absolute value of a number or a constant. The old KAS had no `abs`
- * for any other node, and threw.
- */
-export function absolute(node: Node): ExprNode {
-    if (isNum(node)) {
-        return absNumber(node);
-    }
-    if (node.kind === "const") {
-        return evaluate(node) > 0 ? node : handleNegative(node);
-    }
-    return abstractMethod(node);
 }

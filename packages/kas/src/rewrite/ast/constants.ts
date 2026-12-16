@@ -19,4 +19,3 @@ export const NumOne: IntNode = int(1);
 export const NumTen: IntNode = int(10);
 
 export const ConstE: ConstNode = constant("e");
-export const ConstPi: ConstNode = constant("pi");

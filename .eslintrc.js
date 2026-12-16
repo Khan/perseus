@@ -439,6 +439,14 @@ module.exports = {
                 "@internal/perseus/no-adjacent-text-nodes": "off",
             },
         },
+        {
+            // Verbatim copies of the old KAS tests, written against its
+            // looser types: with the rewrite's precise types some of their
+            // checks are always true or always false. Last, so that it
+            // overrides the TypeScript settings above.
+            files: ["packages/kas/src/rewrite/__tests__/**"],
+            rules: {"@typescript-eslint/strict-boolean-expressions": "off"},
+        },
     ],
     reportUnusedDisableDirectives: true,
     rules: {

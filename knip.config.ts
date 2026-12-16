@@ -84,9 +84,9 @@ const config: KnipConfig = {
         data: ignoredPackageConfig,
         "packages/*": basePackageConfig,
         "packages/kas": {
-            ...basePackageConfig,
+            ...basePackageConfigWithTestHelpers,
             project: [
-                ...basePackageConfig.project,
+                ...basePackageConfigWithTestHelpers.project,
                 // The parser generator is a dev tool. Exclude it from the
                 // production project.
                 "!src/parser-generator.ts!",

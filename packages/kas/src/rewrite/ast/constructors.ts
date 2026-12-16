@@ -12,7 +12,7 @@ import {
     NumZero,
 } from "./constants";
 import {float, int, log, mul, pow, rational, seq, trig} from "./nodes";
-import {has, isInt, isNum, isRationalLike, partition} from "./traversal";
+import {has, isInt, isNum, isRationalLike} from "./traversal";
 
 import type {HintName} from "./hints";
 import type {
@@ -104,15 +104,6 @@ export function replaceTerm<T extends SeqNode>(
         .concat(newTerms)
         .concat(node.terms.slice(index + 1));
     return {...node, terms, hints: {}};
-}
-
-/** Splits a sequence into its numeric and non-numeric terms. */
-export function partitionSeq<T extends SeqNode>(node: T): [T, T] {
-    const [numbers, others] = partition(node.terms, isNum);
-    return [
-        {...node, terms: numbers, hints: {}},
-        {...node, terms: others, hints: {}},
-    ];
 }
 
 /**

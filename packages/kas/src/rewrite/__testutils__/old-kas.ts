@@ -232,20 +232,6 @@ export function canonical(node: Node): Node {
     return fromOld(toOld(node));
 }
 
-/** The old KAS's parse, narrowed to a typed result. */
-export function oldParse(
-    input: string,
-    options?: {
-        functions?: string[];
-        decimal_separator?: string;
-        divide_symbol?: string;
-    },
-): OldNode | null {
-    const result = Old.parse(input, options);
-    const expr: unknown = result.expr;
-    return result.parsed && isOldNode(expr) ? expr : null;
-}
-
 type OldParseResult =
     | {parsed: true; expr: OldNode}
     | {parsed: false; error: string};

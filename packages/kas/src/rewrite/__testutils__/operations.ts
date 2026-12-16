@@ -13,7 +13,6 @@ import {factor} from "../transform/factor";
 import {findGCD, getDenominator} from "../transform/gcd";
 import {normalize} from "../transform/normalize";
 import {
-    absolute,
     asMul,
     asPositiveFactor,
     isNegative,
@@ -129,7 +128,6 @@ export function transforms(node: Node): Record<string, Outcome<unknown>> {
         getConsts: outcome(() => getConsts(node)),
         getUnits: outcome(() => getUnits(node)),
         isPositive: outcome(() => isPositive(node)),
-        abs: tree(() => absolute(node)),
     };
     if (node.kind === "eq") {
         return results;
@@ -168,7 +166,6 @@ export function oldTransforms(node: OldNode): Record<string, Outcome<unknown>> {
         getConsts: outcome(() => node.getConsts()),
         getUnits: outcome(() => node.getUnits()),
         isPositive: outcome(() => node.isPositive()),
-        abs: oldTree(() => node.abs()),
     };
     if (fromOld(node).kind === "eq") {
         return results;
