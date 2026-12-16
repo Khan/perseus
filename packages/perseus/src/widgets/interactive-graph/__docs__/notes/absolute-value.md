@@ -102,7 +102,7 @@ position and `m` uniquely defines its shape and orientation. Scoring uses
 | `reducer/interactive-graph-state.ts` | `getGradableGraph()` branch mapping state → `PerseusGraphTypeAbsoluteValue` |
 | `mafs-state-to-interactive-graph.ts` | Maps mafs graph state back to `PerseusGraphTypeAbsoluteValue` (coords passthrough) |
 | `packages/perseus-core/src/data-schema.ts` | `PerseusGraphTypeAbsoluteValue` type |
-| `packages/perseus/src/widgets/interactive-graphs/types.ts` | `AbsoluteValueGraphState` |
+| `packages/perseus/src/widgets/interactive-graph/types.ts` | `AbsoluteValueGraphState` |
 | `packages/kmath/src/coefficients.ts` | `getAbsoluteValueCoefficients()` — **scoring/reducer-path** helper returning a tuple `[m, h, v]` (same name, different shape) |
 | `packages/perseus-score/.../sub-scorers/score-absolute-value.ts` | `scoreAbsoluteValue()` (`score-interactive-graph.ts` dispatches to it) |
 | `packages/perseus-editor/.../graph-type-selector.tsx` | "Absolute value function" dropdown option |
