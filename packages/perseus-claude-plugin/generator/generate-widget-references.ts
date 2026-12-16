@@ -11,7 +11,7 @@ import ancesdir from "ancesdir";
 import ts from "typescript";
 
 import {indexDeclarations} from "./declaration-index";
-import {collectReach} from "./reach";
+import {checkEveryNameResolves} from "./reach";
 
 const REPO_ROOT = ancesdir(import.meta.dirname, "pnpm-workspace.yaml");
 const DATA_SCHEMA_PATH = path.join(
@@ -33,6 +33,5 @@ const sourceFile = ts.createSourceFile(
 );
 // TODO(PER-4761): Use the index to generate the widget references.
 const index = indexDeclarations(sourceFile);
-// Every name in the schema must resolve, so an unresolved reference fails the
-// build even before a reference needs it.
-collectReach(sourceFile, index, [...index.keys()]);
+// Fails the build on an unresolved name even before a reference needs it.
+checkEveryNameResolves(sourceFile, index);

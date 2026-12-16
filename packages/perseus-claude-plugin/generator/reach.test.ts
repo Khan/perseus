@@ -1,7 +1,7 @@
 import ts from "typescript";
 
 import {indexDeclarations} from "./declaration-index";
-import {collectReach} from "./reach";
+import {checkEveryNameResolves, collectReach} from "./reach";
 
 function reach(text: string, roots: ReadonlyArray<string>): string[] {
     const sourceFile = ts.createSourceFile(
@@ -271,5 +271,23 @@ describe("collectReach", () => {
 
         // Assert
         expect(result).toEqual(["Other", "Record", "A"]);
+    });
+});
+
+describe("checkEveryNameResolves", () => {
+    it("throws on an unresolved name in any declaration", () => {
+        // Arrange
+        const sourceFile = ts.createSourceFile(
+            "schema.ts",
+            "type A = string;\ntype B = Missing;",
+            ts.ScriptTarget.Latest,
+        );
+        const index = indexDeclarations(sourceFile);
+
+        // Act
+        const underTest = () => checkEveryNameResolves(sourceFile, index);
+
+        // Assert
+        expect(underTest).toThrow('schema.ts:2: unresolved name "Missing"');
     });
 });
