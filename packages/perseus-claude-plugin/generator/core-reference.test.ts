@@ -73,6 +73,7 @@ const SCHEMA = [
     "export type PerseusItem = {",
     "    question: PerseusRenderer;",
     "    hints: Hint[];",
+    "    // TODO: Remove the `| undefined` once the parser never returns it.",
     "    answerArea?: PerseusAnswerArea;",
     "};",
     "",

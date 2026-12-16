@@ -1,5 +1,6 @@
 import {indexDeclarations, statementsDeclaring} from "./declaration-index";
 import {collectReach} from "./reach";
+import {sourceTextWithoutComments} from "./source-text";
 
 import type ts from "typescript";
 
@@ -66,18 +67,8 @@ export function generateCoreReference(sourceFile: ts.SourceFile): string {
     const declarations = statementsDeclaring(index, names).map((statement) =>
         statement === index.get(WIDGETS_MAP)
             ? WIDGETS_MAP_DECLARATION
-            : sourceText(sourceFile, statement),
+            : sourceTextWithoutComments(sourceFile, statement),
     );
 
     return HEADER + "\n" + declarations.join("\n\n") + "\n";
-}
-
-/**
- * A statement's source, with the JSDoc comment above it.
- */
-function sourceText(sourceFile: ts.SourceFile, statement: ts.Node): string {
-    return sourceFile.text.slice(
-        statement.getStart(sourceFile, true),
-        statement.end,
-    );
 }
