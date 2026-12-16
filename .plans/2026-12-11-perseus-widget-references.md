@@ -76,14 +76,12 @@ PR.
           imported from core
     - [x] Find those fields by walking the types, with no hand-written list
     - [x] Cover the nested-renderer widgets
-- [ ] **8. Widget authoring guides**
-    - [ ] Add an `authoring.md` for every widget in
+- [x] **8. Widget authoring guides**
+    - [x] Add an `authoring.md` for every widget in
           `packages/perseus/src/widgets/<widget>/`
-    - [ ] Copy each widget's `authoring.md` to `schema/<widget>/`, and fail
-          the build when a widget has none. The folder matches the widget
-          type except `interactive-graph`, whose folder is
-          `interactive-graphs`
-    - [ ] `perseus-authoring` SKILL.md tells agents to read the
+    - [x] Copy each widget's `authoring.md` to `schema/<widget>/`, and fail
+          the build when a widget has none
+    - [x] `perseus-authoring` SKILL.md tells agents to read the
           `authoring.md` beside a widget's `index.ts`
 - [ ] **9. User input types**
     - [ ] Parse `validation.types.ts`; read `UserInputRegistry`
