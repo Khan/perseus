@@ -92,7 +92,7 @@ describe("collectReach", () => {
         expect(result).toEqual(["colors", "Color"]);
     });
 
-    it("follows the names a const's initializer refers to", () => {
+    it("follows the type a const initializer is cast to", () => {
         // Arrange
         const schema = [
             "type Point = [number, number];",
@@ -107,7 +107,7 @@ describe("collectReach", () => {
         expect(result).toEqual(["Point", "origin", "Origin"]);
     });
 
-    it("handles types that refer to themselves", () => {
+    it("returns a type that refers to itself once", () => {
         // Arrange
         const schema = "type Tree = {children: Tree[]};";
 
