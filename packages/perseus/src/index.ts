@@ -34,7 +34,7 @@ export {default as NumericInput} from "./widgets/numeric-input";
 export {default as Radio} from "./widgets/radio";
 export {default as Categorizer} from "./widgets/categorizer";
 /** @hidden */
-export {default as InteractiveGraphWidget} from "./widgets/interactive-graphs/interactive-graph";
+export {default as InteractiveGraphWidget} from "./widgets/interactive-graph/interactive-graph";
 /** @hidden */
 export {default as MatrixWidget} from "./widgets/matrix";
 /** @hidden */
@@ -149,7 +149,7 @@ export {
     getVectorCoords,
     getQuadraticCoords,
     getAngleCoords,
-} from "./widgets/interactive-graphs/reducer/initialize-graph-state";
+} from "./widgets/interactive-graph/reducer/initialize-graph-state";
 export {
     default as UserInputManager,
     deriveUserInputFromSerializedState,

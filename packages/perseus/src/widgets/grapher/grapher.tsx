@@ -26,7 +26,7 @@ import {getInteractiveBoxFromSizeClass} from "../../util/sizing-utils";
 /* Graphie and relevant components. */
 /* Mixins. */
 import {getPromptJSON as _getPromptJSON} from "../../widget-ai-utils/grapher/grapher-ai-utils";
-import InteractiveGraph from "../interactive-graphs/interactive-graph";
+import InteractiveGraph from "../interactive-graph/interactive-graph";
 
 import {
     DEFAULT_GRAPHER_PROPS,
