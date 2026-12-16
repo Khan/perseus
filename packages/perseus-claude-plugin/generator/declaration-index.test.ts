@@ -49,6 +49,7 @@ describe("indexDeclarations", () => {
         ['import type {KeypadKey} from "./keypad";'],
         ['import {KeypadKeys} from "./keypad";'],
         ['import keypad from "./keypad";'],
+        ['import keypad = require("./keypad");'],
         ['export {KeypadKey} from "./keypad";'],
         ['export * from "./keypad";'],
         ['type B = import("./keypad").KeypadKey;'],
