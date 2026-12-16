@@ -50,44 +50,44 @@ function typeErrors(source: string): string[] {
  * `PerseusWidgetsMap` that reaches every widget, and a `const` that a type
  * refers to with `typeof`.
  */
-const SCHEMA = `
-export type MakeWidgetMap<T> = {[K in keyof T]: T[K]};
-
-export interface PerseusWidgetTypes {
-    radio: RadioWidget;
-}
-
-/** Built from every widget. */
-export type PerseusWidgetsMap = MakeWidgetMap<PerseusWidgetTypes>;
-
-export type RadioWidget = WidgetOptions<"radio", {choices: string[]}>;
-
-export type PerseusRenderer = {
-    /** The Markdown. */
-    content: string;
-    widgets: PerseusWidgetsMap;
-};
-
-export type Hint = PerseusRenderer & {replace?: boolean};
-
-export type PerseusItem = {
-    question: PerseusRenderer;
-    hints: Hint[];
-    answerArea?: PerseusAnswerArea;
-};
-
-export type PerseusArticle = PerseusRenderer | PerseusRenderer[];
-
-export const ItemExtras = ["calculator"] as const;
-
-export type PerseusAnswerArea = Record<(typeof ItemExtras)[number], boolean>;
-
-/** The shape shared by all widgets. */
-export type WidgetOptions<Type extends string, Options> = {
-    type: Type;
-    options: Options;
-};
-`;
+const SCHEMA = [
+    "export type MakeWidgetMap<T> = {[K in keyof T]: T[K]};",
+    "",
+    "export interface PerseusWidgetTypes {",
+    "    radio: RadioWidget;",
+    "}",
+    "",
+    "/** Built from every widget. */",
+    "export type PerseusWidgetsMap = MakeWidgetMap<PerseusWidgetTypes>;",
+    "",
+    'export type RadioWidget = WidgetOptions<"radio", {choices: string[]}>;',
+    "",
+    "export type PerseusRenderer = {",
+    "    /** The Markdown. */",
+    "    content: string;",
+    "    widgets: PerseusWidgetsMap;",
+    "};",
+    "",
+    "export type Hint = PerseusRenderer & {replace?: boolean};",
+    "",
+    "export type PerseusItem = {",
+    "    question: PerseusRenderer;",
+    "    hints: Hint[];",
+    "    answerArea?: PerseusAnswerArea;",
+    "};",
+    "",
+    "export type PerseusArticle = PerseusRenderer | PerseusRenderer[];",
+    "",
+    'export const ItemExtras = ["calculator"] as const;',
+    "",
+    "export type PerseusAnswerArea = Record<(typeof ItemExtras)[number], boolean>;",
+    "",
+    "/** The shape shared by all widgets. */",
+    "export type WidgetOptions<Type extends string, Options> = {",
+    "    type: Type;",
+    "    options: Options;",
+    "};",
+].join("\n");
 
 describe("generateCoreReference", () => {
     it("emits the core types and what they reach in schema order", () => {
