@@ -91,6 +91,16 @@ const config: KnipConfig = {
                 // production project.
                 "!src/parser-generator.ts!",
             ],
+            entry: [
+                ...basePackageConfig.entry,
+                // The KAS rewrite is built alongside the old KAS and isn't the
+                // package entry point until a separate cutover (see
+                // src/rewrite and packages/kas/PLAN.md).
+                "src/rewrite/index.ts!",
+                // Read by the A/B harness, which compares the two KAS
+                // implementations.
+                "src/rewrite/behavior-changes.ts!",
+            ],
         },
         "packages/math-input": basePackageConfigWithTestHelpers,
         "packages/perseus": basePackageConfigWithTestHelpers,
