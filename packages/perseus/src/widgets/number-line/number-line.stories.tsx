@@ -1,6 +1,14 @@
-import {generateTestPerseusItem} from "@khanacademy/perseus-core";
+import {
+    generateNumberLineOptions,
+    generateNumberLineWidget,
+    generateTestPerseusItem,
+    generateTestPerseusRenderer,
+} from "@khanacademy/perseus-core";
+import * as React from "react";
 
+import {PerseusI18nContextProvider} from "../../components/i18n-context";
 import WrappedServerItemRenderer from "../../server-item-renderer";
+import {mockStrings} from "../../strings";
 import {storybookDependenciesV2} from "../../testing/test-dependencies";
 
 import {inequality, question1, tickCtrl} from "./number-line.testdata";
@@ -50,4 +58,31 @@ export const Inequality: Story = {
     args: {
         item: generateTestPerseusItem({question: inequality}),
     },
+};
+
+export const BulgarianLocale: Story = {
+    args: {
+        item: generateTestPerseusItem({
+            question: generateTestPerseusRenderer({
+                content: "[[☃ number-line 1]]",
+                widgets: {
+                    "number-line 1": generateNumberLineWidget({
+                        options: generateNumberLineOptions({
+                            range: [0, 1],
+                            tickStep: 0.25,
+                            labelStyle: "decimal",
+                            labelTicks: true,
+                        }),
+                    }),
+                },
+            }),
+        }),
+    },
+    decorators: [
+        (Story) => (
+            <PerseusI18nContextProvider strings={mockStrings} locale="bg">
+                <Story />
+            </PerseusI18nContextProvider>
+        ),
+    ],
 };
