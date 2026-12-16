@@ -61,6 +61,17 @@ export function collectReach(
 }
 
 /**
+ * Throws when any declaration in the index refers to a name that doesn't
+ * resolve, whether or not a reference reaches that declaration.
+ */
+export function checkEveryNameResolves(
+    sourceFile: ts.SourceFile,
+    index: DeclarationIndex,
+): void {
+    collectReach(sourceFile, index, [...index.keys()]);
+}
+
+/**
  * The identifiers a declaration uses to refer to other declarations, leaving
  * out the type parameters in scope where each is used.
  */
