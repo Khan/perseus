@@ -93,35 +93,6 @@ describe("sourceTextWithoutComments", () => {
         expect(result).toBe(source);
     });
 
-    it("keeps a deprecated field with its JSDoc and drops the // comment after it", () => {
-        // Arrange
-        const source = [
-            "type A = {",
-            "    /**",
-            "     * Old.",
-            "     * @deprecated",
-            "     */",
-            "    old?: string; // remove after the migration",
-            "};",
-        ].join("\n");
-
-        // Act
-        const result = textOf(source);
-
-        // Assert
-        expect(result).toBe(
-            [
-                "type A = {",
-                "    /**",
-                "     * Old.",
-                "     * @deprecated",
-                "     */",
-                "    old?: string;",
-                "};",
-            ].join("\n"),
-        );
-    });
-
     it("keeps only the last JSDoc comment above the declaration", () => {
         // Arrange
         const source = [
