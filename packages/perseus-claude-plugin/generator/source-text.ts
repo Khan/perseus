@@ -6,7 +6,8 @@ import ts from "typescript";
  * comment on a line of its own takes the whole line with it.
  *
  * When several JSDoc comments sit above the node, only the last one documents
- * it, so the others are left out.
+ * it, so the others are left out. So is one with a blank line between it and
+ * the node: it documents the file or a group of declarations.
  */
 export function sourceTextWithoutComments(
     sourceFile: ts.SourceFile,
@@ -17,7 +18,10 @@ export function sourceTextWithoutComments(
     )
         .filter(isJSDoc)
         .pop();
-    const start = ownJSDoc?.pos ?? node.getStart(sourceFile);
+    const start =
+        ownJSDoc != null && !hasBlankLineAfter(ownJSDoc)
+            ? ownJSDoc.pos
+            : node.getStart(sourceFile);
     const text = sourceFile.text.slice(start, node.end);
 
     const removals = commentRanges(sourceFile, node)
@@ -32,6 +36,11 @@ export function sourceTextWithoutComments(
         result = removeComment(result, range.pos - start, range.end - start);
     }
     return result;
+
+    function hasBlankLineAfter(range: ts.CommentRange): boolean {
+        const gap = sourceFile.text.slice(range.end, node.getStart(sourceFile));
+        return /\n[ \t]*\n/.test(gap);
+    }
 
     function isJSDoc(range: ts.CommentRange): boolean {
         return (

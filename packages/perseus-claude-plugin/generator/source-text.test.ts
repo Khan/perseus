@@ -111,6 +111,19 @@ describe("sourceTextWithoutComments", () => {
         );
     });
 
+    it("leaves out a JSDoc comment with a blank line below it", () => {
+        // Arrange
+        const source = ["/** About the file. */", "", "type A = string;"].join(
+            "\n",
+        );
+
+        // Act
+        const result = textOf(source);
+
+        // Assert
+        expect(result).toBe("type A = string;");
+    });
+
     it("keeps // inside a string", () => {
         // Arrange
         const source = 'const url = "https://example.com";';
