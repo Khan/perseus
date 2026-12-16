@@ -11,10 +11,10 @@ import {AnswerTile} from "../../components/drag-and-drop/answer-tile";
 import {BlankComponent} from "../../components/drag-and-drop/blank";
 import {ChoiceBank} from "../../components/drag-and-drop/choice-bank";
 import {PerseusDndProvider} from "../../components/drag-and-drop/perseus-dnd-provider";
-import {tempDndStrings} from "../../components/drag-and-drop/temp-strings";
 import {isTileInBank} from "../../components/drag-and-drop/tile-placements";
 import {useSpokenLabels} from "../../components/drag-and-drop/use-spoken-labels";
 import {useTileMoveActions} from "../../components/drag-and-drop/use-tile-move-actions";
+import {usePerseusI18n} from "../../components/i18n-context";
 import UnsupportedWidgetMessage from "../../components/unsupported-widget-message";
 import {useDependencies} from "../../dependencies";
 import {getPromptJSON as _getPromptJSON} from "../../widget-ai-utils/sorter/sorter-ai-utils";
@@ -61,6 +61,7 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
     const {legend} = options;
 
     const dependencies = useDependencies();
+    const {strings} = usePerseusI18n();
 
     // TODO: this is a hack while supporting both the new/old Sorter,
     // since the old Sorter doesn't have a separation between
@@ -107,7 +108,7 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
     }
 
     function getBlankLabel(blankId: string): string {
-        return tempDndStrings.blankLabel({num: blankIds.indexOf(blankId) + 1});
+        return strings.dndBlankLabel({num: blankIds.indexOf(blankId) + 1});
     }
 
     function onPlacementsChange(next: TilePlacements) {
@@ -232,7 +233,7 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
                 <AnswerZone legend={legend} layout={layout}>
                     {blankList}
                 </AnswerZone>
-                <ChoiceBank label={tempDndStrings.choices}>
+                <ChoiceBank label={strings.dndChoices}>
                     {bankTiles.map((tileId, index) => (
                         <AnswerTile
                             key={tileId}
