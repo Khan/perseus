@@ -20,8 +20,8 @@ const BUILT_IN_TYPES: ReadonlySet<string> = new Set([
  * in the order they appear in the file.
  *
  * A declaration reaches the names it refers to through type references,
- * `typeof` queries, `extends` clauses and the values a `const` initializer
- * uses. A name in the index takes precedence over a built-in type of the
+ * `typeof` queries, `extends` clauses and the types a `const` is cast to. A
+ * `const` initializer may hold only literal values. A name in the index takes precedence over a built-in type of the
  * same name. Throws on a name that isn't declared in the index, isn't in
  * scope as a type parameter and isn't a built-in type.
  */
@@ -76,21 +76,20 @@ function referencesIn(
         }
     }
 
-    function visit(
-        node: ts.Node,
-        parent: ts.Node | undefined,
-        outerScope: ReadonlySet<string>,
-    ) {
+    function visit(node: ts.Node, outerScope: ReadonlySet<string>) {
         const scope = withTypeParameters(node, outerScope);
-        if (isUnsupportedExpression(node)) {
-            throw new Error(
-                `${location(sourceFile, node)}: ` +
-                    "unsupported expression in a const initializer",
-            );
+        if (ts.isVariableDeclaration(node) && node.initializer != null) {
+            const unsupported = firstNonLiteral(node.initializer);
+            if (unsupported != null) {
+                throw new Error(
+                    `${location(sourceFile, unsupported)}: ` +
+                        "unsupported expression in a const initializer",
+                );
+            }
         }
         if (ts.isAsExpression(node) && ts.isConstTypeReference(node.type)) {
             // `as const` parses as a reference to a type named `const`.
-            visit(node.expression, node, scope);
+            visit(node.expression, scope);
             return;
         }
         if (ts.isTypeReferenceNode(node)) {
@@ -103,16 +102,10 @@ function referencesIn(
         ) {
             // An `extends` clause.
             refer(node.expression, scope);
-        } else if (
-            ts.isIdentifier(node) &&
-            parent != null &&
-            isValueReference(node, parent)
-        ) {
-            refer(node, scope);
         }
-        ts.forEachChild(node, (child) => visit(child, node, scope));
+        ts.forEachChild(node, (child) => visit(child, scope));
     }
-    visit(declaration, undefined, new Set());
+    visit(declaration, new Set());
 
     return references;
 }
@@ -152,56 +145,51 @@ function inferredNames(node: ts.Node): string[] {
 }
 
 /**
- * Whether a `const` initializer uses `identifier` as a value, as opposed to
- * naming a property or a declaration.
+ * The first part of a `const` initializer that isn't a literal value, or null
+ * when all of it is. Literal values are strings, numbers, booleans, `null`,
+ * and arrays and objects of them, with or without an `as` cast.
  */
-function isValueReference(identifier: ts.Identifier, parent: ts.Node): boolean {
+function firstNonLiteral(expression: ts.Expression): ts.Node | null {
     if (
-        ts.isSpreadElement(parent) ||
-        ts.isSpreadAssignment(parent) ||
-        ts.isParenthesizedExpression(parent) ||
-        ts.isAsExpression(parent) ||
-        ts.isSatisfiesExpression(parent) ||
-        ts.isNonNullExpression(parent) ||
-        ts.isTypeAssertionExpression(parent) ||
-        ts.isComputedPropertyName(parent) ||
-        ts.isTemplateSpan(parent) ||
-        ts.isPropertyAccessExpression(parent)
+        ts.isStringLiteralLike(expression) ||
+        ts.isNumericLiteral(expression) ||
+        expression.kind === ts.SyntaxKind.TrueKeyword ||
+        expression.kind === ts.SyntaxKind.FalseKeyword ||
+        expression.kind === ts.SyntaxKind.NullKeyword
     ) {
-        return parent.expression === identifier;
+        return null;
     }
-    if (ts.isElementAccessExpression(parent)) {
-        return (
-            parent.expression === identifier ||
-            parent.argumentExpression === identifier
+    if (ts.isAsExpression(expression)) {
+        return firstNonLiteral(expression.expression);
+    }
+    if (ts.isArrayLiteralExpression(expression)) {
+        return firstOf(expression.elements, firstNonLiteral);
+    }
+    if (ts.isObjectLiteralExpression(expression)) {
+        return firstOf(expression.properties, (property) =>
+            ts.isPropertyAssignment(property) &&
+            !ts.isComputedPropertyName(property.name)
+                ? firstNonLiteral(property.initializer)
+                : property,
         );
     }
-    if (ts.isPropertyAssignment(parent) || ts.isVariableDeclaration(parent)) {
-        return parent.initializer === identifier;
-    }
-    if (ts.isShorthandPropertyAssignment(parent)) {
-        return parent.name === identifier;
-    }
-    return (
-        ts.isArrayLiteralExpression(parent) ||
-        ts.isBinaryExpression(parent) ||
-        ts.isConditionalExpression(parent) ||
-        ts.isPrefixUnaryExpression(parent) ||
-        ts.isPostfixUnaryExpression(parent)
-    );
+    return expression;
 }
 
 /**
- * Expressions whose references the walk can't see: they run code, or declare
- * names of their own.
+ * The first non-null result of `find` over `nodes`, or null.
  */
-function isUnsupportedExpression(node: ts.Node): boolean {
-    return (
-        ts.isCallExpression(node) ||
-        ts.isNewExpression(node) ||
-        ts.isArrowFunction(node) ||
-        ts.isFunctionExpression(node)
-    );
+function firstOf<T extends ts.Node>(
+    nodes: ReadonlyArray<T>,
+    find: (node: T) => ts.Node | null,
+): ts.Node | null {
+    for (const node of nodes) {
+        const found = find(node);
+        if (found != null) {
+            return found;
+        }
+    }
+    return null;
 }
 
 /**

@@ -233,7 +233,7 @@ describe("collectReach", () => {
         expect(result).toEqual(["Keys", "Item", "A"]);
     });
 
-    it("follows the values a const initializer uses", () => {
+    it("throws on a const initializer that uses another const", () => {
         // Arrange
         const schema = [
             'const base = ["a"] as const;',
@@ -242,18 +242,19 @@ describe("collectReach", () => {
         ].join("\n");
 
         // Act
-        const result = reach(schema, ["A"]);
+        const underTest = () => reach(schema, ["A"]);
 
         // Assert
-        expect(result).toEqual(["base", "items", "A"]);
+        expect(underTest).toThrow(
+            "schema.ts:2: unsupported expression in a const initializer",
+        );
     });
 
-    it("doesn't treat property names in a const initializer as references", () => {
+    it("doesn't follow property names in a const initializer", () => {
         // Arrange
         const schema = [
-            "const palette = {red: 1};",
-            "const red = palette.red;",
-            "const colors = {green: palette};",
+            "type red = string;",
+            "const colors = {red: 1};",
             "type A = typeof colors;",
         ].join("\n");
 
@@ -261,7 +262,7 @@ describe("collectReach", () => {
         const result = reach(schema, ["A"]);
 
         // Assert
-        expect(result).toEqual(["palette", "colors", "A"]);
+        expect(result).toEqual(["colors", "A"]);
     });
 
     it("throws on a const initializer that runs code", () => {
