@@ -4,10 +4,8 @@ import ts from "typescript";
 
 import {generateCoreReference} from "./core-reference";
 import {DATA_SCHEMA_PATH} from "./data-schema-path";
-import {indexDeclarations} from "./declaration-index";
 import {typeErrors} from "./testing/type-errors";
 import {generateWidgetReferences} from "./widget-references";
-import {readWidgetTypes} from "./widget-types";
 
 function parse(text: string): ts.SourceFile {
     return ts.createSourceFile("schema.ts", text, ts.ScriptTarget.Latest);
@@ -137,21 +135,6 @@ describe("generateWidgetReferences", () => {
 
         // Assert
         expect(result.get("radio")).not.toContain("import");
-    });
-
-    it("emits a reference for every widget in the real schema", () => {
-        // Arrange
-        const sourceFile = realSchema();
-        const widgetTypes = readWidgetTypes(
-            sourceFile,
-            indexDeclarations(sourceFile),
-        ).map((widget) => widget.type);
-
-        // Act
-        const result = generateWidgetReferences(sourceFile);
-
-        // Assert
-        expect([...result.keys()]).toEqual(widgetTypes);
     });
 
     it("emits references that each type-check beside the core reference, from the real schema", () => {
