@@ -35,8 +35,8 @@ export function collectReach(
         (name) => ({name, from: null}),
     );
 
-    while (pending.length > 0) {
-        const {name, from} = pending.pop()!;
+    for (let next = pending.pop(); next != null; next = pending.pop()) {
+        const {name, from} = next;
         if (reached.has(name)) {
             continue;
         }
