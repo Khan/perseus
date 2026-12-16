@@ -156,7 +156,9 @@ export function fromOld(node: OldNode): Node {
         return {kind: "unit", symbol: node.symbol, hints};
     }
     if (node instanceof Old.Int) {
-        return {kind: "int", n: node.n, hints};
+        // The old unitParse made ints from exponent strings, such as
+        // Int("2"); the rewrite uses numbers (see the Findings log).
+        return {kind: "int", n: Number(node.n), hints};
     }
     if (node instanceof Old.Rational) {
         return {kind: "rational", n: node.n, d: node.d, hints};
