@@ -2,6 +2,7 @@ import fs from "node:fs";
 
 import ts from "typescript";
 
+import {generateCoreReference} from "./core-reference";
 import {DATA_SCHEMA_PATH} from "./data-schema-path";
 import {indexDeclarations} from "./declaration-index";
 import {typeErrors} from "./testing/type-errors";
@@ -81,18 +82,53 @@ describe("generateWidgetReferences", () => {
         `);
     });
 
-    it("leaves out a widget whose options reach PerseusRenderer", () => {
+    it("imports the core types it reaches without declaring them", () => {
+        // Arrange
+        const schema = [
+            "interface PerseusWidgetTypes {",
+            "    explanation: ExplanationWidget;",
+            "}",
+            "type ExplanationWidget =",
+            '    WidgetOptions<"explanation", ExplanationOptions>;',
+            "type ExplanationOptions = {",
+            "    hint: PerseusRenderer;",
+            "    widgets: PerseusWidgetsMap;",
+            "};",
+            "type PerseusRenderer = {content: string};",
+            "type PerseusWidgetsMap = {[id: string]: ExplanationWidget};",
+        ].join("\n");
+
+        // Act
+        const result = generateWidgetReferences(parse(schema));
+
+        // Assert
+        expect(result.get("explanation")).toBe(
+            [
+                "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not",
+                "// edit.",
+                "//",
+                "// Widget type: `explanation`",
+                "// Options type: `ExplanationOptions`",
+                "",
+                'import type {PerseusRenderer, PerseusWidgetsMap} from "../index";',
+                "",
+                "type ExplanationOptions = {",
+                "    hint: PerseusRenderer;",
+                "    widgets: PerseusWidgetsMap;",
+                "};",
+                "",
+            ].join("\n"),
+        );
+    });
+
+    it("emits no import when the options reach no core type", () => {
         // Arrange
         const schema = [
             "interface PerseusWidgetTypes {",
             "    radio: RadioWidget;",
-            "    explanation: ExplanationWidget;",
             "}",
             'type RadioWidget = WidgetOptions<"radio", RadioOptions>;',
-            "type ExplanationWidget =",
-            '    WidgetOptions<"explanation", ExplanationOptions>;',
             "type RadioOptions = {choices: string[]};",
-            "type ExplanationOptions = {explanation: PerseusRenderer};",
             "type PerseusRenderer = {content: string};",
         ].join("\n");
 
@@ -100,10 +136,10 @@ describe("generateWidgetReferences", () => {
         const result = generateWidgetReferences(parse(schema));
 
         // Assert
-        expect([...result.keys()]).toEqual(["radio"]);
+        expect(result.get("radio")).not.toContain("import");
     });
 
-    it("emits a reference for every widget in the real schema except those with a nested renderer", () => {
+    it("emits a reference for every widget in the real schema", () => {
         // Arrange
         const sourceFile = realSchema();
         const widgetTypes = readWidgetTypes(
@@ -115,22 +151,18 @@ describe("generateWidgetReferences", () => {
         const result = generateWidgetReferences(sourceFile);
 
         // Assert
-        expect(widgetTypes.filter((type) => !result.has(type))).toEqual([
-            "explanation",
-            "fill-in-the-blank",
-            "graded-group-set",
-            "graded-group",
-            "group",
-            "orderer",
-        ]);
+        expect([...result.keys()]).toEqual(widgetTypes);
     });
 
-    it("emits references that each type-check on their own, from the real schema", () => {
+    it("emits references that each type-check beside the core reference, from the real schema", () => {
         // Arrange
-        const references = generateWidgetReferences(realSchema());
-        const files = Object.fromEntries(
-            [...references].map(([type, source]) => [`${type}.ts`, source]),
-        );
+        const sourceFile = realSchema();
+        const files: Record<string, string> = {
+            "/schema/index.ts": generateCoreReference(sourceFile),
+        };
+        for (const [type, source] of generateWidgetReferences(sourceFile)) {
+            files[`/schema/${type}/index.ts`] = source;
+        }
 
         // Act
         const errors = typeErrors(files);
