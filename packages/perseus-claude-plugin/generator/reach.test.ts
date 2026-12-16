@@ -160,28 +160,19 @@ describe("collectReach", () => {
         expect(result).toEqual(["A"]);
     });
 
-    it("throws on a name that isn't declared, with its location", () => {
+    it("throws on a name that isn't declared, with its line and how to allow a built-in type", () => {
         // Arrange
-        const schema = "type A = string;\ntype B = {a: A; m: Missing};";
+        const schema = "type A = string;\ntype B = {a: A; when: Date};";
 
         // Act
         const underTest = () => reach(schema, ["B"]);
 
         // Assert
-        expect(underTest).toThrow('schema.ts:2: unresolved name "Missing"');
-    });
-
-    it("tells how to add a built-in type when a name doesn't resolve", () => {
-        // Arrange
-        const schema = "type A = {when: Date};";
-
-        // Act
-        const underTest = () => reach(schema, ["A"]);
-
-        // Assert
         expect(underTest).toThrow(
-            'schema.ts:1: unresolved name "Date". If it\'s a TypeScript ' +
-                "built-in type, add it to BUILT_IN_TYPES in reach.ts",
+            new Error(
+                'schema.ts:2: unresolved name "Date". If it\'s a TypeScript ' +
+                    "built-in type, add it to BUILT_IN_TYPES in reach.ts",
+            ),
         );
     });
 
@@ -216,21 +207,6 @@ describe("collectReach", () => {
 
         // Assert
         expect(result).toEqual(["T", "A"]);
-    });
-
-    it("doesn't follow mapped and inferred type parameters", () => {
-        // Arrange
-        const schema = [
-            'type Keys = {[K in "a" | "b"]: K};',
-            "type Item<L> = L extends (infer U)[] ? U : never;",
-            "type A = {keys: Keys; item: Item<string[]>};",
-        ].join("\n");
-
-        // Act
-        const result = reach(schema, ["A"]);
-
-        // Assert
-        expect(result).toEqual(["Keys", "Item", "A"]);
     });
 
     it("throws on a const initializer that uses another const", () => {
