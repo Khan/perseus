@@ -71,11 +71,11 @@ PR.
           `schema/<widget>/index.ts`, replacing the line that says to copy
           options from an existing item
     - [x] Coverage test, with the not-yet-covered widgets listed
-- [ ] **7. Stop at `PerseusRenderer`**
-    - [ ] Leave any field typed as (or containing) `PerseusRenderer` as that
-          name, pointing to core
-    - [ ] Find those fields by walking the types, with no hand-written list
-    - [ ] Cover the nested-renderer widgets
+- [x] **7. Stop at `PerseusRenderer` and `PerseusWidgetsMap`**
+    - [x] Leave any field typed as (or containing) either one as that name,
+          imported from core
+    - [x] Find those fields by walking the types, with no hand-written list
+    - [x] Cover the nested-renderer widgets
 - [ ] **8. Widget authoring guides**
     - [ ] Add an `authoring.md` for every widget in
           `packages/perseus/src/widgets/<widget>/`
