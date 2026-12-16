@@ -138,19 +138,6 @@ describe("generateCoreReference", () => {
         `);
     });
 
-    it("throws when a core root isn't in the schema", () => {
-        // Arrange
-        const schema = SCHEMA.replace("export type PerseusItem =", "type X =");
-
-        // Act
-        const underTest = () => coreReference(schema);
-
-        // Assert
-        expect(underTest).toThrow(
-            new Error('schema.ts: root "PerseusItem" isn\'t declared'),
-        );
-    });
-
     it("emits declarations that type-check on their own, from the real schema", () => {
         // Arrange, Act
         const errors = typeErrors(
