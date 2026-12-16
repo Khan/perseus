@@ -56,7 +56,9 @@ exports[`EditorPage > should match snapshot for editing disabled for all widgets
             </g>
           </g>
         </svg>
-        Style warnings
+        <span>
+          Style warnings
+        </span>
       </button>
     </div>
     <div

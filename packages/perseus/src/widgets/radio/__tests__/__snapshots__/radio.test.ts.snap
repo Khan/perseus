@@ -42,11 +42,12 @@ exports[`Radio Widget > multi-choice question > should snapshot the same when in
             class="container"
           >
             <legend
-              aria-hidden="true"
               class="instructions"
               id=":r82:"
             >
-              Choose all answers that apply:
+              <span>
+                Choose all answers that apply:
+              </span>
             </legend>
             <div
               id=":r83:-scroll"
@@ -327,11 +328,12 @@ exports[`Radio Widget > single-choice question > reviewMode: false > should snap
             class="container"
           >
             <legend
-              aria-hidden="true"
               class="instructions"
               id=":r20:"
             >
-              Choose 1 answer:
+              <span>
+                Choose 1 answer:
+              </span>
             </legend>
             <div
               id=":r21:-scroll"
@@ -616,11 +618,12 @@ exports[`Radio Widget > single-choice question > reviewMode: false > should snap
             class="container"
           >
             <legend
-              aria-hidden="true"
               class="instructions"
               id=":r28:"
             >
-              Choose 1 answer:
+              <span>
+                Choose 1 answer:
+              </span>
             </legend>
             <div
               id=":r29:-scroll"
@@ -905,11 +908,12 @@ exports[`Radio Widget > single-choice question > reviewMode: false > should snap
             class="container"
           >
             <legend
-              aria-hidden="true"
               class="instructions"
               id=":r2g:"
             >
-              Choose 1 answer:
+              <span>
+                Choose 1 answer:
+              </span>
             </legend>
             <div
               id=":r2h:-scroll"
@@ -1194,11 +1198,12 @@ exports[`Radio Widget > single-choice question > reviewMode: true > should snaps
             class="container"
           >
             <legend
-              aria-hidden="true"
               class="instructions"
               id=":r0:"
             >
-              Choose 1 answer:
+              <span>
+                Choose 1 answer:
+              </span>
             </legend>
             <div
               id=":r1:-scroll"
@@ -1674,11 +1679,12 @@ exports[`Radio Widget > single-choice question > reviewMode: true > should snaps
             class="container"
           >
             <legend
-              aria-hidden="true"
               class="instructions"
               id=":r8:"
             >
-              Choose 1 answer:
+              <span>
+                Choose 1 answer:
+              </span>
             </legend>
             <div
               id=":r9:-scroll"
@@ -1963,11 +1969,12 @@ exports[`Radio Widget > single-choice question > reviewMode: true > should snaps
             class="container"
           >
             <legend
-              aria-hidden="true"
               class="instructions"
               id=":rg:"
             >
-              Choose 1 answer:
+              <span>
+                Choose 1 answer:
+              </span>
             </legend>
             <div
               id=":rh:-scroll"
