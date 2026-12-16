@@ -1,5 +1,5 @@
+import {GENERATED_HEADER} from "./core-reference";
 import {indexDeclarations, statementsDeclaring} from "./declaration-index";
-import {GENERATED_HEADER} from "./generated-header";
 import {collectReach} from "./reach";
 import {sourceTextWithoutComments} from "./source-text";
 import {readWidgetTypes} from "./widget-types";
