@@ -1,4 +1,4 @@
-import {GENERATED_HEADER} from "./core-reference";
+import {GENERATED_HEADER, WIDGETS_MAP} from "./core-reference";
 import {indexDeclarations, statementsDeclaring} from "./declaration-index";
 import {collectReach} from "./reach";
 import {sourceTextWithoutComments} from "./source-text";
@@ -13,7 +13,7 @@ import type ts from "typescript";
  */
 const CORE_TYPES: ReadonlySet<string> = new Set([
     "PerseusRenderer",
-    "PerseusWidgetsMap",
+    WIDGETS_MAP,
 ]);
 
 /**

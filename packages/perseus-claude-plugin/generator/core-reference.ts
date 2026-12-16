@@ -30,7 +30,10 @@ export const GENERATED_HEADER =
     "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not\n" +
     "// edit.\n";
 
-const WIDGETS_MAP = "PerseusWidgetsMap";
+/**
+ * The name of the type that maps widget IDs to widgets.
+ */
+export const WIDGETS_MAP = "PerseusWidgetsMap";
 
 /**
  * The core reference declares a custom version of `PerseusWidgetsMap` itself
