@@ -19,29 +19,29 @@ function realSchema(): ts.SourceFile {
 describe("generateWidgetReferences", () => {
     it("emits each widget's options type and what it reaches, in schema order", () => {
         // Arrange
-        const schema = `
-export interface PerseusWidgetTypes {
-    radio: RadioWidget;
-    "number-line": NumberLineWidget;
-}
-
-export type RadioWidget = WidgetOptions<"radio", RadioOptions>;
-export type NumberLineWidget = WidgetOptions<"number-line", NumberLineOptions>;
-
-/** A point on a line. */
-export type Tick = number;
-
-export type NumberLineOptions = {
-    // TODO: Rename this.
-    ticks: Tick[];
-};
-
-export type RadioOptions = {
-    /** The choices, in order. */
-    choices: string[];
-    ticks: Tick[];
-};
-`;
+        const schema = [
+            "export interface PerseusWidgetTypes {",
+            "    radio: RadioWidget;",
+            '    "number-line": NumberLineWidget;',
+            "}",
+            "",
+            'export type RadioWidget = WidgetOptions<"radio", RadioOptions>;',
+            'export type NumberLineWidget = WidgetOptions<"number-line", NumberLineOptions>;',
+            "",
+            "/** A point on a line. */",
+            "export type Tick = number;",
+            "",
+            "export type NumberLineOptions = {",
+            "    // TODO: Rename this.",
+            "    ticks: Tick[];",
+            "};",
+            "",
+            "export type RadioOptions = {",
+            "    /** The choices, in order. */",
+            "    choices: string[];",
+            "    ticks: Tick[];",
+            "};",
+        ].join("\n");
 
         // Act
         const result = generateWidgetReferences(parse(schema));
