@@ -22,7 +22,10 @@ export type AbOperation =
 /** A single difference the A/B harness found for one input. */
 export type AbMismatch = {
     operation: AbOperation;
-    input: string;
+    /** One string, or for `compare` the learner input and the answer. */
+    inputs: string[];
+    /** The parse options (and for `compare` its options), as JSON. */
+    options: string;
     oldResult: string;
     newResult: string;
 };

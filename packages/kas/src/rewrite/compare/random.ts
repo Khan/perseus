@@ -8,8 +8,8 @@ export function defaultRng(): number {
 
 /**
  * A seeded source (mulberry32), so tests and the A/B harness can make
- * random comparisons repeatable. Not used by the library itself, hence
- * `@internal`.
+ * random comparisons repeatable. Only tests and the harness, which aren't
+ * production code, use it, hence `@internal`.
  *
  * @internal
  */

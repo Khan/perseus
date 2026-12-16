@@ -322,8 +322,12 @@ module.exports = {
         {
             // The KAS rewrite takes its randomness as a parameter; this
             // module provides the default, Math.random, for parity with the
-            // old KAS (see packages/kas/PLAN.md).
-            files: ["packages/kas/src/rewrite/compare/random.ts"],
+            // old KAS (see packages/kas/PLAN.md). The A/B harness replaces
+            // Math.random with a seeded source around old-KAS calls.
+            files: [
+                "packages/kas/src/rewrite/compare/random.ts",
+                "packages/kas/ab-test/run.ts",
+            ],
             rules: {"no-restricted-properties": "off"},
         },
         {
