@@ -84,12 +84,26 @@ const config: KnipConfig = {
         data: ignoredPackageConfig,
         "packages/*": basePackageConfig,
         "packages/kas": {
-            ...basePackageConfig,
+            ...basePackageConfigWithTestHelpers,
             project: [
-                ...basePackageConfig.project,
+                ...basePackageConfigWithTestHelpers.project,
                 // The parser generator is a dev tool. Exclude it from the
                 // production project.
                 "!src/parser-generator.ts!",
+                // The A/B harness is a dev tool that compares the old and new
+                // KAS (see packages/kas/PLAN.md).
+                "ab-test/**/*.ts",
+            ],
+            entry: [
+                ...basePackageConfig.entry,
+                // The KAS rewrite is built alongside the old KAS and isn't the
+                // package entry point until a separate cutover (see
+                // src/rewrite and packages/kas/PLAN.md).
+                "src/rewrite/index.ts!",
+                // Read by the A/B harness, which compares the two KAS
+                // implementations.
+                "src/rewrite/behavior-changes.ts!",
+                "ab-test/**/*.test.ts",
             ],
         },
         "packages/math-input": basePackageConfigWithTestHelpers,
@@ -120,14 +134,9 @@ const config: KnipConfig = {
         // versions will get automatically bumped when there is a change to
         // our build tooling.
         "@internal/build-settings",
-        // @swc-node/register is used in the shabang of executable TypeScript
-        // files.
-        "@swc-node/register",
         // nyc merges and reports code coverage (see
         // utils/test-with-coverage.sh).
         "nyc",
-        // @swc/core is a peer dependency of @swc-node/register (above).
-        "@swc/core",
     ],
 };
 

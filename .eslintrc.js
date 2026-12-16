@@ -314,6 +314,23 @@ module.exports = {
             rules: storybookRulesOff,
         },
         {
+            // The KAS rewrite's `compile` is the one place allowed to build
+            // a function from generated code (see packages/kas/PLAN.md).
+            files: ["packages/kas/src/rewrite/print/codegen.ts"],
+            rules: {"no-new-func": "off"},
+        },
+        {
+            // The KAS rewrite takes its randomness as a parameter; this
+            // module provides the default, Math.random, for parity with the
+            // old KAS (see packages/kas/PLAN.md). The A/B harness replaces
+            // Math.random with a seeded source around old-KAS calls.
+            files: [
+                "packages/kas/src/rewrite/compare/random.ts",
+                "packages/kas/ab-test/run.ts",
+            ],
+            rules: {"no-restricted-properties": "off"},
+        },
+        {
             // Defines the `test` and `expect` everything else imports.
             files: ["config/playwright/fixtures.ts"],
             rules: {
@@ -425,6 +442,14 @@ module.exports = {
             rules: {
                 "@internal/perseus/no-adjacent-text-nodes": "off",
             },
+        },
+        {
+            // Verbatim copies of the old KAS tests, written against its
+            // looser types: with the rewrite's precise types some of their
+            // checks are always true or always false. Last, so that it
+            // overrides the TypeScript settings above.
+            files: ["packages/kas/src/rewrite/__tests__/**"],
+            rules: {"@typescript-eslint/strict-boolean-expressions": "off"},
         },
     ],
     reportUnusedDisableDirectives: true,

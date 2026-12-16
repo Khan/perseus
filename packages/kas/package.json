@@ -27,7 +27,9 @@
     ],
     "scripts": {
         "prepublishOnly": "../../utils/package-pre-publish-check.sh",
-        "gen:parsers": "node src/parser-generator.ts"
+        "gen:parsers": "node src/parser-generator.ts",
+        "ab-test": "SWC_NODE_PROJECT=../../tsconfig.json node --import @swc-node/register/esm-register ab-test/index.ts",
+        "ab-test:fast": "pnpm ab-test --fast ../../data/questions"
     },
     "dependencies": {
         "@khanacademy/perseus-utils": "workspace:*"
