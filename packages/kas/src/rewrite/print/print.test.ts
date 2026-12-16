@@ -1,7 +1,8 @@
-import {fromOld, toOld} from "../__testutils__/old-kas";
+import {fromOld, Old, toOld} from "../__testutils__/old-kas";
 import {sampleNodes} from "../__testutils__/sample-nodes";
+import {add, int, variable} from "../ast/nodes";
 
-import {print} from "./print";
+import {prettyPrint, print} from "./print";
 
 describe("print", () => {
     test.each(sampleNodes)("prints %j like the old KAS", (node) => {
@@ -24,5 +25,24 @@ describe("print", () => {
 
         // Assert
         expect(result).toBe("x*(y+1)");
+    });
+});
+
+describe("prettyPrint", () => {
+    test.each([
+        variable("x"),
+        variable("x", int(1)),
+        variable("x", variable("a")),
+        variable("x", add([variable("n"), int(1)])),
+    ])("prints %j like the old KAS", (node) => {
+        // Arrange
+        const old = toOld(node);
+        const expected = old instanceof Old.Var ? old.prettyPrint() : null;
+
+        // Act
+        const result = prettyPrint(node);
+
+        // Assert
+        expect(result).toBe(expected);
     });
 });

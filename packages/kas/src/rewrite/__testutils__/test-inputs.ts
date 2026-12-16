@@ -1567,4 +1567,10 @@ export const testInputs: string[] = [
     "x%",
     "%",
     "\u221a2",
+    "1/x^(2y)",
+    "1/x^(-2y)",
+    "sqrt[-3]{x}",
+    "sqrt[1]{x}",
+    "sqrt[2/3]{x}",
+    "1/x^(y/2)",
 ];

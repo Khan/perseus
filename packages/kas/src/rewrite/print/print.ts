@@ -1,8 +1,8 @@
 import {ConstE} from "../ast/constants";
-import {assertNever, isSeq} from "../ast/traversal";
+import {assertNever, isNum, isSeq, isSym} from "../ast/traversal";
 import {equals} from "../transform/normalize";
 
-import type {LogNode, Node} from "../ast/nodes";
+import type {LogNode, Node, VarNode} from "../ast/nodes";
 
 /**
  * Prints a string that unambiguously represents the expression and is valid
@@ -58,4 +58,16 @@ export function print(node: Node): string {
 
 export function isNaturalLog(node: LogNode): boolean {
     return equals(node.base, ConstE);
+}
+
+/**
+ * Prints a variable for evaluation: a subscript that is a single number or
+ * symbol prints without parentheses (`x_1`, `x_a`).
+ */
+export function prettyPrint(node: VarNode): string {
+    const sub = node.subscript;
+    if (sub && (isNum(sub) || isSym(sub))) {
+        return node.symbol + "_" + print(sub);
+    }
+    return print(node);
 }
