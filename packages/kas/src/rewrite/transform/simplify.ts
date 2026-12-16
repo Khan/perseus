@@ -1,3 +1,5 @@
+import {isEquationSimplified} from "../equation/equation";
+
 import {collect} from "./collect";
 import {expand} from "./expand";
 import {factor} from "./factor";
@@ -40,7 +42,13 @@ export function simplify(node: Node, options?: TransformOptions): Node {
     return simplify(step4, opts);
 }
 
-/** Whether simplifying wouldn't change the expression. */
-export function isSimplified(node: ExprNode): boolean {
+/**
+ * Whether simplifying wouldn't change the expression. An equation is asked
+ * whether it would be simplified as an expression set to zero.
+ */
+export function isSimplified(node: Node): boolean {
+    if (node.kind === "eq") {
+        return isEquationSimplified(node);
+    }
     return equals(node, simplify(node));
 }

@@ -22,6 +22,7 @@ export function sortByKey<T>(items: T[], key: (item: T) => string): T[] {
 
 /** Canonically reorders all commutative elements. */
 export function normalize(node: ExprNode): ExprNode;
+export function normalize(node: EqNode): EqNode;
 export function normalize(node: Node): Node;
 export function normalize(node: Node): Node {
     return node.kind === "eq" ? normalizeEquation(node) : normalizeExpr(node);

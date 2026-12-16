@@ -320,6 +320,13 @@ module.exports = {
             rules: {"no-new-func": "off"},
         },
         {
+            // The KAS rewrite takes its randomness as a parameter; this
+            // module provides the default, Math.random, for parity with the
+            // old KAS (see packages/kas/PLAN.md).
+            files: ["packages/kas/src/rewrite/compare/random.ts"],
+            rules: {"no-restricted-properties": "off"},
+        },
+        {
             // Defines the `test` and `expect` everything else imports.
             files: ["config/playwright/fixtures.ts"],
             rules: {
