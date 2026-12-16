@@ -1,5 +1,4 @@
 import {indexDeclarations, statementsDeclaring} from "./declaration-index";
-import {GENERATED_HEADER} from "./generated-header";
 import {collectReach} from "./reach";
 import {sourceTextWithoutComments} from "./source-text";
 
@@ -23,6 +22,13 @@ const CORE_ROOTS = [
     // if our `PerseusWidgetsMap` stops using `WidgetOptions`.
     "WidgetOptions",
 ];
+
+/**
+ * The comment that opens every generated reference file.
+ */
+export const GENERATED_HEADER =
+    "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not\n" +
+    "// edit.\n";
 
 const WIDGETS_MAP = "PerseusWidgetsMap";
 
