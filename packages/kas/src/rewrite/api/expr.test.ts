@@ -1,9 +1,11 @@
 import {Old, oldParseResult} from "../__testutils__/old-kas";
 import {outcome} from "../__testutils__/outcome";
+import {expectParity} from "../__testutils__/registered";
 import {testInputs} from "../__testutils__/test-inputs";
 import * as KAS from "../index";
 
 import type {Expression} from "./expr";
+import type {AbOperation} from "../behavior-changes";
 
 function parsed(input: string, functions?: string[]): Expression {
     const result = KAS.parse(input, {functions});
@@ -228,6 +230,21 @@ describe("compare", () => {
     });
 });
 
+const facadeOperations: AbOperation[] = [
+    "print",
+    "tex",
+    "getVars",
+    "getConsts",
+    "isSimplified",
+    "eval",
+];
+
+/** The harness operation for a checked method; `simplify` shows as repr. */
+function operationOf(method: string): AbOperation {
+    const operation = facadeOperations.find((name) => name === method);
+    return operation ?? "repr";
+}
+
 describe("the facade matches the old KAS", () => {
     test.each(testInputs)("%j", (input) => {
         // Arrange
@@ -270,6 +287,14 @@ describe("the facade matches the old KAS", () => {
         };
 
         // Assert
-        expect(actual).toEqual(expected);
+        for (const operation of Object.keys(actual)) {
+            expectParity(
+                operationOf(operation),
+                [input],
+                options,
+                Reflect.get(actual, operation),
+                Reflect.get(expected, operation),
+            );
+        }
     });
 });

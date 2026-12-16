@@ -86,7 +86,7 @@ describe("KAS", () => {
 
         const result = expr.print();
 
-        expect(result).toEqual("3*x*42/42*sin(y)^(2)");
+        expect(result).toEqual("3*x*42/42*(sin(y))^(2)");
     });
 
     it("should evaluate expressions", () => {

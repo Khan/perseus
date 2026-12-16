@@ -63,8 +63,8 @@ describe("runCase", () => {
             [...state.seen].filter((key) => key.startsWith("parse")),
         ).toEqual(
             expect.arrayContaining([
-                'parse\u00001,5\u0000{"functions":["f","g","h"],"decimal_separator":","}',
-                'parse\u00003:4\u0000{"functions":["f","g","h"],"divide_symbol":":"}',
+                'parse\u00001,5\u0000{"functions":["f","g","h"],"decimal_separator":","}\u0000true',
+                'parse\u00003:4\u0000{"functions":["f","g","h"],"divide_symbol":":"}\u0000true',
             ]),
         );
     });
@@ -82,6 +82,15 @@ describe("runCase", () => {
         expect(mismatches).toEqual([]);
         expect(state.comparisons.get("eval")).toBe(4);
         expect(state.comparisons.get("compile")).toBe(4);
+    });
+
+    test("doesn't check whether graph strings are simplified", () => {
+        // Arrange, Act
+        const {state} = run(graphCase("x^2+t"));
+
+        // Assert
+        expect(state.comparisons.get("isSimplified")).toBeUndefined();
+        expect(state.comparisons.get("getVars")).toBe(2);
     });
 
     test("skips a case it has already run, wherever it was found", () => {

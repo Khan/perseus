@@ -1,6 +1,6 @@
 import {abs, eq, func, log, pow, seq, trig} from "../ast/nodes";
 import {assertNever} from "../ast/traversal";
-import {print} from "../print/print";
+import {printKey} from "../print/print";
 
 import type {EqNode, ExprNode, Node} from "../ast/nodes";
 
@@ -34,7 +34,7 @@ function normalizeExpr(node: ExprNode): ExprNode {
         case "mul":
             return seq(
                 node.kind,
-                sortByKey(node.terms.map(normalizeExpr), print),
+                sortByKey(node.terms.map(normalizeExpr), printKey),
             );
         case "pow":
             return pow(normalizeExpr(node.base), normalizeExpr(node.exp));
@@ -73,5 +73,5 @@ function normalizeEquation(node: EqNode): EqNode {
 
 /** Strict syntactic equality: equal once normalized and printed. */
 export function equals(a: Node, b: Node): boolean {
-    return print(normalize(a)) === print(normalize(b));
+    return printKey(normalize(a)) === printKey(normalize(b));
 }

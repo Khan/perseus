@@ -40,6 +40,7 @@ describe("content readers", () => {
             "Exercise.TranslatedPerseusContent/en/a.json",
             JSON.stringify([
                 {item_data: {question, hints: [], answerArea: {}}},
+                {item_data: {_multi: {blurb: question}}},
                 {item_data: {question: "not a renderer", hints: []}},
             ]),
         );
@@ -58,12 +59,13 @@ describe("content readers", () => {
         // Assert
         expect(units.map((unit) => unit.location)).toEqual([
             join("Exercise.TranslatedPerseusContent", "en", "a.json") + "#0",
+            join("Exercise.TranslatedPerseusContent", "en", "a.json") + "#1",
             join("Article.TranslatedPerseusContent", "fr", "b.json") + "#0",
         ]);
         expect(stats).toEqual({
             files: 4,
             unreadableFiles: 1,
-            records: 4,
+            records: 5,
             malformedRecords: 4,
         });
     });

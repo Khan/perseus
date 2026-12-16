@@ -321,7 +321,7 @@ describe("parsing", () => {
 
         expect("ln ln x").toParseAs("ln(ln(x))");
         expect("ln x ln y").toParseAs("ln(x)*ln(y)");
-        expect("ln x/ln y").toParseAs("ln(x)*ln(y)^(-1)");
+        expect("ln x/ln y").toParseAs("ln(x)*(ln(y))^(-1)");
 
         expect("\\lnx").toParseAs("ln(x)");
         expect("\\ln x").toParseAs("ln(x)");
@@ -359,11 +359,11 @@ describe("parsing", () => {
         expect("sin^-1 x").toParseAs("arcsin(x)");
         expect("\\sin^-1 x").toParseAs("arcsin(x)");
 
-        expect("(sinx)^2").toParseAs("sin(x)^(2)");
-        expect("sin^2x").toParseAs("sin(x)^(2)");
-        expect("sin^2(x)").toParseAs("sin(x)^(2)");
-        expect("sin^2 x").toParseAs("sin(x)^(2)");
-        expect("(sin^2x)").toParseAs("sin(x)^(2)");
+        expect("(sinx)^2").toParseAs("(sin(x))^(2)");
+        expect("sin^2x").toParseAs("(sin(x))^(2)");
+        expect("sin^2(x)").toParseAs("(sin(x))^(2)");
+        expect("sin^2 x").toParseAs("(sin(x))^(2)");
+        expect("(sin^2x)").toParseAs("(sin(x))^(2)");
 
         expect("sin xy").toParseAs("sin(x*y)");
         expect("sin x(y)").toParseAs("sin(x)*y");
@@ -372,12 +372,12 @@ describe("parsing", () => {
 
         expect("sin sin x").toParseAs("sin(sin(x))");
         expect("sin x sin y").toParseAs("sin(x)*sin(y)");
-        expect("sin x/sin y").toParseAs("sin(x)*sin(y)^(-1)");
+        expect("sin x/sin y").toParseAs("sin(x)*(sin(y))^(-1)");
 
-        expect("1/(sinx)^2").toParseAs("sin(x)^(-2)");
-        expect("1/sin^2x").toParseAs("sin(x)^(-2)");
-        expect("1/sin^2(x)").toParseAs("sin(x)^(-2)");
-        expect("1/(sin^2x)").toParseAs("sin(x)^(-2)");
+        expect("1/(sinx)^2").toParseAs("(sin(x))^(-2)");
+        expect("1/sin^2x").toParseAs("(sin(x))^(-2)");
+        expect("1/sin^2(x)").toParseAs("(sin(x))^(-2)");
+        expect("1/(sin^2x)").toParseAs("(sin(x))^(-2)");
 
         expect("sin(theta)").toParseAs("sin(theta)");
         expect("\\sin(\\theta)").toParseAs("sin(theta)");
@@ -385,7 +385,7 @@ describe("parsing", () => {
 
     test("hyperbolic functions", () => {
         expect("sinh xy").toParseAs("sinh(x*y)");
-        expect("1/(sinhx)^2").toParseAs("sinh(x)^(-2)");
+        expect("1/(sinhx)^2").toParseAs("(sinh(x))^(-2)");
         expect("\\sinh(\\theta)").toParseAs("sinh(theta)");
     });
 
@@ -394,7 +394,9 @@ describe("parsing", () => {
         expect("v^2/r").toParseAs("v^(2)*r^(-1)");
         expect("4/3pir^3").toParseAs("4/3*pi*r^(3)");
         expect("4/3\u03C0r^3").toParseAs("4/3*pi*r^(3)");
-        expect("sin^2 x + cos^2 x = 1").toParseAs("sin(x)^(2)+cos(x)^(2)=1");
+        expect("sin^2 x + cos^2 x = 1").toParseAs(
+            "(sin(x))^(2)+(cos(x))^(2)=1",
+        );
     });
 
     test("factors", () => {

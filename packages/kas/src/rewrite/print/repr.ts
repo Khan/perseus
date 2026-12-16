@@ -1,7 +1,7 @@
 import {classNames} from "../ast/nodes";
 import {assertNever} from "../ast/traversal";
 
-import {print} from "./print";
+import {printKey} from "./print";
 
 import type {Node} from "../ast/nodes";
 
@@ -30,12 +30,12 @@ export function repr(node: Node): string {
         case "unit":
             return named(node, [node.symbol]);
         case "var":
-            return named(node, [print(node)]);
+            return named(node, [printKey(node)]);
         // A number shows just its value.
         case "rational":
         case "int":
         case "float":
-            return print(node);
+            return printKey(node);
         default:
             return assertNever(node);
     }

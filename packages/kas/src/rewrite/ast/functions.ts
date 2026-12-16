@@ -174,8 +174,7 @@ export const trigFunctions: Record<string, TrigFunction> = {
     },
     coth: {
         plainToken: "TRIG",
-        // A known bug, kept for parity until Phase 10: `\coth` lexes as tanh.
-        latexLexesAs: "tanh",
+        latexLexesAs: "coth",
         eval: (arg) =>
             (Math.exp(arg) + Math.exp(-arg)) / (Math.exp(arg) - Math.exp(-arg)),
         codegen: (arg) =>

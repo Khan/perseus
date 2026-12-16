@@ -4,12 +4,14 @@
  */
 import {canonical, fromOld, oldParseResult} from "./__testutils__/old-kas";
 import {outcome} from "./__testutils__/outcome";
+import {expectParity} from "./__testutils__/registered";
 import {testInputs} from "./__testutils__/test-inputs";
 import {parse} from "./parse/parse";
 import {print} from "./print/print";
 import {repr} from "./print/repr";
 import {asTex, tex} from "./print/tex";
 
+import type {AbOperation} from "./behavior-changes";
 import type {ParseOptions} from "./parse/parse";
 import type {AsTexOptions} from "./print/tex";
 
@@ -49,14 +51,25 @@ describe.each(optionSets)(
             }
             const oldExpr = old.expr;
             const expr = result.expr;
-            expect(canonical(expr)).toEqual(fromOld(oldExpr));
-            expect(print(expr)).toBe(oldExpr.print());
-            expect(repr(expr)).toBe(oldExpr.repr());
-            expect(outcome(() => tex(expr))).toEqual(
+            function check(
+                operation: AbOperation,
+                newValue: unknown,
+                oldValue: unknown,
+            ): void {
+                expectParity(operation, [input], options, newValue, oldValue);
+            }
+            check("parse", canonical(expr), fromOld(oldExpr));
+            check("print", print(expr), oldExpr.print());
+            check("repr", repr(expr), oldExpr.repr());
+            check(
+                "tex",
+                outcome(() => tex(expr)),
                 outcome(() => oldExpr.tex()),
             );
             for (const texOptions of texOptionSets) {
-                expect(outcome(() => asTex(expr, texOptions))).toEqual(
+                check(
+                    "tex",
+                    outcome(() => asTex(expr, texOptions)),
                     outcome(() => oldExpr.asTex(texOptions && {...texOptions})),
                 );
             }

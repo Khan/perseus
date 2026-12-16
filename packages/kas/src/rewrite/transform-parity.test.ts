@@ -12,6 +12,7 @@ import {
     transforms,
     variableValues,
 } from "./__testutils__/operations";
+import {expectParity} from "./__testutils__/registered";
 import {testInputs} from "./__testutils__/test-inputs";
 import {getVars} from "./evaluate/symbols";
 import {parse} from "./parse/parse";
@@ -43,7 +44,7 @@ describe.each(optionSets)(
             const expected = oldTransforms(oldExpr);
 
             // Assert
-            expect(actual).toEqual(expected);
+            expectParity("parse", [input], options, actual, expected);
             if (expr.kind === "eq") {
                 return;
             }
@@ -54,10 +55,18 @@ describe.each(optionSets)(
                 ...compiledFunctions,
                 ...values,
             };
-            expect(evaluation(expr, vars, compileVars, options)).toEqual(
+            expectParity(
+                "eval",
+                [input],
+                options,
+                evaluation(expr, vars, compileVars, options),
                 oldEvaluation(oldExpr, vars, compileVars, options),
             );
-            expect(evaluation(expr, values, values, options)).toEqual(
+            expectParity(
+                "eval",
+                [input],
+                options,
+                evaluation(expr, values, values, options),
                 oldEvaluation(oldExpr, values, values, options),
             );
         });

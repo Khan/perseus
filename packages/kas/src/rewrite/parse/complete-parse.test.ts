@@ -18,7 +18,7 @@ describe("completeParse", () => {
         const result = completeParse(sinSquared);
 
         // Assert
-        expect(print(result)).toBe("sin(x)^(2)");
+        expect(print(result)).toBe("(sin(x))^(2)");
     });
 
     test("doesn't look inside a trig node's argument", () => {
@@ -40,7 +40,7 @@ describe("completeParse", () => {
         const result = completeParse(node);
 
         // Assert
-        expect(print(result)).toBe("y=3*sin(x)^(2)");
+        expect(print(result)).toBe("y=3*(sin(x))^(2)");
     });
 
     // PLAN.md, problem 9: the old Trig.completeParse cleared its own `exp`.

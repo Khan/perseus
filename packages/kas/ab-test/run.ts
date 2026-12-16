@@ -174,16 +174,22 @@ type ParsedPair = {old: OldNode; new: Expression};
 /**
  * Parses with both implementations and, the first time this input and these
  * options are seen, compares the parse result and the methods production
- * calls on it. Returns both trees if both parsed.
+ * calls on it. Returns both trees if both parsed. Graphs never ask whether
+ * their strings are simplified, and simplifying some long graph functions
+ * takes minutes, so `isSimplified` runs only on expression strings.
  */
 function parseBoth(
     state: RunState,
     input: string,
     options: ParseOptions,
     location: string,
+    checkSimplified = true,
 ): ParsedPair | null {
     const optionsJson = JSON.stringify(options);
-    const isNew = firstTime(state, `parse\0${input}\0${optionsJson}`);
+    const isNew = firstTime(
+        state,
+        `parse\0${input}\0${optionsJson}\0${checkSimplified}`,
+    );
     const oldParse = timed(state, "parse", "old", () =>
         oldParseResult(input, options),
     );
@@ -228,6 +234,9 @@ function parseBoth(
         ["isSimplified", "isSimplified", []],
     ];
     for (const [operation, method, args] of methods) {
+        if (operation === "isSimplified" && !checkSimplified) {
+            continue;
+        }
         const oldOutcome = timed(state, operation, "old", () =>
             invoke(pair.old, method, args),
         );
@@ -427,7 +436,7 @@ function evaluateOnGrid(
 
 function runGraphCase(state: RunState, kasCase: GraphCase): void {
     const {value, functions, variables, location} = kasCase;
-    const plain = parseBoth(state, value, {}, location);
+    const plain = parseBoth(state, value, {}, location, false);
     if (
         plain != null &&
         firstTime(state, `eval\0${value}\0${variables.join()}`)
@@ -454,7 +463,7 @@ function runGraphCase(state: RunState, kasCase: GraphCase): void {
         });
     }
     const options = {functions};
-    const withFunctions = parseBoth(state, value, options, location);
+    const withFunctions = parseBoth(state, value, options, location, false);
     const key = `compile\0${value}\0${functions.join()}\0${variables.join()}`;
     if (withFunctions == null || !firstTime(state, key)) {
         return;

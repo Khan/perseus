@@ -29,14 +29,18 @@ function getDelta(num1: number, num2: number): number {
 
 /**
  * Within tolerance, or both not finite. Infinities of either sign are equal
- * so that 1/(x-1) equals -1/(1-x) at x = 1; NaN is "equal" too, which is
- * a known source of false positives.
+ * so that 1/(x-1) equals -1/(1-x) at x = 1. NaN is "equal" too, so callers
+ * must not rely on a value where both sides are NaN.
  */
 function equalNumbers(num1: number, num2: number): boolean {
     return (
         (!Number.isFinite(num1) && !Number.isFinite(num2)) ||
         getDelta(num1, num2) < Math.pow(10, -TOLERANCE)
     );
+}
+
+function bothNaN(num1: number, num2: number): boolean {
+    return Number.isNaN(num1) && Number.isNaN(num2);
 }
 
 /** Unit lists compare like underscore's `_.isEqual`: NaN equals NaN, 0 doesn't equal -0. */
@@ -64,7 +68,11 @@ export function compareExpressions(
     // With no variables, functions or units, evaluate once.
     const varAndFuncList = union(getVars(a), getVars(b));
     if (varAndFuncList.length === 0 && !has(a, "unit") && !has(b, "unit")) {
-        return equalNumbers(evaluate(a), evaluate(b));
+        const value1 = evaluate(a);
+        const value2 = evaluate(b);
+        return bothNaN(value1, value2)
+            ? equals(a, b)
+            : equalNumbers(value1, value2);
     }
 
     // Collect to be deterministic about dividing by zero, e.g. x/x -> 1.
@@ -81,23 +89,37 @@ export function compareExpressions(
         has(expr1, "unit") ||
         has(expr2, "unit");
 
+    // Whether some sample gave a value other than NaN on either side.
+    let compared = false;
     for (const generateValue of variableValueGenerators(rng)) {
         const vars: Record<string, number> = {};
         for (const name of varList) {
             vars[name] = generateValue();
         }
 
-        const equal = symbolic
-            ? equals(
-                  simplify(partialEvaluate(expr1, vars)),
-                  simplify(partialEvaluate(expr2, vars)),
-              )
-            : equalNumbers(evaluate(expr1, vars), evaluate(expr2, vars));
+        if (symbolic) {
+            if (
+                !equals(
+                    simplify(partialEvaluate(expr1, vars)),
+                    simplify(partialEvaluate(expr2, vars)),
+                )
+            ) {
+                return false;
+            }
+            continue;
+        }
 
-        if (!equal) {
-            return false;
+        const value1 = evaluate(expr1, vars);
+        const value2 = evaluate(expr2, vars);
+        if (!bothNaN(value1, value2)) {
+            compared = true;
+            if (!equalNumbers(value1, value2)) {
+                return false;
+            }
         }
     }
 
-    return true;
+    // When every sample is NaN on both sides, as for (-2)^(x+0.1), the values
+    // say nothing, so only expressions that are the same count as equal.
+    return symbolic || compared || equals(expr1, expr2);
 }

@@ -24,7 +24,7 @@ import {
     reduceRational,
     sumNumbers,
 } from "../numbers/rational";
-import {print} from "../print/print";
+import {print, printKey} from "../print/print";
 import {collectUnit} from "../units/tables";
 
 import {groupBy} from "./group-by";
@@ -48,7 +48,7 @@ import type {
 type Pair<T extends ExprNode = ExprNode> = [T, ExprNode];
 
 function key(node: ExprNode): string {
-    return print(normalize(node));
+    return printKey(normalize(node));
 }
 
 /** Collects all like terms. */

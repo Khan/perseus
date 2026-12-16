@@ -38,15 +38,20 @@ export function isRenderer(value: unknown): value is JsonObject {
     );
 }
 
-/** An exercise record, whose `item_data` is a `PerseusItem`. */
+/**
+ * An exercise record, whose `item_data` is a `PerseusItem`, or a legacy
+ * multi-item, which keeps its renderers under `_multi`.
+ */
 export function isExerciseRecord(
     value: unknown,
 ): value is {item_data: JsonObject} {
+    if (!isJsonObject(value) || !isJsonObject(value.item_data)) {
+        return false;
+    }
+    const item = value.item_data;
     return (
-        isJsonObject(value) &&
-        isJsonObject(value.item_data) &&
-        isRenderer(value.item_data.question) &&
-        Array.isArray(value.item_data.hints)
+        (isRenderer(item.question) && Array.isArray(item.hints)) ||
+        isJsonObject(item._multi)
     );
 }
 

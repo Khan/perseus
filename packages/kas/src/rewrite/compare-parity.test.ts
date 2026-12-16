@@ -11,6 +11,7 @@ import {
     toOld,
 } from "./__testutils__/old-kas";
 import {outcome} from "./__testutils__/outcome";
+import {isRegistered} from "./__testutils__/registered";
 import {testInputs} from "./__testutils__/test-inputs";
 import {testPairs} from "./__testutils__/test-pairs";
 import {variable} from "./ast/nodes";
@@ -112,6 +113,19 @@ function newCompare(
     return {result, drawn: count()};
 }
 
+/** Formats a compare result as the A/B harness does. */
+function describeCompare(result: Outcome<unknown>): string {
+    if ("threw" in result) {
+        return "threw";
+    }
+    const {value} = result;
+    if (typeof value !== "object" || value === null) {
+        return String(value);
+    }
+    const equal = String(Reflect.get(value, "equal"));
+    return `${equal} ${JSON.stringify(Reflect.get(value, "message"))}`;
+}
+
 const consecutivePairs: [string, string][] = testInputs
     .slice(1)
     .map((input, i): [string, string] => [testInputs[i], input]);
@@ -140,7 +154,22 @@ describe.each([
             );
 
             // Assert
-            expect(actual).toEqual(expected);
+            compareOptionSets.forEach((options, i) => {
+                const oldResult = describeCompare(expected[i].result);
+                const newResult = describeCompare(actual[i].result);
+                if (
+                    oldResult === newResult ||
+                    !isRegistered(
+                        "compare",
+                        [a, b],
+                        [parseOptions, options],
+                        oldResult,
+                        newResult,
+                    )
+                ) {
+                    expect(actual[i]).toEqual(expected[i]);
+                }
+            });
         },
     );
 });
