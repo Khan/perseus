@@ -39,6 +39,11 @@ polygon, a curve, ...) and moves its points to build the answer.
   (`kind` line, ray or segment), `vector`, `ellipse`, `polygon`, `function`,
   `label`. Keep them inside `range`. A label's `text` takes TeX in dollar
   signs.
+- There is no `segment`, `ray`, `circle` or `angle` locked figure. Draw a
+  segment or ray as a `line` with that `kind`, a circle as an `ellipse` with
+  two equal radii, and an angle as two `line` figures that share a point.
+- Text that names or measures one locked figure goes in that figure's own
+  `labels` array. Use a separate `label` figure only for other text.
 - Accessibility: set `fullGraphAriaLabel` to name the graph. Whenever
   `lockedFigures` is not empty, set `fullGraphAriaDescription` to describe what
   they show, and set `ariaLabel` on the figures that have that field.
