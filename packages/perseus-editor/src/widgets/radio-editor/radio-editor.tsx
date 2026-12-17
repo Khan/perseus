@@ -7,19 +7,21 @@ import * as React from "react";
 
 import LabeledSwitch from "../../components/labeled-switch";
 
+import styles from "./radio-editor.module.css";
 import {RadioOptionSettings} from "./radio-option-settings";
 import {getMovedChoices} from "./utils";
 
 import type {RadioOptionSettingsHandle} from "./radio-option-settings";
 import type {ChoiceMovementType} from "./radio-option-settings-actions";
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {
     PerseusRadioWidgetOptions,
     PerseusRadioChoice,
 } from "@khanacademy/perseus-core";
 
 // Exported for testing
-export type RadioEditorProps = WidgetEditorProps<PerseusRadioWidgetOptions>;
+export type RadioEditorProps =
+    DeprecatedWidgetEditorProps<PerseusRadioWidgetOptions>;
 
 /**
  * An editor for adding a radio widget that allows users to select a single option from multiple choices.
@@ -286,7 +288,7 @@ class RadioEditor extends React.Component<RadioEditorProps> {
             this.props.apiOptions?.editingDisabled ?? false;
 
         return (
-            <div>
+            <div className={styles.container}>
                 <div className="perseus-widget-row">
                     <LabeledSwitch
                         label="Randomize order"
@@ -365,29 +367,27 @@ class RadioEditor extends React.Component<RadioEditorProps> {
                     />
                 ))}
 
-                <div className="add-choice-container">
+                <Button
+                    size="small"
+                    kind="tertiary"
+                    startIcon={plusIcon}
+                    onClick={this.addChoice.bind(this, false)}
+                    style={{marginInlineEnd: "2.4rem"}}
+                    disabled={isEditingDisabled}
+                >
+                    Add a choice
+                </Button>
+                {!this.props.hasNoneOfTheAbove && (
                     <Button
                         size="small"
                         kind="tertiary"
                         startIcon={plusIcon}
-                        onClick={this.addChoice.bind(this, false)}
-                        style={{marginInlineEnd: "2.4rem"}}
+                        onClick={this.addChoice.bind(this, true)}
                         disabled={isEditingDisabled}
                     >
-                        Add a choice
+                        None of the above
                     </Button>
-                    {!this.props.hasNoneOfTheAbove && (
-                        <Button
-                            size="small"
-                            kind="tertiary"
-                            startIcon={plusIcon}
-                            onClick={this.addChoice.bind(this, true)}
-                            disabled={isEditingDisabled}
-                        >
-                            None of the above
-                        </Button>
-                    )}
-                </div>
+                )}
             </div>
         );
     }

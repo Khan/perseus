@@ -7,7 +7,7 @@ import _ from "underscore";
 import InfoTip from "../../components/info-tip";
 import {TypedSingleSelect} from "../../components/typed-single-select";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {
     PerseusNumberLineWidgetOptions,
     MathFormat,
@@ -17,7 +17,7 @@ const {ButtonGroup, NumberInput, RangeInput} = components;
 
 const EN_DASH = "\u2013";
 
-type Props = WidgetEditorProps<PerseusNumberLineWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusNumberLineWidgetOptions>;
 
 /**
  * An editor for adding a number line widget that allows users to mark

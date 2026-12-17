@@ -5,9 +5,9 @@ import * as React from "react";
 import InfoTip from "../../components/info-tip";
 import TextListEditor from "../../components/text-list-editor";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 
-type Props = WidgetEditorProps<PerseusMatcherWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusMatcherWidgetOptions>;
 
 /**
  * An editor for adding a matcher widget that allows users to match items from two different sets.

@@ -1,8 +1,10 @@
 import {CoreWidgetRegistry} from "@khanacademy/perseus-core";
+import {css} from "aphrodite";
 import classNames from "classnames";
 import * as React from "react";
 import ReactDOM from "react-dom";
 
+import {LintIndicator, lintContainerStyle} from "./components/lint";
 import UnsupportedWidgetMessage from "./components/unsupported-widget-message";
 import {DependenciesContext} from "./dependencies";
 import ErrorBoundary from "./error-boundary";
@@ -10,6 +12,7 @@ import {containerSizeClass, getClassFromWidth} from "./util/sizing-utils";
 import {getWidgetSubType} from "./widget-type-utils";
 import * as Widgets from "./widgets";
 
+import type {Severity} from "./components/linter-link";
 import type {WidgetProps} from "./types";
 
 // List of widgets that don't handle their own static elements.
@@ -31,11 +34,19 @@ const widgetsNeedingOverlay: string[] = [
     "table",
 ];
 
+export type WidgetLint = {
+    message: string;
+    ruleName: string;
+    severity?: Severity;
+    insideTable: boolean;
+};
+
 type Props = {
     type: string; // widget type/name,
     id: string; // widget id
     // TODO(benchristel): Pass real type arguments here.
     widgetProps: WidgetProps<any, any>;
+    lint?: WidgetLint;
 };
 
 type State = {
@@ -178,8 +189,25 @@ class WidgetContainer extends React.Component<Props, State> {
         // We default to an empty object for style instead of null
         // because of a strange bug where the static styles aren't applied
         // after toggling static mode.
+        const lint = this.props.lint;
+        const showLintIndicator = lint != null && !lint.insideTable;
+
         return (
-            <Container className="deprecated-perseus-container">
+            <Container
+                className={classNames(
+                    "deprecated-perseus-container",
+                    showLintIndicator && css(lintContainerStyle),
+                )}
+                data-lint-inside-table={lint?.insideTable ? "true" : undefined}
+            >
+                {showLintIndicator && (
+                    <LintIndicator
+                        message={lint.message}
+                        ruleName={lint.ruleName}
+                        severity={lint.severity}
+                        inline={Container === "span"}
+                    />
+                )}
                 <Container
                     className={className}
                     // TODO(nisha): Remove `staticContainerStyles` and

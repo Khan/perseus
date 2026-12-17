@@ -7,7 +7,7 @@ exports[`label-image-editor > popover direction snapshots > should render with D
   >
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Image
       </span>
@@ -27,17 +27,13 @@ exports[`label-image-editor > popover direction snapshots > should render with D
         <button
           aria-disabled="false"
           aria-label=""
+          class="wb-add-style-button-16c4ff50 wb-button-unstyled-reset-5fbe9227 wb-button-button-7a2e6e6f wb-button-primary-7a2e6e6f wb-button-progressive-7a2e6e6f"
           data-kind="primary"
-          data-style-active="background: var(--wb-semanticColor-action-primary-progressive-press-background); border-radius: var(--wb-c-button-root-border-radius-press); color: var(--wb-semanticColor-action-primary-progressive-press-foreground); outline: var(--wb-c-button-root-border-width-primary-press) solid var(--wb-semanticColor-action-primary-progressive-press-border); outline-offset: var(--wb-c-button-root-border-offset-primary);"
-          data-style-focus="-webkit-tap-highlight-color: rgba(0,0,0,0);"
-          data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-media-hover-hover-hover="background: var(--wb-semanticColor-action-primary-progressive-hover-background); border-radius: var(--wb-c-button-root-border-radius-hover); color: var(--wb-semanticColor-action-primary-progressive-hover-foreground); outline: var(--wb-c-button-root-border-width-primary-hover) solid var(--wb-semanticColor-action-primary-progressive-hover-border); outline-offset: var(--wb-c-button-root-border-offset-primary);"
-          data-style-moz-focus-inner="border: 0px;"
-          style="margin: 0px; position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0px; border: none; cursor: pointer; outline: none; text-decoration: none; box-sizing: border-box; touch-action: manipulation; user-select: none; height: var(--wb-c-button-root-sizing-height-medium); padding-block: 0px; border-radius: var(--wb-c-button-root-border-radius-default); padding-inline: var(--wb-c-button-root-layout-padding-inline-primary-medium); border-style: solid; border-width: var(--wb-c-button-root-border-width-primary-default); border-color: var(--wb-semanticColor-action-primary-progressive-default-border); background: var(--wb-semanticColor-action-primary-progressive-default-background); color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: border-radius 0.1s ease-in-out; min-inline-size: 90px;"
+          style="min-inline-size: 90px;"
           type="button"
         >
           <span
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: inline-block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-c-button-root-font-weight-default); line-height: var(--wb-c-button-root-font-lineHeight-default); align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;"
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-button-text-7a2e6e6f"
           >
             Remove
           </span>
@@ -58,32 +54,31 @@ exports[`label-image-editor > popover direction snapshots > should render with D
       class="dark-mode-toggle-container"
     >
       <div
-        style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: row; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+        class="wb-view-default-002e642c"
+        style="flex-direction: row; align-items: center;"
       >
         <div
-          data-style-active="background-color: var(--wb-semanticColor-core-border-neutral-strong); box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-focus-within="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-hover="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: inline-flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: var(--wb-c-switch-root-sizing-height); width: var(--wb-c-switch-root-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); flex-shrink: 0; background-color: var(--wb-semanticColor-core-border-neutral-default); cursor: pointer;"
+          class="wb-view-default-002e642c wb-switch-root-e6326c9d wb-switch-switch-e6326c9d wb-switch-clickable-e6326c9d"
         >
           <input
             aria-disabled="false"
+            class="wb-switch-hidden-e6326c9d"
             id=":r4q:"
             role="switch"
-            style="opacity: 0; height: 0px; width: 0px;"
             type="checkbox"
           />
           <span
-            style="position: absolute; inset-block-start: var(--wb-c-switch-slider-position-top); inset-inline-start: var(--wb-c-switch-slider-position-left); height: var(--wb-c-switch-slider-sizing-height); width: var(--wb-c-switch-slider-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); background-color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: inset-inline-start 0.15s ease-in-out;"
+            class="wb-switch-slider-e6326c9d"
           />
         </div>
         <div
           aria-hidden="true"
-          style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 8px; -ms-flex-basis: 8px; -ms-flex-preferred-size: 8px; -webkit-flex-basis: 8px; flex-basis: 8px; flex-shrink: 0;"
+          class="wb-view-default-002e642c"
+          style="width: 8px; flex-basis: 8px; flex-shrink: 0;"
         />
         <label
+          class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
           for=":r4q:"
-          style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium);"
         >
           Show in Dark Mode
         </label>
@@ -92,45 +87,45 @@ exports[`label-image-editor > popover direction snapshots > should render with D
         class="dark-mode-suppression-container"
       >
         <div
-          style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: row; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+          class="wb-view-default-002e642c"
+          style="flex-direction: row; align-items: center;"
         >
           <div
-            data-style-active="background-color: var(--wb-semanticColor-core-border-neutral-strong); box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            data-style-focus-within="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            data-style-hover="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: inline-flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: var(--wb-c-switch-root-sizing-height); width: var(--wb-c-switch-root-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); flex-shrink: 0; background-color: var(--wb-semanticColor-core-border-neutral-default); cursor: pointer;"
+            class="wb-view-default-002e642c wb-switch-root-e6326c9d wb-switch-switch-e6326c9d wb-switch-clickable-e6326c9d"
           >
             <input
               aria-disabled="false"
+              class="wb-switch-hidden-e6326c9d"
               id=":r4s:"
               role="switch"
-              style="opacity: 0; height: 0px; width: 0px;"
               type="checkbox"
             />
             <span
-              style="position: absolute; inset-block-start: var(--wb-c-switch-slider-position-top); inset-inline-start: var(--wb-c-switch-slider-position-left); height: var(--wb-c-switch-slider-sizing-height); width: var(--wb-c-switch-slider-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); background-color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: inset-inline-start 0.15s ease-in-out;"
+              class="wb-switch-slider-e6326c9d"
             />
           </div>
           <div
             aria-hidden="true"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 8px; -ms-flex-basis: 8px; -ms-flex-preferred-size: 8px; -webkit-flex-basis: 8px; flex-basis: 8px; flex-shrink: 0;"
+            class="wb-view-default-002e642c"
+            style="width: 8px; flex-basis: 8px; flex-shrink: 0;"
           />
           <label
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
             for=":r4s:"
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium);"
           >
             Suppress Dark Mode Filter
           </label>
         </div>
         <span
-          style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg);"
+          class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
+          style="margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
           tabindex="0"
         />
       </div>
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Markers
       </span>
@@ -176,7 +171,7 @@ exports[`label-image-editor > popover direction snapshots > should render with D
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Answer Choices
       </span>
@@ -189,10 +184,9 @@ exports[`label-image-editor > popover direction snapshots > should render with D
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -200,7 +194,8 @@ exports[`label-image-editor > popover direction snapshots > should render with D
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -220,10 +215,9 @@ exports[`label-image-editor > popover direction snapshots > should render with D
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -231,7 +225,8 @@ exports[`label-image-editor > popover direction snapshots > should render with D
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -251,10 +246,9 @@ exports[`label-image-editor > popover direction snapshots > should render with D
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -262,7 +256,8 @@ exports[`label-image-editor > popover direction snapshots > should render with D
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -279,10 +274,9 @@ exports[`label-image-editor > popover direction snapshots > should render with D
       </ul>
       <button
         aria-disabled="false"
-        class="add-answer"
+        class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e add-answer"
         data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-        data-style-moz-focus-inner="border: 0px;"
-        style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+        style="position: relative;"
         type="button"
       >
         <span
@@ -290,10 +284,11 @@ exports[`label-image-editor > popover direction snapshots > should render with D
         >
           <span
             aria-hidden="true"
-            style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(plus-circle.svg);"
+            class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+            style="background-color: currentColor; mask-image: url(plus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
           />
           <span
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
           >
             Add an answer choice
           </span>
@@ -302,7 +297,7 @@ exports[`label-image-editor > popover direction snapshots > should render with D
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Behavior
       </span>
@@ -440,7 +435,7 @@ exports[`label-image-editor > popover direction snapshots > should render with L
   >
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Image
       </span>
@@ -460,17 +455,13 @@ exports[`label-image-editor > popover direction snapshots > should render with L
         <button
           aria-disabled="false"
           aria-label=""
+          class="wb-add-style-button-16c4ff50 wb-button-unstyled-reset-5fbe9227 wb-button-button-7a2e6e6f wb-button-primary-7a2e6e6f wb-button-progressive-7a2e6e6f"
           data-kind="primary"
-          data-style-active="background: var(--wb-semanticColor-action-primary-progressive-press-background); border-radius: var(--wb-c-button-root-border-radius-press); color: var(--wb-semanticColor-action-primary-progressive-press-foreground); outline: var(--wb-c-button-root-border-width-primary-press) solid var(--wb-semanticColor-action-primary-progressive-press-border); outline-offset: var(--wb-c-button-root-border-offset-primary);"
-          data-style-focus="-webkit-tap-highlight-color: rgba(0,0,0,0);"
-          data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-media-hover-hover-hover="background: var(--wb-semanticColor-action-primary-progressive-hover-background); border-radius: var(--wb-c-button-root-border-radius-hover); color: var(--wb-semanticColor-action-primary-progressive-hover-foreground); outline: var(--wb-c-button-root-border-width-primary-hover) solid var(--wb-semanticColor-action-primary-progressive-hover-border); outline-offset: var(--wb-c-button-root-border-offset-primary);"
-          data-style-moz-focus-inner="border: 0px;"
-          style="margin: 0px; position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0px; border: none; cursor: pointer; outline: none; text-decoration: none; box-sizing: border-box; touch-action: manipulation; user-select: none; height: var(--wb-c-button-root-sizing-height-medium); padding-block: 0px; border-radius: var(--wb-c-button-root-border-radius-default); padding-inline: var(--wb-c-button-root-layout-padding-inline-primary-medium); border-style: solid; border-width: var(--wb-c-button-root-border-width-primary-default); border-color: var(--wb-semanticColor-action-primary-progressive-default-border); background: var(--wb-semanticColor-action-primary-progressive-default-background); color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: border-radius 0.1s ease-in-out; min-inline-size: 90px;"
+          style="min-inline-size: 90px;"
           type="button"
         >
           <span
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: inline-block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-c-button-root-font-weight-default); line-height: var(--wb-c-button-root-font-lineHeight-default); align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;"
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-button-text-7a2e6e6f"
           >
             Remove
           </span>
@@ -491,32 +482,31 @@ exports[`label-image-editor > popover direction snapshots > should render with L
       class="dark-mode-toggle-container"
     >
       <div
-        style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: row; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+        class="wb-view-default-002e642c"
+        style="flex-direction: row; align-items: center;"
       >
         <div
-          data-style-active="background-color: var(--wb-semanticColor-core-border-neutral-strong); box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-focus-within="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-hover="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: inline-flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: var(--wb-c-switch-root-sizing-height); width: var(--wb-c-switch-root-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); flex-shrink: 0; background-color: var(--wb-semanticColor-core-border-neutral-default); cursor: pointer;"
+          class="wb-view-default-002e642c wb-switch-root-e6326c9d wb-switch-switch-e6326c9d wb-switch-clickable-e6326c9d"
         >
           <input
             aria-disabled="false"
+            class="wb-switch-hidden-e6326c9d"
             id=":r55:"
             role="switch"
-            style="opacity: 0; height: 0px; width: 0px;"
             type="checkbox"
           />
           <span
-            style="position: absolute; inset-block-start: var(--wb-c-switch-slider-position-top); inset-inline-start: var(--wb-c-switch-slider-position-left); height: var(--wb-c-switch-slider-sizing-height); width: var(--wb-c-switch-slider-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); background-color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: inset-inline-start 0.15s ease-in-out;"
+            class="wb-switch-slider-e6326c9d"
           />
         </div>
         <div
           aria-hidden="true"
-          style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 8px; -ms-flex-basis: 8px; -ms-flex-preferred-size: 8px; -webkit-flex-basis: 8px; flex-basis: 8px; flex-shrink: 0;"
+          class="wb-view-default-002e642c"
+          style="width: 8px; flex-basis: 8px; flex-shrink: 0;"
         />
         <label
+          class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
           for=":r55:"
-          style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium);"
         >
           Show in Dark Mode
         </label>
@@ -525,45 +515,45 @@ exports[`label-image-editor > popover direction snapshots > should render with L
         class="dark-mode-suppression-container"
       >
         <div
-          style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: row; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+          class="wb-view-default-002e642c"
+          style="flex-direction: row; align-items: center;"
         >
           <div
-            data-style-active="background-color: var(--wb-semanticColor-core-border-neutral-strong); box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            data-style-focus-within="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            data-style-hover="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: inline-flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: var(--wb-c-switch-root-sizing-height); width: var(--wb-c-switch-root-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); flex-shrink: 0; background-color: var(--wb-semanticColor-core-border-neutral-default); cursor: pointer;"
+            class="wb-view-default-002e642c wb-switch-root-e6326c9d wb-switch-switch-e6326c9d wb-switch-clickable-e6326c9d"
           >
             <input
               aria-disabled="false"
+              class="wb-switch-hidden-e6326c9d"
               id=":r57:"
               role="switch"
-              style="opacity: 0; height: 0px; width: 0px;"
               type="checkbox"
             />
             <span
-              style="position: absolute; inset-block-start: var(--wb-c-switch-slider-position-top); inset-inline-start: var(--wb-c-switch-slider-position-left); height: var(--wb-c-switch-slider-sizing-height); width: var(--wb-c-switch-slider-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); background-color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: inset-inline-start 0.15s ease-in-out;"
+              class="wb-switch-slider-e6326c9d"
             />
           </div>
           <div
             aria-hidden="true"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 8px; -ms-flex-basis: 8px; -ms-flex-preferred-size: 8px; -webkit-flex-basis: 8px; flex-basis: 8px; flex-shrink: 0;"
+            class="wb-view-default-002e642c"
+            style="width: 8px; flex-basis: 8px; flex-shrink: 0;"
           />
           <label
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
             for=":r57:"
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium);"
           >
             Suppress Dark Mode Filter
           </label>
         </div>
         <span
-          style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg);"
+          class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
+          style="margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
           tabindex="0"
         />
       </div>
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Markers
       </span>
@@ -609,7 +599,7 @@ exports[`label-image-editor > popover direction snapshots > should render with L
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Answer Choices
       </span>
@@ -622,10 +612,9 @@ exports[`label-image-editor > popover direction snapshots > should render with L
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -633,7 +622,8 @@ exports[`label-image-editor > popover direction snapshots > should render with L
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -653,10 +643,9 @@ exports[`label-image-editor > popover direction snapshots > should render with L
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -664,7 +653,8 @@ exports[`label-image-editor > popover direction snapshots > should render with L
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -684,10 +674,9 @@ exports[`label-image-editor > popover direction snapshots > should render with L
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -695,7 +684,8 @@ exports[`label-image-editor > popover direction snapshots > should render with L
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -712,10 +702,9 @@ exports[`label-image-editor > popover direction snapshots > should render with L
       </ul>
       <button
         aria-disabled="false"
-        class="add-answer"
+        class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e add-answer"
         data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-        data-style-moz-focus-inner="border: 0px;"
-        style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+        style="position: relative;"
         type="button"
       >
         <span
@@ -723,10 +712,11 @@ exports[`label-image-editor > popover direction snapshots > should render with L
         >
           <span
             aria-hidden="true"
-            style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(plus-circle.svg);"
+            class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+            style="background-color: currentColor; mask-image: url(plus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
           />
           <span
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
           >
             Add an answer choice
           </span>
@@ -735,7 +725,7 @@ exports[`label-image-editor > popover direction snapshots > should render with L
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Behavior
       </span>
@@ -873,7 +863,7 @@ exports[`label-image-editor > popover direction snapshots > should render with N
   >
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Image
       </span>
@@ -893,17 +883,13 @@ exports[`label-image-editor > popover direction snapshots > should render with N
         <button
           aria-disabled="false"
           aria-label=""
+          class="wb-add-style-button-16c4ff50 wb-button-unstyled-reset-5fbe9227 wb-button-button-7a2e6e6f wb-button-primary-7a2e6e6f wb-button-progressive-7a2e6e6f"
           data-kind="primary"
-          data-style-active="background: var(--wb-semanticColor-action-primary-progressive-press-background); border-radius: var(--wb-c-button-root-border-radius-press); color: var(--wb-semanticColor-action-primary-progressive-press-foreground); outline: var(--wb-c-button-root-border-width-primary-press) solid var(--wb-semanticColor-action-primary-progressive-press-border); outline-offset: var(--wb-c-button-root-border-offset-primary);"
-          data-style-focus="-webkit-tap-highlight-color: rgba(0,0,0,0);"
-          data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-media-hover-hover-hover="background: var(--wb-semanticColor-action-primary-progressive-hover-background); border-radius: var(--wb-c-button-root-border-radius-hover); color: var(--wb-semanticColor-action-primary-progressive-hover-foreground); outline: var(--wb-c-button-root-border-width-primary-hover) solid var(--wb-semanticColor-action-primary-progressive-hover-border); outline-offset: var(--wb-c-button-root-border-offset-primary);"
-          data-style-moz-focus-inner="border: 0px;"
-          style="margin: 0px; position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0px; border: none; cursor: pointer; outline: none; text-decoration: none; box-sizing: border-box; touch-action: manipulation; user-select: none; height: var(--wb-c-button-root-sizing-height-medium); padding-block: 0px; border-radius: var(--wb-c-button-root-border-radius-default); padding-inline: var(--wb-c-button-root-layout-padding-inline-primary-medium); border-style: solid; border-width: var(--wb-c-button-root-border-width-primary-default); border-color: var(--wb-semanticColor-action-primary-progressive-default-border); background: var(--wb-semanticColor-action-primary-progressive-default-background); color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: border-radius 0.1s ease-in-out; min-inline-size: 90px;"
+          style="min-inline-size: 90px;"
           type="button"
         >
           <span
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: inline-block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-c-button-root-font-weight-default); line-height: var(--wb-c-button-root-font-lineHeight-default); align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;"
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-button-text-7a2e6e6f"
           >
             Remove
           </span>
@@ -924,32 +910,31 @@ exports[`label-image-editor > popover direction snapshots > should render with N
       class="dark-mode-toggle-container"
     >
       <div
-        style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: row; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+        class="wb-view-default-002e642c"
+        style="flex-direction: row; align-items: center;"
       >
         <div
-          data-style-active="background-color: var(--wb-semanticColor-core-border-neutral-strong); box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-focus-within="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-hover="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: inline-flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: var(--wb-c-switch-root-sizing-height); width: var(--wb-c-switch-root-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); flex-shrink: 0; background-color: var(--wb-semanticColor-core-border-neutral-default); cursor: pointer;"
+          class="wb-view-default-002e642c wb-switch-root-e6326c9d wb-switch-switch-e6326c9d wb-switch-clickable-e6326c9d"
         >
           <input
             aria-disabled="false"
+            class="wb-switch-hidden-e6326c9d"
             id=":r5r:"
             role="switch"
-            style="opacity: 0; height: 0px; width: 0px;"
             type="checkbox"
           />
           <span
-            style="position: absolute; inset-block-start: var(--wb-c-switch-slider-position-top); inset-inline-start: var(--wb-c-switch-slider-position-left); height: var(--wb-c-switch-slider-sizing-height); width: var(--wb-c-switch-slider-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); background-color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: inset-inline-start 0.15s ease-in-out;"
+            class="wb-switch-slider-e6326c9d"
           />
         </div>
         <div
           aria-hidden="true"
-          style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 8px; -ms-flex-basis: 8px; -ms-flex-preferred-size: 8px; -webkit-flex-basis: 8px; flex-basis: 8px; flex-shrink: 0;"
+          class="wb-view-default-002e642c"
+          style="width: 8px; flex-basis: 8px; flex-shrink: 0;"
         />
         <label
+          class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
           for=":r5r:"
-          style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium);"
         >
           Show in Dark Mode
         </label>
@@ -958,45 +943,45 @@ exports[`label-image-editor > popover direction snapshots > should render with N
         class="dark-mode-suppression-container"
       >
         <div
-          style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: row; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+          class="wb-view-default-002e642c"
+          style="flex-direction: row; align-items: center;"
         >
           <div
-            data-style-active="background-color: var(--wb-semanticColor-core-border-neutral-strong); box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            data-style-focus-within="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            data-style-hover="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: inline-flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: var(--wb-c-switch-root-sizing-height); width: var(--wb-c-switch-root-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); flex-shrink: 0; background-color: var(--wb-semanticColor-core-border-neutral-default); cursor: pointer;"
+            class="wb-view-default-002e642c wb-switch-root-e6326c9d wb-switch-switch-e6326c9d wb-switch-clickable-e6326c9d"
           >
             <input
               aria-disabled="false"
+              class="wb-switch-hidden-e6326c9d"
               id=":r5t:"
               role="switch"
-              style="opacity: 0; height: 0px; width: 0px;"
               type="checkbox"
             />
             <span
-              style="position: absolute; inset-block-start: var(--wb-c-switch-slider-position-top); inset-inline-start: var(--wb-c-switch-slider-position-left); height: var(--wb-c-switch-slider-sizing-height); width: var(--wb-c-switch-slider-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); background-color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: inset-inline-start 0.15s ease-in-out;"
+              class="wb-switch-slider-e6326c9d"
             />
           </div>
           <div
             aria-hidden="true"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 8px; -ms-flex-basis: 8px; -ms-flex-preferred-size: 8px; -webkit-flex-basis: 8px; flex-basis: 8px; flex-shrink: 0;"
+            class="wb-view-default-002e642c"
+            style="width: 8px; flex-basis: 8px; flex-shrink: 0;"
           />
           <label
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
             for=":r5t:"
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium);"
           >
             Suppress Dark Mode Filter
           </label>
         </div>
         <span
-          style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg);"
+          class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
+          style="margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
           tabindex="0"
         />
       </div>
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Markers
       </span>
@@ -1042,7 +1027,7 @@ exports[`label-image-editor > popover direction snapshots > should render with N
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Answer Choices
       </span>
@@ -1055,10 +1040,9 @@ exports[`label-image-editor > popover direction snapshots > should render with N
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -1066,7 +1050,8 @@ exports[`label-image-editor > popover direction snapshots > should render with N
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -1086,10 +1071,9 @@ exports[`label-image-editor > popover direction snapshots > should render with N
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -1097,7 +1081,8 @@ exports[`label-image-editor > popover direction snapshots > should render with N
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -1117,10 +1102,9 @@ exports[`label-image-editor > popover direction snapshots > should render with N
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -1128,7 +1112,8 @@ exports[`label-image-editor > popover direction snapshots > should render with N
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -1145,10 +1130,9 @@ exports[`label-image-editor > popover direction snapshots > should render with N
       </ul>
       <button
         aria-disabled="false"
-        class="add-answer"
+        class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e add-answer"
         data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-        data-style-moz-focus-inner="border: 0px;"
-        style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+        style="position: relative;"
         type="button"
       >
         <span
@@ -1156,10 +1140,11 @@ exports[`label-image-editor > popover direction snapshots > should render with N
         >
           <span
             aria-hidden="true"
-            style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(plus-circle.svg);"
+            class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+            style="background-color: currentColor; mask-image: url(plus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
           />
           <span
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
           >
             Add an answer choice
           </span>
@@ -1168,7 +1153,7 @@ exports[`label-image-editor > popover direction snapshots > should render with N
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Behavior
       </span>
@@ -1306,7 +1291,7 @@ exports[`label-image-editor > popover direction snapshots > should render with R
   >
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Image
       </span>
@@ -1326,17 +1311,13 @@ exports[`label-image-editor > popover direction snapshots > should render with R
         <button
           aria-disabled="false"
           aria-label=""
+          class="wb-add-style-button-16c4ff50 wb-button-unstyled-reset-5fbe9227 wb-button-button-7a2e6e6f wb-button-primary-7a2e6e6f wb-button-progressive-7a2e6e6f"
           data-kind="primary"
-          data-style-active="background: var(--wb-semanticColor-action-primary-progressive-press-background); border-radius: var(--wb-c-button-root-border-radius-press); color: var(--wb-semanticColor-action-primary-progressive-press-foreground); outline: var(--wb-c-button-root-border-width-primary-press) solid var(--wb-semanticColor-action-primary-progressive-press-border); outline-offset: var(--wb-c-button-root-border-offset-primary);"
-          data-style-focus="-webkit-tap-highlight-color: rgba(0,0,0,0);"
-          data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-media-hover-hover-hover="background: var(--wb-semanticColor-action-primary-progressive-hover-background); border-radius: var(--wb-c-button-root-border-radius-hover); color: var(--wb-semanticColor-action-primary-progressive-hover-foreground); outline: var(--wb-c-button-root-border-width-primary-hover) solid var(--wb-semanticColor-action-primary-progressive-hover-border); outline-offset: var(--wb-c-button-root-border-offset-primary);"
-          data-style-moz-focus-inner="border: 0px;"
-          style="margin: 0px; position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0px; border: none; cursor: pointer; outline: none; text-decoration: none; box-sizing: border-box; touch-action: manipulation; user-select: none; height: var(--wb-c-button-root-sizing-height-medium); padding-block: 0px; border-radius: var(--wb-c-button-root-border-radius-default); padding-inline: var(--wb-c-button-root-layout-padding-inline-primary-medium); border-style: solid; border-width: var(--wb-c-button-root-border-width-primary-default); border-color: var(--wb-semanticColor-action-primary-progressive-default-border); background: var(--wb-semanticColor-action-primary-progressive-default-background); color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: border-radius 0.1s ease-in-out; min-inline-size: 90px;"
+          style="min-inline-size: 90px;"
           type="button"
         >
           <span
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: inline-block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-c-button-root-font-weight-default); line-height: var(--wb-c-button-root-font-lineHeight-default); align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;"
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-button-text-7a2e6e6f"
           >
             Remove
           </span>
@@ -1357,32 +1338,31 @@ exports[`label-image-editor > popover direction snapshots > should render with R
       class="dark-mode-toggle-container"
     >
       <div
-        style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: row; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+        class="wb-view-default-002e642c"
+        style="flex-direction: row; align-items: center;"
       >
         <div
-          data-style-active="background-color: var(--wb-semanticColor-core-border-neutral-strong); box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-focus-within="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-hover="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: inline-flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: var(--wb-c-switch-root-sizing-height); width: var(--wb-c-switch-root-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); flex-shrink: 0; background-color: var(--wb-semanticColor-core-border-neutral-default); cursor: pointer;"
+          class="wb-view-default-002e642c wb-switch-root-e6326c9d wb-switch-switch-e6326c9d wb-switch-clickable-e6326c9d"
         >
           <input
             aria-disabled="false"
+            class="wb-switch-hidden-e6326c9d"
             id=":r5g:"
             role="switch"
-            style="opacity: 0; height: 0px; width: 0px;"
             type="checkbox"
           />
           <span
-            style="position: absolute; inset-block-start: var(--wb-c-switch-slider-position-top); inset-inline-start: var(--wb-c-switch-slider-position-left); height: var(--wb-c-switch-slider-sizing-height); width: var(--wb-c-switch-slider-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); background-color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: inset-inline-start 0.15s ease-in-out;"
+            class="wb-switch-slider-e6326c9d"
           />
         </div>
         <div
           aria-hidden="true"
-          style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 8px; -ms-flex-basis: 8px; -ms-flex-preferred-size: 8px; -webkit-flex-basis: 8px; flex-basis: 8px; flex-shrink: 0;"
+          class="wb-view-default-002e642c"
+          style="width: 8px; flex-basis: 8px; flex-shrink: 0;"
         />
         <label
+          class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
           for=":r5g:"
-          style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium);"
         >
           Show in Dark Mode
         </label>
@@ -1391,45 +1371,45 @@ exports[`label-image-editor > popover direction snapshots > should render with R
         class="dark-mode-suppression-container"
       >
         <div
-          style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: row; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+          class="wb-view-default-002e642c"
+          style="flex-direction: row; align-items: center;"
         >
           <div
-            data-style-active="background-color: var(--wb-semanticColor-core-border-neutral-strong); box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            data-style-focus-within="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            data-style-hover="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: inline-flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: var(--wb-c-switch-root-sizing-height); width: var(--wb-c-switch-root-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); flex-shrink: 0; background-color: var(--wb-semanticColor-core-border-neutral-default); cursor: pointer;"
+            class="wb-view-default-002e642c wb-switch-root-e6326c9d wb-switch-switch-e6326c9d wb-switch-clickable-e6326c9d"
           >
             <input
               aria-disabled="false"
+              class="wb-switch-hidden-e6326c9d"
               id=":r5i:"
               role="switch"
-              style="opacity: 0; height: 0px; width: 0px;"
               type="checkbox"
             />
             <span
-              style="position: absolute; inset-block-start: var(--wb-c-switch-slider-position-top); inset-inline-start: var(--wb-c-switch-slider-position-left); height: var(--wb-c-switch-slider-sizing-height); width: var(--wb-c-switch-slider-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); background-color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: inset-inline-start 0.15s ease-in-out;"
+              class="wb-switch-slider-e6326c9d"
             />
           </div>
           <div
             aria-hidden="true"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 8px; -ms-flex-basis: 8px; -ms-flex-preferred-size: 8px; -webkit-flex-basis: 8px; flex-basis: 8px; flex-shrink: 0;"
+            class="wb-view-default-002e642c"
+            style="width: 8px; flex-basis: 8px; flex-shrink: 0;"
           />
           <label
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
             for=":r5i:"
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium);"
           >
             Suppress Dark Mode Filter
           </label>
         </div>
         <span
-          style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg);"
+          class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
+          style="margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
           tabindex="0"
         />
       </div>
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Markers
       </span>
@@ -1475,7 +1455,7 @@ exports[`label-image-editor > popover direction snapshots > should render with R
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Answer Choices
       </span>
@@ -1488,10 +1468,9 @@ exports[`label-image-editor > popover direction snapshots > should render with R
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -1499,7 +1478,8 @@ exports[`label-image-editor > popover direction snapshots > should render with R
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -1519,10 +1499,9 @@ exports[`label-image-editor > popover direction snapshots > should render with R
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -1530,7 +1509,8 @@ exports[`label-image-editor > popover direction snapshots > should render with R
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -1550,10 +1530,9 @@ exports[`label-image-editor > popover direction snapshots > should render with R
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -1561,7 +1540,8 @@ exports[`label-image-editor > popover direction snapshots > should render with R
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -1578,10 +1558,9 @@ exports[`label-image-editor > popover direction snapshots > should render with R
       </ul>
       <button
         aria-disabled="false"
-        class="add-answer"
+        class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e add-answer"
         data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-        data-style-moz-focus-inner="border: 0px;"
-        style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+        style="position: relative;"
         type="button"
       >
         <span
@@ -1589,10 +1568,11 @@ exports[`label-image-editor > popover direction snapshots > should render with R
         >
           <span
             aria-hidden="true"
-            style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(plus-circle.svg);"
+            class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+            style="background-color: currentColor; mask-image: url(plus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
           />
           <span
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
           >
             Add an answer choice
           </span>
@@ -1601,7 +1581,7 @@ exports[`label-image-editor > popover direction snapshots > should render with R
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Behavior
       </span>
@@ -1739,7 +1719,7 @@ exports[`label-image-editor > popover direction snapshots > should render with U
   >
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Image
       </span>
@@ -1759,17 +1739,13 @@ exports[`label-image-editor > popover direction snapshots > should render with U
         <button
           aria-disabled="false"
           aria-label=""
+          class="wb-add-style-button-16c4ff50 wb-button-unstyled-reset-5fbe9227 wb-button-button-7a2e6e6f wb-button-primary-7a2e6e6f wb-button-progressive-7a2e6e6f"
           data-kind="primary"
-          data-style-active="background: var(--wb-semanticColor-action-primary-progressive-press-background); border-radius: var(--wb-c-button-root-border-radius-press); color: var(--wb-semanticColor-action-primary-progressive-press-foreground); outline: var(--wb-c-button-root-border-width-primary-press) solid var(--wb-semanticColor-action-primary-progressive-press-border); outline-offset: var(--wb-c-button-root-border-offset-primary);"
-          data-style-focus="-webkit-tap-highlight-color: rgba(0,0,0,0);"
-          data-style-focus-visible="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-media-hover-hover-hover="background: var(--wb-semanticColor-action-primary-progressive-hover-background); border-radius: var(--wb-c-button-root-border-radius-hover); color: var(--wb-semanticColor-action-primary-progressive-hover-foreground); outline: var(--wb-c-button-root-border-width-primary-hover) solid var(--wb-semanticColor-action-primary-progressive-hover-border); outline-offset: var(--wb-c-button-root-border-offset-primary);"
-          data-style-moz-focus-inner="border: 0px;"
-          style="margin: 0px; position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0px; border: none; cursor: pointer; outline: none; text-decoration: none; box-sizing: border-box; touch-action: manipulation; user-select: none; height: var(--wb-c-button-root-sizing-height-medium); padding-block: 0px; border-radius: var(--wb-c-button-root-border-radius-default); padding-inline: var(--wb-c-button-root-layout-padding-inline-primary-medium); border-style: solid; border-width: var(--wb-c-button-root-border-width-primary-default); border-color: var(--wb-semanticColor-action-primary-progressive-default-border); background: var(--wb-semanticColor-action-primary-progressive-default-background); color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: border-radius 0.1s ease-in-out; min-inline-size: 90px;"
+          style="min-inline-size: 90px;"
           type="button"
         >
           <span
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: inline-block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-c-button-root-font-weight-default); line-height: var(--wb-c-button-root-font-lineHeight-default); align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;"
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052 wb-button-text-7a2e6e6f"
           >
             Remove
           </span>
@@ -1790,32 +1766,31 @@ exports[`label-image-editor > popover direction snapshots > should render with U
       class="dark-mode-toggle-container"
     >
       <div
-        style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: row; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+        class="wb-view-default-002e642c"
+        style="flex-direction: row; align-items: center;"
       >
         <div
-          data-style-active="background-color: var(--wb-semanticColor-core-border-neutral-strong); box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-focus-within="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          data-style-hover="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-          style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: inline-flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: var(--wb-c-switch-root-sizing-height); width: var(--wb-c-switch-root-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); flex-shrink: 0; background-color: var(--wb-semanticColor-core-border-neutral-default); cursor: pointer;"
+          class="wb-view-default-002e642c wb-switch-root-e6326c9d wb-switch-switch-e6326c9d wb-switch-clickable-e6326c9d"
         >
           <input
             aria-disabled="false"
+            class="wb-switch-hidden-e6326c9d"
             id=":r4f:"
             role="switch"
-            style="opacity: 0; height: 0px; width: 0px;"
             type="checkbox"
           />
           <span
-            style="position: absolute; inset-block-start: var(--wb-c-switch-slider-position-top); inset-inline-start: var(--wb-c-switch-slider-position-left); height: var(--wb-c-switch-slider-sizing-height); width: var(--wb-c-switch-slider-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); background-color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: inset-inline-start 0.15s ease-in-out;"
+            class="wb-switch-slider-e6326c9d"
           />
         </div>
         <div
           aria-hidden="true"
-          style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 8px; -ms-flex-basis: 8px; -ms-flex-preferred-size: 8px; -webkit-flex-basis: 8px; flex-basis: 8px; flex-shrink: 0;"
+          class="wb-view-default-002e642c"
+          style="width: 8px; flex-basis: 8px; flex-shrink: 0;"
         />
         <label
+          class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
           for=":r4f:"
-          style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium);"
         >
           Show in Dark Mode
         </label>
@@ -1824,45 +1799,45 @@ exports[`label-image-editor > popover direction snapshots > should render with U
         class="dark-mode-suppression-container"
       >
         <div
-          style="align-items: center; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: row; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px;"
+          class="wb-view-default-002e642c"
+          style="flex-direction: row; align-items: center;"
         >
           <div
-            data-style-active="background-color: var(--wb-semanticColor-core-border-neutral-strong); box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            data-style-focus-within="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            data-style-hover="box-shadow: 0 0 0 var(--wb-border-width-medium) var(--wb-semanticColor-focus-inner); outline: var(--wb-border-width-medium) solid var(--wb-semanticColor-focus-outer); outline-offset: var(--wb-border-width-medium);"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: inline-flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; height: var(--wb-c-switch-root-sizing-height); width: var(--wb-c-switch-root-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); flex-shrink: 0; background-color: var(--wb-semanticColor-core-border-neutral-default); cursor: pointer;"
+            class="wb-view-default-002e642c wb-switch-root-e6326c9d wb-switch-switch-e6326c9d wb-switch-clickable-e6326c9d"
           >
             <input
               aria-disabled="false"
+              class="wb-switch-hidden-e6326c9d"
               id=":r4h:"
               role="switch"
-              style="opacity: 0; height: 0px; width: 0px;"
               type="checkbox"
             />
             <span
-              style="position: absolute; inset-block-start: var(--wb-c-switch-slider-position-top); inset-inline-start: var(--wb-c-switch-slider-position-left); height: var(--wb-c-switch-slider-sizing-height); width: var(--wb-c-switch-slider-sizing-width); border-radius: var(--wb-c-switch-root-border-radius-default); background-color: var(--wb-semanticColor-action-primary-progressive-default-foreground); transition: inset-inline-start 0.15s ease-in-out;"
+              class="wb-switch-slider-e6326c9d"
             />
           </div>
           <div
             aria-hidden="true"
-            style="align-items: stretch; border-width: 0px; border-style: solid; box-sizing: border-box; display: flex; flex-direction: column; margin: 0px; padding: 0px; position: relative; z-index: 0; min-block-size: 0px; min-inline-size: 0px; width: 8px; -ms-flex-basis: 8px; -ms-flex-preferred-size: 8px; -webkit-flex-basis: 8px; flex-basis: 8px; flex-shrink: 0;"
+            class="wb-view-default-002e642c"
+            style="width: 8px; flex-basis: 8px; flex-shrink: 0;"
           />
           <label
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
             for=":r4h:"
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-medium); line-height: var(--wb-font-body-lineHeight-medium);"
           >
             Suppress Dark Mode Filter
           </label>
         </div>
         <span
-          style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg);"
+          class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-small-82f893b5"
+          style="margin-inline-start: 4px; background-color: currentColor; mask-image: url(question.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
           tabindex="0"
         />
       </div>
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Markers
       </span>
@@ -1908,7 +1883,7 @@ exports[`label-image-editor > popover direction snapshots > should render with U
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Answer Choices
       </span>
@@ -1921,10 +1896,9 @@ exports[`label-image-editor > popover direction snapshots > should render with U
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -1932,7 +1906,8 @@ exports[`label-image-editor > popover direction snapshots > should render with U
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -1952,10 +1927,9 @@ exports[`label-image-editor > popover direction snapshots > should render with U
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -1963,7 +1937,8 @@ exports[`label-image-editor > popover direction snapshots > should render with U
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -1983,10 +1958,9 @@ exports[`label-image-editor > popover direction snapshots > should render with U
           <button
             aria-disabled="false"
             aria-label="Remove answer"
-            class="remove-button"
+            class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e remove-button"
             data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-            data-style-moz-focus-inner="border: 0px;"
-            style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+            style="position: relative;"
             type="button"
           >
             <span
@@ -1994,7 +1968,8 @@ exports[`label-image-editor > popover direction snapshots > should render with U
             >
               <span
                 aria-hidden="true"
-                style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(minus-circle.svg);"
+                class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+                style="background-color: currentColor; mask-image: url(minus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
               />
             </span>
           </button>
@@ -2011,10 +1986,9 @@ exports[`label-image-editor > popover direction snapshots > should render with U
       </ul>
       <button
         aria-disabled="false"
-        class="add-answer"
+        class="wb-add-style-button-16c4ff50 wb-clickable-reset-91978f6e wb-clickable-link-91978f6e add-answer"
         data-style-before="content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); block-size: 100%; inline-size: 100%; min-block-size: var(--wb-sizing-size_240); min-inline-size: var(--wb-sizing-size_240);"
-        data-style-moz-focus-inner="border: 0px;"
-        style="margin: 0px; border: none; padding: 0px; width: auto; overflow: visible; background: var(--wb-semanticColor-core-transparent); text-decoration: none; color: inherit; font: inherit; box-sizing: border-box; touch-action: manipulation; user-select: none; outline: none; line-height: normal; -webkit-font-smoothing: inherit; -moz-osx-font-smoothing: inherit; cursor: pointer; position: relative;"
+        style="position: relative;"
         type="button"
       >
         <span
@@ -2022,10 +1996,11 @@ exports[`label-image-editor > popover direction snapshots > should render with U
         >
           <span
             aria-hidden="true"
-            style="display: inline-block; vertical-align: text-bottom; flex-shrink: 0; flex-grow: 0; mask-size: 100%; mask-repeat: no-repeat; mask-position: center; width: var(--wb-sizing-size_240); height: var(--wb-sizing-size_240); background-color: currentColor; mask-image: url(plus-circle.svg);"
+            class="wb-phosphor-icon-svg-82f893b5 wb-phosphor-icon-medium-82f893b5"
+            style="background-color: currentColor; mask-image: url(plus-circle.svg); mask-size: 100%; mask-repeat: no-repeat; mask-position: center;"
           />
           <span
-            style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+            class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
           >
             Add an answer choice
           </span>
@@ -2034,7 +2009,7 @@ exports[`label-image-editor > popover direction snapshots > should render with U
     </div>
     <div>
       <span
-        style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; display: block; font-family: var(--wb-font-family-sans); margin: 0px; font-size: var(--wb-font-body-size-medium); font-weight: var(--wb-font-weight-bold); line-height: var(--wb-font-body-lineHeight-medium);"
+        class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumBold-07441052"
       >
         Behavior
       </span>

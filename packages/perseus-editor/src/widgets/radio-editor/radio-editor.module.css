@@ -1,3 +1,7 @@
+.container {
+    margin-block-end: var(--wb-sizing-size_200);
+}
+
 .tile {
     display: flex;
     flex-direction: column;

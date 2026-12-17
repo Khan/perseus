@@ -1,6 +1,8 @@
 import {components, Dependencies, KhanColors} from "@khanacademy/perseus";
 import * as React from "react";
 
+import graphSettingsStyles from "../../components/graph-settings.module.css";
+
 import ColorPicker from "./color-picker";
 import DashPicker from "./dash-picker";
 import MathquillInput from "./mathquill-input";
@@ -42,7 +44,7 @@ class ParametricEditor extends React.Component<Props> {
         const {TeX} = Dependencies.getDependencies();
 
         return (
-            <div className="graph-settings">
+            <div className={graphSettingsStyles.container}>
                 <div className="perseus-widget-row">
                     <TeX>X(t) =</TeX>{" "}
                     <MathquillInput

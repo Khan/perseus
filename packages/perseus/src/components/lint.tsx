@@ -25,6 +25,25 @@ type Props = {
     severity?: Severity;
 };
 
+type LintIndicatorProps = {
+    message: string;
+    ruleName: string;
+    severity?: Severity;
+    inline?: boolean;
+};
+
+export function LintIndicator({
+    inline,
+    ...linterLinkProps
+}: LintIndicatorProps): React.ReactElement {
+    return (
+        <LinterLink
+            {...linterLinkProps}
+            style={inline ? styles.inlineHoverTarget : styles.hoverTarget}
+        />
+    );
+}
+
 /**
  * This component renders "lint" nodes in a markdown parse tree. Lint nodes
  * are inserted into the tree by the Perseus linter (see
@@ -52,7 +71,6 @@ function Lint({
     insideTable,
     severity,
 }: Props): React.ReactElement {
-    const linterLinkProps = {message, ruleName, severity} as const;
     if (insideTable) {
         // If we're inside a table, then linty nodes just get
         // a simple wrapper that allows them to be highlighted
@@ -64,9 +82,11 @@ function Lint({
     if (inline) {
         return (
             <span className={css(styles.lintContainer)}>
-                <LinterLink
-                    {...linterLinkProps}
-                    style={styles.inlineHoverTarget}
+                <LintIndicator
+                    message={message}
+                    ruleName={ruleName}
+                    severity={severity}
+                    inline={true}
                 />
                 <span>{children}</span>
             </span>
@@ -74,7 +94,11 @@ function Lint({
     }
     return (
         <div className={css(styles.lintContainer)}>
-            <LinterLink {...linterLinkProps} style={styles.hoverTarget} />
+            <LintIndicator
+                message={message}
+                ruleName={ruleName}
+                severity={severity}
+            />
             <div>{children}</div>
         </div>
     );
@@ -158,5 +182,7 @@ const styles = StyleSheet.create({
         ...highlightInlineContent,
     },
 });
+
+export const lintContainerStyle = styles.lintContainer;
 
 export default Lint;

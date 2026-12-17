@@ -25,7 +25,7 @@ jobs:
     changeset:
         name: Check for .changeset entries for all changed files
         if: github.actor != 'dependabot[bot]' && github.actor != 'dependabot-preview[bot]'
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         steps:
             - name: Checkout repository
               uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -79,7 +79,7 @@ jobs:
     # which runs every check unconditionally for Version Packages PRs.
     lint:
         name: Lint, Typecheck, Format, and Test
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         steps:
             - name: Checking out latest commit
               uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -118,6 +118,22 @@ jobs:
               with:
                   changed-files: ${{ steps.changed.outputs.files }}
                   files: "rstest.config.mts,package.json,pnpm-lock.yaml,config/test/"
+
+            # The plugin bundles every workspace package it depends on,
+            # directly or through other packages.
+            - id: claude-plugin-packages
+              name: Find the workspace packages the Claude plugin bundles
+              run: |
+                  dirs=$(pnpm --filter "@khanacademy/perseus-claude-plugin..." ls --depth -1 --json |
+                      jq -r --arg root "$PWD/" '[.[].path | ltrimstr($root) + "/"] | join(",")')
+                  echo "dirs=$dirs" >> "$GITHUB_OUTPUT"
+
+            - id: claude-plugin-files
+              uses: Khan/actions@069171ef7dea82ab80a8e499c4217d9b812f6af4 # filter-files-v3
+              name: Files the Claude plugin is built from
+              with:
+                  changed-files: ${{ steps.changed.outputs.files }}
+                  files: "${{ steps.claude-plugin-packages.outputs.dirs }},config/claude-plugin/,utils/stamp-claude-plugin-version.ts,utils/stamp-claude-plugin-node.ts"
 
             - parallel:
                   - name: Check formatting
@@ -161,6 +177,10 @@ jobs:
                     if: steps.js-files.outputs.filtered != '[]'
                     run: pnpm build:docs
 
+                  - name: Build Claude plugin
+                    if: steps.claude-plugin-files.outputs.filtered != '[]'
+                    run: packages/perseus-claude-plugin/build.sh
+
                   - name: Unit tests
                     uses: Khan/actions@8b8506a789a5c2a4a90bd8da8b6801db6931ee2d # full-or-limited-v0
                     with:
@@ -182,7 +202,7 @@ jobs:
     pre_publish_check:
         name: Pre-publish check
         if: github.head_ref == 'changeset-release/main' || github.event_name == 'workflow_dispatch'
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         steps:
             - name: Checking out latest commit
               uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -225,6 +245,9 @@ jobs:
                   - name: Build docs
                     run: pnpm build:docs
 
+                  - name: Build Claude plugin
+                    run: packages/perseus-claude-plugin/build.sh
+
                   - name: Test
                     run: pnpm test
 
@@ -238,7 +261,7 @@ jobs:
 
     playwright:
         name: Playwright
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         steps:
             - name: Checking out latest commit
               uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -283,7 +306,7 @@ jobs:
 
     check_builds:
         name: Check builds for changes in size
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         env:
             # This job also installs the base branch's dependencies. While that
             # branch still depends on Cypress, its postinstall would download

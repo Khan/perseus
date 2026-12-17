@@ -14,7 +14,7 @@ on:
 
 jobs:
     chromatic:
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         # On pull_request, GitHub checks out an ephemeral merge commit that is
         # absent from any branch, so Chromatic records a SHA it can't place in
         # history and picks the wrong baseline (or loses it). Name the real

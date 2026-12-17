@@ -15,7 +15,7 @@ export function generateInputNumberWidget(
         type: "input-number",
         graded: true,
         static: false,
-        version: {major: 1, minor: 0},
+        version: inputNumberWidgetLogic.version,
         options: generateInputNumberOptions(),
         ...inputNumberWidgetProperties,
     };

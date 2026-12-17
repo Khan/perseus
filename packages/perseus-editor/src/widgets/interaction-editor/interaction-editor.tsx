@@ -13,7 +13,7 @@ import ParametricEditor from "./parametric-editor";
 import PointEditor from "./point-editor";
 import RectangleEditor from "./rectangle-editor";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {
     PerseusInteractionWidgetOptions,
     PerseusInteractionElement,
@@ -21,7 +21,7 @@ import type {
 
 const {unescapeMathMode} = Util;
 
-type Props = WidgetEditorProps<PerseusInteractionWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusInteractionWidgetOptions>;
 
 type State = any;
 

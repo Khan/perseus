@@ -13,7 +13,7 @@ import invariant from "tiny-invariant";
 import GraphSettings from "../../components/graph-settings";
 import InfoTip from "../../components/info-tip";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {
     GrapherAnswerTypes,
     PerseusGrapherWidgetOptions,
@@ -25,7 +25,7 @@ const {MultiButtonGroup} = components;
 const Grapher = GrapherWidget.widget;
 const {defaultPlotProps, getEquationString, typeToButton} = GrapherUtil;
 
-type Props = WidgetEditorProps<PerseusGrapherWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusGrapherWidgetOptions>;
 
 class GrapherEditor extends React.Component<Props> {
     handleChange(changes: Partial<PerseusGrapherWidgetOptions>) {

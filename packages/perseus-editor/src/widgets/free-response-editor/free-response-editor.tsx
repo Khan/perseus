@@ -9,13 +9,13 @@ import trashIcon from "@phosphor-icons/core/regular/trash.svg";
 import {StyleSheet} from "aphrodite";
 import * as React from "react";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {
     PerseusFreeResponseWidgetOptions,
     PerseusFreeResponseWidgetScoringCriterion,
 } from "@khanacademy/perseus-core";
 
-type Props = WidgetEditorProps<PerseusFreeResponseWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusFreeResponseWidgetOptions>;
 
 /**
  * An editor for adding a free response widget that allows users to enter open-ended text answers.

@@ -170,6 +170,16 @@ describe("sorter-widget-error", () => {
         });
     });
 
+    it("passes for a sorter widget with duplicate cards", () => {
+        expectPass(sorterWidgetErrorRule, "[[☃ sorter 1]]", {
+            widgets: {
+                "sorter 1": {
+                    options: {correct: ["Cat", "Dog", "Cat"]},
+                },
+            },
+        });
+    });
+
     it("passes for a sorter widget whose cards all have text", () => {
         expectPass(sorterWidgetErrorRule, "[[☃ sorter 1]]", {
             widgets: {

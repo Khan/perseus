@@ -9,7 +9,7 @@ import BlurInput from "../../components/blur-input";
 import InfoTip from "../../components/info-tip";
 import TextListEditor from "../../components/text-list-editor";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusPlotterWidgetOptions} from "@khanacademy/perseus-core";
 import type {PropsFor} from "@khanacademy/wonder-blocks-core";
 
@@ -38,7 +38,7 @@ const editorDefaults = {
     snapsPerLine: 2,
 } as const;
 
-type Props = WidgetEditorProps<PerseusPlotterWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusPlotterWidgetOptions>;
 
 type State = {
     editing: EditingState;

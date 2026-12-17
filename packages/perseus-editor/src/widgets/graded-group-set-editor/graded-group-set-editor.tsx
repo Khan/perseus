@@ -3,10 +3,10 @@ import * as React from "react";
 
 import GradedGroupEditor from "../graded-group-editor";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusGradedGroupSetWidgetOptions} from "@khanacademy/perseus-core";
 
-type Props = WidgetEditorProps<PerseusGradedGroupSetWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusGradedGroupSetWidgetOptions>;
 
 class GradedGroupSetEditor extends React.Component<Props> {
     renderGroups: () => React.ReactNode = () => {

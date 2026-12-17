@@ -13,6 +13,7 @@ import SectionControlButton from "./section-control-button";
 import ToggleableCaret from "./toggleable-caret";
 import UnsupportedWidgetEditor from "./unsupported-widget-editor";
 import WidgetEditorSettings from "./widget-editor-settings";
+import {widgetEditorsWithOptionsSpread} from "./widget-editors-with-options-spread";
 
 import type {APIOptions} from "@khanacademy/perseus";
 import type {Alignment, PerseusWidget} from "@khanacademy/perseus-core";
@@ -99,15 +100,14 @@ class WidgetEditorContainer extends React.Component<Props, State> {
 
     render(): React.ReactNode {
         const widgetInfo = this.getWidgetInfo();
+        const {type, options} = widgetInfo;
         const isEditingDisabled =
             this.props.apiOptions.editingDisabled ?? false;
 
         const WidgetEditor =
-            WidgetEditorRegistry.getEditor(widgetInfo.type) ??
-            UnsupportedWidgetEditor;
-        let supportedAlignments = CoreWidgetRegistry.getSupportedAlignments(
-            widgetInfo.type,
-        );
+            WidgetEditorRegistry.getEditor(type) ?? UnsupportedWidgetEditor;
+        let supportedAlignments =
+            CoreWidgetRegistry.getSupportedAlignments(type);
 
         if (!this.props.apiOptions.showAlignmentOptions) {
             // HACK(benchristel): this causes the alignment dropdown
@@ -118,8 +118,8 @@ class WidgetEditorContainer extends React.Component<Props, State> {
             supportedAlignments = [defaultAlignment];
         }
 
-        const supportsStaticMode = Widgets.supportsStaticMode(widgetInfo.type);
-        const supportsGradedToggle = Widgets.supportsUngraded(widgetInfo.type);
+        const supportsStaticMode = Widgets.supportsStaticMode(type);
+        const supportsGradedToggle = Widgets.supportsUngraded(type);
 
         return (
             <div className="perseus-widget-editor">
@@ -181,7 +181,9 @@ class WidgetEditorContainer extends React.Component<Props, State> {
                         static={widgetInfo.static}
                         graded={widgetInfo.graded}
                         apiOptions={this.props.apiOptions}
-                        {...widgetInfo.options}
+                        {...(widgetEditorsWithOptionsSpread.includes(type)
+                            ? options
+                            : {options})}
                     />
                 </div>
             </div>

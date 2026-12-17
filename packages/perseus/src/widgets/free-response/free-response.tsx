@@ -114,7 +114,7 @@ export const FreeResponse = forwardRef<Widget, Props>(function FreeResponse(
                                 style={styles.warningCircleIcon}
                             />
                         )}
-                        {characterCountText}
+                        <span>{characterCountText}</span>
                     </p>
                 }
             />

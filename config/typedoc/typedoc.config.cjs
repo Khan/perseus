@@ -7,9 +7,20 @@ const entryPoints = fs
     .filter(
         (entry) =>
             entry.isDirectory() &&
-            fs.existsSync(path.join(packagesDir, entry.name, "package.json")),
+            isPublishedPackage(path.join(packagesDir, entry.name)),
     )
     .map((entry) => path.join("packages", entry.name));
+
+// Matches getPublishedPackageNames() in config/build: private packages, like
+// the Claude plugin, aren't on npm and have no API to document.
+function isPublishedPackage(packageDir) {
+    const packageJsonPath = path.join(packageDir, "package.json");
+    if (!fs.existsSync(packageJsonPath)) {
+        return false;
+    }
+    const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, "utf8"));
+    return !packageJson.private;
+}
 
 /** @type {Partial<import("typedoc").TypeDocOptions>} */
 const config = {

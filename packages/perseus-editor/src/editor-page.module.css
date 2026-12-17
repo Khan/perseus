@@ -1,0 +1,6 @@
+.editor-page {
+    margin: var(--wb-sizing-size_200);
+    /* TODO(benchristel): The position and z-index might not be needed here. */
+    position: relative;
+    z-index: 10;
+}

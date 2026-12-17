@@ -16,7 +16,7 @@ import InfoTip from "../../components/info-tip";
 
 import styles from "./expression-editor.module.css";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {
     PerseusExpressionWidgetOptions,
     LegacyButtonSets,
@@ -34,7 +34,7 @@ type EditableExpressionWidgetOptions = Omit<
     "buttonsVisible"
 >;
 
-type Props = WidgetEditorProps<EditableExpressionWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<EditableExpressionWidgetOptions>;
 
 // types for iterables
 type AnswerForm = PerseusExpressionWidgetOptions["answerForms"][number];

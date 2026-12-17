@@ -11,7 +11,7 @@ on:
 jobs:
     build:
         name: Build Storybook
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
               with:
@@ -43,7 +43,7 @@ jobs:
     deploy:
         name: Deploy Storybook to GitHub Pages
         needs: build
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
         permissions:
             pages: write # to deploy to Pages

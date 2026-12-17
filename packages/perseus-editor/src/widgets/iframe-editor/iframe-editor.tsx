@@ -5,9 +5,10 @@ import * as React from "react";
 import BlurInput from "../../components/blur-input";
 import {PairsEditor} from "../../components/pairs-editor";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 
-type IframeEditorProps = WidgetEditorProps<PerseusIFrameWidgetOptions>;
+type IframeEditorProps =
+    DeprecatedWidgetEditorProps<PerseusIFrameWidgetOptions>;
 
 /**
  * This is the main editor for this widget, to specify all the options.

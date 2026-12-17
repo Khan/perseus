@@ -9,14 +9,14 @@ import InfoTip from "../../components/info-tip";
 import TextListEditor from "../../components/text-list-editor";
 import {TypedSingleSelect} from "../../components/typed-single-select";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 
 const NORMAL = "normal";
 const AUTO = "auto";
 const HORIZONTAL = "horizontal";
 const VERTICAL = "vertical";
 
-type Props = WidgetEditorProps<PerseusOrdererWidgetOptions>;
+type Props = DeprecatedWidgetEditorProps<PerseusOrdererWidgetOptions>;
 
 class OrdererEditor extends React.Component<Props> {
     handleChange(changes: Partial<PerseusOrdererWidgetOptions>) {

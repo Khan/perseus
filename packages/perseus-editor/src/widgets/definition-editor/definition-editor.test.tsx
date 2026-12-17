@@ -25,7 +25,7 @@ describe("definition-editor", () => {
     it("should render", async () => {
         render(
             <DefinitionEditor
-                {...generateDefinitionOptions()}
+                options={generateDefinitionOptions()}
                 onChange={() => undefined}
             />,
         );
@@ -40,8 +40,7 @@ describe("definition-editor", () => {
 
         render(
             <DefinitionEditor
-                togglePrompt=""
-                definition="the definition"
+                options={{togglePrompt: "", definition: "the definition"}}
                 onChange={onChangeMock}
             />,
         );

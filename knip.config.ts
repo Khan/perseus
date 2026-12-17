@@ -95,6 +95,12 @@ const config: KnipConfig = {
         "packages/math-input": basePackageConfigWithTestHelpers,
         "packages/perseus": basePackageConfigWithTestHelpers,
         "packages/perseus-editor": basePackageConfigWithTestHelpers,
+        // The Claude Plugin package is not a conventional npm package so we
+        // need a bit of custom Knip config.
+        "packages/perseus-claude-plugin": {
+            project: ["generator/**/*.ts"],
+            entry: ["generator/generate-widget-references.ts"],
+        },
         "packages/perseus-core": {
             ...basePackageConfig,
             entry: [

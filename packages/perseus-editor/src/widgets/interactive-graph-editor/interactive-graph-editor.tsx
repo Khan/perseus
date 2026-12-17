@@ -28,7 +28,7 @@ import {shouldShowStartCoordsUI} from "./start-coords/util";
 import {reshapePointLabelsForGraphType} from "./utils/reshape-point-labels";
 
 import type {InteractiveGraphSettingsData} from "./components/interactive-graph-settings";
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {APIOptionsWithDefaults} from "@khanacademy/perseus";
 import type {
     PerseusGraphType,
@@ -47,7 +47,8 @@ interface State {
     valid: true | string;
 }
 
-export type Props = WidgetEditorProps<PerseusInteractiveGraphWidgetOptions>;
+export type Props =
+    DeprecatedWidgetEditorProps<PerseusInteractiveGraphWidgetOptions>;
 
 /**
  * An editor for the InteractiveGraph widget, which allows the user to

@@ -1,6 +1,8 @@
 import {Dependencies, KhanColors} from "@khanacademy/perseus";
 import * as React from "react";
 
+import graphSettingsStyles from "../../components/graph-settings.module.css";
+
 import ColorPicker from "./color-picker";
 import MathquillInput from "./mathquill-input";
 
@@ -31,7 +33,7 @@ class PointEditor extends React.Component<Props> {
         const {TeX} = Dependencies.getDependencies();
 
         return (
-            <div className="graph-settings">
+            <div className={graphSettingsStyles.container}>
                 <div className="perseus-widget-row">
                     Coordinate: <TeX>\Large(</TeX>
                     <MathquillInput

@@ -10,10 +10,10 @@ import styles from "./label-image-editor.module.css";
 import QuestionMarkers from "./question-markers";
 import SelectImage from "./select-image";
 
-import type {WidgetEditorProps} from "../widget-editor-props";
+import type {DeprecatedWidgetEditorProps} from "../widget-editor-props";
 import type {PerseusLabelImageWidgetOptions} from "@khanacademy/perseus-core";
 
-export type Props = WidgetEditorProps<PerseusLabelImageWidgetOptions>;
+export type Props = DeprecatedWidgetEditorProps<PerseusLabelImageWidgetOptions>;
 
 type State = {
     // The Wonder Blocks theme used to preview the question image.

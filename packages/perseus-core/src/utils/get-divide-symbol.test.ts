@@ -1,6 +1,6 @@
 import {getDivideSymbol, getDivideSymbolForTex} from "./get-divide-symbol";
 
-describe("getDecimalSeparator", () => {
+describe("getDivideSymbol", () => {
     it("gets the default decimal separator", () => {
         expect(getDivideSymbol("en")).toBe("/");
     });

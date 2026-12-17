@@ -50,8 +50,8 @@ const lengthErrorMessage = "The vector cannot have length 0.";
 const coordsAccordionContainerStyle: StyleType = {
     marginTop: sizing.size_080,
     marginBottom: 0,
-    marginLeft: -sizing.size_040,
-    marginRight: -sizing.size_040,
+    marginLeft: `calc(-1 * ${sizing.size_040})`,
+    marginRight: `calc(-1 * ${sizing.size_040})`,
     backgroundColor: semanticColor.core.background.base.default,
 };
 const coordsAccordionPanelStyle: StyleType = {

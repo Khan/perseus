@@ -4,7 +4,7 @@ import {parseArgs} from "node:util";
 import {build} from "vite";
 
 import {createPackageConfig} from "./utils/create-package-config";
-import {getPackageNames} from "./utils/get-package-names";
+import {getPublishedPackageNames} from "./utils/get-published-package-names";
 
 import type {BuildOptions} from "./types";
 
@@ -21,6 +21,6 @@ const options: BuildOptions = {
     watch: values.watch,
 };
 
-for (const packageName of getPackageNames()) {
+for (const packageName of getPublishedPackageNames()) {
     await build(createPackageConfig(packageName, options));
 }

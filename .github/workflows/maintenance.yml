@@ -17,7 +17,7 @@ on:
 jobs:
     update-browserslist:
         name: Update the browserslist database (used by caniuse-lite)
-        runs-on: ${{ vars.USE_GITHUB_RUNNERS == 'true' && 'ubuntu-latest' || 'ephemeral-runner' }}
+        runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 

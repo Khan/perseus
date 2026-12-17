@@ -120,6 +120,17 @@ type Props = Readonly<{
     images: any;
     disabled: boolean;
     widgetEnabled: boolean;
+    /**
+     * Replaces the widget and template selects and the editors for embedded
+     * widgets, while still highlighting widget references in the content.
+     * For a parent editor that inserts and edits its own widgets, e.g. the
+     * Fill in the Blank editor and its blanks. Rendered only when
+     * `widgetEnabled` is true. Receives `addWidget`, which inserts a widget
+     * of the given type at the cursor.
+     */
+    renderWidgetControls?: (
+        addWidget: (widgetType: string) => void,
+    ) => React.ReactNode;
     showWordCount: boolean;
     warnNoPrompt: boolean;
     warnNoWidgets: boolean;
@@ -963,7 +974,9 @@ class Editor extends React.Component<Props, State> {
                         Graded Groups should contain at least one widget
                     </div>
                 )}
-                {widgetsAndTemplates}
+                {this.props.widgetEnabled && this.props.renderWidgetControls
+                    ? this.props.renderWidgetControls(this._addWidget)
+                    : widgetsAndTemplates}
             </div>
         );
     }
