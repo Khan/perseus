@@ -2,7 +2,6 @@ import {
     getSorterMaxHorizontalCards,
     sorterLogic,
     SORTER_MAX_CARDS,
-    SORTER_SCALE_MAX_HORIZONTAL_CARDS,
     SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
     type PerseusSorterWidgetOptions,
     type SorterVariant,
@@ -42,7 +41,7 @@ const variantOptions = {
 // Timelines with more cards than this stagger them around the legend line, so
 // only a single row lets the author put the legend above or below.
 const maxSingleRowCards = {
-    scale: SORTER_SCALE_MAX_HORIZONTAL_CARDS,
+    scale: getSorterMaxHorizontalCards("scale"),
     timeline: SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
 } satisfies Record<SorterVariant, number>;
 
