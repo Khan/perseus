@@ -2,8 +2,8 @@ import {Dependencies} from "@khanacademy/perseus";
 import {
     generateSorterLegend,
     generateSorterOptions,
+    getSorterMaxHorizontalCards,
     sorterLogic,
-    SORTER_SCALE_MAX_HORIZONTAL_CARDS,
 } from "@khanacademy/perseus-core";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
@@ -103,7 +103,7 @@ describe("sorter-editor", () => {
     describe("layout warning", () => {
         const warningText =
             "A scale Sorter with more than " +
-            `${SORTER_SCALE_MAX_HORIZONTAL_CARDS} options will display ` +
+            `${getSorterMaxHorizontalCards("scale")} options will display ` +
             "vertically, even if the layout is set to horizontal.";
 
         function cards(count: number): string[] {
@@ -113,7 +113,7 @@ describe("sorter-editor", () => {
         it("warns when a horizontal sorter has more cards than the maximum", () => {
             // Arrange
             const options = generateSorterOptions({
-                correct: cards(SORTER_SCALE_MAX_HORIZONTAL_CARDS + 1),
+                correct: cards(getSorterMaxHorizontalCards("scale") + 1),
                 layout: "horizontal",
             });
 
@@ -127,7 +127,7 @@ describe("sorter-editor", () => {
         it("does not warn when a horizontal sorter has exactly the maximum number of cards", () => {
             // Arrange
             const options = generateSorterOptions({
-                correct: cards(SORTER_SCALE_MAX_HORIZONTAL_CARDS),
+                correct: cards(getSorterMaxHorizontalCards("scale")),
                 layout: "horizontal",
             });
 
@@ -171,7 +171,7 @@ describe("sorter-editor", () => {
         it("does not warn when the layout is already vertical", () => {
             // Arrange
             const options = generateSorterOptions({
-                correct: cards(SORTER_SCALE_MAX_HORIZONTAL_CARDS + 1),
+                correct: cards(getSorterMaxHorizontalCards("scale") + 1),
                 layout: "vertical",
             });
 
@@ -746,7 +746,7 @@ describe("sorter-editor", () => {
                     {...generateSorterOptions({
                         layout: "horizontal",
                         correct: Array.from(
-                            {length: SORTER_SCALE_MAX_HORIZONTAL_CARDS + 1},
+                            {length: getSorterMaxHorizontalCards("scale") + 1},
                             (_, i) => `Card ${i}`,
                         ),
                     })}

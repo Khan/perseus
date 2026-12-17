@@ -1,11 +1,11 @@
 import {SpeechRuleEngine} from "@khanacademy/mathjax-renderer";
 import {
     generateSorterOptions,
+    getSorterMaxHorizontalCards,
     generateSorterWidget,
     generateTestPerseusItem,
     generateTestPerseusRenderer,
     SORTER_MAX_CARDS,
-    SORTER_SCALE_MAX_HORIZONTAL_CARDS,
     splitPerseusItem,
 } from "@khanacademy/perseus-core";
 import {scoreQuestion} from "@khanacademy/perseus-score";
@@ -243,7 +243,7 @@ describe("new sorter widget", () => {
         it("keeps a horizontal sorter horizontal at exactly the maximum number of cards", () => {
             // Arrange
             const correct = Array.from(
-                {length: SORTER_SCALE_MAX_HORIZONTAL_CARDS},
+                {length: getSorterMaxHorizontalCards("scale")},
                 (_, index) => `Card ${index}`,
             );
 
@@ -257,7 +257,7 @@ describe("new sorter widget", () => {
         it("lays out a horizontal sorter vertically when it has more cards than the maximum", () => {
             // Arrange
             const correct = Array.from(
-                {length: SORTER_SCALE_MAX_HORIZONTAL_CARDS + 1},
+                {length: getSorterMaxHorizontalCards("scale") + 1},
                 (_, index) => `Card ${index}`,
             );
 
@@ -297,7 +297,7 @@ describe("new sorter widget", () => {
         it("renders a vertical legend bar when a horizontal sorter has more cards than the maximum", () => {
             // Arrange
             const correct = Array.from(
-                {length: SORTER_SCALE_MAX_HORIZONTAL_CARDS + 1},
+                {length: getSorterMaxHorizontalCards("scale") + 1},
                 (_, index) => `Card ${index}`,
             );
 
