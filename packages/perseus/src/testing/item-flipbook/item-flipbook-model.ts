@@ -1,6 +1,6 @@
 import {isFailure} from "@khanacademy/perseus-core";
 
-import {clamp} from "../../widgets/interactive-graphs/math";
+import {clamp} from "../../widgets/interactive-graph/math";
 
 import {item, noItem, parseError} from "./item-flipbook-view-model";
 import {safeParsePerseusItem} from "./safe-parse-perseus-item";

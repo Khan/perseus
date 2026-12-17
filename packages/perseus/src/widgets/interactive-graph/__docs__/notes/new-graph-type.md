@@ -74,7 +74,7 @@ Add a `parsePerseusGraphTypeVectorSum` parser (`object({...})`) and wire it into
 
 ### 2. Define the internal state type
 
-**File:** `packages/perseus/src/widgets/interactive-graphs/types.ts`
+**File:** `packages/perseus/src/widgets/interactive-graph/types.ts`
 
 Add your graph's state interface, extending `InteractiveGraphStateCommon`:
 
@@ -104,7 +104,7 @@ export type InteractiveGraphState =
 
 ### 3. Define actions
 
-**File:** `packages/perseus/src/widgets/interactive-graphs/reducer/interactive-graph-action.ts`
+**File:** `packages/perseus/src/widgets/interactive-graph/reducer/interactive-graph-action.ts`
 
 Add action constants, interfaces, and factory functions:
 
@@ -140,7 +140,7 @@ export const actions = {
 
 ### 4. Handle initialization
 
-**File:** `packages/perseus/src/widgets/interactive-graphs/reducer/initialize-graph-state.ts`
+**File:** `packages/perseus/src/widgets/interactive-graph/reducer/initialize-graph-state.ts`
 
 Add a `case` to the `initializeGraphState` switch (~line 52) to convert the `PerseusGraphType` → `InteractiveGraphState`:
 
@@ -178,7 +178,7 @@ This function is also exported and used by the editor's `StartCoordsSettings` co
 
 ### 5. Handle state transitions in the reducer
 
-**File:** `packages/perseus/src/widgets/interactive-graphs/reducer/interactive-graph-reducer.ts`
+**File:** `packages/perseus/src/widgets/interactive-graph/reducer/interactive-graph-reducer.ts`
 
 Add handling for your new action in the main switch statement (~line 101). You can either add a new `case` at the top level or extend an existing one if your action type is shared (e.g., `MOVE_POINT`):
 
@@ -219,7 +219,7 @@ Other utility functions available in the reducer file:
 
 ### 6. Convert state back to gradable graph
 
-**File:** `packages/perseus/src/widgets/interactive-graphs/reducer/interactive-graph-state.ts`
+**File:** `packages/perseus/src/widgets/interactive-graph/reducer/interactive-graph-state.ts`
 
 Add a branch to `getGradableGraph()` (~line 4) so that internal state is serialized back to the `PerseusGraphType` format when the user submits:
 
@@ -236,7 +236,7 @@ Make sure this is added before the final `throw` at the bottom of the function.
 
 Map state to interactive graph data
 
-File: `packages/perseus/src/widgets/interactive-graphs/mafs-state-to-interactive-graph.ts`
+File: `packages/perseus/src/widgets/interactive-graph/mafs-state-to-interactive-graph.ts`
 
 Add a case to `mafsStateToInteractiveGraph()` so the internal reducer state can be serialized back to the `PerseusGraphType` format. This is used by `getUserInput()`:
 
@@ -256,7 +256,7 @@ Note: This is distinct from `getGradableGraph()` in Step 6. Both convert state �
 
 ### 7. Implement the graph component
 
-**File:** `packages/perseus/src/widgets/interactive-graphs/graphs/vector-sum.tsx` (new file)
+**File:** `packages/perseus/src/widgets/interactive-graph/graphs/vector-sum.tsx` (new file)
 
 Create the render function and component. The pattern used by every existing graph type:
 
@@ -354,7 +354,7 @@ Reusable components available in `graphs/components/`:
 
 ### 8. Register the render function in MafsGraph
 
-**File:** `packages/perseus/src/widgets/interactive-graphs/mafs-graph.tsx`
+**File:** `packages/perseus/src/widgets/interactive-graph/mafs-graph.tsx`
 
 Import your render function at the top:
 
@@ -373,7 +373,7 @@ The `default` branch of this switch uses `UnreachableCaseError`, so TypeScript w
 
 Register the equation string
 
-File: `packages/perseus/src/widgets/interactive-graphs/get-equation-string.ts`
+File: `packages/perseus/src/widgets/interactive-graph/get-equation-string.ts`
 
 `getEquationString()` is a **module-level free function** here (the `getEquationString` static
 on `InteractiveGraph` in `interactive-graph.tsx` just delegates to it). Add a `case` to its
@@ -554,7 +554,7 @@ Both functions have `UnreachableCaseError` on the default branch, so TypeScript 
 |------|------|-------|
 | Public data type | `perseus-core/src/data-schema.ts` | Add `PerseusGraphTypeXxx` and add to `PerseusGraphType` union |
 | Parser branch | `perseus-core/src/parse-perseus-json/perseus-parsers/interactive-graph-widget.ts` | Add `parsePerseusGraphTypeXxx` and a `.withBranch("xxx", …)` |
-| Internal state type | `interactive-graphs/types.ts` | Add `XxxGraphState`, add to `InteractiveGraphState` union |
+| Internal state type | `interactive-graph/types.ts` | Add `XxxGraphState`, add to `InteractiveGraphState` union |
 | Actions | `reducer/interactive-graph-action.ts` | Add constants, interfaces, factory fns, and entry in `actions` |
 | State initialization | `reducer/initialize-graph-state.ts` | Add `case` in `initializeGraphState`, implement `getXxxCoords()` |
 | Reducer transitions | `reducer/interactive-graph-reducer.ts` | Add `case` in main switch, implement `doXxx()` functions |
@@ -562,7 +562,7 @@ Both functions have `UnreachableCaseError` on the default branch, so TypeScript 
 | Graph component | `graphs/xxx.tsx` (new file) | Implement `renderXxxGraph()` and graph React component |
 | SR description | `graphs/strings/xxx.ts` (new file) | Implement `describeXxxGraph(state, i18n)` |
 | Render dispatch | `mafs-graph.tsx` | Import and add `case` in `renderGraphElements()` switch |
-| Equation string | `interactive-graphs/get-equation-string.ts` | Add `case` in `getEquationString()` + a `getXxxEquationString()` free function |
+| Equation string | `interactive-graph/get-equation-string.ts` | Add `case` in `getEquationString()` + a `getXxxEquationString()` free function |
 | Scoring | `perseus-score/.../sub-scorers/score-xxx.ts` (new file) | Implement `scoreXxx()`; wire an `else if` branch into `score-interactive-graph.ts` |
 | Editor selector | `interactive-graph-editor/components/graph-type-selector.tsx` | Add a key to the `TypedSingleSelect` `options` object |
 | Editor start coords | `interactive-graph-editor/start-coords/start-coords-settings.tsx` | Add `case` in switch |
