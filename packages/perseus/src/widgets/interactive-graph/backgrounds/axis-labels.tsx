@@ -1,7 +1,6 @@
 import React from "react";
 
-import {getDependencies} from "../../../dependencies";
-import {replaceOutsideTeX} from "../../../util/math-only-parser";
+import GraphLabelText from "../graph-label-text";
 import {X, Y} from "../math";
 import useGraphConfig from "../reducer/use-graph-config";
 
@@ -25,8 +24,6 @@ export default function AxisLabels({
     // Get the transform for the labels
     const {xLabelTransform, yLabelTransform} = getLabelTransform(labelLocation);
 
-    const {TeX} = getDependencies();
-
     return (
         <>
             <span
@@ -47,7 +44,7 @@ export default function AxisLabels({
                     transform: xLabelTransform,
                 }}
             >
-                <TeX>{replaceOutsideTeX(xAxisLabelText)}</TeX>
+                <GraphLabelText labelText={xAxisLabelText} />
             </span>
             <span
                 // Reading the axis labels by themselves is mostly unhelpful
@@ -67,7 +64,7 @@ export default function AxisLabels({
                     transform: yLabelTransform,
                 }}
             >
-                <TeX>{replaceOutsideTeX(yAxisLabelText)}</TeX>
+                <GraphLabelText labelText={yAxisLabelText} />
             </span>
         </>
     );
