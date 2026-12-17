@@ -22,6 +22,16 @@ export function TimelineAnswerZone(props: {
     const labelSide: SorterLegendPosition = isStaggered
         ? "below"
         : legend.position;
+
+    // grid column tracks for the CSS grid
+    // one per blank for single line layout
+    // n+1 for staggered (dual line layout):
+    // [   A   ]       [   C   ]
+    //     |               |
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    //             |
+    //         [   B   ]
+    // |  1  |  2  |  3  |  4  |
     const tracks = isStaggered ? blanks.length + 1 : blanks.length;
 
     function getBlankSide(index: number): SorterLegendPosition {
