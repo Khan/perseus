@@ -1,6 +1,5 @@
 import {
     getSorterMaxHorizontalCards,
-    SORTER_SCALE_MAX_HORIZONTAL_CARDS,
     SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
 } from "@khanacademy/perseus-core";
 
@@ -12,9 +11,6 @@ export const TIMELINE_MIN_BLANK_WIDTH = 112;
 export const TIMELINE_GAP = 16;
 
 export function getSingleRowMinWidth(count: number): number {
-    if (count > SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS) {
-        return Infinity;
-    }
     return count * TIMELINE_MIN_BLANK_WIDTH + (count - 1) * TIMELINE_GAP;
 }
 
@@ -34,7 +30,7 @@ export function getScaleLayout({
 }): SorterLayout {
     if (
         layout === "vertical" ||
-        count > SORTER_SCALE_MAX_HORIZONTAL_CARDS ||
+        count > getSorterMaxHorizontalCards("scale") ||
         isNarrow
     ) {
         return "vertical";

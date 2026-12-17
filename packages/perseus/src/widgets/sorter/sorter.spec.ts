@@ -8,6 +8,7 @@ import {
     twoCardVerticalQuestion,
 } from "./sorter.testdata";
 
+import type {SorterLayout} from "./sorter-layout";
 import type {Locator, Page} from "@playwright/test";
 
 const BLANKS = '[data-blank="true"]';
@@ -28,18 +29,13 @@ async function center(locator: Locator): Promise<{x: number; y: number}> {
     return {x: x + width / 2, y: y + height / 2};
 }
 
-async function setSorterWidth(page: Page, width: number): Promise<void> {
-    const sorter = page
-        .getByRole("list", {name: "Choices"})
-        .locator("xpath=../..");
-    await sorter.evaluate((element, px) => {
+async function setWidth(locator: Locator, width: number): Promise<void> {
+    await locator.evaluate((element, px) => {
         element.style.inlineSize = `${px}px`;
     }, width);
 }
 
-async function getTimelineLayout(
-    page: Page,
-): Promise<"single-row" | "staggered" | "vertical"> {
+async function getTimelineLayout(page: Page): Promise<SorterLayout> {
     const orientation = await page
         .getByTestId("legend-bar")
         .getAttribute("data-orientation");
@@ -168,9 +164,12 @@ test.describe("Sorter widget (timeline)", () => {
                 mount,
                 page,
             }) => {
-                await renderQuestion(mount, generateTimelineQuestion(count));
+                const {component} = await renderQuestion(
+                    mount,
+                    generateTimelineQuestion(count),
+                );
 
-                await setSorterWidth(page, width);
+                await setWidth(component, width);
 
                 await expect.poll(() => getTimelineLayout(page)).toBe(expected);
             });
