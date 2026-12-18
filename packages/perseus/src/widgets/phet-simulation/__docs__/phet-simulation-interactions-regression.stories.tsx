@@ -34,11 +34,13 @@ const simArgs = {
 // fullscreen" mode (there's no Fullscreen API in the mobile app webview) —
 // the only state where the close button and fullscreen container render.
 // Requires a successful sim load, so this depends on a real fetch to
-// phet.colorado.edu succeeding.
+// phet.colorado.edu succeeding. That makes it too flaky to snapshot, so
+// Chromatic skips it.
 export const MobileAppFullscreen: Story = {
     decorators: [phetSimulationRendererDecorator],
     parameters: {
         apiOptions: {isMobileApp: true},
+        chromatic: {disableSnapshot: true},
     },
     args: simArgs,
     play: async ({canvas, userEvent}) => {

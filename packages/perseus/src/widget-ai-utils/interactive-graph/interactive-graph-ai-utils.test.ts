@@ -12,7 +12,7 @@ import {
     rayQuestion,
     segmentQuestion,
     sinusoidQuestion,
-} from "../../widgets/interactive-graphs/interactive-graph.testdata";
+} from "../../widgets/interactive-graph/interactive-graph.testdata";
 
 import {getPromptJSON} from "./interactive-graph-ai-utils";
 
