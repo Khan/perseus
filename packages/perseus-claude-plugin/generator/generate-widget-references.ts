@@ -12,9 +12,10 @@ import {parseArgs} from "node:util";
 import ts from "typescript";
 
 import {generateCoreReference} from "./core-reference";
-import {DATA_SCHEMA_PATH} from "./data-schema-path";
 import {indexDeclarations} from "./declaration-index";
 import {checkEveryNameResolves} from "./reach";
+import {DATA_SCHEMA_PATH} from "./schema-paths";
+import {readUserInputSources, readWidgetUserInputs} from "./user-input-types";
 import {GUIDE_FILE_NAME, readWidgetGuide, WIDGETS_DIR} from "./widget-guides";
 import {generateWidgetReferences} from "./widget-references";
 
@@ -41,7 +42,11 @@ fs.writeFileSync(
     generateCoreReference(sourceFile),
 );
 
-for (const [widgetType, reference] of generateWidgetReferences(sourceFile)) {
+const userInputs = readWidgetUserInputs(readUserInputSources(sourceFile));
+for (const [widgetType, reference] of generateWidgetReferences(
+    sourceFile,
+    userInputs,
+)) {
     const widgetDir = path.join(outputDir, widgetType);
     fs.mkdirSync(widgetDir, {recursive: true});
     fs.writeFileSync(path.join(widgetDir, "index.ts"), reference);

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import ts from "typescript";
 
 import {generateCoreReference} from "./core-reference";
-import {DATA_SCHEMA_PATH} from "./data-schema-path";
+import {DATA_SCHEMA_PATH} from "./schema-paths";
 import {typeErrors} from "./testing/type-errors";
 
 /**
@@ -71,8 +71,8 @@ describe("generateCoreReference", () => {
 
         // Assert
         expect(result).toMatchInlineSnapshot(`
-          "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not
-          // edit.
+          "// Generated from data-schema.ts and validation.types.ts in
+          // @khanacademy/perseus-core. Do not edit.
 
           /**
            * A map of widget IDs to widget options. Each ID is a widget type and a
@@ -108,6 +108,20 @@ describe("generateCoreReference", () => {
           export type WidgetOptions<Type extends string, Options> = {
               type: Type;
               options: Options;
+          };
+
+          /**
+           * What the learner has entered into one widget. Its shape depends on the
+           * widget's type; see the user input type in the reference for that widget.
+           * A widget that takes no input has no user input.
+           */
+          export type UserInput = unknown;
+
+          /**
+           * A map of widget IDs, such as \`radio 1\`, to each widget's user input.
+           */
+          export type UserInputMap = {
+              [widgetId: string]: UserInput;
           };
           "
         `);
