@@ -16,7 +16,12 @@ import {useDependencies} from "../../dependencies";
 import {getPromptJSON as _getPromptJSON} from "../../widget-ai-utils/sorter/sorter-ai-utils";
 
 import {ScaleAnswerZone} from "./scale/scale-answer-zone";
-import {getSorterLayout} from "./sorter-layout";
+import {
+    getScaleLayout,
+    getSingleRowMinWidth,
+    getStaggeredMinWidth,
+    getTimelineLayout,
+} from "./sorter-layout";
 import styles from "./sorter.module.css";
 import {TimelineAnswerZone} from "./timeline/timeline-answer-zone";
 import {useIsNarrow} from "./use-is-narrow";
@@ -81,15 +86,27 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
     });
 
     const sorterRef = useRef<HTMLDivElement>(null);
+    const count = options.correct.length;
     const isNarrow = useIsNarrow(sorterRef, NARROW_SORTER_WIDTH);
+    const isNarrowerThanSingleRow = useIsNarrow(
+        sorterRef,
+        getSingleRowMinWidth(count),
+    );
+    const isNarrowerThanStaggered = useIsNarrow(
+        sorterRef,
+        getStaggeredMinWidth(count),
+    );
 
     const blankIds = options.correct.map((_, index) => getBlankId(index));
-    const layout = getSorterLayout({
-        variant: options.variant,
-        layout: options.layout,
-        count: options.correct.length,
-        isNarrow,
-    });
+    const layout =
+        options.variant === "timeline"
+            ? getTimelineLayout({
+                  layout: options.layout,
+                  count,
+                  fitsSingleRow: !isNarrowerThanSingleRow,
+                  fitsStaggered: !isNarrowerThanStaggered,
+              })
+            : getScaleLayout({layout: options.layout, count, isNarrow});
 
     const tileIds = bankOrder.map((_, index) => getTileId(index));
 
