@@ -3,19 +3,29 @@ import {scoreQuestion} from "@khanacademy/perseus-score";
 
 import renderQuestion from "../../testing/playwright/render-question";
 
-import {twoCardVerticalQuestion} from "./sorter.testdata";
+import {
+    generateTimelineQuestion,
+    twoCardVerticalQuestion,
+} from "./sorter.testdata";
 
 import type {Locator} from "@playwright/test";
 
 const BLANKS = '[data-blank="true"]';
 const BANK_TILES = "ul li";
 
-async function center(locator: Locator): Promise<{x: number; y: number}> {
-    const box = await locator.boundingBox();
-    if (!box) {
+async function box(
+    locator: Locator,
+): Promise<{x: number; y: number; width: number; height: number}> {
+    const result = await locator.boundingBox();
+    if (!result) {
         throw new Error(`${locator} is not visible`);
     }
-    return {x: box.x + box.width / 2, y: box.y + box.height / 2};
+    return result;
+}
+
+async function center(locator: Locator): Promise<{x: number; y: number}> {
+    const {x, y, width, height} = await box(locator);
+    return {x: x + width / 2, y: y + height / 2};
 }
 
 // dnd-kit marks the tile being dragged with this attribute.
@@ -95,5 +105,30 @@ test.describe("Sorter widget (drag-and-drop)", () => {
             "en",
         );
         expect(score).toHaveBeenAnsweredCorrectly();
+    });
+});
+
+test.describe("Sorter widget (timeline)", () => {
+    test.use({viewport: {width: 1024, height: 768}});
+
+    test("staggers odd blanks above the line and even blanks below it", async ({
+        mount,
+        page,
+    }) => {
+        await renderQuestion(mount, generateTimelineQuestion(5));
+        const blanks = page
+            .getByRole("list", {name: /^Stages/})
+            .locator(BLANKS);
+        await expect(blanks).toHaveCount(5);
+
+        const line = await box(page.getByTestId("legend-bar"));
+        for (const index of [0, 2, 4]) {
+            const blank = await box(blanks.nth(index));
+            expect(blank.y + blank.height).toBeLessThanOrEqual(line.y);
+        }
+        for (const index of [1, 3]) {
+            const blank = await box(blanks.nth(index));
+            expect(blank.y).toBeGreaterThanOrEqual(line.y + line.height);
+        }
     });
 });

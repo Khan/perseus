@@ -96,6 +96,14 @@ export const TimelineLegendAbove: Story = {
     },
 };
 
+export const TimelineStaggered: Story = {
+    args: {
+        item: generateTestPerseusItem({
+            question: generateTimelineQuestion(7),
+        }),
+    },
+};
+
 type LegendStoryArgs = SorterLegend & {layout: "horizontal" | "vertical"};
 
 function generateItemWithLegend(args: LegendStoryArgs): PerseusItem {

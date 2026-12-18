@@ -1,8 +1,11 @@
-import {getSorterMaxHorizontalCards} from "@khanacademy/perseus-core";
+import {
+    getSorterMaxHorizontalCards,
+    SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
+} from "@khanacademy/perseus-core";
 
 import type {PerseusSorterWidgetOptions} from "@khanacademy/perseus-core";
 
-export type SorterLayout = "single-row" | "vertical";
+export type SorterLayout = "single-row" | "staggered" | "vertical";
 
 export function getSorterLayout({
     variant,
@@ -21,6 +24,12 @@ export function getSorterLayout({
         isNarrow
     ) {
         return "vertical";
+    }
+    if (
+        variant === "timeline" &&
+        count > SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS
+    ) {
+        return "staggered";
     }
     return "single-row";
 }
