@@ -3,8 +3,9 @@ import fs from "node:fs";
 import ts from "typescript";
 
 import {generateCoreReference} from "./core-reference";
-import {DATA_SCHEMA_PATH} from "./data-schema-path";
+import {DATA_SCHEMA_PATH} from "./schema-paths";
 import {typeErrors} from "./testing/type-errors";
+import {readUserInputSources, readWidgetUserInputs} from "./user-input-types";
 import {generateWidgetReferences} from "./widget-references";
 
 function parse(text: string): ts.SourceFile {
@@ -43,13 +44,13 @@ describe("generateWidgetReferences", () => {
         ].join("\n");
 
         // Act
-        const result = generateWidgetReferences(parse(schema));
+        const result = generateWidgetReferences(parse(schema), new Map());
 
         // Assert
         expect(Object.fromEntries(result)).toMatchInlineSnapshot(`
           {
-            "number-line": "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not
-          // edit.
+            "number-line": "// Generated from data-schema.ts and validation.types.ts in
+          // @khanacademy/perseus-core. Do not edit.
           //
           // Widget type: \`number-line\`
           // Options type: \`NumberLineOptions\`
@@ -61,8 +62,8 @@ describe("generateWidgetReferences", () => {
               ticks: Tick[];
           };
           ",
-            "radio": "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not
-          // edit.
+            "radio": "// Generated from data-schema.ts and validation.types.ts in
+          // @khanacademy/perseus-core. Do not edit.
           //
           // Widget type: \`radio\`
           // Options type: \`RadioOptions\`
@@ -97,13 +98,13 @@ describe("generateWidgetReferences", () => {
         ].join("\n");
 
         // Act
-        const result = generateWidgetReferences(parse(schema));
+        const result = generateWidgetReferences(parse(schema), new Map());
 
         // Assert
         expect(result.get("explanation")).toBe(
             [
-                "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not",
-                "// edit.",
+                "// Generated from data-schema.ts and validation.types.ts in",
+                "// @khanacademy/perseus-core. Do not edit.",
                 "//",
                 "// Widget type: `explanation`",
                 "// Options type: `ExplanationOptions`",
@@ -119,13 +120,93 @@ describe("generateWidgetReferences", () => {
         );
     });
 
+    it("adds the widget's user input type after its options types", () => {
+        // Arrange
+        const schema = [
+            "interface PerseusWidgetTypes {",
+            "    dropdown: DropdownWidget;",
+            "}",
+            'type DropdownWidget = WidgetOptions<"dropdown", DropdownOptions>;',
+            "type Choice = string;",
+            "type DropdownOptions = {choices: string[]};",
+            "type PerseusRenderer = {content: string};",
+        ].join("\n");
+        const userInputs = new Map([
+            [
+                "dropdown",
+                {
+                    typeName: "DropdownUserInput",
+                    schemaNames: ["Choice"],
+                    coreNames: ["UserInputMap"],
+                    declarations: ["type DropdownUserInput = {value: Choice};"],
+                },
+            ],
+        ]);
+
+        // Act
+        const result = generateWidgetReferences(parse(schema), userInputs);
+
+        // Assert
+        expect(result.get("dropdown")).toBe(
+            [
+                "// Generated from data-schema.ts and validation.types.ts in",
+                "// @khanacademy/perseus-core. Do not edit.",
+                "//",
+                "// Widget type: `dropdown`",
+                "// Options type: `DropdownOptions`",
+                "// User input type: `DropdownUserInput`",
+                "",
+                'import type {UserInputMap} from "../index";',
+                "",
+                "type Choice = string;",
+                "",
+                "type DropdownOptions = {choices: string[]};",
+                "",
+                "type DropdownUserInput = {value: Choice};",
+                "",
+            ].join("\n"),
+        );
+    });
+
+    it("throws on a user input for a widget type the schema doesn't have", () => {
+        // Arrange
+        const schema = "interface PerseusWidgetTypes {}";
+        const userInputs = new Map([
+            [
+                "radio",
+                {
+                    typeName: "RadioUserInput",
+                    schemaNames: [],
+                    coreNames: [],
+                    declarations: [],
+                },
+            ],
+        ]);
+
+        // Act
+        const underTest = () =>
+            generateWidgetReferences(parse(schema), userInputs);
+
+        // Assert
+        expect(underTest).toThrow(
+            '"radio" has a user input type but isn\'t a widget type in ' +
+                "schema.ts",
+        );
+    });
+
     it("emits references that each type-check beside the core reference, from the real schema", () => {
         // Arrange
         const sourceFile = realSchema();
         const files: Record<string, string> = {
             "/schema/index.ts": generateCoreReference(sourceFile),
         };
-        for (const [type, source] of generateWidgetReferences(sourceFile)) {
+        const userInputs = readWidgetUserInputs(
+            readUserInputSources(sourceFile),
+        );
+        for (const [type, source] of generateWidgetReferences(
+            sourceFile,
+            userInputs,
+        )) {
             files[`/schema/${type}/index.ts`] = source;
         }
 

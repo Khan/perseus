@@ -36,7 +36,7 @@ export function readWidgetTypes(
     }
 
     return widgetTypes.members.map((member) => {
-        const alias = aliasOf(member);
+        const alias = registryEntry(member);
         if (alias == null) {
             throw new Error(
                 `${location(sourceFile, member)}: a widget entry must look ` +
@@ -56,10 +56,12 @@ export function readWidgetTypes(
 }
 
 /**
- * The widget type and alias name of a `<type>: <Alias>` member, or null when
- * the member has another shape.
+ * The key and type name of a `<type>: <Name>` member of a registry interface
+ * that is keyed by widget type, or null when the member has another shape.
  */
-function aliasOf(member: ts.TypeElement): {type: string; name: string} | null {
+export function registryEntry(
+    member: ts.TypeElement,
+): {type: string; name: string} | null {
     if (
         !ts.isPropertySignature(member) ||
         !(ts.isIdentifier(member.name) || ts.isStringLiteral(member.name)) ||

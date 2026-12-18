@@ -38,6 +38,9 @@ and what they refer to. Read it before writing the structure of an item.
 - Never invent widget fields. The type of a widget's `options` is in
   `schema/<widget-type>/index.ts` in this skill's folder, for example
   `schema/radio/index.ts`. Read it before writing a widget of that type.
+- The same file holds the widget's user input type, when it takes input: the
+  shape of a learner's answer to that widget. The comment at the top of the
+  file names both types.
 - Beside it, `schema/<widget-type>/authoring.md` says when to use the widget,
   how its answer is scored and which mistakes to avoid. Read it too.
 - Every scored widget has a correct answer: no empty `answers`, no radio

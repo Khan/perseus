@@ -1,6 +1,10 @@
 import ts from "typescript";
 
-import {indexDeclarations, statementsDeclaring} from "./declaration-index";
+import {
+    indexDeclarations,
+    indexDeclarationsAndImports,
+    statementsDeclaring,
+} from "./declaration-index";
 
 function parse(text: string): ts.SourceFile {
     return ts.createSourceFile("data-schema.ts", text, ts.ScriptTarget.Latest);
@@ -104,6 +108,66 @@ describe("indexDeclarations", () => {
             "data-schema.ts:1: destructuring declarations aren't supported",
         );
     });
+});
+
+describe("indexDeclarationsAndImports", () => {
+    it("lists each imported name with the specifier it comes from", () => {
+        // Arrange
+        const sourceFile = parse(
+            [
+                'import type {A, B} from "./data-schema";',
+                'import {C} from "./types";',
+                "type D = A | B | C;",
+            ].join("\n"),
+        );
+
+        // Act
+        const result = indexDeclarationsAndImports(sourceFile);
+
+        // Assert
+        expect(result.imports).toEqual([
+            {name: "A", specifier: "./data-schema"},
+            {name: "B", specifier: "./data-schema"},
+            {name: "C", specifier: "./types"},
+        ]);
+        expect([...result.declarations.keys()]).toEqual(["D"]);
+    });
+
+    it.each([
+        ["a renamed import", 'import {A as B} from "./x";'],
+        ["a default import", 'import A from "./x";'],
+        ["a namespace import", 'import * as A from "./x";'],
+        ["an import for side effects", 'import "./x";'],
+    ])("throws on %s", (_, statement) => {
+        // Arrange
+        const sourceFile = parse(`type Z = string;\n${statement}`);
+
+        // Act
+        const underTest = () => indexDeclarationsAndImports(sourceFile);
+
+        // Assert
+        expect(underTest).toThrow(
+            "data-schema.ts:2: an import must look like " +
+                '`import {A, B} from "./x"`, with no renamed names',
+        );
+    });
+
+    it.each([['export {A} from "./x";'], ['type B = import("./x").A;']])(
+        "throws on a re-export or an inline import: %s",
+        (statement) => {
+            // Arrange
+            const sourceFile = parse(`type Z = string;\n${statement}`);
+
+            // Act
+            const underTest = () => indexDeclarationsAndImports(sourceFile);
+
+            // Assert
+            expect(underTest).toThrow(
+                "data-schema.ts:2: data-schema.ts must not re-export anything " +
+                    "or import a type inline",
+            );
+        },
+    );
 });
 
 describe("statementsDeclaring", () => {

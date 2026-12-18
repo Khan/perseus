@@ -17,6 +17,14 @@ export type IndexedDeclaration =
 export type DeclarationIndex = ReadonlyMap<string, IndexedDeclaration>;
 
 /**
+ * A name a file imports, as in `import type {<name>} from "<specifier>"`.
+ */
+export type NamedImport = {
+    name: string;
+    specifier: string;
+};
+
+/**
  * Indexes the top-level declarations of a file that must stand alone, such as
  * `data-schema.ts`.
  *
@@ -26,19 +34,45 @@ export type DeclarationIndex = ReadonlyMap<string, IndexedDeclaration>;
  * definitions only, with no behavior.
  */
 export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
-    const index = new Map<string, IndexedDeclaration>();
+    return index(sourceFile, false).declarations;
+}
+
+/**
+ * Indexes the top-level declarations of a file that imports names from other
+ * files, such as `validation.types.ts`, and lists those imports.
+ *
+ * Throws as `indexDeclarations` does, except that it accepts imports of the
+ * form `import {A, B} from "./x"`. It throws on a default import, a namespace
+ * import and a renamed import (`A as B`).
+ */
+export function indexDeclarationsAndImports(sourceFile: ts.SourceFile): {
+    declarations: DeclarationIndex;
+    imports: NamedImport[];
+} {
+    return index(sourceFile, true);
+}
+
+function index(
+    sourceFile: ts.SourceFile,
+    allowNamedImports: boolean,
+): {declarations: DeclarationIndex; imports: NamedImport[]} {
+    const declarations = new Map<string, IndexedDeclaration>();
+    const imports: NamedImport[] = [];
 
     function add(name: string, statement: IndexedDeclaration) {
-        if (index.has(name)) {
+        if (declarations.has(name)) {
             throw new Error(
                 `${location(sourceFile, statement)}: "${name}" is already ` +
                     "declared",
             );
         }
-        index.set(name, statement);
+        declarations.set(name, statement);
     }
 
     function rejectImports(node: ts.Node) {
+        if (allowNamedImports && ts.isImportDeclaration(node)) {
+            return;
+        }
         if (
             ts.isImportDeclaration(node) ||
             ts.isImportEqualsDeclaration(node) ||
@@ -47,8 +81,10 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
         ) {
             throw new Error(
                 `${location(sourceFile, node)}: ` +
-                    `${baseName(sourceFile)} must not import or re-export ` +
-                    "anything",
+                    `${baseName(sourceFile)} must not ` +
+                    (allowNamedImports
+                        ? "re-export anything or import a type inline"
+                        : "import or re-export anything"),
             );
         }
         ts.forEachChild(node, rejectImports);
@@ -56,7 +92,9 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
     rejectImports(sourceFile);
 
     for (const statement of sourceFile.statements) {
-        if (
+        if (ts.isImportDeclaration(statement)) {
+            imports.push(...namedImports(sourceFile, statement));
+        } else if (
             ts.isTypeAliasDeclaration(statement) ||
             ts.isInterfaceDeclaration(statement)
         ) {
@@ -83,7 +121,35 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
         }
     }
 
-    return index;
+    return {declarations, imports};
+}
+
+/**
+ * The names an `import {A, B} from "./x"` statement imports. Throws on any
+ * other form of import.
+ */
+function namedImports(
+    sourceFile: ts.SourceFile,
+    statement: ts.ImportDeclaration,
+): NamedImport[] {
+    const bindings = statement.importClause?.namedBindings;
+    if (
+        statement.importClause?.name != null ||
+        bindings == null ||
+        !ts.isNamedImports(bindings) ||
+        !ts.isStringLiteral(statement.moduleSpecifier) ||
+        bindings.elements.some((element) => element.propertyName != null)
+    ) {
+        throw new Error(
+            `${location(sourceFile, statement)}: an import must look like ` +
+                '`import {A, B} from "./x"`, with no renamed names',
+        );
+    }
+    const specifier = statement.moduleSpecifier.text;
+    return bindings.elements.map((element) => ({
+        name: element.name.text,
+        specifier,
+    }));
 }
 
 /**
