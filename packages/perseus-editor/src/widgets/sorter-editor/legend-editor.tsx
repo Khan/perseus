@@ -1,5 +1,5 @@
 import {
-    SORTER_SCALE_MAX_HORIZONTAL_CARDS,
+    getSorterMaxHorizontalCards,
     SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
     type SorterLegend,
     type SorterLegendCap,
@@ -93,7 +93,7 @@ function LegendEditor({legend, variant, isPositionFixed, onChange}: Props) {
                             <p>
                                 Position only applies to sorters that display in
                                 one horizontal row: horizontal scales with up to{" "}
-                                {SORTER_SCALE_MAX_HORIZONTAL_CARDS} cards and
+                                {getSorterMaxHorizontalCards("scale")} cards and
                                 horizontal timelines with up to{" "}
                                 {SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS} cards.
                             </p>
