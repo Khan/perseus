@@ -14,10 +14,15 @@ import type {
 
 export function TimelineAnswerZone(props: {
     legend: SorterLegend;
-    layout: Exclude<SorterLayout, "vertical">;
+    layout: SorterLayout;
     blanks: React.ReactElement[];
 }) {
     const {legend, layout, blanks} = props;
+
+    if (layout === "vertical") {
+        return <VerticalTimeline legend={legend} blanks={blanks} />;
+    }
+
     const isStaggered = layout === "staggered";
     const labelSide: SorterLegendPosition = isStaggered
         ? "below"
@@ -80,6 +85,39 @@ export function TimelineAnswerZone(props: {
             {labelSide === "below" && (
                 <TimelineLabels legend={legend} side={labelSide} />
             )}
+        </div>
+    );
+}
+
+function VerticalTimeline(props: {
+    legend: SorterLegend;
+    blanks: React.ReactElement[];
+}) {
+    const {legend, blanks} = props;
+
+    return (
+        <div className={styles.vertical}>
+            <LegendBar
+                orientation="vertical"
+                startCap={legend.startCap}
+                endCap={legend.endCap}
+            />
+            <div className={styles.verticalColumn}>
+                {legend.startLabel && (
+                    <LegendLabel content={legend.startLabel} />
+                )}
+                <ol
+                    aria-label={legend.ariaLabel}
+                    className={styles.verticalList}
+                >
+                    {blanks.map((blank) => (
+                        <li key={blank.key} className={styles.item}>
+                            {blank}
+                        </li>
+                    ))}
+                </ol>
+                {legend.endLabel && <LegendLabel content={legend.endLabel} />}
+            </div>
         </div>
     );
 }

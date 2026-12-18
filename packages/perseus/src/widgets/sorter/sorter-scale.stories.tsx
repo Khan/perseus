@@ -11,7 +11,6 @@ import {articleDecorator} from "../__testutils__/story-decorators";
 
 import {
     basicQuestion,
-    generateTimelineQuestion,
     longTextWithTeX,
     simpleTexQuestion,
     texQuestion,
@@ -26,14 +25,16 @@ type StoryArgs = {
 };
 
 const meta = {
-    title: "Widgets/Sorter/Drag and Drop",
+    title: "Widgets/Sorter/Drag and Drop/Scale",
     component: ServerItemRendererWithDebugUI,
     tags: ["!autodocs"],
     parameters: {
         docs: {
             description: {
                 component:
-                    "The drag-and-drop Sorter. Learners drag each card from the choice bank into a blank, or move it with the card's actions menu.",
+                    "The drag-and-drop Sorter's scale variant. Learners drag " +
+                    "each card from the choice bank into a blank, or move " +
+                    "it with the card's actions menu.",
             },
         },
     },
@@ -73,34 +74,6 @@ export const SimpleTexInArticle: Story = {
     decorators: [articleDecorator],
     args: {
         item: generateTestPerseusItem({question: simpleTexQuestion}),
-    },
-};
-
-export const TimelineLegendBelow: Story = {
-    args: {
-        item: generateTestPerseusItem({
-            question: generateTimelineQuestion(4, {
-                legend: {position: "below"},
-            }),
-        }),
-    },
-};
-
-export const TimelineLegendAbove: Story = {
-    args: {
-        item: generateTestPerseusItem({
-            question: generateTimelineQuestion(4, {
-                legend: {position: "above"},
-            }),
-        }),
-    },
-};
-
-export const TimelineStaggered: Story = {
-    args: {
-        item: generateTestPerseusItem({
-            question: generateTimelineQuestion(7),
-        }),
     },
 };
 
