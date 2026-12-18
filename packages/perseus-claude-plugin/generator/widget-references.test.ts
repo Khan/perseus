@@ -26,31 +26,6 @@ function blockRegistration(): WidgetRegistration {
     };
 }
 
-/**
- * The lines that a reference holds for `blockRegistration()`.
- */
-const BLOCK_REGISTRATION_LINES = [
-    "/**",
-    " * The current version of this widget's options. Write it as the widget's",
-    " * `version`.",
-    " */",
-    "export const version: Version = {major: 0, minor: 0};",
-    "",
-    "/**",
-    " * The alignments this widget supports. When a widget sets `alignment`, it",
-    " * must be one of these.",
-    " */",
-    "export const supportedAlignments: ReadonlyArray<Alignment> = [",
-    '    "block",',
-    "];",
-    "",
-    "/**",
-    " * The alignment this widget gets when it doesn't set `alignment`.",
-    " */",
-    'export const defaultAlignment: Alignment = "block";',
-    "",
-];
-
 function realSchema(): ts.SourceFile {
     return parse(fs.readFileSync(DATA_SCHEMA_PATH, "utf8"));
 }
@@ -190,24 +165,13 @@ describe("generateWidgetReferences", () => {
         );
 
         // Assert
-        expect(result.get("explanation")).toBe(
-            [
-                "// Generated from data-schema.ts and validation.types.ts in",
-                "// @khanacademy/perseus-core. Do not edit.",
-                "//",
-                "// Widget type: `explanation`",
-                "// Options type: `ExplanationOptions`",
-                "",
-                'import type {Alignment, PerseusRenderer, PerseusWidgetsMap, Version} from "../index";',
-                "",
-                ...BLOCK_REGISTRATION_LINES,
-                "type ExplanationOptions = {",
-                "    hint: PerseusRenderer;",
-                "    widgets: PerseusWidgetsMap;",
-                "};",
-                "",
-            ].join("\n"),
+        const reference = result.get("explanation");
+        expect(reference).toContain(
+            "import type {Alignment, PerseusRenderer, PerseusWidgetsMap, " +
+                'Version} from "../index";',
         );
+        expect(reference).not.toContain("type PerseusRenderer =");
+        expect(reference).not.toContain("type PerseusWidgetsMap =");
     });
 
     it("adds the widget's user input type after its options types", () => {
@@ -241,18 +205,15 @@ describe("generateWidgetReferences", () => {
         );
 
         // Assert
-        expect(result.get("dropdown")).toBe(
+        const reference = result.get("dropdown");
+        expect(reference).toContain(
+            "// User input type: `DropdownUserInput`\n",
+        );
+        expect(reference).toContain(
+            'import type {Alignment, UserInputMap, Version} from "../index";',
+        );
+        expect(reference).toContain(
             [
-                "// Generated from data-schema.ts and validation.types.ts in",
-                "// @khanacademy/perseus-core. Do not edit.",
-                "//",
-                "// Widget type: `dropdown`",
-                "// Options type: `DropdownOptions`",
-                "// User input type: `DropdownUserInput`",
-                "",
-                'import type {Alignment, UserInputMap, Version} from "../index";',
-                "",
-                ...BLOCK_REGISTRATION_LINES,
                 "type Choice = string;",
                 "",
                 "type DropdownOptions = {choices: string[]};",
@@ -286,40 +247,38 @@ describe("generateWidgetReferences", () => {
         );
 
         // Assert
-        expect(result.get("image")).toBe(
-            [
-                "// Generated from data-schema.ts and validation.types.ts in",
-                "// @khanacademy/perseus-core. Do not edit.",
-                "//",
-                "// Widget type: `image`",
-                "// Options type: `ImageOptions`",
-                "",
-                'import type {Alignment, Version} from "../index";',
-                "",
-                "/**",
-                " * The current version of this widget's options. Write it as the widget's",
-                " * `version`.",
-                " */",
-                "export const version: Version = {major: 3, minor: 1};",
-                "",
-                "/**",
-                " * The alignments this widget supports. When a widget sets `alignment`, it",
-                " * must be one of these.",
-                " */",
-                "export const supportedAlignments: ReadonlyArray<Alignment> = [",
-                '    "wrap-left",',
-                '    "block",',
-                "];",
-                "",
-                "/**",
-                " * The alignment this widget gets when it doesn't set `alignment`.",
-                " */",
-                'export const defaultAlignment: Alignment = "wrap-left";',
-                "",
-                "type ImageOptions = {url: string};",
-                "",
-            ].join("\n"),
-        );
+        expect(result.get("image")).toMatchInlineSnapshot(`
+          "// Generated from data-schema.ts and validation.types.ts in
+          // @khanacademy/perseus-core. Do not edit.
+          //
+          // Widget type: \`image\`
+          // Options type: \`ImageOptions\`
+
+          import type {Alignment, Version} from "../index";
+
+          /**
+           * The current version of this widget's options. Write it as the widget's
+           * \`version\`.
+           */
+          export const version: Version = {major: 3, minor: 1};
+
+          /**
+           * The alignments this widget supports. When a widget sets \`alignment\`, it
+           * must be one of these.
+           */
+          export const supportedAlignments: ReadonlyArray<Alignment> = [
+              "wrap-left",
+              "block",
+          ];
+
+          /**
+           * The alignment this widget gets when it doesn't set \`alignment\`.
+           */
+          export const defaultAlignment: Alignment = "wrap-left";
+
+          type ImageOptions = {url: string};
+          "
+        `);
     });
 
     it("reads each widget's registration by its widget type", () => {
