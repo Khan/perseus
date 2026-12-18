@@ -226,8 +226,8 @@ export {getLabelImagePublicWidgetOptions} from "./widgets/label-image/label-imag
 export {
     getSorterPublicWidgetOptions,
     exceedsCardLimit,
+    getSorterMaxHorizontalCards,
     shuffleSorter,
-    SORTER_MAX_HORIZONTAL_CARDS,
     SORTER_MAX_CARDS,
 } from "./widgets/sorter/sorter-util";
 /** @hidden */

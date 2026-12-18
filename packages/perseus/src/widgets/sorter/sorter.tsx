@@ -1,6 +1,6 @@
 import {
     exceedsCardLimit,
-    SORTER_MAX_HORIZONTAL_CARDS,
+    getSorterMaxHorizontalCards,
 } from "@khanacademy/perseus-core";
 import {useOnMountEffect} from "@khanacademy/wonder-blocks-core";
 import classNames from "classnames";
@@ -89,7 +89,8 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
 
     const blankIds = options.correct.map((_, index) => getBlankId(index));
     const layout =
-        options.correct.length > SORTER_MAX_HORIZONTAL_CARDS || isNarrow
+        options.correct.length > getSorterMaxHorizontalCards(options.variant) ||
+        isNarrow
             ? "vertical"
             : options.layout;
 

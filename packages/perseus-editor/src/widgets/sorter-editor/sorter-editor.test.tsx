@@ -2,8 +2,8 @@ import {Dependencies} from "@khanacademy/perseus";
 import {
     generateSorterLegend,
     generateSorterOptions,
+    getSorterMaxHorizontalCards,
     sorterLogic,
-    SORTER_MAX_HORIZONTAL_CARDS,
 } from "@khanacademy/perseus-core";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
@@ -101,7 +101,10 @@ describe("sorter-editor", () => {
     });
 
     describe("layout warning", () => {
-        const warningText = `Sorter widget with more than ${SORTER_MAX_HORIZONTAL_CARDS} options will display vertically, even if the layout is set to horizontal.`;
+        const warningText =
+            "A scale Sorter with more than " +
+            `${getSorterMaxHorizontalCards("scale")} options will display ` +
+            "vertically, even if the layout is set to horizontal.";
 
         function cards(count: number): string[] {
             return Array.from({length: count}, (_, i) => `Card ${i + 1}`);
@@ -110,7 +113,7 @@ describe("sorter-editor", () => {
         it("warns when a horizontal sorter has more cards than the maximum", () => {
             // Arrange
             const options = generateSorterOptions({
-                correct: cards(SORTER_MAX_HORIZONTAL_CARDS + 1),
+                correct: cards(getSorterMaxHorizontalCards("scale") + 1),
                 layout: "horizontal",
             });
 
@@ -124,8 +127,38 @@ describe("sorter-editor", () => {
         it("does not warn when a horizontal sorter has exactly the maximum number of cards", () => {
             // Arrange
             const options = generateSorterOptions({
-                correct: cards(SORTER_MAX_HORIZONTAL_CARDS),
+                correct: cards(getSorterMaxHorizontalCards("scale")),
                 layout: "horizontal",
+            });
+
+            // Act
+            render(<SorterEditor onChange={() => {}} {...options} />);
+
+            // Assert
+            expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+        });
+
+        it("warns when a horizontal scale has 6 cards", () => {
+            // Arrange
+            const options = generateSorterOptions({
+                correct: cards(6),
+                layout: "horizontal",
+                variant: "scale",
+            });
+
+            // Act
+            render(<SorterEditor onChange={() => {}} {...options} />);
+
+            // Assert
+            expect(screen.getByRole("alert")).toBeInTheDocument();
+        });
+
+        it("does not warn when a horizontal timeline has 6 cards", () => {
+            // Arrange
+            const options = generateSorterOptions({
+                correct: cards(6),
+                layout: "horizontal",
+                variant: "timeline",
             });
 
             // Act
@@ -138,7 +171,7 @@ describe("sorter-editor", () => {
         it("does not warn when the layout is already vertical", () => {
             // Arrange
             const options = generateSorterOptions({
-                correct: cards(SORTER_MAX_HORIZONTAL_CARDS + 1),
+                correct: cards(getSorterMaxHorizontalCards("scale") + 1),
                 layout: "vertical",
             });
 
@@ -713,7 +746,7 @@ describe("sorter-editor", () => {
                     {...generateSorterOptions({
                         layout: "horizontal",
                         correct: Array.from(
-                            {length: SORTER_MAX_HORIZONTAL_CARDS + 1},
+                            {length: getSorterMaxHorizontalCards("scale") + 1},
                             (_, i) => `Card ${i}`,
                         ),
                     })}
