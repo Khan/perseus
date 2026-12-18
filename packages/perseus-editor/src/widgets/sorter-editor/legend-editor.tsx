@@ -1,5 +1,6 @@
 import {
     getSorterMaxHorizontalCards,
+    SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
     type SorterLegend,
     type SorterLegendCap,
     type SorterVariant,
@@ -41,7 +42,7 @@ export function getDefaultLegend(variant: SorterVariant): SorterLegend {
 type Props = {
     legend?: SorterLegend;
     variant: SorterVariant;
-    displaysVertically: boolean;
+    isPositionFixed: boolean;
     onChange: (legend: SorterLegend) => void;
 };
 
@@ -49,7 +50,7 @@ type Props = {
  * An editor for the sorter's legend: its labels, caps, position and
  * description.
  */
-function LegendEditor({legend, variant, displaysVertically, onChange}: Props) {
+function LegendEditor({legend, variant, isPositionFixed, onChange}: Props) {
     // Until the author edits a legend field, the fields show the defaults
     // without adding a legend to the content.
     const displayedLegend = legend ?? getDefaultLegend(variant);
@@ -82,19 +83,19 @@ function LegendEditor({legend, variant, displaysVertically, onChange}: Props) {
                     <TypedSingleSelect
                         options={positionOptions}
                         selectedValue={displayedLegend.position}
-                        disabled={displaysVertically}
+                        disabled={isPositionFixed}
                         onChange={(position) => handleChange({position})}
                     />
                 }
                 contextLabel={
-                    displaysVertically && (
+                    isPositionFixed && (
                         <InfoTip>
                             <p>
-                                Position only applies to sorters that display
-                                horizontally. This sorter displays vertically
-                                because of its layout or because it's a{" "}
-                                {variant} Sorter with more than{" "}
-                                {getSorterMaxHorizontalCards(variant)} cards.
+                                Position only applies to sorters that display in
+                                one horizontal row: horizontal scales with up to{" "}
+                                {getSorterMaxHorizontalCards("scale")} cards and
+                                horizontal timelines with up to{" "}
+                                {SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS} cards.
                             </p>
                         </InfoTip>
                     )

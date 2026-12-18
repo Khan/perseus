@@ -2,6 +2,7 @@ import {
     getSorterMaxHorizontalCards,
     sorterLogic,
     SORTER_MAX_CARDS,
+    SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
     type PerseusSorterWidgetOptions,
     type SorterVariant,
 } from "@khanacademy/perseus-core";
@@ -32,12 +33,17 @@ const layoutOptions = {
     vertical: "Vertical",
 } satisfies Record<PerseusSorterWidgetOptions["layout"], string>;
 
-// TODO: Remove the disable when the variant dropdown ships.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const variantOptions = {
     scale: "Scale",
     timeline: "Timeline",
 } satisfies Record<SorterVariant, string>;
+
+// Timelines with more cards than this stagger them around the legend line, so
+// only a single row lets the author put the legend above or below.
+const maxSingleRowCards = {
+    scale: getSorterMaxHorizontalCards("scale"),
+    timeline: SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
+} satisfies Record<SorterVariant, number>;
 
 // TODO(benchristel): Define Props in terms of WidgetEditorProps. We can't do
 //  this currently because `pnpm build:types` fails with a cryptic error. The
@@ -59,8 +65,8 @@ function SorterEditor({
 }: Props) {
     const [isLegendExpanded, setIsLegendExpanded] = React.useState(true);
     const maxHorizontalCards = getSorterMaxHorizontalCards(variant);
-    const exceedsHorizontalCards = correct.length > maxHorizontalCards;
-    const displaysVertically = layout === "vertical" || exceedsHorizontalCards;
+    const isPositionFixed =
+        layout === "vertical" || correct.length > maxSingleRowCards[variant];
 
     function handleChange(changes: Partial<PerseusSorterWidgetOptions>) {
         onChange({
@@ -72,8 +78,6 @@ function SorterEditor({
         });
     }
 
-    // TODO: Remove the disable when the variant dropdown ships.
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     function handleVariantChange(newVariant: SorterVariant) {
         if (legend == null) {
             handleChange({variant: newVariant});
@@ -169,9 +173,6 @@ function SorterEditor({
                     Add a card
                 </Button>
             </View>
-            {/* TODO: Show the variant dropdown when the timeline variant ships.
-                Until then, timeline looks the same as scale, so authors could
-                pick it without knowing what it will change.
             <LabeledField
                 label="Variant"
                 field={
@@ -181,7 +182,7 @@ function SorterEditor({
                         onChange={handleVariantChange}
                     />
                 }
-            /> */}
+            />
             <LabeledField
                 label="Layout"
                 field={
@@ -206,7 +207,7 @@ function SorterEditor({
                     },
                 }}
             />
-            {layout === "horizontal" && exceedsHorizontalCards && (
+            {layout === "horizontal" && correct.length > maxHorizontalCards && (
                 <Banner
                     kind="warning"
                     text={
@@ -228,7 +229,7 @@ function SorterEditor({
                 <LegendEditor
                     legend={legend}
                     variant={variant}
-                    displaysVertically={displaysVertically}
+                    isPositionFixed={isPositionFixed}
                     onChange={(legend) => handleChange({legend})}
                 />
             </PerseusEditorAccordion>

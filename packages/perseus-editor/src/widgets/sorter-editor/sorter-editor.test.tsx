@@ -4,6 +4,7 @@ import {
     generateSorterOptions,
     getSorterMaxHorizontalCards,
     sorterLogic,
+    SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
 } from "@khanacademy/perseus-core";
 import {render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
@@ -157,6 +158,39 @@ describe("sorter-editor", () => {
             // Arrange
             const options = generateSorterOptions({
                 correct: cards(6),
+                layout: "horizontal",
+                variant: "timeline",
+            });
+
+            // Act
+            render(<SorterEditor onChange={() => {}} {...options} />);
+
+            // Assert
+            expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+        });
+
+        it("warns when a horizontal timeline has 8 cards", () => {
+            // Arrange
+            const options = generateSorterOptions({
+                correct: cards(8),
+                layout: "horizontal",
+                variant: "timeline",
+            });
+
+            // Act
+            render(<SorterEditor onChange={() => {}} {...options} />);
+
+            // Assert
+            expect(screen.getByRole("alert")).toHaveTextContent(
+                "A timeline Sorter with more than 7 options will display " +
+                    "vertically, even if the layout is set to horizontal.",
+            );
+        });
+
+        it("does not warn when a horizontal timeline has 7 cards", () => {
+            // Arrange
+            const options = generateSorterOptions({
+                correct: cards(7),
                 layout: "horizontal",
                 variant: "timeline",
             });
@@ -599,8 +633,7 @@ describe("sorter-editor", () => {
             );
         });
 
-        // TODO: Re-enable when the variant dropdown ships.
-        it.skip("resets the caps when they're the old variant's defaults", async () => {
+        it("resets the caps when they're the old variant's defaults", async () => {
             // Arrange
             const onChange = rs.fn();
             renderControlled(
@@ -634,8 +667,7 @@ describe("sorter-editor", () => {
             );
         });
 
-        // TODO: Re-enable when the variant dropdown ships.
-        it.skip("keeps the caps when they aren't the old variant's defaults", async () => {
+        it("keeps the caps when they aren't the old variant's defaults", async () => {
             // Arrange
             const onChange = rs.fn();
             const mixedCapsLegend = generateSorterLegend({
@@ -667,8 +699,7 @@ describe("sorter-editor", () => {
             );
         });
 
-        // TODO: Re-enable when the variant dropdown ships.
-        it.skip("does not add a legend when the variant changes before the legend exists", async () => {
+        it("does not add a legend when the variant changes before the legend exists", async () => {
             // Arrange
             const onChange = rs.fn();
             renderControlled(generateSorterOptions(), onChange);
@@ -767,6 +798,50 @@ describe("sorter-editor", () => {
                     {...generateSorterOptions({
                         layout: "horizontal",
                         correct: ["Cat", "Dog"],
+                    })}
+                    onChange={() => {}}
+                />,
+            );
+
+            // Assert
+            expect(
+                screen.getByRole("combobox", {name: "Position"}),
+            ).not.toHaveAttribute("aria-disabled", "true");
+        });
+
+        it("disables position when a horizontal timeline has too many cards for one row", () => {
+            // Arrange, Act
+            render(
+                <SorterEditor
+                    {...generateSorterOptions({
+                        layout: "horizontal",
+                        variant: "timeline",
+                        correct: Array.from(
+                            {length: SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS + 1},
+                            (_, i) => `Card ${i}`,
+                        ),
+                    })}
+                    onChange={() => {}}
+                />,
+            );
+
+            // Assert
+            expect(
+                screen.getByRole("combobox", {name: "Position"}),
+            ).toHaveAttribute("aria-disabled", "true");
+        });
+
+        it("enables position when a horizontal timeline fits in one row", () => {
+            // Arrange, Act
+            render(
+                <SorterEditor
+                    {...generateSorterOptions({
+                        layout: "horizontal",
+                        variant: "timeline",
+                        correct: Array.from(
+                            {length: SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS},
+                            (_, i) => `Card ${i}`,
+                        ),
                     })}
                     onChange={() => {}}
                 />,
