@@ -142,24 +142,25 @@
         (
                 var(--perseus-multiple-choice-indicator-size) -
                     var(--perseus-content-line-height)
-            ) * 0.5
+            ) *
+            0.5
     );
 }
 
 /* TODO: Adjust the selector with deprecated-perseus-container once it is removed from the renderer. */
 .content:has(
-        :global(.perseus-renderer > .deprecated-perseus-container:first-child)
-            :is(
-                img,
-                table,
-                mjx-mfrac,
-                mjx-msqrt,
-                mjx-mroot,
-                mjx-munder,
-                mjx-mover,
-                mjx-munderover
-            )
-    ) {
+    :global(.perseus-renderer > .deprecated-perseus-container:first-child)
+        :is(
+            img,
+            table,
+            mjx-mfrac,
+            mjx-msqrt,
+            mjx-mroot,
+            mjx-munder,
+            mjx-mover,
+            mjx-munderover
+        )
+) {
     margin-block-start: 0;
 }
 
