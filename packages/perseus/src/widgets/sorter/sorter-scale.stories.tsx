@@ -25,14 +25,16 @@ type StoryArgs = {
 };
 
 const meta = {
-    title: "Widgets/Sorter/Drag and Drop",
+    title: "Widgets/Sorter/Drag and Drop/Scale",
     component: ServerItemRendererWithDebugUI,
     tags: ["!autodocs"],
     parameters: {
         docs: {
             description: {
                 component:
-                    "The drag-and-drop Sorter. Learners drag each card from the choice bank into a blank, or move it with the card's actions menu.",
+                    "The drag-and-drop Sorter's scale variant. Learners drag " +
+                    "each card from the choice bank into a blank, or move " +
+                    "it with the card's actions menu.",
             },
         },
     },

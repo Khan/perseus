@@ -1,6 +1,8 @@
 import {
     generateSorterLegend,
     SORTER_MAX_CARDS,
+    SORTER_TIMELINE_MAX_CARDS,
+    SORTER_TIMELINE_MIN_CARDS,
 } from "@khanacademy/perseus-core";
 
 import {expectIssue, expectPass} from "../__tests__/linter.testutils";
@@ -146,7 +148,69 @@ describe("sorter-widget-warning", () => {
             },
         );
     });
+
+    it("warns for a timeline with fewer than the minimum cards", () => {
+        expectIssue(
+            sorterWidgetWarningRule,
+            "[[☃ sorter 1]]",
+            timelineSorter(SORTER_TIMELINE_MIN_CARDS - 1),
+            {
+                messages: ["sorter 1: Timeline Sorter needs at least 3 cards."],
+            },
+        );
+    });
+
+    it("warns for a timeline with more than the maximum cards", () => {
+        expectIssue(
+            sorterWidgetWarningRule,
+            "[[☃ sorter 1]]",
+            timelineSorter(SORTER_TIMELINE_MAX_CARDS + 1),
+            {
+                messages: [
+                    "sorter 1: Timeline Sorter cannot have more than 7 cards.",
+                ],
+            },
+        );
+    });
+
+    it("passes for a timeline with the minimum cards", () => {
+        expectPass(
+            sorterWidgetWarningRule,
+            "[[☃ sorter 1]]",
+            timelineSorter(SORTER_TIMELINE_MIN_CARDS),
+        );
+    });
+
+    it("passes for a timeline with the maximum cards", () => {
+        expectPass(
+            sorterWidgetWarningRule,
+            "[[☃ sorter 1]]",
+            timelineSorter(SORTER_TIMELINE_MAX_CARDS),
+        );
+    });
+
+    it("passes for a horizontal timeline with 6 cards", () => {
+        expectPass(
+            sorterWidgetWarningRule,
+            "[[☃ sorter 1]]",
+            timelineSorter(6),
+        );
+    });
 });
+
+function timelineSorter(cardCount: number) {
+    return {
+        widgets: {
+            "sorter 1": {
+                options: {
+                    correct: Array.from({length: cardCount}, (_, i) => i),
+                    layout: "horizontal",
+                    variant: "timeline",
+                },
+            },
+        },
+    };
+}
 
 function sorterWithLegend(legend: SorterLegend | undefined) {
     return {
