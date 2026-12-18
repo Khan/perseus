@@ -41,6 +41,10 @@ and what they refer to. Read it before writing the structure of an item.
 - The same file holds the widget's user input type, when it takes input: the
   shape of a learner's answer to that widget. The comment at the top of the
   file names both types.
+- Always write a widget's `version`, even when it is
+  `{"major": 0, "minor": 0}`. The current one is the `version` const in the
+  same file, which also holds the alignments the widget supports and its
+  default alignment.
 - Beside it, `schema/<widget-type>/authoring.md` says when to use the widget,
   how its answer is scored and which mistakes to avoid. Read it too.
 - Every scored widget has a correct answer: no empty `answers`, no radio

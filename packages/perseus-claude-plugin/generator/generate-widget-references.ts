@@ -18,6 +18,7 @@ import {DATA_SCHEMA_PATH} from "./schema-paths";
 import {readUserInputSources, readWidgetUserInputs} from "./user-input-types";
 import {GUIDE_FILE_NAME, readWidgetGuide, WIDGETS_DIR} from "./widget-guides";
 import {generateWidgetReferences} from "./widget-references";
+import {readWidgetRegistration} from "./widget-registrations";
 
 const {positionals} = parseArgs({allowPositionals: true, strict: true});
 if (positionals.length !== 1) {
@@ -46,6 +47,7 @@ const userInputs = readWidgetUserInputs(readUserInputSources(sourceFile));
 for (const [widgetType, reference] of generateWidgetReferences(
     sourceFile,
     userInputs,
+    readWidgetRegistration,
 )) {
     const widgetDir = path.join(outputDir, widgetType);
     fs.mkdirSync(widgetDir, {recursive: true});

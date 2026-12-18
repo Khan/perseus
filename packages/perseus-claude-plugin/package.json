@@ -4,6 +4,7 @@
     "private": true,
     "description": "Write, check and preview Perseus items.",
     "dependencies": {
+        "@khanacademy/perseus-core": "workspace:*",
         "@modelcontextprotocol/server": "^2.5.0"
     },
     "devDependencies": {

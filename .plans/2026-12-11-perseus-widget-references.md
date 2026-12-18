@@ -90,14 +90,14 @@ PR.
     - [x] Top-level user input types (`UserInput`, `UserInputMap`) in core
     - [x] `perseus-authoring` SKILL.md says a widget's `index.ts` also holds
           its user input type
-- [ ] **10. Version and alignments**
-    - [ ] Runtime pass: `registerCoreWidgets()`, then `getCurrentVersion`,
+- [x] **10. Version and alignments**
+    - [x] Runtime pass: `registerCoreWidgets()`, then `getCurrentVersion`,
           `getSupportedAlignments`, `getDefaultAlignment` per widget
-    - [ ] Add `@khanacademy/perseus-core` to the plugin's dependencies once
+    - [x] Add `@khanacademy/perseus-core` to the plugin's dependencies once
           the generator first depends on it, so Changesets bumps the plugin
           when core changes
-    - [ ] Emit them as typed consts in each widget's `index.ts`
-    - [ ] `perseus-authoring` SKILL.md tells agents to always write
+    - [x] Emit them as typed consts in each widget's `index.ts`
+    - [x] `perseus-authoring` SKILL.md tells agents to always write
           `version`, even `{major: 0, minor: 0}`
 - [ ] **11. Defaults**
     - [ ] `getDefaultWidgetOptions` as a typed `defaultWidgetOptions` const in
