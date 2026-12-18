@@ -83,11 +83,13 @@ PR.
           the build when a widget has none
     - [x] `perseus-authoring` SKILL.md tells agents to read the
           `authoring.md` beside a widget's `index.ts`
-- [ ] **9. User input types**
-    - [ ] Parse `validation.types.ts`; read `UserInputRegistry`
-    - [ ] Follow its imports from other files (e.g. `Relationship` from
+- [x] **9. User input types**
+    - [x] Parse `validation.types.ts`; read `UserInputRegistry`
+    - [x] Follow its imports from other files (e.g. `Relationship` from
           `types.ts`)
-    - [ ] Top-level user input types (`UserInput`, `UserInputMap`) in core
+    - [x] Top-level user input types (`UserInput`, `UserInputMap`) in core
+    - [x] `perseus-authoring` SKILL.md says a widget's `index.ts` also holds
+          its user input type
 - [ ] **10. Version and alignments**
     - [ ] Runtime pass: `registerCoreWidgets()`, then `getCurrentVersion`,
           `getSupportedAlignments`, `getDefaultAlignment` per widget

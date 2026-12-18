@@ -4,8 +4,8 @@ import path from "node:path";
 
 import ts from "typescript";
 
-import {DATA_SCHEMA_PATH} from "./data-schema-path";
 import {indexDeclarations} from "./declaration-index";
+import {DATA_SCHEMA_PATH} from "./schema-paths";
 import {readWidgetGuide, WIDGETS_DIR} from "./widget-guides";
 import {readWidgetTypes} from "./widget-types";
 
