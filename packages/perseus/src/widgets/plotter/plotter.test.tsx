@@ -116,20 +116,24 @@ describe("plotter widget", () => {
         describe.each(plotTypes)(
             "$type plot (isMobile: $isMobile, $targetKind)",
             ({type, isMobile, targetKind}) => {
-                it("renders mouse targets when interactive", async () => {
-                    // Arrange, Act
-                    const {container} = renderQuestion(
-                        generateQuestion(type, false),
-                        {apiOptions: {isMobile, readOnly: false}},
-                    );
-                    // Wait for plotter's card resizing to settle.
-                    await act(() => Promise.resolve());
+                it(
+                    "renders mouse targets when interactive",
+                    async () => {
+                        // Arrange, Act
+                        const {container} = renderQuestion(
+                            generateQuestion(type, false),
+                            {apiOptions: {isMobile, readOnly: false}},
+                        );
+                        // Wait for plotter's card resizing to settle.
+                        await act(() => Promise.resolve());
 
-                    // Assert
-                    expect(
-                        getMouseTargets(container, targetKind).length,
-                    ).toBeGreaterThan(0);
-                }, 10_000 /* increase timeout */);
+                        // Assert
+                        expect(
+                            getMouseTargets(container, targetKind).length,
+                        ).toBeGreaterThan(0);
+                    },
+                    10_000 /* increase timeout */,
+                );
 
                 it.each([
                     {name: "static", isStatic: true, readOnly: false},
@@ -175,17 +179,24 @@ describe("plotter widget", () => {
         describe.each(mobilePrompts)(
             "$type plot on mobile",
             ({type, text, values}) => {
-                it(`shows "${text}" when interactive`, async () => {
-                    // Arrange, Act
-                    renderQuestion(generateQuestion(type, false, [...values]), {
-                        apiOptions: {isMobile: true, readOnly: false},
-                    });
-                    // Wait for plotter's card resizing to settle.
-                    await act(() => Promise.resolve());
+                it(
+                    `shows "${text}" when interactive`,
+                    async () => {
+                        // Arrange, Act
+                        renderQuestion(
+                            generateQuestion(type, false, [...values]),
+                            {
+                                apiOptions: {isMobile: true, readOnly: false},
+                            },
+                        );
+                        // Wait for plotter's card resizing to settle.
+                        await act(() => Promise.resolve());
 
-                    // Assert
-                    expect(screen.getByText(text)).toBeInTheDocument();
-                }, 10_000 /* increase timeout */);
+                        // Assert
+                        expect(screen.getByText(text)).toBeInTheDocument();
+                    },
+                    10_000 /* increase timeout */,
+                );
 
                 it.each([
                     {name: "static", isStatic: true, readOnly: false},
