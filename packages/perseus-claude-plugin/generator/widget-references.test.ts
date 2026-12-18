@@ -16,9 +16,10 @@ function parse(text: string): ts.SourceFile {
 }
 
 /**
- * The registration of every widget in the tests that don't set their own.
+ * Stands in for the widget registry: every widget type gets the same
+ * registration.
  */
-function blockRegistration(): WidgetRegistration {
+function stubRegistration(): WidgetRegistration {
     return {
         version: {major: 0, minor: 0},
         supportedAlignments: ["block"],
@@ -61,7 +62,7 @@ describe("generateWidgetReferences", () => {
         const result = generateWidgetReferences(
             parse(schema),
             new Map(),
-            blockRegistration,
+            stubRegistration,
         );
 
         // Assert
@@ -161,7 +162,7 @@ describe("generateWidgetReferences", () => {
         const result = generateWidgetReferences(
             parse(schema),
             new Map(),
-            blockRegistration,
+            stubRegistration,
         );
 
         // Assert
@@ -201,7 +202,7 @@ describe("generateWidgetReferences", () => {
         const result = generateWidgetReferences(
             parse(schema),
             userInputs,
-            blockRegistration,
+            stubRegistration,
         );
 
         // Assert
@@ -294,7 +295,7 @@ describe("generateWidgetReferences", () => {
             "type VideoOptions = {};",
         ].join("\n");
         const readRegistration = (widgetType: string): WidgetRegistration => ({
-            ...blockRegistration(),
+            ...stubRegistration(),
             version: {major: widgetType === "radio" ? 3 : 7, minor: 0},
         });
 
@@ -334,7 +335,7 @@ describe("generateWidgetReferences", () => {
             generateWidgetReferences(
                 parse(schema),
                 userInputs,
-                blockRegistration,
+                stubRegistration,
             );
 
         // Assert
