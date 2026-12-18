@@ -1998,6 +1998,8 @@ export type SorterVariant = "scale" | "timeline";
 
 export type SorterLegendCap = "arrow" | "bar" | "none";
 
+export type SorterLegendPosition = "above" | "below";
+
 export type SorterLegend = {
     startCap: SorterLegendCap;
     endCap: SorterLegendCap;
@@ -2007,7 +2009,7 @@ export type SorterLegend = {
     endLabel: string;
     /** Translatable text */
     ariaLabel: string;
-    position: "above" | "below";
+    position: SorterLegendPosition;
 };
 
 /** Options for the sorter widget. Cards to arrange into the correct order. */
