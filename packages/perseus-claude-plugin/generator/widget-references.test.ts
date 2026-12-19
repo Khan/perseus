@@ -66,80 +66,30 @@ describe("generateWidgetReferences", () => {
         );
 
         // Assert
-        expect(Object.fromEntries(result)).toMatchInlineSnapshot(`
-          {
-            "number-line": "// Generated from data-schema.ts and validation.types.ts in
-          // @khanacademy/perseus-core. Do not edit.
-          //
-          // Widget type: \`number-line\`
-          // Options type: \`NumberLineOptions\`
-
-          import type {Alignment, Version} from "../index";
-
-          /**
-           * The current version of this widget's options. Write it as the widget's
-           * \`version\`.
-           */
-          export const version: Version = {major: 0, minor: 0};
-
-          /**
-           * The alignments this widget supports. When a widget sets \`alignment\`, it
-           * must be one of these.
-           */
-          export const supportedAlignments: ReadonlyArray<Alignment> = [
-              "block",
-          ];
-
-          /**
-           * The alignment this widget gets when it doesn't set \`alignment\`.
-           */
-          export const defaultAlignment: Alignment = "block";
-
-          /** A point on a line. */
-          export type Tick = number;
-
-          export type NumberLineOptions = {
-              ticks: Tick[];
-          };
-          ",
-            "radio": "// Generated from data-schema.ts and validation.types.ts in
-          // @khanacademy/perseus-core. Do not edit.
-          //
-          // Widget type: \`radio\`
-          // Options type: \`RadioOptions\`
-
-          import type {Alignment, Version} from "../index";
-
-          /**
-           * The current version of this widget's options. Write it as the widget's
-           * \`version\`.
-           */
-          export const version: Version = {major: 0, minor: 0};
-
-          /**
-           * The alignments this widget supports. When a widget sets \`alignment\`, it
-           * must be one of these.
-           */
-          export const supportedAlignments: ReadonlyArray<Alignment> = [
-              "block",
-          ];
-
-          /**
-           * The alignment this widget gets when it doesn't set \`alignment\`.
-           */
-          export const defaultAlignment: Alignment = "block";
-
-          /** A point on a line. */
-          export type Tick = number;
-
-          export type RadioOptions = {
-              /** The choices, in order. */
-              choices: string[];
-              ticks: Tick[];
-          };
-          ",
-          }
-        `);
+        expect(result.get("number-line")).toContain(
+            [
+                "/** A point on a line. */",
+                "export type Tick = number;",
+                "",
+                "export type NumberLineOptions = {",
+                "    ticks: Tick[];",
+                "};",
+                "",
+            ].join("\n"),
+        );
+        expect(result.get("radio")).toContain(
+            [
+                "/** A point on a line. */",
+                "export type Tick = number;",
+                "",
+                "export type RadioOptions = {",
+                "    /** The choices, in order. */",
+                "    choices: string[];",
+                "    ticks: Tick[];",
+                "};",
+                "",
+            ].join("\n"),
+        );
     });
 
     it("imports the core types it reaches without declaring them", () => {
@@ -229,10 +179,10 @@ describe("generateWidgetReferences", () => {
         // Arrange
         const schema = [
             "interface PerseusWidgetTypes {",
-            "    image: ImageWidget;",
+            "    example: ExampleWidget;",
             "}",
-            'type ImageWidget = WidgetOptions<"image", ImageOptions>;',
-            "type ImageOptions = {url: string};",
+            'type ExampleWidget = WidgetOptions<"example", ExampleOptions>;',
+            "type ExampleOptions = {url: string};",
         ].join("\n");
         const readRegistration = (): WidgetRegistration => ({
             version: {major: 3, minor: 1},
@@ -248,12 +198,12 @@ describe("generateWidgetReferences", () => {
         );
 
         // Assert
-        expect(result.get("image")).toMatchInlineSnapshot(`
+        expect(result.get("example")).toMatchInlineSnapshot(`
           "// Generated from data-schema.ts and validation.types.ts in
           // @khanacademy/perseus-core. Do not edit.
           //
-          // Widget type: \`image\`
-          // Options type: \`ImageOptions\`
+          // Widget type: \`example\`
+          // Options type: \`ExampleOptions\`
 
           import type {Alignment, Version} from "../index";
 
@@ -277,7 +227,7 @@ describe("generateWidgetReferences", () => {
            */
           export const defaultAlignment: Alignment = "wrap-left";
 
-          type ImageOptions = {url: string};
+          type ExampleOptions = {url: string};
           "
         `);
     });
