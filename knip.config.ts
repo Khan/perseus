@@ -98,9 +98,9 @@ const config: KnipConfig = {
         // The Claude Plugin package is not a conventional npm package so we
         // need a bit of custom Knip config.
         "packages/perseus-claude-plugin": {
-            project: ["generator/**/*.ts"],
+            project: ["generator/**/*.ts!", "!generator/testing/**!"],
             entry: [
-                "generator/generate-widget-references.ts",
+                "generator/generate-widget-references.ts!",
                 "generator/**/*.test.ts",
             ],
         },

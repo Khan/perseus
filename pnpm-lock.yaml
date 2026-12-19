@@ -899,6 +899,10 @@ importers:
         version: 1.4.4
 
   packages/perseus-claude-plugin:
+    dependencies:
+      '@khanacademy/perseus-core':
+        specifier: workspace:*
+        version: link:../perseus-core
     devDependencies:
       ancesdir:
         specifier: catalog:toolDeps
