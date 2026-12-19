@@ -508,6 +508,9 @@ importers:
       oxfmt:
         specifier: ^0.83.0
         version: 0.83.0
+      prettier:
+        specifier: ^3
+        version: 3.2.5
       react:
         specifier: catalog:devDeps
         version: 18.2.0
