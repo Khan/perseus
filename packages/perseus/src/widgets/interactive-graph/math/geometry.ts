@@ -2,10 +2,21 @@ import {vec} from "mafs";
 
 import {boxContainsPoint} from "./box";
 import {clamp} from "./clamp";
+import {X, Y} from "./coordinates";
 
 import type {Box} from "./box";
 
 export type Segment = [vec.Vector2, vec.Vector2];
+
+// An ellipse, with its axes as vectors from the center to the end of each
+// radius. Vectors rather than a radius and an angle because pixel space scales
+// x and y independently: an authored rotation is not the rotation on screen,
+// so the converted axis endpoints carry both the scaling and the rotation.
+export type Ellipse = {
+    center: vec.Vector2;
+    xAxis: vec.Vector2;
+    yAxis: vec.Vector2;
+};
 
 // Determines whether two line segments have exactly one intersection point.
 // The segments are treated as "open" - that is, not inclusive of their
@@ -122,4 +133,156 @@ export function segmentToBoxDistance(segment: Segment, box: Box): number {
         );
 
     return Math.min(...edges.map(distanceToEdge));
+}
+
+// The points sampled when measuring a box against a curved or many-sided
+// shape: its four corners and its center. The corners find the deepest
+// incursion; the center catches a box small enough to sit wholly inside.
+function boxPoints(box: Box): vec.Vector2[] {
+    const [[xMin, xMax], [yMin, yMax]] = box;
+    return [
+        [xMin, yMin],
+        [xMax, yMin],
+        [xMax, yMax],
+        [xMin, yMax],
+        [(xMin + xMax) / 2, (yMin + yMax) / 2],
+    ];
+}
+
+// How far a point lies from an ellipse's center, as a multiple of the radius
+// in that direction: below 1 is inside, 1 is on the outline, above 1 outside.
+function normalizedPointToCenterDistance(
+    point: vec.Vector2,
+    {center, xAxis, yAxis}: Ellipse,
+): number {
+    const xLength = vec.mag(xAxis);
+    const yLength = vec.mag(yAxis);
+
+    // Components of the offset along each axis, found by projecting onto the
+    // axis directions. The axes are at right angles, so the projections are
+    // independent.
+    const offset = vec.sub(point, center);
+    // NOTE: This function isn't called unless both axes have length. Therefore,
+    // there is no chance of a divide-by-zero error happening in the following
+    // lines.
+    const alongX = vec.dot(offset, xAxis) / xLength;
+    const alongY = vec.dot(offset, yAxis) / yLength;
+
+    return Math.hypot(alongX / xLength, alongY / yLength);
+}
+
+// The distance from a point to an ellipse's outline: negative inside, zero on
+// it, positive outside.
+//
+// Approximate: exact along the shorter axis, under-reported along the longer
+// one. The exact distance to an ellipse can only be found by iterating, and
+// under-reporting is the safe direction when the result is used as a
+// clearance.
+export function pointToEllipseDistance(
+    point: vec.Vector2,
+    ellipse: Ellipse,
+): number {
+    const shortestRadius = Math.min(
+        vec.mag(ellipse.xAxis),
+        vec.mag(ellipse.yAxis),
+    );
+
+    // An ellipse with no width or no height encloses nothing, so every point
+    // is already on its outline.
+    if (shortestRadius === 0) {
+        return 0;
+    }
+
+    return (
+        (normalizedPointToCenterDistance(point, ellipse) - 1) * shortestRadius
+    );
+}
+
+// The distance from a box to an ellipse's outline, taking whichever sampled
+// point lies nearest it. Signed as `pointToEllipseDistance` is, so a box
+// wholly inside reports a negative distance.
+export function boxToEllipseDistance(box: Box, ellipse: Ellipse): number {
+    const distances = boxPoints(box).map((point) =>
+        pointToEllipseDistance(point, ellipse),
+    );
+
+    // `boxPoints` always samples five points, so there is a first distance to
+    // start from, meaning no initial value is required for the "reduce".
+    return distances.reduce((closest, distance) =>
+        Math.abs(distance) < Math.abs(closest) ? distance : closest,
+    );
+}
+
+// Whether a polygon encloses a point.
+export function polygonContainsPoint(
+    polygon: ReadonlyArray<vec.Vector2>,
+    point: vec.Vector2,
+): boolean {
+    // Neither Perseus nor mafs sets `fill-rule` on a polygon, so SVG paints
+    // it using nonzero winding. Matching that keeps this in agreement with
+    // what is drawn: where an outline crosses itself, the middle of a bowtie
+    // is painted, and so counts as inside here.
+    let windingNumber = 0;
+
+    // Walk the outline edge by edge, looking rightward from the point and
+    // tallying the edges in the way: +1 for each running upward across that
+    // sightline, -1 for each running downward. Every edge crossed on the way
+    // out is matched by one crossing back only when the point is outside, so a
+    // nonzero tally means it is enclosed.
+    for (let i = 0; i < polygon.length; i++) {
+        const a = polygon[i];
+        const b = polygon[(i + 1) % polygon.length];
+
+        // Inclusive at the lower end and exclusive at the upper, so a
+        // vertex level with the point is counted by one of its two edges
+        // rather than by both or by neither.
+        const crossesUpward = a[Y] <= point[Y] && b[Y] > point[Y];
+        const crossesDownward = a[Y] > point[Y] && b[Y] <= point[Y];
+
+        // A horizontal edge fails both tests and drops out here.
+        if (!crossesUpward && !crossesDownward) {
+            continue;
+        }
+
+        // Where this edge crosses the sightline.
+        const sightlineX =
+            a[X] + ((point[Y] - a[Y]) / (b[Y] - a[Y])) * (b[X] - a[X]);
+
+        // Only a crossing to the right is in the way of the sightline.
+        if (point[X] < sightlineX) {
+            windingNumber += crossesUpward ? 1 : -1;
+        }
+    }
+
+    return windingNumber !== 0;
+}
+
+// The shortest distance from a point to a polygon's outline, whether the point
+// is inside it or outside.
+export function pointToPolygonDistance(
+    point: vec.Vector2,
+    polygon: ReadonlyArray<vec.Vector2>,
+): number {
+    return Math.min(
+        ...polygon.map((vertex, i) =>
+            pointToSegmentDistance(point, [
+                vertex,
+                polygon[(i + 1) % polygon.length],
+            ]),
+        ),
+    );
+}
+
+// How far a box reaches inside a polygon: the distance from the deepest
+// sampled point to the nearest edge, or zero when none of them is inside.
+export function boxToPolygonDepth(
+    box: Box,
+    polygon: ReadonlyArray<vec.Vector2>,
+): number {
+    return boxPoints(box).reduce((deepest, point) => {
+        if (!polygonContainsPoint(polygon, point)) {
+            return deepest;
+        }
+        return Math.max(deepest, pointToPolygonDistance(point, polygon));
+    }, 0);
 }
