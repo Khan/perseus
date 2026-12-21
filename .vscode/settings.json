@@ -1,6 +1,7 @@
 {
     "editor.renderWhitespace": "boundary",
     "editor.codeActionsOnSave": {
+        "source.fixAll.oxc": "explicit",
         "source.fixAll.eslint": "explicit"
     },
     "editor.formatOnSave": false,

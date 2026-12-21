@@ -287,7 +287,6 @@ const GifImage = (props: Props) => {
                 here via drawImage, which respects alpha blending. */}
             <canvas
                 aria-label={alt}
-                // eslint-disable-next-line jsx-a11y/no-interactive-element-to-noninteractive-role
                 role="img"
                 ref={setCanvasRef}
                 data-testid="gif-canvas"

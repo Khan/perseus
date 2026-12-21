@@ -68,6 +68,7 @@ export const ZoomedImageView = (props: Props) => {
             // aria-labelledby is a required prop for ModalDialog, but there
             // is no title for the modal. Since there is no element within
             // this modal for it to be labeled by, we pass an empty string.
+            // eslint-disable-next-line jsx-a11y/aria-proptypes
             aria-labelledby=""
             style={wbStyles.dialog}
         >

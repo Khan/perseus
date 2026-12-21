@@ -8,10 +8,10 @@ set -eo pipefail
 files="$(cat)"
 
 if [ "$1" == "--fix" ]; then
-    eslint_opts="--fix"
+    lint_opts="--fix"
     oxfmt_opts=""
 else
-    eslint_opts=""
+    lint_opts=""
     oxfmt_opts="--check"
 fi
 
@@ -20,7 +20,7 @@ fi
 # files.
 
 # Run oxfmt first since it's faster and less likely to fail (it pretty much
-# only fails on syntax errors, in which case eslint would fail too).
+# only fails on syntax errors, in which case oxlint would fail too).
 echo "$files" \
     | tr '\n' '\0' \
     | xargs -r -0 pnpm oxfmt --no-error-on-unmatched-pattern $oxfmt_opts
@@ -30,4 +30,10 @@ echo "$files" \
 echo "$files" \
     | ( grep -E "\.(js|jsx|cjs|mjs|ts|tsx|cts|mts)$" || true ) \
     | tr '\n' '\0' \
-    | xargs -r -0 pnpm eslint $eslint_opts
+    | xargs -r -0 pnpm oxlint --no-error-on-unmatched-pattern $lint_opts
+
+# ESLint only runs the rules that oxlint can't (see .eslintrc.js).
+echo "$files" \
+    | ( grep -E "\.(ts|tsx|mts)$" || true ) \
+    | tr '\n' '\0' \
+    | xargs -r -0 pnpm eslint --no-inline-config
