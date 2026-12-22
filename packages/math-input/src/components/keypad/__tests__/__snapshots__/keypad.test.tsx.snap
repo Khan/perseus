@@ -36,6 +36,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
               type="button"
             >
               <svg
+                aria-hidden="true"
                 fill="none"
                 height="32"
                 viewBox="0 0 32 32"
@@ -60,6 +61,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
               type="button"
             >
               <svg
+                aria-hidden="true"
                 fill="none"
                 height="32"
                 viewBox="0 0 32 32"
@@ -104,6 +106,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
               type="button"
             >
               <svg
+                aria-hidden="true"
                 fill="none"
                 height="32"
                 viewBox="0 0 32 32"
@@ -130,6 +133,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
               type="button"
             >
               <svg
+                aria-hidden="true"
                 fill="none"
                 height="32"
                 viewBox="0 0 32 32"
@@ -183,6 +187,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -220,6 +225,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -257,6 +263,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -294,6 +301,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -331,6 +339,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -368,6 +377,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -405,6 +415,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -442,6 +453,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -479,6 +491,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -516,6 +529,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -553,6 +567,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       data-testid="period-decimal"
                       fill="none"
                       height="40"
@@ -591,6 +606,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -630,6 +646,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -669,6 +686,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -708,6 +726,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -753,6 +772,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -792,6 +812,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -845,6 +866,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -884,6 +906,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -923,6 +946,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -970,6 +994,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                       style="box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); display: flex; justify-content: center; align-items: center; background: var(--wb-semanticColor-core-background-base-default); border-width: 2px; border-color: var(--wb-semanticColor-core-border-knockout-default); border-start-start-radius: 4px; border-start-end-radius: 4px;"
                     >
                       <svg
+                        aria-hidden="true"
                         height="48"
                         viewBox="0 0 48 48"
                         width="48"
@@ -1021,6 +1046,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                       style="box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); display: flex; justify-content: center; align-items: center; background: var(--wb-semanticColor-core-background-base-default); border-width: 2px; border-color: var(--wb-semanticColor-core-border-knockout-default); border-start-end-radius: 4px; border-end-end-radius: 4px;"
                     >
                       <svg
+                        aria-hidden="true"
                         height="48"
                         viewBox="0 0 48 48"
                         width="48"
@@ -1072,6 +1098,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                       style="box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); display: flex; justify-content: center; align-items: center; background: var(--wb-semanticColor-core-background-base-default); border-width: 2px; border-color: var(--wb-semanticColor-core-border-knockout-default); border-end-start-radius: 4px; border-end-end-radius: 4px;"
                     >
                       <svg
+                        aria-hidden="true"
                         height="48"
                         viewBox="0 0 48 48"
                         width="48"
@@ -1123,6 +1150,7 @@ exports[`keypad > should snapshot expanded > first render 1`] = `
                       style="box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); display: flex; justify-content: center; align-items: center; background: var(--wb-semanticColor-core-background-base-default); border-width: 2px; border-color: var(--wb-semanticColor-core-border-knockout-default); border-start-start-radius: 4px; border-end-start-radius: 4px;"
                     >
                       <svg
+                        aria-hidden="true"
                         height="48"
                         viewBox="0 0 48 48"
                         width="48"
@@ -1221,6 +1249,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
               type="button"
             >
               <svg
+                aria-hidden="true"
                 fill="none"
                 height="32"
                 viewBox="0 0 32 32"
@@ -1245,6 +1274,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
               type="button"
             >
               <svg
+                aria-hidden="true"
                 fill="none"
                 height="32"
                 viewBox="0 0 32 32"
@@ -1289,6 +1319,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
               type="button"
             >
               <svg
+                aria-hidden="true"
                 fill="none"
                 height="32"
                 viewBox="0 0 32 32"
@@ -1315,6 +1346,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
               type="button"
             >
               <svg
+                aria-hidden="true"
                 fill="none"
                 height="32"
                 viewBox="0 0 32 32"
@@ -1368,6 +1400,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1405,6 +1438,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1442,6 +1476,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1479,6 +1514,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1516,6 +1552,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1553,6 +1590,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1590,6 +1628,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1627,6 +1666,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1664,6 +1704,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1701,6 +1742,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1738,6 +1780,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       data-testid="period-decimal"
                       fill="none"
                       height="40"
@@ -1776,6 +1819,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1815,6 +1859,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1854,6 +1899,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1893,6 +1939,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1938,6 +1985,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -1977,6 +2025,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -2030,6 +2079,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -2069,6 +2119,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -2108,6 +2159,7 @@ exports[`keypad > should snapshot unexpanded > first render 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
