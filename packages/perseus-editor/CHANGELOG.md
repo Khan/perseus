@@ -1,5 +1,27 @@
 # @khanacademy/perseus-editor
 
+## 47.0.2
+
+### Patch Changes
+
+-   [#4653](https://github.com/Khan/perseus/pull/4653) [`6683dc9`](https://github.com/Khan/perseus/commit/6683dc973a4d11309bfffd2a67264119801cfd76) Thanks [@jeremywiebe](https://github.com/jeremywiebe)! - Update ownership text to the Perseus team
+
+-   [#4605](https://github.com/Khan/perseus/pull/4605) [`f11db58`](https://github.com/Khan/perseus/commit/f11db58d1db0103183d0b8d2e3a26044d72dff4d) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Add Blank settings to FITB editor
+
+-   [#4690](https://github.com/Khan/perseus/pull/4690) [`0b42199`](https://github.com/Khan/perseus/commit/0b42199e0d0343f2518f993002ec7c233b34b697) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - Promotes tex warning to tex error
+
+-   [#4662](https://github.com/Khan/perseus/pull/4662) [`091a0a5`](https://github.com/Khan/perseus/commit/091a0a598898d27a49498c4693eb68f683b57edd) Thanks [@handeyeco](https://github.com/handeyeco)! - Generator functions should use latest version for widgets
+
+-   [#4673](https://github.com/Khan/perseus/pull/4673) [`1401f34`](https://github.com/Khan/perseus/commit/1401f345d072b0fdc2438a2f24517a9f1d73f41e) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - [Internal] Update snapshot test results
+
+-   Updated dependencies [[`77f765e`](https://github.com/Khan/perseus/commit/77f765e75ede3543c25fdc7cc502efe79fb65822), [`1401f34`](https://github.com/Khan/perseus/commit/1401f345d072b0fdc2438a2f24517a9f1d73f41e), [`13ec09e`](https://github.com/Khan/perseus/commit/13ec09efc1bc97e0f97b7afd497a55dd897917fc), [`152eb06`](https://github.com/Khan/perseus/commit/152eb06c07f6f3f8de629aca21ff08638ca4bf2b), [`091a0a5`](https://github.com/Khan/perseus/commit/091a0a598898d27a49498c4693eb68f683b57edd), [`cb93eb9`](https://github.com/Khan/perseus/commit/cb93eb9a09c9cba7c0ebe6226725da4b953e1129), [`629b72c`](https://github.com/Khan/perseus/commit/629b72cd4e57a9d1966a4328e00916cd24c1b6a2), [`1fe6b04`](https://github.com/Khan/perseus/commit/1fe6b04f146eb4e7cf2694bcf020462709ded581)]:
+    -   @khanacademy/perseus-core@44.1.0
+    -   @khanacademy/perseus@96.0.2
+    -   @khanacademy/math-input@30.2.12
+    -   @khanacademy/perseus-linter@8.4.1
+    -   @khanacademy/keypad-context@6.0.22
+    -   @khanacademy/kmath@3.1.15
+
 ## 47.0.1
 
 ### Patch Changes

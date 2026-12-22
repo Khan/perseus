@@ -1,5 +1,11 @@
 # @khanacademy/perseus-claude-plugin
 
+## 0.1.0
+
+### Minor Changes
+
+-   [#4652](https://github.com/Khan/perseus/pull/4652) [`9a1ca49`](https://github.com/Khan/perseus/commit/9a1ca4939480c5ebf5a9a5b5f96f50199a842869) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - Add a stub MCP server to the Claude plugin and build the plugin in CI
+
 ## 0.0.2
 
 ### Patch Changes
