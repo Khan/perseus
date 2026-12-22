@@ -32,7 +32,7 @@ echo "$files" \
     | tr '\n' '\0' \
     | xargs -r -0 pnpm oxlint --no-error-on-unmatched-pattern $lint_opts
 
-# ESLint only runs the rules that oxlint can't (see .eslintrc.js).
+# Checks for adjacent text nodes, which oxlint can't do (see .eslintrc.js).
 echo "$files" \
     | ( grep -E "\.(ts|tsx|mts)$" || true ) \
     | tr '\n' '\0' \

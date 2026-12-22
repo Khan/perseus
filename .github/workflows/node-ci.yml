@@ -177,13 +177,12 @@ jobs:
                         limited-trigger: ${{ steps.js-files.outputs.filtered }}
                         limited: pnpm test --passWithNoTests --related {}
 
-            # ESLint only runs the rules that oxlint can't (see .eslintrc.js).
-            # We run it outside the above parallel block, because when we run
-            # a full ESLint run alongside other tasks it often errors with
-            # exit code 137 (which means Github killed the instance - we
-            # presume an OOM).
-            - name: Eslint all files
-              # We run the lint even on failure so that the action provides as
+            # oxlint can't run this rule, because it needs type information
+            # (see .eslintrc.js). We run it outside the above parallel block,
+            # because type-checking every file alongside other tasks can use
+            # enough memory that GitHub kills the runner (exit code 137).
+            - name: Check for adjacent text nodes
+              # We run this even on failure so that the action provides as
               # much info as possible.
               if: success() || failure()
               run: pnpm lint:eslint
@@ -240,11 +239,11 @@ jobs:
                   - name: Test
                     run: pnpm test
 
-            # Full ESLint runs outside the parallel block for the same reason
-            # as in the `lint` job (exit code 137, presumed OOM).
-            - name: Eslint all files
-              # Exception to "keep them unconditional": run ESLint even if an
-              # earlier check failed, so one run reports every failure.
+            # Runs outside the parallel block because it includes the adjacent
+            # text nodes check (see the `lint` job).
+            - name: Lint
+              # Exception to "keep them unconditional": lint even if an earlier
+              # check failed, so one run reports every failure.
               if: always()
               run: pnpm lint
 

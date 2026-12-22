@@ -1,9 +1,7 @@
-// oxlint config for the whole repo. It lists the rules that the ESLint config
-// used to turn on (after resolving everything it extended), so that oxlint
-// reports what ESLint did.
+// oxlint config for the whole repo.
 //
-// Most rules are oxlint's own. The rest come from the ESLint plugins
-// themselves, which oxlint runs as JS plugins (see `jsPlugins`).
+// Most rules are oxlint's own. The rest come from ESLint plugins, which oxlint
+// runs as JS plugins (see `jsPlugins`).
 /* eslint-disable @typescript-eslint/no-require-imports */
 /* eslint-disable import/no-commonjs */
 const kaA11yConfig = require("@khanacademy/eslint-config/a11y");
@@ -294,7 +292,7 @@ module.exports = defineConfig({
         "import/extensions": [".js", ".jsx", ".ts", ".tsx"],
     },
     ignorePatterns: [
-        // ESLint didn't lint dotfiles and folders, or .mjs/.cts files.
+        // Dotfiles and folders, and .mjs/.cts files, aren't linted yet.
         "**/.*",
         "**/*.{mjs,cts}",
         "coverage",
@@ -308,8 +306,8 @@ module.exports = defineConfig({
         "/genfiles/",
     ],
     rules: {
-        // `correctness` rules that ESLint didn't run and that report existing
-        // code. They're off until that code is fixed.
+        // `correctness` rules that report existing code. They're off until
+        // that code is fixed.
         "jest/expect-expect": "off",
         "jest/no-conditional-expect": "off",
         "jest/no-disabled-tests": "off",
@@ -353,7 +351,7 @@ module.exports = defineConfig({
         "no-cond-assign": "error",
         "no-console": "error",
         "no-const-assign": "error",
-        // ESLint 8's default; oxlint's default skips `while (true)`.
+        // oxlint's default skips `while (true)`.
         "no-constant-condition": ["error", {checkLoops: "all"}],
         "no-control-regex": "error",
         "no-debugger": "error",
@@ -414,10 +412,8 @@ module.exports = defineConfig({
         "no-unused-expressions": "error",
         "no-unused-labels": "error",
         /**
-         * Overrides @khanacademy/eslint-config, which exempts any variable
-         * named `_` (varsIgnorePattern: "^_*$"). That exemption also covers
-         * import bindings, so a dead `import _ from "underscore"` was
-         * invisible to the linter
+         * Variables named `_` aren't exempt, because that would also hide
+         * a dead `import _ from "underscore"`.
          */
         "no-unused-vars": [
             "error",
@@ -605,7 +601,7 @@ module.exports = defineConfig({
         "react/jsx-no-undef": "error",
         "react/no-children-prop": "error",
         "react/no-danger-with-children": "error",
-        // eslint-plugin-react only reports these for React older than 16.3;
+        // Off because these only matter for React older than 16.3, but
         // oxlint reports them for every version.
         "react/no-did-mount-set-state": "off",
         "react/no-did-update-set-state": "off",
@@ -852,7 +848,7 @@ module.exports = defineConfig({
         },
         {
             // oxlint reports the default import of jQuery (`$`), because its
-            // types also export `$` by name. eslint-plugin-import didn't.
+            // types also export `$` by name.
             files: [
                 "packages/perseus/src/components/sortable.tsx",
                 "packages/perseus/src/interactive2/movable.ts",
@@ -888,8 +884,7 @@ module.exports = defineConfig({
             },
         },
         {
-            // From @typescript-eslint/eslint-recommended: rules that only
-            // apply to JS files, or only to TS files.
+            // Rules that only apply to JS files, or only to TS files.
             files: ["**/*.{js,jsx,cjs}"],
             rules: {
                 "no-redeclare": "error",
