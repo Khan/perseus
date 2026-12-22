@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {useLayoutEffect, useState} from "react";
 
 import {getDependencies} from "../dependencies";
 
@@ -22,7 +22,9 @@ export function useJiptText(originalText: string): JiptText {
         null,
     );
 
-    useEffect(() => {
+    // A layout effect runs before jipt.js sees the placeholder, so the
+    // registry index is already on the element when it does.
+    useLayoutEffect(() => {
         if (!isCrowdinPlaceholder) {
             return;
         }
