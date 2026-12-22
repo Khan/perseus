@@ -107,6 +107,9 @@ const config: KnipConfig = {
             entry: [
                 "generator/generate-widget-references.ts",
                 "src/server.ts!",
+                // TODO(PER-4756): remove once server.ts starts the preview
+                // server, which makes this file reachable from the entry.
+                "src/preview-server/start-preview-server.ts!",
                 "src/**/*.test.ts",
             ],
         },
