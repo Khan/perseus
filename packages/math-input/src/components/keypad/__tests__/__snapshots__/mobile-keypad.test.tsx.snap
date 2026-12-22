@@ -75,6 +75,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -112,6 +113,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -149,6 +151,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -186,6 +189,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -223,6 +227,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -260,6 +265,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -297,6 +303,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -334,6 +341,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -371,6 +379,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -408,6 +417,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -445,6 +455,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       data-testid="period-decimal"
                       fill="none"
                       height="40"
@@ -483,6 +494,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-default); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -522,6 +534,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -561,6 +574,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -598,6 +612,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"
@@ -637,6 +652,7 @@ exports[`mobile keypad > should render keypad when active 1`] = `
                     style="display: flex; justify-content: center; align-items: center; box-shadow: 0px 1px 0px var(--wb-semanticColor-core-shadow-chonky-neutral-subtle); box-sizing: border-box; background: var(--wb-semanticColor-core-background-base-subtle); border-radius: 4px; border: var(--wb-border-width-medium) solid transparent; outline: var(--wb-border-width-medium) solid transparent; flex: 1; min-block-size: 42px; min-inline-size: 42px; padding: 1px; font-family: var(--wb-font-family-sans);"
                   >
                     <svg
+                      aria-hidden="true"
                       fill="none"
                       height="40"
                       viewBox="0 0 40 40"

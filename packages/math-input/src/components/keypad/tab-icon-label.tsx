@@ -13,6 +13,7 @@ const TabIconLabel = function ({tintColor, type}: Props): React.ReactElement {
         case "Geometry": {
             return (
                 <svg
+                    aria-hidden="true"
                     width="32"
                     height="32"
                     viewBox="0 0 32 32"
@@ -31,6 +32,7 @@ const TabIconLabel = function ({tintColor, type}: Props): React.ReactElement {
         case "Operators": {
             return (
                 <svg
+                    aria-hidden="true"
                     width="32"
                     height="32"
                     viewBox="0 0 32 32"
@@ -49,6 +51,7 @@ const TabIconLabel = function ({tintColor, type}: Props): React.ReactElement {
         case "Numbers": {
             return (
                 <svg
+                    aria-hidden="true"
                     width="32"
                     height="32"
                     viewBox="0 0 32 32"
@@ -65,6 +68,7 @@ const TabIconLabel = function ({tintColor, type}: Props): React.ReactElement {
         case "Extras": {
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="32"
                     height="32"
@@ -97,6 +101,7 @@ const TabIconLabel = function ({tintColor, type}: Props): React.ReactElement {
         case "Dismiss": {
             return (
                 <svg
+                    aria-hidden="true"
                     width="44"
                     height="44"
                     viewBox="0 0 44 44"
@@ -121,6 +126,7 @@ const TabIconLabel = function ({tintColor, type}: Props): React.ReactElement {
             // the types here.
             return (
                 <svg
+                    aria-hidden="true"
                     width="44"
                     height="44"
                     viewBox="0 0 44 44"

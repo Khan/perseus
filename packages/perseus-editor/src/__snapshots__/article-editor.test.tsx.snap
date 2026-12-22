@@ -2022,6 +2022,7 @@ table: [[☃ table 1]]
                                         style="display: flex; justify-content: center; height: 100%; padding: var(--wb-sizing-size_060); border-radius: var(--wb-border-radius-radius_040); border-width: var(--wb-border-width-medium); border-style: solid; border-color: var(--wb-semanticColor-core-transparent); background-color: var(--wb-semanticColor-core-background-neutral-subtle);"
                                       >
                                         <svg
+                                          aria-hidden="true"
                                           fill="var(--wb-semanticColor-core-foreground-neutral-default)"
                                           height="16"
                                           viewBox="0 0 256 256"
