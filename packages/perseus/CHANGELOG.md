@@ -1,5 +1,25 @@
 # @khanacademy/perseus
 
+## 96.0.2
+
+### Patch Changes
+
+-   [#4673](https://github.com/Khan/perseus/pull/4673) [`1401f34`](https://github.com/Khan/perseus/commit/1401f345d072b0fdc2438a2f24517a9f1d73f41e) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - [Radio] Improve accessibility of grouped elements, and fix rendering error involving Google translation
+
+-   [#4583](https://github.com/Khan/perseus/pull/4583) [`13ec09e`](https://github.com/Khan/perseus/commit/13ec09efc1bc97e0f97b7afd497a55dd897917fc) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Add transition animations to FITB widget
+
+-   [#4565](https://github.com/Khan/perseus/pull/4565) [`cb93eb9`](https://github.com/Khan/perseus/commit/cb93eb9a09c9cba7c0ebe6226725da4b953e1129) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Make the blanks the size of the widest tile- [#4565](https://github.com/Khan/perseus/issues/4565)
+
+-   [#4655](https://github.com/Khan/perseus/pull/4655) [`629b72c`](https://github.com/Khan/perseus/commit/629b72cd4e57a9d1966a4328e00916cd24c1b6a2) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove lint rule regarding duplicate Sorter cards
+
+-   Updated dependencies [[`77f765e`](https://github.com/Khan/perseus/commit/77f765e75ede3543c25fdc7cc502efe79fb65822), [`152eb06`](https://github.com/Khan/perseus/commit/152eb06c07f6f3f8de629aca21ff08638ca4bf2b), [`091a0a5`](https://github.com/Khan/perseus/commit/091a0a598898d27a49498c4693eb68f683b57edd), [`629b72c`](https://github.com/Khan/perseus/commit/629b72cd4e57a9d1966a4328e00916cd24c1b6a2), [`1fe6b04`](https://github.com/Khan/perseus/commit/1fe6b04f146eb4e7cf2694bcf020462709ded581)]:
+    -   @khanacademy/perseus-core@44.1.0
+    -   @khanacademy/math-input@30.2.12
+    -   @khanacademy/perseus-linter@8.4.1
+    -   @khanacademy/keypad-context@6.0.22
+    -   @khanacademy/kmath@3.1.15
+    -   @khanacademy/perseus-score@10.0.7
+
 ## 96.0.1
 
 ### Patch Changes
