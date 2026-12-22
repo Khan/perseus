@@ -1,4 +1,8 @@
-import {SORTER_MAX_CARDS} from "@khanacademy/perseus-core";
+import {
+    SORTER_MAX_CARDS,
+    SORTER_TIMELINE_MAX_CARDS,
+    SORTER_TIMELINE_MIN_CARDS,
+} from "@khanacademy/perseus-core";
 
 import {linterWarning} from "../lint";
 import Rule from "../rule";
@@ -68,7 +72,7 @@ export default Rule.makeWidgetRule({
     lint(widget) {
         const warnings: string[] = [];
         const options: PerseusSorterWidgetOptions = widget.options;
-        const {layout, correct = []} = options;
+        const {layout, variant, correct = []} = options;
 
         if (correct.length > SORTER_MAX_CARDS) {
             warnings.push(
@@ -76,19 +80,35 @@ export default Rule.makeWidgetRule({
             );
         }
 
-        if (
-            layout === "horizontal" &&
-            correct.length > sorterMaxHorizontalCards
-        ) {
-            warnings.push(
-                `Sorter cannot have more than ${sorterMaxHorizontalCards} cards in horizontal layout.`,
-            );
-        }
+        if (variant === "timeline") {
+            if (correct.length < SORTER_TIMELINE_MIN_CARDS) {
+                warnings.push(
+                    `Timeline Sorter needs at least ` +
+                        `${SORTER_TIMELINE_MIN_CARDS} cards.`,
+                );
+            }
 
-        if (correct.length > sorterMaxIdealCards) {
-            warnings.push(
-                `Having more than ${sorterMaxIdealCards} cards in Sorter is discouraged.`,
-            );
+            if (correct.length > SORTER_TIMELINE_MAX_CARDS) {
+                warnings.push(
+                    `Timeline Sorter cannot have more than ` +
+                        `${SORTER_TIMELINE_MAX_CARDS} cards.`,
+                );
+            }
+        } else {
+            if (
+                layout === "horizontal" &&
+                correct.length > sorterMaxHorizontalCards
+            ) {
+                warnings.push(
+                    `Sorter cannot have more than ${sorterMaxHorizontalCards} cards in horizontal layout.`,
+                );
+            }
+
+            if (correct.length > sorterMaxIdealCards) {
+                warnings.push(
+                    `Having more than ${sorterMaxIdealCards} cards in Sorter is discouraged.`,
+                );
+            }
         }
 
         return warnings.map((warning) => linterWarning(warning));

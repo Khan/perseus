@@ -1,0 +1,127 @@
+.timeline {
+    display: grid;
+    grid-template-rows: [above] auto [line] auto [below] auto;
+    column-gap: var(--wb-sizing-size_160);
+}
+
+.list {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.item {
+    position: relative;
+    display: flex;
+    min-inline-size: 0;
+    margin: 0;
+}
+
+.item > [data-blank="true"] {
+    flex-grow: 1;
+    margin-inline: 0;
+}
+
+.item::after {
+    content: "";
+    position: absolute;
+}
+
+.item.above::after,
+.item.below::after {
+    inset-inline-start: 50%;
+    block-size: var(--wb-sizing-size_400);
+    margin-inline-start: calc(var(--wb-border-width-medium) / -2);
+    border-inline-start: var(--wb-border-width-medium) solid
+        var(--wb-semanticColor-core-border-neutral-default);
+}
+
+.item.above {
+    grid-row: above;
+    padding-block-end: var(--wb-sizing-size_400);
+}
+
+.item.above::after {
+    inset-block-end: 0;
+}
+
+.item.below {
+    grid-row: below;
+    padding-block-start: var(--wb-sizing-size_400);
+}
+
+.item.below::after {
+    inset-block-start: 0;
+}
+
+.line {
+    grid-column: 1 / -1;
+    grid-row: line;
+}
+
+.labels {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: var(--wb-sizing-size_160);
+}
+
+.labels.above {
+    grid-row: above;
+    padding-block-end: var(--wb-sizing-size_160);
+}
+
+.labels.below {
+    grid-row: below;
+    padding-block-start: var(--wb-sizing-size_160);
+}
+
+.staggered .labels {
+    align-self: start;
+    pointer-events: none;
+}
+
+.startLabel,
+.endLabel {
+    max-inline-size: 50%;
+}
+
+.endLabel {
+    margin-inline-start: auto;
+    text-align: end;
+}
+
+.vertical {
+    display: flex;
+    gap: var(--wb-sizing-size_240);
+    padding-inline-start: var(--wb-sizing-size_160);
+}
+
+.verticalColumn {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: var(--wb-sizing-size_160);
+}
+
+.verticalList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wb-sizing-size_160);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vertical .item::after {
+    inset-block-start: 50%;
+    inset-inline-end: 100%;
+    inline-size: var(--wb-sizing-size_240);
+    margin-block-start: calc(var(--wb-border-width-medium) / -2);
+    border-block-start: var(--wb-border-width-medium) solid
+        var(--wb-semanticColor-core-border-neutral-default);
+}
