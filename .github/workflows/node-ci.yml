@@ -177,15 +177,14 @@ jobs:
                         limited-trigger: ${{ steps.js-files.outputs.filtered }}
                         limited: pnpm test --passWithNoTests --related {}
 
-            # oxlint can't run this rule, because it needs type information
-            # (see .eslintrc.js). We run it outside the above parallel block,
-            # because type-checking every file alongside other tasks can use
-            # enough memory that GitHub kills the runner (exit code 137).
+            # We run this outside the above parallel block, because
+            # type-checking every file alongside other tasks can use enough
+            # memory that GitHub kills the runner (exit code 137).
             - name: Check for adjacent text nodes
               # We run this even on failure so that the action provides as
               # much info as possible.
               if: success() || failure()
-              run: pnpm lint:eslint
+              run: pnpm lint:adjacent-text-nodes
 
     pre_publish_check:
         name: Pre-publish check

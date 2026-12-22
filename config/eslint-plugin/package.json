@@ -1,9 +1,0 @@
-{
-    "name": "@internal/eslint-plugin-perseus",
-    "private": true,
-    "main": "index.js",
-    "peerDependencies": {
-        "eslint": "catalog:toolDeps",
-        "typescript": "catalog:toolDeps"
-    }
-}
