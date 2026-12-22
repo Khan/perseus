@@ -242,12 +242,10 @@ class Draggable extends React.Component<DraggableProps, DraggableState> {
             return;
         }
 
-        if (
-            !(
-                event.button === 0 ||
-                (event.touches != null && event.touches.length === 1)
-            )
-        ) {
+        if (!(
+            event.button === 0 ||
+            (event.touches != null && event.touches.length === 1)
+        )) {
             return;
         }
 
