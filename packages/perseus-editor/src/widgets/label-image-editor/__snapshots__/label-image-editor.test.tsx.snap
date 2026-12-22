@@ -63,7 +63,7 @@ exports[`label-image-editor > popover direction snapshots > should render with D
           <input
             aria-disabled="false"
             class="wb-switch-hidden-e6326c9d"
-            id=":r4q:"
+            id=":r5m:"
             role="switch"
             type="checkbox"
           />
@@ -78,7 +78,7 @@ exports[`label-image-editor > popover direction snapshots > should render with D
         />
         <label
           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-          for=":r4q:"
+          for=":r5m:"
         >
           Show in Dark Mode
         </label>
@@ -96,7 +96,7 @@ exports[`label-image-editor > popover direction snapshots > should render with D
             <input
               aria-disabled="false"
               class="wb-switch-hidden-e6326c9d"
-              id=":r4s:"
+              id=":r5o:"
               role="switch"
               type="checkbox"
             />
@@ -111,7 +111,7 @@ exports[`label-image-editor > popover direction snapshots > should render with D
           />
           <label
             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-            for=":r4s:"
+            for=":r5o:"
           >
             Suppress Dark Mode Filter
           </label>
@@ -150,20 +150,20 @@ exports[`label-image-editor > popover direction snapshots > should render with D
           style="display: block; max-inline-size: 100%;"
         />
         <button
-          aria-controls=":r4u:"
           aria-expanded="false"
+          aria-haspopup="dialog"
           aria-label="Edit marker: First marker"
-          data-wb-floating-reference=":r50:"
-          id=":r4u:-anchor"
+          data-wb-floating-reference=":r5t:"
+          id=":r5q:-anchor"
           style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); transform: translate(-50%, -50%); cursor: pointer; background: var(--wb-semanticColor-core-background-instructive-default); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_160); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 25%; top: 25%;"
           type="button"
         />
         <button
-          aria-controls=":r51:"
           aria-expanded="false"
+          aria-haspopup="dialog"
           aria-label="Edit marker: Second marker"
-          data-wb-floating-reference=":r53:"
-          id=":r51:-anchor"
+          data-wb-floating-reference=":r61:"
+          id=":r5u:-anchor"
           style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); transform: translate(-50%, -50%); cursor: pointer; background: var(--wb-semanticColor-core-background-instructive-default); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_160); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 50%; top: 50%;"
           type="button"
         />
@@ -491,7 +491,7 @@ exports[`label-image-editor > popover direction snapshots > should render with L
           <input
             aria-disabled="false"
             class="wb-switch-hidden-e6326c9d"
-            id=":r55:"
+            id=":r63:"
             role="switch"
             type="checkbox"
           />
@@ -506,7 +506,7 @@ exports[`label-image-editor > popover direction snapshots > should render with L
         />
         <label
           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-          for=":r55:"
+          for=":r63:"
         >
           Show in Dark Mode
         </label>
@@ -524,7 +524,7 @@ exports[`label-image-editor > popover direction snapshots > should render with L
             <input
               aria-disabled="false"
               class="wb-switch-hidden-e6326c9d"
-              id=":r57:"
+              id=":r65:"
               role="switch"
               type="checkbox"
             />
@@ -539,7 +539,7 @@ exports[`label-image-editor > popover direction snapshots > should render with L
           />
           <label
             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-            for=":r57:"
+            for=":r65:"
           >
             Suppress Dark Mode Filter
           </label>
@@ -578,20 +578,20 @@ exports[`label-image-editor > popover direction snapshots > should render with L
           style="display: block; max-inline-size: 100%;"
         />
         <button
-          aria-controls=":r59:"
           aria-expanded="false"
+          aria-haspopup="dialog"
           aria-label="Edit marker: First marker"
-          data-wb-floating-reference=":r5b:"
-          id=":r59:-anchor"
+          data-wb-floating-reference=":r6a:"
+          id=":r67:-anchor"
           style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); transform: translate(-50%, -50%); cursor: pointer; background: var(--wb-semanticColor-core-background-instructive-default); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_160); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 25%; top: 25%;"
           type="button"
         />
         <button
-          aria-controls=":r5c:"
           aria-expanded="false"
+          aria-haspopup="dialog"
           aria-label="Edit marker: Second marker"
-          data-wb-floating-reference=":r5e:"
-          id=":r5c:-anchor"
+          data-wb-floating-reference=":r6e:"
+          id=":r6b:-anchor"
           style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); transform: translate(-50%, -50%); cursor: pointer; background: var(--wb-semanticColor-core-background-instructive-default); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_160); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 50%; top: 50%;"
           type="button"
         />
@@ -919,7 +919,7 @@ exports[`label-image-editor > popover direction snapshots > should render with N
           <input
             aria-disabled="false"
             class="wb-switch-hidden-e6326c9d"
-            id=":r5r:"
+            id=":r6t:"
             role="switch"
             type="checkbox"
           />
@@ -934,7 +934,7 @@ exports[`label-image-editor > popover direction snapshots > should render with N
         />
         <label
           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-          for=":r5r:"
+          for=":r6t:"
         >
           Show in Dark Mode
         </label>
@@ -952,7 +952,7 @@ exports[`label-image-editor > popover direction snapshots > should render with N
             <input
               aria-disabled="false"
               class="wb-switch-hidden-e6326c9d"
-              id=":r5t:"
+              id=":r6v:"
               role="switch"
               type="checkbox"
             />
@@ -967,7 +967,7 @@ exports[`label-image-editor > popover direction snapshots > should render with N
           />
           <label
             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-            for=":r5t:"
+            for=":r6v:"
           >
             Suppress Dark Mode Filter
           </label>
@@ -1006,20 +1006,20 @@ exports[`label-image-editor > popover direction snapshots > should render with N
           style="display: block; max-inline-size: 100%;"
         />
         <button
-          aria-controls=":r5v:"
           aria-expanded="false"
+          aria-haspopup="dialog"
           aria-label="Edit marker: First marker"
-          data-wb-floating-reference=":r61:"
-          id=":r5v:-anchor"
+          data-wb-floating-reference=":r74:"
+          id=":r71:-anchor"
           style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); transform: translate(-50%, -50%); cursor: pointer; background: var(--wb-semanticColor-core-background-instructive-default); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_160); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 25%; top: 25%;"
           type="button"
         />
         <button
-          aria-controls=":r62:"
           aria-expanded="false"
+          aria-haspopup="dialog"
           aria-label="Edit marker: Second marker"
-          data-wb-floating-reference=":r64:"
-          id=":r62:-anchor"
+          data-wb-floating-reference=":r78:"
+          id=":r75:-anchor"
           style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); transform: translate(-50%, -50%); cursor: pointer; background: var(--wb-semanticColor-core-background-instructive-default); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_160); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 50%; top: 50%;"
           type="button"
         />
@@ -1347,7 +1347,7 @@ exports[`label-image-editor > popover direction snapshots > should render with R
           <input
             aria-disabled="false"
             class="wb-switch-hidden-e6326c9d"
-            id=":r5g:"
+            id=":r6g:"
             role="switch"
             type="checkbox"
           />
@@ -1362,7 +1362,7 @@ exports[`label-image-editor > popover direction snapshots > should render with R
         />
         <label
           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-          for=":r5g:"
+          for=":r6g:"
         >
           Show in Dark Mode
         </label>
@@ -1380,7 +1380,7 @@ exports[`label-image-editor > popover direction snapshots > should render with R
             <input
               aria-disabled="false"
               class="wb-switch-hidden-e6326c9d"
-              id=":r5i:"
+              id=":r6i:"
               role="switch"
               type="checkbox"
             />
@@ -1395,7 +1395,7 @@ exports[`label-image-editor > popover direction snapshots > should render with R
           />
           <label
             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-            for=":r5i:"
+            for=":r6i:"
           >
             Suppress Dark Mode Filter
           </label>
@@ -1434,20 +1434,20 @@ exports[`label-image-editor > popover direction snapshots > should render with R
           style="display: block; max-inline-size: 100%;"
         />
         <button
-          aria-controls=":r5k:"
           aria-expanded="false"
+          aria-haspopup="dialog"
           aria-label="Edit marker: First marker"
-          data-wb-floating-reference=":r5m:"
-          id=":r5k:-anchor"
+          data-wb-floating-reference=":r6n:"
+          id=":r6k:-anchor"
           style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); transform: translate(-50%, -50%); cursor: pointer; background: var(--wb-semanticColor-core-background-instructive-default); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_160); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 25%; top: 25%;"
           type="button"
         />
         <button
-          aria-controls=":r5n:"
           aria-expanded="false"
+          aria-haspopup="dialog"
           aria-label="Edit marker: Second marker"
-          data-wb-floating-reference=":r5p:"
-          id=":r5n:-anchor"
+          data-wb-floating-reference=":r6r:"
+          id=":r6o:-anchor"
           style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); transform: translate(-50%, -50%); cursor: pointer; background: var(--wb-semanticColor-core-background-instructive-default); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_160); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 50%; top: 50%;"
           type="button"
         />
@@ -1775,7 +1775,7 @@ exports[`label-image-editor > popover direction snapshots > should render with U
           <input
             aria-disabled="false"
             class="wb-switch-hidden-e6326c9d"
-            id=":r4f:"
+            id=":r59:"
             role="switch"
             type="checkbox"
           />
@@ -1790,7 +1790,7 @@ exports[`label-image-editor > popover direction snapshots > should render with U
         />
         <label
           class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-          for=":r4f:"
+          for=":r59:"
         >
           Show in Dark Mode
         </label>
@@ -1808,7 +1808,7 @@ exports[`label-image-editor > popover direction snapshots > should render with U
             <input
               aria-disabled="false"
               class="wb-switch-hidden-e6326c9d"
-              id=":r4h:"
+              id=":r5b:"
               role="switch"
               type="checkbox"
             />
@@ -1823,7 +1823,7 @@ exports[`label-image-editor > popover direction snapshots > should render with U
           />
           <label
             class="wb-text-text-e9beb3a5 wb-body-text-bodyText-07441052 wb-body-text-mediumMedium-07441052"
-            for=":r4h:"
+            for=":r5b:"
           >
             Suppress Dark Mode Filter
           </label>
@@ -1862,20 +1862,20 @@ exports[`label-image-editor > popover direction snapshots > should render with U
           style="display: block; max-inline-size: 100%;"
         />
         <button
-          aria-controls=":r4j:"
           aria-expanded="false"
+          aria-haspopup="dialog"
           aria-label="Edit marker: First marker"
-          data-wb-floating-reference=":r4l:"
-          id=":r4j:-anchor"
+          data-wb-floating-reference=":r5g:"
+          id=":r5d:-anchor"
           style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); transform: translate(-50%, -50%); cursor: pointer; background: var(--wb-semanticColor-core-background-instructive-default); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_160); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 25%; top: 25%;"
           type="button"
         />
         <button
-          aria-controls=":r4m:"
           aria-expanded="false"
+          aria-haspopup="dialog"
           aria-label="Edit marker: Second marker"
-          data-wb-floating-reference=":r4o:"
-          id=":r4m:-anchor"
+          data-wb-floating-reference=":r5k:"
+          id=":r5h:-anchor"
           style="position: absolute; appearance: none; padding: 0px; box-sizing: content-box; width: var(--wb-sizing-size_160); height: var(--wb-sizing-size_160); transform: translate(-50%, -50%); cursor: pointer; background: var(--wb-semanticColor-core-background-instructive-default); border: solid 2px var(--wb-semanticColor-core-background-base-default); border-radius: var(--wb-sizing-size_160); box-shadow: 0 2px 10px 0 rgba(33, 36, 44, 0.1); left: 50%; top: 50%;"
           type="button"
         />
