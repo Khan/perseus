@@ -39,7 +39,7 @@ describe("usePreviewPresenter", () => {
         mockAxeRun.mockResolvedValue({violations: [], incomplete: []});
 
         mockPostMessage = rs.fn();
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         mockParentWindow = {
             postMessage: mockPostMessage,
         } as unknown as Window;
@@ -54,7 +54,7 @@ describe("usePreviewPresenter", () => {
 
         // Override window properties
         rs.spyOn(window, "frameElement", "get").mockReturnValue(
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             mockIframeElement as unknown as HTMLIFrameElement,
         );
         rs.spyOn(window, "parent", "get").mockReturnValue(mockParentWindow);
@@ -322,7 +322,7 @@ describe("usePreviewPresenter", () => {
         it("ignores content-data from non-parent source", () => {
             const {result} = renderHook(() => usePreviewPresenter());
 
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const mockOtherWindow = {
                 postMessage: rs.fn(),
             } as unknown as Window;
@@ -332,7 +332,7 @@ describe("usePreviewPresenter", () => {
                 type: "content-data",
                 content: {
                     type: "question",
-                    // eslint-disable-next-line no-restricted-syntax
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                     data: {} as any,
                 },
                 contentVersion: 1,
@@ -981,7 +981,7 @@ describe("usePreviewPresenter", () => {
             expect(mockParentWindow.postMessage).toHaveBeenCalledTimes(3);
 
             // Check the height update calls
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const calls = (mockParentWindow.postMessage as Mock).mock.calls;
             expect(calls[1][0]).toEqual({
                 source: PREVIEW_MESSAGE_SOURCE,
@@ -1012,7 +1012,7 @@ describe("usePreviewPresenter", () => {
         it("ignores messages from different source window", () => {
             const {result} = renderHook(() => usePreviewPresenter());
 
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const differentWindow = {} as Window;
 
             const message: ParentToIframeMessage = {
@@ -1021,7 +1021,7 @@ describe("usePreviewPresenter", () => {
 
                 content: {
                     type: "question",
-                    // eslint-disable-next-line no-restricted-syntax
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                     data: {} as any,
                 },
                 contentVersion: 1,

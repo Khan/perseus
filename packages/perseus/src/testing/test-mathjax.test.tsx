@@ -12,7 +12,7 @@ function mockFontsLoading(): () => void {
         resolveReady = resolve;
     });
     // The component only reads `ready`, so a partial stub is enough.
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     const fonts = {status: "loading", ready} as unknown as FontFaceSet;
     rs.spyOn(document, "fonts", "get").mockReturnValue(fonts);
     return resolveReady;
@@ -62,7 +62,7 @@ describe("TestMathjax", () => {
 
     it("calls onRender when fonts are already loaded", async () => {
         // Arrange
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const fonts = {ready: Promise.resolve()} as unknown as FontFaceSet;
         rs.spyOn(document, "fonts", "get").mockReturnValue(fonts);
         const onRender = rs.fn();

@@ -80,11 +80,11 @@ describe("ExploreImageModal", () => {
 
         // The modal calls `.then` on the result for every GIF, so an
         // unconfigured mock would crash the render.
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         (decodeGifFrames as Mock).mockResolvedValue([fakeFrame]);
 
         // jsdom doesn't implement canvas getContext or ImageData.
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         rs.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
             putImageData: rs.fn(),
             clearRect: rs.fn(),
@@ -310,7 +310,7 @@ describe("ExploreImageModal", () => {
     describe("gif controls", () => {
         beforeEach(() => {
             // Decode resolves to two fake frames (an animated GIF) by default.
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             (decodeGifFrames as Mock).mockResolvedValue([fakeFrame, fakeFrame]);
         });
 
@@ -333,7 +333,7 @@ describe("ExploreImageModal", () => {
 
         it("should not render gif controls if the image is a single frame gif", async () => {
             // Arrange
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             (decodeGifFrames as Mock).mockResolvedValue([fakeFrame]);
             //Act
             renderModal({

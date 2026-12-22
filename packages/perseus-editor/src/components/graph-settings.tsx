@@ -371,7 +371,7 @@ class GraphSettings extends React.Component<Props, State> {
             // Need to use the cast to number since gridStepFromTickStep
             // can return null or undefined. Ideally in the future let's adjust
             // the code to take this into account.
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             gridStep[i] = Util.gridStepFromTickStep(step[i], scale) as number;
             snapStep[i] = gridStep[i] / 2;
         }
@@ -406,9 +406,9 @@ class GraphSettings extends React.Component<Props, State> {
 
     changeGraph() {
         const labels = this.state.labelsTextbox;
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const range = this.state.rangeTextbox.map(
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             (range) => range.map(Number) as [number, number],
         ) as Coords;
         const step = this.state.stepTextbox.map(Number);

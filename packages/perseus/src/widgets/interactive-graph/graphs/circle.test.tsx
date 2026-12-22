@@ -364,7 +364,7 @@ describe("Circle graph pointLabels", () => {
                 {...baseMafsGraphProps}
                 state={{
                     ...baseCircleState,
-                    // eslint-disable-next-line no-restricted-syntax -- cast simulates malformed JSON the parser would reject
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- cast simulates malformed JSON the parser would reject
                     pointLabels: [42] as unknown as string[],
                 }}
             />,

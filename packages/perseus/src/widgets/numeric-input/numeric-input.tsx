@@ -167,7 +167,7 @@ const NumericInput = forwardRef<Widget, Props>(
             return (
                 <div className={alignmentClass}>
                     <SimpleKeypadInput
-                        // eslint-disable-next-line no-restricted-syntax
+                        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                         ref={inputRef as React.RefObject<SimpleKeypadInput>}
                         value={props.userInput.currentValue}
                         keypadElement={props.keypadElement}

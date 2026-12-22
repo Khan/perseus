@@ -17,7 +17,7 @@ interface RendererQuestion {
     images: Record<string, any>;
 }
 
-// eslint-disable-next-line no-restricted-syntax
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 const meta = {
     title: "Widgets/Radio",
     tags: ["!dev"],

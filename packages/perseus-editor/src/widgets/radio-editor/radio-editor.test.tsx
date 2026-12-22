@@ -92,7 +92,7 @@ describe("radio-editor", () => {
             ];
 
             renderRadioEditor(onChangeMock, {
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 choices: choicesWithMissingIds as any,
             });
 
@@ -116,7 +116,7 @@ describe("radio-editor", () => {
             ];
 
             renderRadioEditor(onChangeMock, {
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 choices: choicesWithValidIds as any,
             });
 
@@ -132,7 +132,7 @@ describe("radio-editor", () => {
             ];
 
             renderRadioEditor(onChangeMock, {
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 choices: choicesWithWhitespaceIds as any,
             });
 
@@ -1206,7 +1206,7 @@ describe("radio-editor", () => {
                 {wrapper: RenderStateRoot},
             );
 
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const result = editorRef.current?.ensureValidIds(null as any, 3);
             expect(result).toBe("radio-choice-3");
         });

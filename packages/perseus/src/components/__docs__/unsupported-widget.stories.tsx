@@ -26,7 +26,7 @@ export const UnknownWidgets: Story = {
         item: generateTestPerseusItem({
             question: generateTestPerseusRenderer({
                 content: "[[☃ transformer 1]] [[☃ never-a-widget 1]]",
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 widgets: {
                     "transformer 1": {type: "transformer", options: {}},
                     "never-a-widget 1": {type: "never-a-widget", options: {}},

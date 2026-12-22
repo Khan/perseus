@@ -25,7 +25,7 @@ describe("HideAnswersToggle", () => {
                 wrapper: RenderStateRoot,
             },
         );
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const toggleSwitch = screen.getByLabelText(
             labelText,
         ) as HTMLInputElement;
@@ -39,7 +39,7 @@ describe("HideAnswersToggle", () => {
             <HideAnswersToggle areAnswersHidden={false} onChange={onChange} />,
             {wrapper: RenderStateRoot},
         );
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const toggleSwitchBefore = screen.getByLabelText(
             labelText,
         ) as HTMLInputElement;

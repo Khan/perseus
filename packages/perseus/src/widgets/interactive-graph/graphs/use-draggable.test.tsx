@@ -92,9 +92,9 @@ describe("useDraggable", () => {
             width: 200,
             height: 200,
             viewBox: {
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 x: [-10, 10] as Interval,
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 y: [-10, 10] as Interval,
                 padding: 0,
             },
@@ -123,9 +123,9 @@ describe("useDraggable", () => {
             width: 200,
             height: 200,
             viewBox: {
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 x: [-10, 10] as Interval,
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 y: [-10, 10] as Interval,
                 padding: 0,
             },
@@ -157,9 +157,9 @@ describe("useDraggable", () => {
             width: 200,
             height: 200,
             viewBox: {
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 x: [-10, 10] as Interval,
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 y: [-10, 10] as Interval,
                 padding: 0,
             },
@@ -198,9 +198,9 @@ describe("useDraggable", () => {
             width: 200,
             height: 200,
             viewBox: {
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 x: [-10, 10] as Interval,
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 y: [-10, 10] as Interval,
                 padding: 0,
             },
@@ -290,9 +290,9 @@ describe("useDraggable", () => {
             width: 200,
             height: 200,
             viewBox: {
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 x: [-10, 10] as Interval,
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 y: [-10, 10] as Interval,
                 padding: 0,
             },

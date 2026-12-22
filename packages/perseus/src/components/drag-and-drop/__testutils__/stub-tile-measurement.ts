@@ -42,7 +42,7 @@ export function stubTileMeasurement(): TileMeasurementStub {
                         };
                         // The measurer reads only borderBoxSize; jsdom
                         // cannot build a real entry.
-                        // eslint-disable-next-line no-restricted-syntax
+                        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                         const real = entry as unknown as ResizeObserverEntry;
                         callback([real], observer);
                     },

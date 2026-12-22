@@ -93,11 +93,11 @@ function scoreGrapher(
         userInput.type === "tangent"
             ? approximateDeepEqual(
                   geometry.canonicalTangentCoefficients(
-                      // eslint-disable-next-line no-restricted-syntax
+                      // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                       guessCoeffs as TangentCoefficient,
                   ),
                   geometry.canonicalTangentCoefficients(
-                      // eslint-disable-next-line no-restricted-syntax
+                      // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                       correctCoeffs as TangentCoefficient,
                   ),
               )

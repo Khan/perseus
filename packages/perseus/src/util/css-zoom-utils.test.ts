@@ -4,7 +4,7 @@ describe("getCSSZoomFactor", () => {
     const mockZoomByElement = (zoomByElement: Map<Element, string>) => {
         rs.spyOn(window, "getComputedStyle").mockImplementation(
             (el: Element) =>
-                // eslint-disable-next-line no-restricted-syntax -- partial mock of CSSStyleDeclaration; only `zoom` is read
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- partial mock of CSSStyleDeclaration; only `zoom` is read
                 ({zoom: zoomByElement.get(el) ?? ""}) as CSSStyleDeclaration,
         );
     };

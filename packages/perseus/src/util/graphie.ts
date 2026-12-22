@@ -274,7 +274,7 @@ export class Graphie {
             };
         let xLabelFormat = options.xLabelFormat || labelFormat;
         let yLabelFormat = options.yLabelFormat || labelFormat;
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const realRange = [
             [
                 range[0][0] - (range[0][0] > 0 ? 1 : 0),
@@ -824,7 +824,7 @@ export class Graphie {
 
         // Create <div>
         const wrapper = document.createElement("div");
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         $(wrapper).css({
             position: "absolute",
             width: width + "px",
@@ -980,7 +980,7 @@ export class Graphie {
         return this.withStyle(style, () => {
             // We cast to GraphieLabelElement because we're augmenting the jQuery
             // element with custom methods (setPosition, processMath, processText)
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const $span = $("<span>").addClass(
                 "graphie-label",
             ) as GraphieLabelElement;

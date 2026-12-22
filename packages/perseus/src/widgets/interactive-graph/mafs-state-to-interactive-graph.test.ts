@@ -434,7 +434,7 @@ describe("mafsStateToInteractiveGraph", () => {
         const state = {
             ...commonGraphState,
             type: "absolute-value" as const,
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             coords: [
                 [1, 2],
                 [3, 4],

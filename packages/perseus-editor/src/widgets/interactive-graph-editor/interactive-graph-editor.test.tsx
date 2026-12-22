@@ -33,7 +33,7 @@ const baseProps = {
 
 const segmentProps: PropsFor<typeof InteractiveGraphEditor> = {
     ...baseProps,
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     graph: {type: "segment"} as PerseusGraphType,
 };
 

@@ -1068,7 +1068,7 @@ describe("Graphie drawing tools", () => {
                 let readyReads = 0;
                 // Only `status` and `ready` are read, so a partial stub
                 // is enough.
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 const fonts = {
                     status: "loading",
                     get ready() {

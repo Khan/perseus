@@ -51,7 +51,7 @@ describe("keypad", () => {
                     <Keypad
                         onClickKey={() => {}}
                         cursorContext={
-                            // eslint-disable-next-line no-restricted-syntax
+                            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                             context as (typeof CursorContext)[keyof typeof CursorContext]
                         }
                         onAnalyticsEvent={async () => {}}

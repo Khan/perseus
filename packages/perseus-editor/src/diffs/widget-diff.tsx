@@ -25,9 +25,9 @@ function WidgetDiff(props: WidgetDiffProps) {
             <div className="diff-body">
                 {type === "image" && (
                     <ImageWidgetDiff
-                        // eslint-disable-next-line no-restricted-syntax
+                        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                         before={before as ImageWidget | undefined}
-                        // eslint-disable-next-line no-restricted-syntax
+                        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                         after={after as ImageWidget | undefined}
                     />
                 )}

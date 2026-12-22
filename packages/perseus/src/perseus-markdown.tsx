@@ -366,9 +366,9 @@ export default {
     parse: parse,
     parseInline: inlineParser,
     reactFor: SimpleMarkdown.reactFor,
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     ruleOutput: SimpleMarkdown.ruleOutput(rules, "react") as any,
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     basicOutput: SimpleMarkdown.reactFor(
         SimpleMarkdown.ruleOutput(rules, "react"),
     ) as any,

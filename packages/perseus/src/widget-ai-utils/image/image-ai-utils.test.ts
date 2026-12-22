@@ -15,7 +15,7 @@ const question = {
             {height: 377, width: 460},
     },
     widgets: {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         "image 1": {
             alignment: "block",
             graded: true,
@@ -45,7 +45,7 @@ const question = {
 describe("Image AI utils", () => {
     beforeEach(() => {
         // Mocked for loading graphie in svg-image
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         global.fetch = rs.fn(() =>
             Promise.resolve({
                 text: () => "",

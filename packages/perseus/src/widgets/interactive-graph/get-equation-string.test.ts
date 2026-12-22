@@ -5,7 +5,7 @@ import type {Coord} from "../../interactive2/types";
 describe("getEquationString", () => {
     describe("logarithm", () => {
         function makeProps(coords: [Coord, Coord], asymptote: number) {
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             return {
                 userInput: {
                     type: "logarithm",

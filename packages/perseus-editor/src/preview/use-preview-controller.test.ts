@@ -28,7 +28,7 @@ describe("usePreviewController", () => {
 
     beforeEach(() => {
         // Create mock content window with postMessage
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         mockContentWindow = {
             postMessage: rs.fn(),
         } as unknown as Window;
@@ -40,7 +40,7 @@ describe("usePreviewController", () => {
         };
 
         // Create ref pointing to mock iframe
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         iframeRef = {current: mockIframe as any};
     });
 
@@ -56,7 +56,7 @@ describe("usePreviewController", () => {
     }
 
     function messagesOfType(type: string) {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         return (mockContentWindow.postMessage as Mock).mock.calls
             .map(([msg]) => msg)
             .filter((msg) => msg.type === type);
@@ -549,7 +549,7 @@ describe("usePreviewController", () => {
         it("ignores messages from different source window", () => {
             const {result} = renderHook(() => usePreviewController(iframeRef));
 
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const differentWindow = {} as Window;
 
             act(() => {
@@ -714,7 +714,7 @@ describe("usePreviewController", () => {
                         {content: "Section 1", widgets: {}, images: {}},
                         {content: "Section 2", widgets: {}, images: {}},
                     ],
-                    // eslint-disable-next-line no-restricted-syntax
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                     apiOptions: {
                         readOnly: true,
                         onFocusChange: rs.fn(),

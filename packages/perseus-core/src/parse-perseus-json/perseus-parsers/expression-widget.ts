@@ -1,5 +1,5 @@
 // TODO(LEMS-4224): don't import from outside of the parser
-// eslint-disable-next-line import/no-restricted-paths
+// eslint-disable-next-line import-js/no-restricted-paths
 import deriveExtraKeys from "../../widgets/expression/derive-extra-keys";
 import {
     array,
@@ -138,7 +138,7 @@ function migrateV0ToV1(
         version: {major: 1, minor: 0},
         options: {
             times: options.times,
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             buttonSets: options.buttonSets as any,
             functions: options.functions,
             buttonsVisible: options.buttonsVisible,

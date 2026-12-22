@@ -71,7 +71,7 @@ describe("renderer", () => {
         });
 
         // Mocked for loading graphie in svg-image
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         global.fetch = rs.fn(() =>
             Promise.resolve({
                 text: () => "",
@@ -119,7 +119,7 @@ describe("renderer", () => {
                 content: "[[☃ sequence 1]]",
                 images: {},
                 // PerseusWidgetsMap can't contain an unknown widget type, so we have to cast to `any`.
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 widgets: {
                     "sequence 1": {
                         type: "sequence",
@@ -1986,7 +1986,7 @@ describe("isDifferentQuestion", () => {
             },
             problemNum: 0,
         };
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         expect(isDifferentQuestion(answerful, answerless as any)).toBe(false);
     });
 

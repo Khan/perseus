@@ -14,7 +14,7 @@ import {
 import type {Props} from "./locked-vector-settings";
 import type {UserEvent} from "@testing-library/user-event";
 
-// eslint-disable-next-line no-restricted-syntax
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 const defaultProps = {
     ...getDefaultFigureForType("vector"),
     onChangeProps: () => {},
@@ -209,7 +209,7 @@ describe("Locked Vector Settings", () => {
             );
 
             // Act
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const coordInputs = screen.getAllByRole(
                 "spinbutton",
             ) as HTMLInputElement[];

@@ -74,7 +74,7 @@ function fixtureData(
     fixtures: typeof itemDataFixtures,
     filename: string,
 ): unknown {
-    // eslint-disable-next-line no-restricted-syntax -- webpackContext types each module as `unknown`
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- webpackContext types each module as `unknown`
     return (fixtures(`./${filename}`) as {default: unknown}).default;
 }
 

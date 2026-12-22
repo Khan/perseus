@@ -537,7 +537,7 @@ describe("InteractiveGraph scoring on an angle question: defensive null-coords g
         // satisfies hasValue while leaving coords undefined, hitting the
         // defensive `if (!coords)` guard inside the angle branch. The cast
         // is needed because this shape is deliberately invalid.
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const guess = {
             type: "angle",
             center: [0, 0],

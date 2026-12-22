@@ -39,7 +39,7 @@ import {parseWidgetIdComponents} from "./widget-id-components";
 import type {
     PerseusWidgetsMap,
     // TODO(LEMS-4224): don't import from outside of the parser
-    // eslint-disable-next-line import/no-restricted-paths
+    // eslint-disable-next-line import-js/no-restricted-paths
 } from "../../data-schema";
 import type {ParseContext, Parser, ParseResult} from "../parser-types";
 
@@ -184,9 +184,9 @@ const parseWidgetsMapEntry: (
             // accept any options; the rest of Perseus treats it as
             // unsupported.
             return parseAndAssign(
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 `${type} ${n}` as any,
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 parseWidget(constant(type), any) as any,
             );
     }

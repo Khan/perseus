@@ -227,7 +227,7 @@ export function registerCoreWidgets() {
     ];
 
     widgets.forEach((w) => {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         registerWidget(w.name, w as WidgetLogic<any, any>);
     });
 }

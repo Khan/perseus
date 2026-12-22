@@ -111,6 +111,6 @@ export function getAvailableTabs(
         tabIds.push("Extras");
     }
 
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     return tabPanels.filter((tab) => tabIds.includes(tab.id as KeypadPageType));
 }

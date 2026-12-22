@@ -162,7 +162,7 @@ describe("generateLockedFigureAppearanceDescription", () => {
         },
     );
 
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     it.each([
         {
             weight: "thin",

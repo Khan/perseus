@@ -75,7 +75,7 @@ const Behavior = ({
                     value={preferredPopoverDirection}
                     onChange={(e) => {
                         onChange({
-                            // eslint-disable-next-line no-restricted-syntax
+                            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                             preferredPopoverDirection: e.target
                                 .value as PreferredPopoverDirection,
                         });

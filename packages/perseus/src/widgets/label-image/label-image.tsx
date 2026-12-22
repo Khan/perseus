@@ -447,7 +447,7 @@ export class LabelImage
             ];
 
         if (marker) {
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             (ReactDOM.findDOMNode(marker) as HTMLElement).focus();
         }
     }

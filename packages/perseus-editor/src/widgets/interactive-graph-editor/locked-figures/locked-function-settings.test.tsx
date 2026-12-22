@@ -12,7 +12,7 @@ import {mockedJoinLabelsAsSpokenMathForTests} from "./math-a11y.testutils";
 import type {Props} from "./locked-function-settings";
 import type {UserEvent} from "@testing-library/user-event";
 
-// eslint-disable-next-line no-restricted-syntax
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 const defaultProps = {
     ...getDefaultFigureForType("function"),
     onChangeProps: () => {},

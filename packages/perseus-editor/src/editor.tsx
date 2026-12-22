@@ -353,7 +353,7 @@ class Editor extends React.Component<Props, State> {
         let content = this.state.textAreaValue || "";
         const dataTransfer =
             "dataTransfer" in e
-                ? // eslint-disable-next-line no-restricted-syntax
+                ? // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                   (e.dataTransfer as DataTransfer | null)
                 : null;
 
@@ -488,7 +488,7 @@ class Editor extends React.Component<Props, State> {
                 textarea.selectionEnd,
             );
 
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const widgetIds = getWidgetIdsFromContent(selectedText) as Array<
                 keyof PerseusWidgetsMap
             >;
@@ -877,7 +877,7 @@ class Editor extends React.Component<Props, State> {
                 </select>
             );
 
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const widgetNodes = Object.values(widgets) as React.ReactNode;
             widgetsAndTemplates = (
                 <div className="perseus-editor-widgets">

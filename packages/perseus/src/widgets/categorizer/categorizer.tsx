@@ -91,7 +91,7 @@ const Categorizer = forwardRef<Widget, Props>(function Categorizer(props, ref) {
     if (randomizeItems) {
         indexedItems = shuffle(
             indexedItems,
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             problemNum as number,
         );
     }

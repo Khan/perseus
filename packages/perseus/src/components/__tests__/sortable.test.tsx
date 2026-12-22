@@ -72,7 +72,7 @@ describe("Sortable", () => {
         // `fonts` is typed as FontFaceSet. A real FontFaceSet is an
         // EventTarget, which is the only part of it the component touches, so
         // the stub can be a plain one.
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const fonts = new EventTarget() as unknown as FontFaceSet;
         rs.spyOn(document, "fonts", "get").mockReturnValue(fonts);
 

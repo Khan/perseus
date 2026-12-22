@@ -151,7 +151,7 @@ class TableEditor extends React.Component<Props> {
                     </InfoTip>
                 </div>
                 <div>
-                    {/* eslint-disable-next-line no-restricted-syntax */}
+                    {/* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */}
                     <Table {...(tableProps as PropsFor<typeof Table>)} />
                 </div>
             </div>

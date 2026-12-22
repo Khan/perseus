@@ -16,7 +16,7 @@ export const mockImageLoading = (options?: {
     // A `function`, not an arrow: the code under test calls `new Image()`,
     // and some test runners construct a mock's implementation with `new`.
     const mockImage = rs.fn(function () {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const img = {
             naturalWidth: options?.naturalWidth,
             naturalHeight: options?.naturalHeight,
@@ -30,7 +30,7 @@ export const mockImageLoading = (options?: {
             }
         }, 0);
 
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         global.fetch = rs.fn((url) => {
             return Promise.resolve({
                 text: () => Promise.resolve(""),
@@ -41,7 +41,7 @@ export const mockImageLoading = (options?: {
         return img;
     });
 
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     window.Image = mockImage as any;
 
     return () => {

@@ -88,7 +88,7 @@ class InteractiveGraph extends React.Component<Props> {
                     // So we watch for changes in StatefulMafsGraph and call
                     // getUserInput so we can pass the parent the most up-to-date
                     // user input.
-                    // eslint-disable-next-line no-restricted-syntax
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                     this.mafsRef.current?.getUserInput() as PerseusGraphType,
                 ),
         };

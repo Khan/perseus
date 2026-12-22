@@ -41,7 +41,7 @@ describe("Video AI utils", () => {
         const widget = renderer.getWidgetInstance("video 1");
 
         // Act
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const json = widget?.getPromptJSON?.() as UnsupportedWidgetPromptJSON;
 
         // Assert

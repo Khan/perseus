@@ -116,7 +116,7 @@ class FixedToResponsive extends React.Component<Props, State> {
 
         // Prevent child components from growing (aka "the Peter Pan effect")
         // and maintain the aspect ratio.
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const style = {
             maxWidth: width,
             maxHeight: height,

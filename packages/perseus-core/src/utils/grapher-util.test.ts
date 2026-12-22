@@ -228,7 +228,7 @@ describe("grapher-util", () => {
         it("should return null when asymptote is missing", () => {
             const equation = exponential.getEquationString(
                 coords,
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 undefined as any,
             );
             expect(equation).toBeNull();
@@ -258,7 +258,7 @@ describe("grapher-util", () => {
             ];
             const equation = logarithm.getEquationString(
                 coords,
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 undefined as any,
             );
             expect(equation).toBeNull();

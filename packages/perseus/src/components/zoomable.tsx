@@ -388,7 +388,7 @@ type ExportProps = WithoutActionScheduler<PropsFor<typeof Zoomable>>;
 // withActionScheduler loses optionality of props that are provided as default
 // props, so we need to use the `as ...` syntax here to fix that. Fixing this
 // would involve a change to `withActionScheduler`.
-// eslint-disable-next-line no-restricted-syntax
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 export default withActionScheduler(
     Zoomable,
 ) as React.ComponentType<ExportProps>;

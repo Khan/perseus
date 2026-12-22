@@ -280,7 +280,7 @@ function getAngleCoords(
     angle = (angle * Math.PI) / 180;
     const offset = ((graph.angleOffsetDeg || 0) * Math.PI) / 180;
 
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     coords = pointsFromNormalized(props, [
         [0.85, 0.5],
         [0.5, 0.5],

@@ -9,13 +9,13 @@ import {MovableAsymptote} from "./movable-asymptote";
 import type {MockInstance} from "@rstest/core";
 
 const defaultProps = {
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     start: [-100, 0] as [number, number],
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     end: [100, 0] as [number, number],
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     mid: [0, 0] as [number, number],
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     point: [-10, 0] as [number, number],
     onMove: rs.fn(),
     orientation: "horizontal" as const,

@@ -134,7 +134,7 @@ const _label = (
     }
 };
 
-// eslint-disable-next-line no-restricted-syntax
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 const TickMarks: any = (Graphie as any).createSimpleClass((graphie, props) => {
     // Avoid infinite loop
     if (!Number.isFinite(props.tickStep) || props.tickStep <= 0) {
@@ -608,7 +608,7 @@ const NumberLine = forwardRef<Widget, Props>(function NumberLine(props, ref) {
                     // `grab` isn't declared on the Movable type; the movable
                     // is populated via the string ref on <MovablePoint>
                     // below, and MovablePoint exposes `grab` at runtime.
-                    // eslint-disable-next-line no-restricted-syntax
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                     const point = graphieRef.current?.movables
                         .numberLinePoint as any;
                     point?.grab(coord);

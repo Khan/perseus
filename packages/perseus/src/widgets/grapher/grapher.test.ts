@@ -22,7 +22,7 @@ describe("grapher widget", () => {
         });
 
         // Mocked for loading graphie in svg-image
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         global.fetch = rs.fn(() =>
             Promise.resolve({
                 text: () => "",

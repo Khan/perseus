@@ -241,7 +241,7 @@ describe("server item renderer", () => {
         // Act
         // setAssetStatus() is not part of the Widget interface, it's specific
         // this test.
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const widget = mockedWidget as MockAssetLoadingWidgetHandle;
         act(() => widget.setAssetStatus("ABC", true));
 
@@ -487,7 +487,7 @@ describe("server item renderer", () => {
             // We need to mock the getBoundingClientRect() method for our
             // onFocusChange() callback to work properly.
             keypadElementDOMNode.getBoundingClientRect = () =>
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 ({
                     height: 250,
                 }) as DOMRect;
@@ -557,7 +557,7 @@ describe("server item renderer", () => {
             // We need to mock the getBoundingClientRect() method for our
             // onFocusChange() callback to work properly.
             keypadElementDOMNode.getBoundingClientRect = () =>
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 ({
                     height: 250,
                 }) as DOMRect;

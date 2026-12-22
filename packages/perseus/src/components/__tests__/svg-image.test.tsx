@@ -179,7 +179,7 @@ describe("SvgImage", () => {
             // `new Image()`, and some test runners construct a mock's
             // implementation with `new`.
             rs.spyOn(globalThis, "Image").mockImplementation(function () {
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 return {} as HTMLImageElement;
             });
         });

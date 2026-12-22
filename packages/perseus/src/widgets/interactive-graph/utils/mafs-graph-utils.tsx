@@ -104,7 +104,7 @@ export function handleKeyboardEvent(
             // After removing a point blur
             // It would be nice if this could focus on the graph but doing so
             // would trigger the message to prompt a learner to enter keyboard mode
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             (document.activeElement as HTMLElement).blur();
         } else if (event.shiftKey && event.key === "Enter") {
             dispatch(actions.global.changeInteractionMode("keyboard"));

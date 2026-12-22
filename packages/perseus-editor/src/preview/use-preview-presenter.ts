@@ -102,7 +102,7 @@ export function usePreviewPresenter(
     );
     const schedule = useActionScheduler();
 
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     const iframe = window.frameElement as HTMLIFrameElement | null;
     if (iframe == null) {
         throw new Error("usePreviewPresenter must be used within an iframe");

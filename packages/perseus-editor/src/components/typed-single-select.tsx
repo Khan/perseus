@@ -65,7 +65,7 @@ export function TypedSingleSelect<ValueT extends string>(props: Props<ValueT>) {
             // gave it, so narrowing that `string` back to `ValueT` is sound.
             // This is the single unavoidable cast; it lets call sites stay
             // cast-free.
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             onChange={onChange as (selectedValue: string) => void}
         >
             {Object.entries<SelectOption>(options).map(([value, option]) => {

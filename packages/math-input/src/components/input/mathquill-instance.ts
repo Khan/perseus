@@ -102,7 +102,7 @@ export function createMathField(
     const baseConfig = createBaseConfig();
     const config = configCallback ? configCallback(baseConfig) : baseConfig;
 
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     const mathField = mathQuillInstance
         .MathField(container, config)
         .setAriaLabel(strings.mathInputBox)

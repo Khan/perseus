@@ -9,7 +9,7 @@ import type {Mock} from "@rstest/core";
 describe("Group AI utils", () => {
     beforeEach(() => {
         // Mocked for loading graphie in svg-image
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         global.fetch = rs.fn(() =>
             Promise.resolve({
                 text: () => "",

@@ -32,7 +32,7 @@ import * as React from "react";
 import type {APIOptionsWithDefaults} from "./types";
 
 export const ApiOptions = {
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     defaults: {
         isArticle: false,
         isMobile: false,

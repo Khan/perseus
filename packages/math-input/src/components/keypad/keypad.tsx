@@ -170,7 +170,7 @@ export default function Keypad({extraKeys = [], ...props}: KeypadProps) {
                     tabs={availableTabs}
                     selectedTabId={selectedPage}
                     onTabSelected={(newSelectedPage: string) => {
-                        // eslint-disable-next-line no-restricted-syntax
+                        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                         setSelectedPage(newSelectedPage as KeypadPageType);
                     }}
                     styles={tabsStyles}

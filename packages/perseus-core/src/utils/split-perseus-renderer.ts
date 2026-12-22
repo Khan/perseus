@@ -39,12 +39,12 @@ export function splitWidgetsMap(widgets: PerseusWidgetsMap): PerseusWidgetsMap {
             );
             splitWidgets[id] = {
                 ...widget,
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 options: publicWidgetOptionsFun(widget.options as any),
             };
         }
     }
 
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     return splitWidgets as PerseusWidgetsMap;
 }

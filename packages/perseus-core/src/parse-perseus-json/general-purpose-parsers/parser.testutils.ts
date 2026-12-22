@@ -25,6 +25,6 @@ export function parseFailureWith(
  * For use in typetests only.)
  */
 export function summon<T>(): T {
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     return "fake summoned value" as any;
 }
