@@ -32,8 +32,7 @@ echo "$files" \
     | tr '\n' '\0' \
     | xargs -r -0 pnpm oxlint --no-error-on-unmatched-pattern $lint_opts
 
-# Checks for adjacent text nodes, which oxlint can't do (see .eslintrc.js).
-echo "$files" \
-    | ( grep -E "\.(ts|tsx|mts)$" || true ) \
-    | tr '\n' '\0' \
-    | xargs -r -0 pnpm eslint --no-inline-config
+# This checks every file, because it has to type-check the whole repo anyway.
+if echo "$files" | grep -qE "\.tsx$"; then
+    pnpm lint:adjacent-text-nodes
+fi

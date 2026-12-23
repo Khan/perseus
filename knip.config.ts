@@ -73,14 +73,6 @@ const config: KnipConfig = {
         "config/build": {
             project: ["**/*.{ts,tsx,js,jsx}"],
         },
-        "config/eslint-plugin": {
-            project: [
-                "**/*.{ts,tsx,js,jsx}",
-                // ESLint rule test fixtures are referenced by path (RuleTester
-                // `filename`), never imported.
-                "!rules/__fixtures__/**",
-            ],
-        },
         data: ignoredPackageConfig,
         "packages/*": basePackageConfig,
         "packages/kas": {
