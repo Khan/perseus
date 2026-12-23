@@ -54,7 +54,7 @@ describe("Result.assertFailure", () => {
     });
 
     it("narrows types", () => {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const result = failure(42) as Result.Result<number, number>;
         // @ts-expect-error - Property 'detail' does not exist on type 'Success'
         expect(result.detail).toBe(42);
@@ -75,7 +75,7 @@ describe("Result.assertSuccess", () => {
     });
 
     it("narrows types", () => {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const result = success(42) as Result.Result<number, number>;
         // @ts-expect-error - Property 'value' does not exist on type 'Failure'
         expect(result.value).toBe(42);

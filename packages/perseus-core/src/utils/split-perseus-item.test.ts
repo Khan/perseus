@@ -355,7 +355,7 @@ describe("splitPerseusItem", () => {
             // calling the upgrader here so I don't
             // bog down the test with default properties
             widgets: applyDefaultsToWidgets({
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 "dropdown 1": {
                     type: "dropdown",
                     options: {
@@ -514,7 +514,7 @@ describe("splitPerseusItem", () => {
                 "radio 1": {
                     type: "radio",
                     version: {major: 0, minor: 0},
-                    // eslint-disable-next-line no-restricted-syntax
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                     options: v0RadioOptions as any,
                 },
             },

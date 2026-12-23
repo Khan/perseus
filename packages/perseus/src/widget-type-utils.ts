@@ -37,11 +37,11 @@ export function getWidgetSubType(
     switch (widgetType) {
         case "interactive-graph":
             const graphOptions =
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 widgetOptions as PerseusInteractiveGraphWidgetOptions;
             return graphOptions.graph?.type ?? null;
         case "radio":
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const radioOptions = widgetOptions as PerseusRadioWidgetOptions;
             return radioOptions.multipleSelect
                 ? "multiple-select"

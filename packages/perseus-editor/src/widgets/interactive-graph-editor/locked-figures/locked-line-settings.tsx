@@ -141,7 +141,7 @@ const LockedLineSettings = (props: Props) => {
         newPointProps: Partial<LockedPointType>,
         index: 0 | 1,
     ) {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const newPoints = [...points] as [LockedPointType, LockedPointType];
         newPoints[index] = {
             ...points[index],

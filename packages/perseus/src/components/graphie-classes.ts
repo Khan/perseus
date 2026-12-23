@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-invalid-this */
+/* eslint-disable eslint-js/no-invalid-this */
 
 import {
     approximateDeepEqual,

@@ -137,11 +137,11 @@ const RadioComponent = ({
                     )}
                 </legend>
                 <ScrollableView id={scrollId} overflowX="auto">
-                    {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
                     <ul
                         data-widget="radio"
                         aria-labelledby={legendId}
                         className={choiceListClasses}
+                        // eslint-disable-next-line jsx-a11y/no-redundant-roles
                         role="list"
                     >
                         <ChoiceListItems

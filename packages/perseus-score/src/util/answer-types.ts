@@ -562,7 +562,7 @@ const KhanAnswerTypes = {
                 const score: Score = {
                     empty: guess === "",
                     correct: false,
-                    // eslint-disable-next-line no-restricted-syntax
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                     message: null as string | null | undefined,
                     guess: guess,
                 };

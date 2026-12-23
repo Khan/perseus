@@ -26,7 +26,7 @@ import {parseTableUserInput} from "./table-user-input";
 import {parseWidgetIdComponents} from "./widget-id-components";
 
 // TODO(LEMS-4224): don't import from outside of the parser
-// eslint-disable-next-line import/no-restricted-paths
+// eslint-disable-next-line import-js/no-restricted-paths
 import type {UserInputMap} from "../../validation.types";
 import type {ParseContext, Parser, ParseResult} from "../parser-types";
 
@@ -176,7 +176,7 @@ const parseUserInputMapEntry: (
 
         default:
             // For unknown widget types, accept any input
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             return parseAndAssign(`${type} ${n}` as any, any);
     }
 };

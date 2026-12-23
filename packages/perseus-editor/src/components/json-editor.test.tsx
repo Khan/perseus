@@ -231,7 +231,7 @@ describe("JsonEditor", () => {
             />,
         );
 
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const textarea = screen.getByRole("textbox") as HTMLTextAreaElement;
 
         // Act
@@ -268,7 +268,7 @@ describe("JsonEditor", () => {
             />,
         );
 
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const textarea = screen.getByRole("textbox") as HTMLTextAreaElement;
 
         // Act

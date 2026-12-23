@@ -5,9 +5,9 @@ import {
     generateFillInTheBlankOptions,
     generateFillInTheBlankTile,
     generateFillInTheBlankWidget,
-    // eslint-disable-next-line import/no-restricted-paths
+    // eslint-disable-next-line import-js/no-restricted-paths
 } from "../../utils/generators/fill-in-the-blank-widget-generator";
-// eslint-disable-next-line import/no-restricted-paths
+// eslint-disable-next-line import-js/no-restricted-paths
 import fillInTheBlankWidgetLogic from "../../widgets/fill-in-the-blank";
 import {parse} from "../parse";
 import {failure, success} from "../result";

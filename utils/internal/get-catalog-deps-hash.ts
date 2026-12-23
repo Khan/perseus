@@ -28,7 +28,7 @@ export function getCatalogDepsHash(
         packageJson.dependencies ?? {},
     )) {
         if (version.startsWith("catalog:")) {
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const catalogName = version.replace(
                 "catalog:",
                 "",
@@ -49,7 +49,7 @@ export function getCatalogDepsHash(
         packageJson.peerDependencies ?? {},
     )) {
         if (version.startsWith("catalog:")) {
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const catalogName = version.replace(
                 "catalog:",
                 "",

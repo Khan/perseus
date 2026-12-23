@@ -91,7 +91,7 @@ const ReducedMotionWrapper = ({children}: {children: React.ReactNode}) => {
                     // partial MediaQueryList stub for the reduced-motion query —
                     // this is an unsafe test-only boundary standing in for a
                     // browser API.
-                    // eslint-disable-next-line no-restricted-syntax
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                     return {
                         matches: true,
                     } as MediaQueryList;

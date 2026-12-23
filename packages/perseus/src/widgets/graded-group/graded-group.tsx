@@ -273,7 +273,7 @@ export const GradedGroup = forwardRef<GradedGroupHandle, Props>(
                                         // we did a check above to make sure hints exists
                                         // TODO(benchristel): extract a renderHint
                                         //  function; then we can remove this cast.
-                                        // eslint-disable-next-line no-restricted-syntax
+                                        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                                         const {content, widgets, images} = props
                                             .options.hint as PerseusRenderer;
                                         return (

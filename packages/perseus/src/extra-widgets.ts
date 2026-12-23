@@ -35,7 +35,7 @@ import type {WidgetExports} from "./types";
 // TODO(benchristel): figure out why extra-widgets.ts and basic-widgets.ts are
 //  separate. Either put them all together or add a comment explaining why they
 //  need to be separated.
-// eslint-disable-next-line no-restricted-syntax
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 export default [
     Blank,
     CSProgram,

@@ -132,7 +132,7 @@ export const MafsGraph = (props: MafsGraphProps) => {
     } = props;
     const {type} = state;
     const [width, height] = props.box;
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     const tickStep = props.step as vec.Vector2;
 
     const uniqueId = React.useId();

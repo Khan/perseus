@@ -1,5 +1,5 @@
 /* eslint-disable max-lines */
-/* eslint-disable @typescript-eslint/no-invalid-this */
+/* eslint-disable eslint-js/no-invalid-this */
 /**
  * Interactive graphie utilities.
  *
@@ -1061,6 +1061,7 @@ _.extend(GraphUtils.Graphie.prototype, {
         for (let i = 0; i < lineSegment.ticks; ++i) {
             lineSegment.tick[i] = InteractiveUtils.bogusShape;
         }
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         let path = GraphUtils.unscaledSvgPath([
             [0, 0],
             [1, 0],
@@ -1068,7 +1069,6 @@ _.extend(GraphUtils.Graphie.prototype, {
         for (let i = 0; i < lineSegment.ticks; ++i) {
             const tickoffset =
                 0.5 - (lineSegment.ticks - 1 + i * 2) / graph.scale[0];
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             path += GraphUtils.unscaledSvgPath([
                 [tickoffset, -7],
                 [tickoffset, 7],

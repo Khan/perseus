@@ -12,7 +12,7 @@ import type {PropsFor} from "@khanacademy/wonder-blocks-core";
 // default import is the whole `module.exports` ({default: ReactJson}).
 // Other loaders already unwrap it. Handle both.
 const ReactJson: typeof ReactJsonModule =
-    // eslint-disable-next-line no-restricted-syntax -- react-json-view's CommonJS/Vite interop exposes an untyped default at this external module boundary.
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- react-json-view's CommonJS/Vite interop exposes an untyped default at this external module boundary.
     (ReactJsonModule as any).default ?? ReactJsonModule;
 
 type ReactJsonProps = PropsFor<typeof ReactJson>;

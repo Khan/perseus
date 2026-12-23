@@ -98,7 +98,7 @@ class HintsRenderer extends React.Component<Props, State> {
                     return;
                 }
 
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 const domNode = ReactDOM.findDOMNode(ref) as HTMLElement | null;
 
                 // Only focus if we have a valid DOM node that supports focus

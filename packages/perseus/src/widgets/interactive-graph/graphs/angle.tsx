@@ -64,7 +64,7 @@ function AngleGraph(props: AngleGraphProps) {
         [centerPoint, endPoints[1]],
     ];
 
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     const linePixelCoords = [
         useTransformVectorsToPixels(centerPoint, endPoints[0]),
         useTransformVectorsToPixels(centerPoint, endPoints[1]),

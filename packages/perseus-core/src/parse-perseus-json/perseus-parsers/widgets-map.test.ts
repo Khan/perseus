@@ -4,9 +4,9 @@
 import {
     generateDefinitionOptions,
     generateDefinitionWidget,
-    // eslint-disable-next-line import/no-restricted-paths
+    // eslint-disable-next-line import-js/no-restricted-paths
 } from "../../utils/generators/definition-widget-generator";
-// eslint-disable-next-line import/no-restricted-paths
+// eslint-disable-next-line import-js/no-restricted-paths
 import {generateVideoWidget} from "../../utils/generators/video-widget-generator";
 import {anyFailure} from "../general-purpose-parsers/parser.testutils";
 import {parse} from "../parse";
@@ -14,7 +14,7 @@ import {failure, success} from "../result";
 
 import {parseWidgetsMap} from "./widgets-map";
 
-// eslint-disable-next-line import/no-restricted-paths
+// eslint-disable-next-line import-js/no-restricted-paths
 import type {PerseusWidgetsMap} from "../../data-schema";
 
 describe("parseWidgetsMap", () => {

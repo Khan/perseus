@@ -35,7 +35,7 @@ const Pill = React.forwardRef(function Pill(
                 id={id}
                 onClick={onClick}
                 style={[styles.pill, styles.clickable, style]}
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 ref={ref as React.ForwardedRef<HTMLButtonElement>}
             >
                 {() => children}
@@ -47,7 +47,7 @@ const Pill = React.forwardRef(function Pill(
         <View
             id={id}
             style={[styles.pill, style]}
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             ref={ref as React.ForwardedRef<HTMLElement>}
         >
             {children}

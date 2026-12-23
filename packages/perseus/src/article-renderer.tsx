@@ -106,7 +106,7 @@ class ArticleRenderer
             // Wait for the keypad to mount before getting the height
             setTimeout(() => {
                 const keypadDomNode =
-                    // eslint-disable-next-line no-restricted-syntax
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                     keypadElement?.getDOMNode() as HTMLElement;
                 const keypadHeight =
                     // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
@@ -238,12 +238,12 @@ class ArticleRenderer
                                     this._handleFocusChange(
                                         newFocusPath &&
                                             [sectionIndex].concat(
-                                                // eslint-disable-next-line no-restricted-syntax
+                                                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                                                 newFocusPath as any,
                                             ),
                                         oldFocusPath &&
                                             [sectionIndex].concat(
-                                                // eslint-disable-next-line no-restricted-syntax
+                                                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                                                 oldFocusPath as any,
                                             ),
                                     );

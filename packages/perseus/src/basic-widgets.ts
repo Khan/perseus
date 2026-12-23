@@ -8,7 +8,7 @@ import Radio from "./widgets/radio";
 
 import type {WidgetExports} from "./types";
 
-// eslint-disable-next-line no-restricted-syntax
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 export default [
     Radio,
     InputNumber,

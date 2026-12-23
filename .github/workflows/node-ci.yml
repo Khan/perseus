@@ -105,13 +105,6 @@ jobs:
                   extensions: ".js,.jsx,.ts,.tsx"
                   files: "pnpm-lock.yaml,tsconfig-build.json,tsconfig-common.json,tsconfig.json,packages/tsconfig-shared.json"
 
-            - id: eslint-reset
-              uses: Khan/actions@069171ef7dea82ab80a8e499c4217d9b812f6af4 # filter-files-v3
-              name: Files that would trigger a full eslint run
-              with:
-                  changed-files: ${{ steps.changed.outputs.files }}
-                  files: ".eslintrc.js,.eslintrc.cjs,package.json,pnpm-lock.yaml,.eslintignore"
-
             - id: files-needing-full-test-run
               uses: Khan/actions@069171ef7dea82ab80a8e499c4217d9b812f6af4 # filter-files-v3
               name: Files that would trigger a full test run
@@ -149,15 +142,10 @@ jobs:
                   - name: Checks that STOPSHIP is not used in any files.
                     run: ./utils/stopship-check.sh
 
-                  - name: Eslint changed files
-                    # We only run partial ESLint runs in this parallel block,
-                    # because full runs often error with exit code 137 (which
-                    # means Github killed the instance - we presume an OOM).
-                    if: steps.eslint-reset.outputs.filtered == '[]' && steps.js-files.outputs.filtered != '[]'
-                    uses: Khan/actions@e328f493d347841f309766a9c0f216deee1e4065 # json-args-v2.0.0
-                    with:
-                        list: ${{ steps.js-files.outputs.filtered }}
-                        run: pnpm lint {}
+                  # oxlint lints the whole repo in a few seconds, so there's
+                  # no need for a limited run on just the changed files.
+                  - name: Lint
+                    run: pnpm oxlint
 
                   - name: Typecheck
                     if: steps.js-files.outputs.filtered != '[]'
@@ -189,15 +177,15 @@ jobs:
                         limited-trigger: ${{ steps.js-files.outputs.filtered }}
                         limited: pnpm test --passWithNoTests --related {}
 
-            # We run full ESLint runs outside the above parallel block, because
-            # when we run a full ESLint run alongside other tasks it often
-            # errors with exit code 137 (which means Github killed the instance
-            # - we presume an OOM).
-            - name: Eslint all files
-              # We run the lint even on failure so that the action provides as
+            # oxlint can't run this rule, because it needs type information
+            # (see .eslintrc.js). We run it outside the above parallel block,
+            # because type-checking every file alongside other tasks can use
+            # enough memory that GitHub kills the runner (exit code 137).
+            - name: Check for adjacent text nodes
+              # We run this even on failure so that the action provides as
               # much info as possible.
-              if: (success() || failure()) && steps.eslint-reset.outputs.filtered != '[]'
-              run: pnpm lint
+              if: success() || failure()
+              run: pnpm lint:eslint
 
     pre_publish_check:
         name: Pre-publish check
@@ -251,11 +239,11 @@ jobs:
                   - name: Test
                     run: pnpm test
 
-            # Full ESLint runs outside the parallel block for the same reason
-            # as in the `lint` job (exit code 137, presumed OOM).
-            - name: Eslint all files
-              # Exception to "keep them unconditional": run ESLint even if an
-              # earlier check failed, so one run reports every failure.
+            # Runs outside the parallel block because it includes the adjacent
+            # text nodes check (see the `lint` job).
+            - name: Lint
+              # Exception to "keep them unconditional": lint even if an earlier
+              # check failed, so one run reports every failure.
               if: always()
               run: pnpm lint
 

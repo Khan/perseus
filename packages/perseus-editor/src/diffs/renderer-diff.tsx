@@ -101,14 +101,14 @@ class RendererDiff extends React.Component<Props> {
             widgetsDiff = widgets.map((widget) => (
                 <WidgetDiff
                     before={
-                        // eslint-disable-next-line no-restricted-syntax
+                        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                         filterWidgetInfo(
                             before?.widgets?.[widget],
                             showAlignmentOptions,
                         ) as PerseusWidget
                     }
                     after={
-                        // eslint-disable-next-line no-restricted-syntax
+                        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                         filterWidgetInfo(
                             after?.widgets?.[widget],
                             showAlignmentOptions,

@@ -43,7 +43,7 @@ describe("ExercisePreviewPage", () => {
 
         // A `function`, not an arrow: the page calls `new ResizeObserver()`,
         // and some test runners construct a mock's implementation with `new`.
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         window.ResizeObserver = rs.fn().mockImplementation(function () {
             return {
                 observe: rs.fn(),

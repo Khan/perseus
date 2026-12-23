@@ -16,7 +16,7 @@ const shuffledQuestion: PerseusRenderer = {
     content: "[[\u2603 radio 1]]",
     images: {},
     widgets: {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         "radio 1": {
             graded: true,
             version: {
@@ -145,7 +145,7 @@ describe("Radio AI utils", () => {
             await userEvent.click(radioInput!);
 
             const json = renderer.getPromptJSON();
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const widgetJSON = json.widgets["radio 1"] as RadioPromptJSON;
 
             // Assert
@@ -156,7 +156,7 @@ describe("Radio AI utils", () => {
             // make sure the text from the prompt is in
             // the text for the UI at a given index
             listItems.forEach((li, i) => {
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 const uiText = li.textContent as string;
                 const promptText = widgetJSON.options[i].value;
                 expect(uiText.includes(promptText)).toBe(true);
@@ -202,7 +202,7 @@ describe("Radio AI utils", () => {
         };
 
         // Act
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const resultJSON = getPromptJSON(widgetData, undefined as any);
 
         // Assert

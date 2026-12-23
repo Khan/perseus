@@ -33,7 +33,7 @@ export function scoreAngle(
     const shouldReverseCoords = areClockwise && !allowReflexAngles;
     const guess = shouldReverseCoords
         ? // `reverse()` widens the tuple to `Coord[]`.
-          // eslint-disable-next-line no-restricted-syntax
+          // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
           (coords.slice().reverse() as [Coord, Coord, Coord])
         : coords;
 

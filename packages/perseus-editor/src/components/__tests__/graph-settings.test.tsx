@@ -196,7 +196,7 @@ describe("GraphSettings", () => {
         );
 
         // Act
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const input = screen.getByRole("textbox") as HTMLInputElement;
         await userEvent.clear(input);
         await userEvent.tab();

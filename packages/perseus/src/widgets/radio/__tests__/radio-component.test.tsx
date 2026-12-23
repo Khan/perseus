@@ -35,7 +35,7 @@ const getComponentProps = (props?: overrideProps) => {
         reviewMode = false,
     } = props || {};
     const choices = {...baseChoiceValues, ...choiceOverrides};
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     return {
         choices: [choices],
         onChoiceChange,
@@ -125,7 +125,7 @@ describe("Radio widget UI component", () => {
                 expectedCorrectness: "correct" | "wrong" | undefined;
             };
             const {reviewMode, isCorrect, expectedCorrectness} =
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 args as testArgs;
             const choiceOverrides = {correct: isCorrect};
             const props = getComponentProps({
@@ -225,7 +225,7 @@ describe("Radio widget UI component", () => {
                 isCorrect: boolean;
                 expectedLabel: string;
             };
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             const {reviewMode, isCorrect, expectedLabel} = args as testArgs;
             const choiceOverrides = {correct: isCorrect};
             const props = getComponentProps({

@@ -20,7 +20,7 @@ describe("phet-simulation widget", () => {
             advanceTimers: rs.advanceTimersByTime,
         });
 
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         global.fetch = rs.fn(() =>
             Promise.resolve({
                 json: () =>

@@ -50,7 +50,7 @@ describe("Expression AI utils", () => {
     it("should get prompt json which matches the state of the UI", async () => {
         // Arrange
         const {renderer} = renderQuestion(
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             expression.question as PerseusRenderer,
         );
         const widget = renderer.findWidgets("expression 1")[0];

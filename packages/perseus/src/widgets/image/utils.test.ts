@@ -13,7 +13,7 @@ rs.mock("gifuct-js", () => ({
 }));
 
 // A minimal fake frame from gifuct-js.
-// eslint-disable-next-line no-restricted-syntax
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 const fakeFrame = {
     patch: new Uint8ClampedArray(4), // 1x1 RGBA
     delay: 50,
@@ -63,16 +63,16 @@ describe("decodeGifFrames", () => {
     it("returns the decoded frames when the fetch succeeds", async () => {
         // Arrange
         const frames = [fakeFrame, fakeFrame];
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         global.fetch = rs.fn(() =>
             Promise.resolve({
                 ok: true,
                 arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)),
             }),
         ) as Mock;
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         (parseGIF as Mock).mockReturnValue({});
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         (decompressFrames as Mock).mockReturnValue(frames);
 
         // Act
@@ -85,7 +85,7 @@ describe("decodeGifFrames", () => {
 
     it("returns an empty array when the fetch response is not ok", async () => {
         // Arrange
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         global.fetch = rs.fn(() => Promise.resolve({ok: false})) as Mock;
 
         // Act

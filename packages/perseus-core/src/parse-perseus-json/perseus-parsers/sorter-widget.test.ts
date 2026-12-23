@@ -2,7 +2,7 @@ import {
     generateSorterOptions,
     generateSorterWidget,
     // Tests are fine to import, main files aren't
-    // eslint-disable-next-line import/no-restricted-paths
+    // eslint-disable-next-line import-js/no-restricted-paths
 } from "../../utils/generators/sorter-widget-generator";
 import {parse} from "../parse";
 import {assertSuccess, failure} from "../result";
@@ -10,7 +10,7 @@ import {assertSuccess, failure} from "../result";
 import {parseSorterWidget} from "./sorter-widget";
 
 // Tests are fine to import, main files aren't
-// eslint-disable-next-line import/no-restricted-paths
+// eslint-disable-next-line import-js/no-restricted-paths
 import type {SorterLegend} from "../../data-schema";
 
 describe("parseSorterWidget", () => {

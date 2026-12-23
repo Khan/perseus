@@ -209,7 +209,7 @@ export const labelImageItem: PerseusItem = {
                 {height: 293, width: 331},
         },
         widgets: {
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             "label-image 1": {
                 alignment: "block",
                 graded: true,

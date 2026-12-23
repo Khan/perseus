@@ -206,7 +206,7 @@ export const pureMarkdownRules = {
     titledTable: {
         // process immediately before nptables
         order: SimpleMarkdown.defaultRules.nptable.order - 0.5,
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         match: SimpleMarkdown.blockRegex(TITLED_TABLE_REGEX) as any,
         parse: (capture: any, parse: any, state: any): any => {
             // capture[1] is undefined when the title is empty.
@@ -229,7 +229,7 @@ export const pureMarkdownRules = {
     },
     widget: {
         order: SimpleMarkdown.defaultRules.link.order - 0.75,
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         match: SimpleMarkdown.inlineRegex(rWidgetRule) as any,
         parse: (capture: any, parse: any, state: any): any => {
             return {
@@ -239,7 +239,7 @@ export const pureMarkdownRules = {
         },
     },
     blockMath: {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         order: (SimpleMarkdown.defaultRules.codeBlock.order + 0.5) as any,
         match: blockMathMatch,
         parse: (capture: any, parse: any, state: any): any => {
@@ -259,7 +259,7 @@ export const pureMarkdownRules = {
     },
     unescapedDollar: {
         order: SimpleMarkdown.defaultRules.link.order - 0.24,
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         match: SimpleMarkdown.inlineRegex(/^(?!\\)\$/) as any,
         parse: (capture: any, parse: any, state: any): any => {
             return {};
@@ -320,7 +320,7 @@ export const pureMarkdownRules = {
         // libraries, for instance CommonMark also splits up blockquotes with
         // empty lines into multiple blockquotes:
         // https://spec.commonmark.org/0.28/#example-205
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         match: SimpleMarkdown.blockRegex(
             /^ *>[^\n]+(\n( *>)?[^\n]+)*\n{2,}/,
         ) as any,

@@ -59,7 +59,7 @@ class WidgetEditorContainer extends React.Component<Props, State> {
     };
 
     _handleWidgetChange = (newOptions: PerseusWidget["options"]) => {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const newWidgetInfo = {
             ...this.getWidgetInfo(),
             options: newOptions,

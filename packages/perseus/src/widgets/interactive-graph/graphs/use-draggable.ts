@@ -117,7 +117,7 @@ export function useDraggable(args: Params): DragState {
                     shiftKey,
                 } = state;
 
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 const direction = [
                     yDownDirection[X],
                     -yDownDirection[Y],

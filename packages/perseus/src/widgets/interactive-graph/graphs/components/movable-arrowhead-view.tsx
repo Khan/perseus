@@ -118,7 +118,7 @@ export const MovableArrowheadView = forwardRef(
                 ref={hitboxRef}
                 className={classes}
                 style={
-                    // eslint-disable-next-line no-restricted-syntax
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                     {
                         "--movable-arrowhead-color": interactiveColor,
                         cursor,

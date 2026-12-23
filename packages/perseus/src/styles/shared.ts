@@ -8,7 +8,7 @@ import type {StyleDeclaration} from "aphrodite";
 
 const {circleSize, radioMarginWidth} = constants;
 
-// eslint-disable-next-line no-restricted-syntax
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 export default StyleSheet.create({
     blankBackground: {
         backgroundColor: semanticColor.core.background.base.default,

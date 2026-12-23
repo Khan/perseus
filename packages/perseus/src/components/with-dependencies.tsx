@@ -23,7 +23,7 @@ export function withDependencies<
 
         return (
             <WrappedComponent
-                // eslint-disable-next-line no-restricted-syntax
+                // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                 {...(props as P)}
                 dependencies={dependencies}
                 ref={ref}

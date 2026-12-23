@@ -24,7 +24,7 @@ describe("update-catalog-hashes-cli", () => {
         rs.clearAllMocks();
         mockExit = rs
             .spyOn(process, "exit")
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
             .mockImplementation((() => {}) as any);
         mockConsoleLog = rs.spyOn(console, "log").mockImplementation(() => {});
         mockConsoleError = rs

@@ -185,7 +185,7 @@ describe("WidgetEditor", () => {
 
     describe("a widget type with no registered editor", () => {
         // An unknown widget type. We need to cast because it's not assignable to PerseusWidget.
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         const widgetInfo = {
             type: "transformer",
             graded: true,

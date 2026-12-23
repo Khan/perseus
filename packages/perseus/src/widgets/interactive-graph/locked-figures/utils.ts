@@ -33,7 +33,7 @@ export function dashedStrokeStyle(
         return undefined;
     }
     // Custom properties aren't part of React.CSSProperties, so cast.
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
     return {
         "--mafs-line-stroke-dash-style": getDashArrayForWeight(weight),
     } as React.CSSProperties;

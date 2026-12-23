@@ -10,7 +10,7 @@ import {basicFillInTheBlankQuestion} from "../fill-in-the-blank.testdata";
 import type {PerseusRenderer} from "@khanacademy/perseus-core";
 import type {Meta, StoryObj} from "@storybook/react-vite";
 
-// eslint-disable-next-line no-restricted-syntax
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 const meta = {
     title: "Widgets/Fill in the Blank",
     tags: ["!dev"],

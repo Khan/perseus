@@ -218,7 +218,7 @@ describe("Explanation", function () {
         const fakeWindow = Object.create(window, {
             matchMedia: {value: undefined},
         });
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         rs.spyOn(window, "window", "get").mockReturnValue(fakeWindow as any);
         renderQuestion(question1);
 

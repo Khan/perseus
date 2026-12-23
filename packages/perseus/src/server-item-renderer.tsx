@@ -100,7 +100,7 @@ export class ServerItemRenderer
     userInput: UserInputMap;
 
     static defaultProps: DefaultProps = {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         apiOptions: {} as any, // a deep default is done in `this.update()`
         linterContext: PerseusLinter.linterContextDefault,
         onRendered: (isRendered: boolean) => {},
@@ -194,7 +194,7 @@ export class ServerItemRenderer
             setTimeout(() => {
                 // First, calculate the current keypad height
                 const keypadDomNode: HTMLElement =
-                    // eslint-disable-next-line no-restricted-syntax
+                    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
                     keypadElement?.getDOMNode() as HTMLElement;
                 const keypadHeight =
                     // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions

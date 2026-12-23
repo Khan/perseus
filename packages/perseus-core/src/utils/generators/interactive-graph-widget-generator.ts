@@ -288,16 +288,16 @@ export function generateInteractiveGraphQuestion(
             asymptote,
             match,
             ...graphConfig
-            // eslint-disable-next-line no-restricted-syntax
+            // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         } = widgetOptions.correct as Record<string, unknown>;
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         widgetOptions.graph = graphConfig as PerseusGraphType;
     }
 
     const optionsWithDefaults = {
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         gridStep: [1, 1] as [number, number],
-        // eslint-disable-next-line no-restricted-syntax
+        // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
         snapStep: [0.5, 0.5] as [number, number],
         ...widgetOptions,
     };
