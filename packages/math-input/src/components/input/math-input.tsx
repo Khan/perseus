@@ -24,9 +24,9 @@ const constrainingFrictionFactor = 0.8;
 
 type Props = {
     keypadElement?: KeypadAPI;
-    ariaLabel: string;
+    ariaLabel?: string;
     ariaRequired?: boolean;
-    onBlur: () => void;
+    onBlur?: () => void;
     onChange: (value: string, callback: any) => void;
     onFocus: () => void;
     style: any;

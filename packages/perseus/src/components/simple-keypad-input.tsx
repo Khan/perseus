@@ -5,14 +5,27 @@
  */
 
 import {KeypadContext} from "@khanacademy/keypad-context";
-import {KeypadInput, keypadElementPropType} from "@khanacademy/math-input";
-import PropTypes from "prop-types";
+import {KeypadInput} from "@khanacademy/math-input";
 import * as React from "react";
 
 import type {Focusable} from "../types";
 
+// The props callers pass to KeypadInput, with its defaultProps optional.
+type KeypadInputProps = React.JSX.LibraryManagedAttributes<
+    typeof KeypadInput,
+    React.ComponentProps<typeof KeypadInput>
+>;
+
+type Props = Omit<KeypadInputProps, "value" | "onFocus" | "onBlur"> & {
+    // KeypadInput only accepts strings, so we map numbers and null for
+    // callers.
+    value?: string | number | null;
+    onFocus?: () => void;
+    onBlur?: () => void;
+};
+
 export default class SimpleKeypadInput
-    extends React.Component<any>
+    extends React.Component<Props>
     implements Focusable
 {
     static contextType = KeypadContext;
@@ -40,7 +53,7 @@ export default class SimpleKeypadInput
         this.inputRef.current?.blur();
     }
 
-    getValue(): string | number {
+    getValue(): string | number | null | undefined {
         return this.props.value;
     }
 
@@ -53,7 +66,6 @@ export default class SimpleKeypadInput
         const {keypadElement, onFocus, value, ...rest} = _this.props;
 
         return (
-            // @ts-expect-error - TS2769 - No overload matches this call.
             <KeypadInput
                 ref={this.inputRef}
                 keypadElement={keypadElement}
@@ -79,10 +91,3 @@ export default class SimpleKeypadInput
         );
     }
 }
-
-// @ts-expect-error - TS2339 - Property 'propTypes' does not exist on type 'typeof SimpleKeypadInput'.
-SimpleKeypadInput.propTypes = {
-    keypadElement: keypadElementPropType,
-    onFocus: PropTypes.func,
-    value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-};

@@ -410,9 +410,12 @@ class Matrix extends React.Component<Props, State> implements Widget {
 
                                         MatrixInput = (
                                             <SimpleKeypadInput
-                                                {...inputProps}
+                                                ref={inputProps.ref}
+                                                value={inputProps.value}
+                                                onFocus={inputProps.onFocus}
+                                                onBlur={inputProps.onBlur}
+                                                onChange={inputProps.onChange}
                                                 style={style}
-                                                scrollable={true}
                                                 keypadElement={
                                                     this.props.keypadElement
                                                 }
