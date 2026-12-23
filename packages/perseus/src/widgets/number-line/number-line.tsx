@@ -256,7 +256,7 @@ const NumberLine = forwardRef<Widget, Props>(function NumberLine(props, ref) {
     const graphieRef = useRef<Graphie>(null);
     // Ref to the tick-count input (a NumberInput or SimpleKeypadInput), used
     // for focus management.
-    const tickCtrlRef = useRef<NumberInput | SimpleKeypadInput>(null);
+    const tickCtrlRef = useRef<NumberInput | SimpleKeypadInput | null>(null);
 
     useOnMountEffect(() => {
         dependencies.analytics.onAnalyticsEvent({
@@ -666,31 +666,42 @@ const NumberLine = forwardRef<Widget, Props>(function NumberLine(props, ref) {
         // SimpleKeypadInput (shows up on mobile) can't be disabled, so
         // fall back to a disabled NumberInput, which also keeps the
         // keypad from opening.
-        const Input =
-            props.apiOptions.customKeypad && !disabled
-                ? SimpleKeypadInput
-                : NumberInput;
+        const numDivisionsValue = numDivisionsEmpty
+            ? null
+            : // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
+              props.userInput?.numDivisions || divisionRange[0];
         tickCtrl = (
             <label>
                 <span>{`${strings.numDivisions} `}</span>
-                <Input
-                    ref={tickCtrlRef}
-                    value={
-                        numDivisionsEmpty
-                            ? null
-                            : // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-                              props.userInput?.numDivisions || divisionRange[0]
-                    }
-                    checkValidity={(val) =>
-                        val >= divisionRange[0] && val <= divisionRange[1]
-                    }
-                    onChange={onNumDivisionsChange}
-                    onFocus={handleTickCtrlFocus}
-                    onBlur={handleTickCtrlBlur}
-                    useArrowKeys={true}
-                    disabled={disabled}
-                    keypadElement={props.keypadElement}
-                />
+                {props.apiOptions.customKeypad && !disabled ? (
+                    <SimpleKeypadInput
+                        ref={(input) => {
+                            tickCtrlRef.current = input;
+                        }}
+                        value={numDivisionsValue}
+                        onChange={(value, cb) =>
+                            onNumDivisionsChange(Number(value), cb)
+                        }
+                        onFocus={handleTickCtrlFocus}
+                        onBlur={handleTickCtrlBlur}
+                        keypadElement={props.keypadElement}
+                    />
+                ) : (
+                    <NumberInput
+                        ref={(input) => {
+                            tickCtrlRef.current = input;
+                        }}
+                        value={numDivisionsValue}
+                        checkValidity={(val) =>
+                            val >= divisionRange[0] && val <= divisionRange[1]
+                        }
+                        onChange={onNumDivisionsChange}
+                        onFocus={handleTickCtrlFocus}
+                        onBlur={handleTickCtrlBlur}
+                        useArrowKeys={true}
+                        disabled={disabled}
+                    />
+                )}
             </label>
         );
     }

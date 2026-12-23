@@ -69,7 +69,6 @@
         "aphrodite": "catalog:devDeps",
         "classnames": "catalog:devDeps",
         "jsdiff": "workspace:*",
-        "prop-types": "catalog:devDeps",
         "react": "catalog:devDeps",
         "react-dom": "catalog:devDeps",
         "underscore": "catalog:devDeps"
@@ -99,7 +98,6 @@
         "@phosphor-icons/core": "catalog:peerDeps",
         "aphrodite": "catalog:peerDeps",
         "classnames": "catalog:peerDeps",
-        "prop-types": "catalog:peerDeps",
         "react": "catalog:peerDeps",
         "react-dom": "catalog:peerDeps",
         "underscore": "catalog:peerDeps"

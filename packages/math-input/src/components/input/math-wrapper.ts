@@ -39,7 +39,7 @@ class MathWrapper {
 
     constructor(
         mathFieldMount,
-        ariaLabel: string,
+        ariaLabel: string | undefined,
         strings: MathInputStrings,
         locale: string,
         callbacks = {},
@@ -58,7 +58,8 @@ class MathWrapper {
                 };
             },
         );
-        this.mathField?.setAriaLabel(ariaLabel);
+        // MathQuill treats "" like a missing label.
+        this.mathField?.setAriaLabel(ariaLabel ?? "");
 
         this.callbacks = callbacks;
 
