@@ -1,3 +1,8 @@
+import {
+    generateNumberLineOptions,
+    generateNumberLineWidget,
+    generateTestPerseusRenderer,
+} from "@khanacademy/perseus-core";
 import {scoreQuestion} from "@khanacademy/perseus-score";
 import {act, fireEvent, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
@@ -218,6 +223,29 @@ describe("number-line widget", () => {
                 widgetId: "number-line 1",
             },
         });
+    });
+
+    it("renders decimal tick labels with the locale's decimal separator", () => {
+        // Arrange
+        const question = generateTestPerseusRenderer({
+            content: "[[☃ number-line 1]]",
+            widgets: {
+                "number-line 1": generateNumberLineWidget({
+                    options: generateNumberLineOptions({
+                        range: [0, 1],
+                        tickStep: 0.5,
+                        labelStyle: "decimal",
+                        labelTicks: true,
+                    }),
+                }),
+            },
+        });
+
+        // Act
+        renderQuestion(question, {locale: "bg"});
+
+        // Assert
+        expect(screen.getByText("0{,}5")).toBeInTheDocument();
     });
 
     describe("controls", () => {
