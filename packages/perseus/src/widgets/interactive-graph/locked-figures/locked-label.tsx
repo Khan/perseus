@@ -5,8 +5,7 @@ import {
 import {font} from "@khanacademy/wonder-blocks-tokens";
 import * as React from "react";
 
-import {getDependencies} from "../../../dependencies";
-import {replaceOutsideTeX} from "../../../util/math-only-parser";
+import GraphLabelText from "../graph-label-text";
 import {pointToPixel} from "../graphs/use-transform";
 import LabelStrokeFilter from "../label-stroke-filter";
 import useGraphConfig from "../reducer/use-graph-config";
@@ -24,8 +23,6 @@ export default function LockedLabel(props: LockedLabelType) {
     const {coord, text, color, size} = props;
 
     const [x, y] = pointToPixel(coord, useGraphConfig());
-
-    const {TeX} = getDependencies();
 
     // Note: The TeX component cannot be rendered within an SVG
     return (
@@ -45,7 +42,7 @@ export default function LockedLabel(props: LockedLabelType) {
                 }}
                 aria-hidden={true}
             >
-                <TeX>{replaceOutsideTeX(text)}</TeX>
+                <GraphLabelText labelText={text} />
             </span>
         </>
     );
