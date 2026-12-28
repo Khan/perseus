@@ -92,10 +92,9 @@ describe("useJiptText", () => {
         const {addComponent, removeComponentAtIndex} = mockJiptDependencies({
             useJIPT: true,
         });
-        const {result, rerender} = renderHook(
-            ({text}) => useJiptText(text),
-            {initialProps: {text: CROWDIN_PLACEHOLDER}},
-        );
+        const {result, rerender} = renderHook(({text}) => useJiptText(text), {
+            initialProps: {text: CROWDIN_PLACEHOLDER},
+        });
         const registeredText: JiptRenderer = addComponent.mock.calls[0][0];
         act(() => registeredText.replaceJiptContent("Площ"));
 
