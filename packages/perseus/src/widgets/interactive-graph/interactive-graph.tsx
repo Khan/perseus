@@ -36,6 +36,10 @@ class InteractiveGraph extends React.Component<Props> {
         return getEquationString(props);
     }
 
+    focus(): boolean {
+        return this.mafsRef.current?.focus() ?? false;
+    }
+
     getUserInput(): PerseusInteractiveGraphUserInput {
         if (this.mafsRef.current?.getUserInput) {
             return this.mafsRef.current.getUserInput();
