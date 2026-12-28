@@ -12,32 +12,39 @@ type JiptText = {
     jiptRegistryIndex: number | null;
 };
 
+type JiptTranslation = {
+    sourceText: string;
+    translatedText: string;
+};
+
 export function useJiptText(originalText: string): JiptText {
     const {JIPT, rendererTranslationComponents: jiptTextRegistry} =
         getDependencies();
     const isCrowdinPlaceholder =
         JIPT.useJIPT && originalText.includes(CROWDIN_PLACEHOLDER_MARKER);
-    const [translatedText, setTranslatedText] = useState<string | null>(null);
+    const [jiptTranslation, setJiptTranslation] =
+        useState<JiptTranslation | null>(null);
     const [jiptRegistryIndex, setJiptRegistryIndex] = useState<number | null>(
         null,
     );
 
-    // A layout effect runs before jipt.js sees the placeholder, so the
-    // registry index is already on the element when it does.
+    // A layout effect adds the registry index to the element before
+    // jipt.js processes the placeholder.
     useLayoutEffect(() => {
         if (!isCrowdinPlaceholder) {
             return;
         }
         const registryIndex = jiptTextRegistry.addComponent({
-            replaceJiptContent: (translation) => setTranslatedText(translation),
+            replaceJiptContent: (translatedText) =>
+                setJiptTranslation({sourceText: originalText, translatedText}),
         });
         setJiptRegistryIndex(registryIndex);
         return () => jiptTextRegistry.removeComponentAtIndex(registryIndex);
-    }, [isCrowdinPlaceholder, jiptTextRegistry]);
+    }, [originalText, isCrowdinPlaceholder, jiptTextRegistry]);
 
-    if (translatedText != null) {
+    if (jiptTranslation?.sourceText === originalText) {
         return {
-            displayText: translatedText,
+            displayText: jiptTranslation.translatedText,
             isAwaitingTranslation: false,
             jiptRegistryIndex: null,
         };

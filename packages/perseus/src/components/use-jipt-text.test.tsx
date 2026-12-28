@@ -8,6 +8,7 @@ import {useJiptText} from "./use-jipt-text";
 import type {JiptRenderer} from "../types";
 
 const CROWDIN_PLACEHOLDER = "crwdns123:0crwdne123:0";
+const NEW_CROWDIN_PLACEHOLDER = "crwdns456:0crwdne456:0";
 const REGISTRY_INDEX = 7;
 
 function mockJiptDependencies({useJIPT}: {useJIPT: boolean}) {
@@ -84,6 +85,31 @@ describe("useJiptText", () => {
             isAwaitingTranslation: false,
             jiptRegistryIndex: null,
         });
+    });
+
+    it("ignores an earlier translation and re-registers when the text changes", () => {
+        // Arrange
+        const {addComponent, removeComponentAtIndex} = mockJiptDependencies({
+            useJIPT: true,
+        });
+        const {result, rerender} = renderHook(
+            ({text}) => useJiptText(text),
+            {initialProps: {text: CROWDIN_PLACEHOLDER}},
+        );
+        const registeredText: JiptRenderer = addComponent.mock.calls[0][0];
+        act(() => registeredText.replaceJiptContent("Площ"));
+
+        // Act
+        rerender({text: NEW_CROWDIN_PLACEHOLDER});
+
+        // Assert
+        expect(result.current).toEqual({
+            displayText: NEW_CROWDIN_PLACEHOLDER,
+            isAwaitingTranslation: true,
+            jiptRegistryIndex: REGISTRY_INDEX,
+        });
+        expect(removeComponentAtIndex).toHaveBeenCalledWith(REGISTRY_INDEX);
+        expect(addComponent).toHaveBeenCalledTimes(2);
     });
 
     it("removes the text from the translation registry when unmounted", () => {

@@ -15,7 +15,10 @@ export default function GraphLabelText({labelText}: GraphLabelTextProps) {
 
     if (isAwaitingTranslation) {
         return (
-            <span data-perseus-component-index={jiptRegistryIndex ?? undefined}>
+            <span
+                key={jiptRegistryIndex}
+                data-perseus-component-index={jiptRegistryIndex ?? undefined}
+            >
                 {displayText}
             </span>
         );
