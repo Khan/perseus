@@ -41,3 +41,9 @@
     align-items: center;
     gap: var(--wb-sizing-size_080);
 }
+
+/* The explanation for an error code is followed by a sentence on the same
+   line, so the Renderer's block-level root is made inline. */
+.error-code-text :global(.perseus-renderer) {
+    display: inline;
+}
