@@ -6,11 +6,11 @@ export function registerStatusTool(server: McpServer) {
     server.registerTool(
         "status",
         {
-            title: "Perseus preview status",
+            title: "Perseus plugin status",
             description:
-                "Reports that the Perseus preview server is running and " +
-                "its version. Use it to check that the plugin's MCP server " +
-                "is connected.",
+                "Reports that the Perseus plugin's MCP server is running " +
+                "and its version. Use it to check that the server is " +
+                "connected.",
             annotations: {readOnlyHint: true},
         },
         // Only the running server can receive this call, so there's no
@@ -20,7 +20,7 @@ export function registerStatusTool(server: McpServer) {
                 {
                     type: "text",
                     text:
-                        "The Perseus preview server is running " +
+                        "The Perseus MCP server is running " +
                         `(version ${libVersion}).`,
                 },
             ],
