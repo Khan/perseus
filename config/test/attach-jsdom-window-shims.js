@@ -56,9 +56,8 @@ const attachShims = (targetWindow) => {
     // TODO: Remove this shim once we're on jsdom 27 or later, which implements
     // PointerEvent (https://github.com/jsdom/jsdom/issues/2527).
     if (targetWindow.MouseEvent && !targetWindow.PointerEvent) {
-        targetWindow.PointerEvent = class PointerEvent extends (
-            targetWindow.MouseEvent
-        ) {};
+        targetWindow.PointerEvent = class PointerEvent
+            extends targetWindow.MouseEvent {};
     }
 
     // JSDOM doesn't implement the CSS Font Loading API, so `document.fonts`

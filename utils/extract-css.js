@@ -392,14 +392,12 @@ const getImportedValues = (sourceName) => {
 
 const getIdentifierValue = (node, cssProperty, excludeUnit = false) => {
     let identifierValue = literalVariables[node.name];
-    if (
-        !(
-            excludeUnit ||
-            isNaN(identifierValue) ||
-            propertyRejectsPx(cssProperty) ||
-            identifierValue === 0
-        )
-    ) {
+    if (!(
+        excludeUnit ||
+        isNaN(identifierValue) ||
+        propertyRejectsPx(cssProperty) ||
+        identifierValue === 0
+    )) {
         identifierValue = `${identifierValue}px`;
     }
     return identifierValue;

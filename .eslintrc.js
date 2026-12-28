@@ -573,16 +573,9 @@ module.exports = {
         "monorepo/no-internal-import": "error",
 
         /**
-         * prettier - disabled in CI. W we run prettier manually here as its
-         * faster than through ESLint and covers more types of files than
-         * ESLint does.
-         *
-         * For Prettier, we include all files except those in
-         * `.prettierignore`.
-         * For ESLint we only consider TS/JS files (see `lint` script in
-         * package.json).
+         * prettier - oxfmt formats the code now (see .oxfmtrc.jsonc).
          */
-        "prettier/prettier": [process.env.CI === "true" ? "off" : "error"],
+        "prettier/prettier": "off",
 
         /**
          * promise

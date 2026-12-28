@@ -97,32 +97,36 @@ describe("ArticleEditor", () => {
         expect(screen.getByText("Issue:")).toBeInTheDocument();
     });
 
-    it("should match snapshot for editing disabled for all widgets", async () => {
-        // Arrange, Act
-        const {container} = render(
-            <ArticleEditor
-                dependencies={testDependenciesV2}
-                apiOptions={{
-                    ...ApiOptions.defaults,
-                    isArticle: true,
-                    editingDisabled: true, // editing disabled
-                }}
-                imageUploader={() => {}}
-                json={[comprehensiveQuestion]} // question with all widgets
-                onChange={() => {}}
-                previewURL="https://www.example.com"
-            />,
-        );
-        // Wait for plotter's card resizing to settle. RTL logs an error if
-        // the resize happens outside an act() call.
-        await act(() => Promise.resolve());
+    it(
+        "should match snapshot for editing disabled for all widgets",
+        async () => {
+            // Arrange, Act
+            const {container} = render(
+                <ArticleEditor
+                    dependencies={testDependenciesV2}
+                    apiOptions={{
+                        ...ApiOptions.defaults,
+                        isArticle: true,
+                        editingDisabled: true, // editing disabled
+                    }}
+                    imageUploader={() => {}}
+                    json={[comprehensiveQuestion]} // question with all widgets
+                    onChange={() => {}}
+                    previewURL="https://www.example.com"
+                />,
+            );
+            // Wait for plotter's card resizing to settle. RTL logs an error if
+            // the resize happens outside an act() call.
+            await act(() => Promise.resolve());
 
-        // Assert
-        // Note: the interactive-graph movable point renders fill/stroke="none"
-        // here because its color now comes from tokenValue(), which reads a CSS
-        // custom property. jsdom doesn't define those variables, so it resolves
-        // to "" and Raphael renders it as "none". The real color resolves in a
-        // browser (covered by Chromatic). See movable-point.tsx / .test.ts.
-        expect(container).toMatchSnapshot();
-    }, 20_000 /* increase timeout - this is a huge snapshot! */);
+            // Assert
+            // Note: the interactive-graph movable point renders fill/stroke="none"
+            // here because its color now comes from tokenValue(), which reads a CSS
+            // custom property. jsdom doesn't define those variables, so it resolves
+            // to "" and Raphael renders it as "none". The real color resolves in a
+            // browser (covered by Chromatic). See movable-point.tsx / .test.ts.
+            expect(container).toMatchSnapshot();
+        },
+        20_000 /* increase timeout - this is a huge snapshot! */,
+    );
 });

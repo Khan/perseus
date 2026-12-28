@@ -84,12 +84,12 @@
  * rest than on hover, and the line would reflow. Taking the margin off
  * the minimum keeps the tile's outer width at least 64px either way. */
 .hides-menu-at-rest:not(
-        .draggable:hover,
-        .draggable:focus-within,
-        .dragging,
-        [data-dnd-dragging],
-        [data-dnd-placeholder]
-    ) {
+    .draggable:hover,
+    .draggable:focus-within,
+    .dragging,
+    [data-dnd-dragging],
+    [data-dnd-placeholder]
+) {
     margin-inline: calc(var(--answer-tile-menu-space) * 3 / 16);
     min-inline-size: calc(
         var(--wb-sizing-size_640) - 2 * var(--answer-tile-menu-space) * 3 / 16
