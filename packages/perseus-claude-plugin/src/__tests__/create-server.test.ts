@@ -20,7 +20,7 @@ describe("createServer", () => {
             result: {
                 _meta: {
                     "io.modelcontextprotocol/serverInfo": {
-                        name: "perseus-preview",
+                        name: "perseus",
                         version: VERSION,
                     },
                 },
@@ -52,7 +52,7 @@ describe("createServer", () => {
                     {
                         type: "text",
                         text:
-                            "The Perseus preview server is running " +
+                            "The Perseus MCP server is running " +
                             `(version ${VERSION}).`,
                     },
                 ],
