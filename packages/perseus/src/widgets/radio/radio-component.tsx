@@ -21,6 +21,8 @@ import type {PerseusStrings} from "../../strings";
 export interface RadioComponentProps {
     choices: ReadonlyArray<ChoiceType>;
     countChoices: boolean | null | undefined;
+    // Used when moving focus to the group of choices.
+    firstChoiceButtonRef?: React.RefObject<HTMLButtonElement>;
     multipleSelect?: boolean;
     numCorrect: number;
     onChoiceChange: (choiceId: string, newCheckedState: boolean) => void;
@@ -71,6 +73,7 @@ export interface RadioComponentProps {
 const RadioComponent = ({
     choices,
     countChoices,
+    firstChoiceButtonRef,
     multipleSelect = false,
     numCorrect,
     onChoiceChange,
@@ -146,6 +149,7 @@ const RadioComponent = ({
                     >
                         <ChoiceListItems
                             choices={choices}
+                            firstChoiceButtonRef={firstChoiceButtonRef}
                             i18nStrings={strings}
                             onChoiceChange={onChoiceChange}
                             reviewMode={reviewMode}
@@ -164,6 +168,7 @@ const RadioComponent = ({
  */
 interface ChoiceListItemsProps {
     choices: ReadonlyArray<ChoiceType>;
+    firstChoiceButtonRef?: React.RefObject<HTMLButtonElement>;
     i18nStrings: PerseusStrings;
     multipleSelect: boolean;
     onChoiceChange: (choiceId: string, newCheckedState: boolean) => void;
@@ -171,8 +176,14 @@ interface ChoiceListItemsProps {
 }
 
 const ChoiceListItems = (props: ChoiceListItemsProps): React.ReactElement => {
-    const {choices, i18nStrings, multipleSelect, onChoiceChange, reviewMode} =
-        props;
+    const {
+        choices,
+        firstChoiceButtonRef,
+        i18nStrings,
+        multipleSelect,
+        onChoiceChange,
+        reviewMode,
+    } = props;
     const listId = useId();
 
     const items = choices.map((choice, i) => {
@@ -212,10 +223,12 @@ const ChoiceListItems = (props: ChoiceListItemsProps): React.ReactElement => {
                 </div>
             );
         }
+        const buttonRef = i === 0 ? firstChoiceButtonRef : undefined;
 
         return (
             <Choice
                 key={choice.id}
+                buttonRef={buttonRef}
                 checked={choice.checked}
                 indicatorContent={indicatorContent}
                 isMultiSelect={multipleSelect}
