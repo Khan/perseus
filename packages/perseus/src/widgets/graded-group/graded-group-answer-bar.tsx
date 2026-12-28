@@ -3,6 +3,7 @@
  */
 import Button from "@khanacademy/wonder-blocks-button";
 import {PhosphorIcon} from "@khanacademy/wonder-blocks-icon";
+import Link from "@khanacademy/wonder-blocks-link";
 import {semanticColor} from "@khanacademy/wonder-blocks-tokens";
 import arrowCounterIcon from "@phosphor-icons/core/bold/arrow-counter-clockwise-bold.svg";
 import warningIcon from "@phosphor-icons/core/bold/warning-bold.svg";
@@ -51,30 +52,13 @@ type Props = {
     invalidMessageContent?: InvalidMessageContent | null;
     onCheckAnswer: () => unknown;
     // Called with a widget's ID when the invalid message's "Go to item"
-    // button is clicked, to move focus to that widget.
+    // control is activated, to move focus to that widget.
     onFocusWidget: (widgetId: string) => void;
     // The function to call when clicking "Next question" after correctly
     // answering one graded group out of a set. If this is null, the
     // "Next question" button will not appear.
     onNextQuestion?: () => unknown;
 };
-
-// The "Go to item" button sits inside a sentence, so it's laid out as inline
-// text and can break across lines. Some themes give the button inline
-// padding, which would leave gaps around its text within the sentence.
-const goToButtonStyle = {
-    display: "inline",
-    paddingInline: 0,
-} as const;
-
-// Buttons keep their label on one line. This label is part of a sentence,
-// so it wraps like the text around it and takes that text's size.
-const goToButtonLabelStyle = {
-    display: "inline",
-    whiteSpace: "normal",
-    fontSize: "inherit",
-    lineHeight: "inherit",
-} as const;
 
 type InvalidMessageProps = {
     apiOptions: APIOptions;
@@ -107,7 +91,7 @@ function InvalidMessage({
 
     const parts = getMessageParts(strings[messageKeyAndTarget.messageKey]);
     // When the target widget can't take focus, the same sentence is shown
-    // as plain text, with no button.
+    // as plain text, with no "Go to item" control.
     const {before, linkText, after} = messageKeyAndTarget.canFocusTarget
         ? parts
         : {
@@ -117,6 +101,12 @@ function InvalidMessage({
           };
 
     const leadingSpace = errorCodeText == null ? "" : " ";
+
+    function focusTarget() {
+        if (messageKeyAndTarget != null) {
+            onFocusWidget(messageKeyAndTarget.targetWidgetId);
+        }
+    }
 
     return (
         <>
@@ -135,16 +125,35 @@ function InvalidMessage({
             <span>{leadingSpace + before}</span>
             {linkText !== "" && (
                 <>
-                    <Button
-                        kind="tertiary"
-                        onClick={() =>
-                            onFocusWidget(messageKeyAndTarget.targetWidgetId)
-                        }
-                        style={goToButtonStyle}
-                        labelStyle={goToButtonLabelStyle}
+                    {/* The control moves focus and no URL identifies
+                        the widget, so it has the button role. Link
+                        requires an `href`; preventing the click's default
+                        action stops Link from navigating to it. */}
+                    {/* eslint-disable-next-line jsx-a11y/anchor-is-valid --
+                        the anchor has the button role and its keyboard
+                        behavior. */}
+                    <Link
+                        href="#"
+                        role="button"
+                        inline={true}
+                        onClick={(e) => {
+                            e.preventDefault();
+                            focusTarget();
+                        }}
+                        // Adding space key support for button-like behavior.
+                        onKeyDown={(e) => {
+                            if (e.key === " ") {
+                                e.preventDefault();
+                            }
+                        }}
+                        onKeyUp={(e) => {
+                            if (e.key === " ") {
+                                focusTarget();
+                            }
+                        }}
                     >
                         {linkText}
-                    </Button>
+                    </Link>
                     <span>{after}</span>
                 </>
             )}
