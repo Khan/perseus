@@ -14,7 +14,7 @@ ZIP_NAME="perseus-claude-plugin-$VERSION.zip"
 
 rm -rf "$OUT_DIR"
 mkdir -p "$PLUGIN_DIR"
-cp -R .claude-plugin skills "$PLUGIN_DIR"
+cp -R .claude-plugin skills preview "$PLUGIN_DIR"
 generator/generate-widget-references.ts "$PLUGIN_DIR/skills/perseus-widgets"
 
 "$REPO_ROOT/utils/stamp-claude-plugin-version.ts" \

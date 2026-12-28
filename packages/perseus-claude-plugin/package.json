@@ -4,6 +4,9 @@
     "private": true,
     "description": "Write, check and preview Perseus items.",
     "dependencies": {
-        "@modelcontextprotocol/server": "^2.5.0"
+        "@fastify/cookie": "^11.1.6",
+        "@fastify/static": "^11.0.0",
+        "@modelcontextprotocol/server": "^2.5.0",
+        "fastify": "^5.12.10"
     }
 }
