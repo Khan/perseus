@@ -944,30 +944,11 @@ class MathInput extends React.Component<Props, State> {
         return (
             <KeypadContext.Consumer>
                 {({keypadActive, setKeypadActive}) => (
-                    <View
-                        style={styles.input}
-                        onTouchStart={(e) => {
-                            this.handleTouchStart(
-                                e,
-                                keypadActive,
-                                setKeypadActive,
-                            );
-                        }}
-                        onTouchMove={this.handleTouchMove}
-                        onTouchEnd={this.handleTouchEnd}
-                        onClick={(e) => {
-                            this.handleClick(e, keypadActive, setKeypadActive);
-                        }}
-                        role={"textbox"}
-                        aria-label={ariaLabel}
-                        aria-required={this.props.ariaRequired}
-                    >
+                    <View style={styles.input}>
                         {/* NOTE(charlie): This is used purely to namespace the styles in
                 overrides.css. */}
-                        {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- TODO(LEMS-2871): Address a11y error */}
                         <div
                             className="keypad-input"
-                            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- TODO(LEMS-2871): Address a11y error
                             tabIndex={0}
                             ref={(node) => {
                                 this.inputRef = node;
@@ -977,6 +958,25 @@ class MathInput extends React.Component<Props, State> {
                             }}
                             onBlur={this.blur}
                             onKeyUp={this.handleKeyUp}
+                            onTouchStart={(e) => {
+                                this.handleTouchStart(
+                                    e,
+                                    keypadActive,
+                                    setKeypadActive,
+                                );
+                            }}
+                            onTouchMove={this.handleTouchMove}
+                            onTouchEnd={this.handleTouchEnd}
+                            onClick={(e) => {
+                                this.handleClick(
+                                    e,
+                                    keypadActive,
+                                    setKeypadActive,
+                                );
+                            }}
+                            role={"textbox"}
+                            aria-label={ariaLabel}
+                            aria-required={this.props.ariaRequired}
                         >
                             {/* NOTE(charlie): This element must be styled with inline
                     styles rather than with Aphrodite classes, as MathQuill
