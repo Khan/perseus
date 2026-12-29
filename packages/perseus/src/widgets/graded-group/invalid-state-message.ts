@@ -119,6 +119,14 @@ const MESSAGE_KEYS = [
 ] as const;
 
 /**
+ * This is exported so that it can be tested directly. Other code should
+ * read `canFocusTarget` from `getMessageKeyAndTarget`.
+ */
+export function canWidgetTypeTakeFocus(widgetType: string): boolean {
+    return FOCUSABLE_WIDGET_TYPES.has(widgetType);
+}
+
+/**
  * Returns the key for a message set, noun and state, or undefined when
  * there is no message for that combination.
  */
@@ -212,7 +220,7 @@ export function getMessageKeyAndTarget(
     return {
         messageKey,
         targetWidgetId: target.id,
-        canFocusTarget: FOCUSABLE_WIDGET_TYPES.has(target.type),
+        canFocusTarget: canWidgetTypeTakeFocus(target.type),
     };
 }
 
