@@ -86,6 +86,25 @@ export function indexDeclarations(sourceFile: ts.SourceFile): DeclarationIndex {
     return index;
 }
 
+/**
+ * Returns the statements that declare the given names, in the order of the
+ * names. A `const` statement that declares several of the names is returned
+ * once, at the first of them. Throws on a name that isn't in the index.
+ */
+export function statementsDeclaring(
+    index: DeclarationIndex,
+    names: ReadonlyArray<string>,
+): IndexedDeclaration[] {
+    const statements = names.map((name) => {
+        const statement = index.get(name);
+        if (statement == null) {
+            throw new Error(`"${name}" isn't in the declaration index`);
+        }
+        return statement;
+    });
+    return [...new Set(statements)];
+}
+
 function baseName(sourceFile: ts.SourceFile): string {
     return sourceFile.fileName.split("/").pop() ?? sourceFile.fileName;
 }

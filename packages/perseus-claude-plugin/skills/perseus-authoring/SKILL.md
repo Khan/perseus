@@ -21,6 +21,10 @@ and Write tools.
 `question` and each hint are renderer blocks: Perseus Markdown in `content`,
 plus the `widgets` and `images` it references.
 
+The exact types, from `@khanacademy/perseus-core`, are in `schema/index.ts` in
+this skill's folder: `PerseusItem`, `PerseusArticle` and `PerseusRenderer`,
+and what they refer to. Read it before writing the structure of an item.
+
 ## Content
 
 - Math goes in TeX between `$` signs: `$\frac{1}{2}$`.
@@ -31,8 +35,8 @@ plus the `widgets` and `images` it references.
 - IDs are `<widget-type> N`, numbered from 1 per type: `radio 1`, `radio 2`.
 - Every key in `widgets` has exactly one `[[☃ <id>]]` in `content`, and every
   reference has a key. Each hint checks this on its own.
-- Never invent widget fields. Look up a widget's options with the
-  `perseus-widgets` skill, or copy them from an existing item.
+- Never invent widget fields. Copy a widget's `options` from an existing item
+  of the same type.
 - Every scored widget has a correct answer: no empty `answers`, no radio
   without a `correct: true` choice.
 

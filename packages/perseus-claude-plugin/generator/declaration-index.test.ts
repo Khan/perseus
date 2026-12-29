@@ -1,6 +1,6 @@
 import ts from "typescript";
 
-import {indexDeclarations} from "./declaration-index";
+import {indexDeclarations, statementsDeclaring} from "./declaration-index";
 
 function parse(text: string): ts.SourceFile {
     return ts.createSourceFile("data-schema.ts", text, ts.ScriptTarget.Latest);
@@ -102,6 +102,38 @@ describe("indexDeclarations", () => {
         // Assert
         expect(underTest).toThrow(
             "data-schema.ts:1: destructuring declarations aren't supported",
+        );
+    });
+});
+
+describe("statementsDeclaring", () => {
+    it("returns a const statement once for the names it declares", () => {
+        // Arrange
+        const sourceFile = parse(
+            "type First = string;\nconst a = 1, b = 2;\ntype Last = string;",
+        );
+        const index = indexDeclarations(sourceFile);
+
+        // Act
+        const statements = statementsDeclaring(index, ["Last", "a", "b"]);
+
+        // Assert
+        expect(statements.map((s) => s.getText(sourceFile))).toEqual([
+            "type Last = string;",
+            "const a = 1, b = 2;",
+        ]);
+    });
+
+    it("throws on a name that isn't in the index", () => {
+        // Arrange
+        const index = indexDeclarations(parse("type A = string;"));
+
+        // Act
+        const underTest = () => statementsDeclaring(index, ["A", "Missing"]);
+
+        // Assert
+        expect(underTest).toThrow(
+            new Error('"Missing" isn\'t in the declaration index'),
         );
     });
 });
