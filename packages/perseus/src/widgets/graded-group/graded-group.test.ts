@@ -4,9 +4,13 @@ import {
     generateGradedGroupOptions,
     generateGradedGroupWidget,
     generateNumericInputAnswer,
+    generateNumericInputOptions,
     generateNumericInputWidget,
     generateTestPerseusRenderer,
     type PerseusArticle,
+    type PerseusNumericInputSimplify,
+    type PerseusRenderer,
+    type PerseusWidgetsMap,
 } from "@khanacademy/perseus-core";
 import {describe, beforeEach, it} from "@rstest/core";
 import {act, screen, waitFor, within} from "@testing-library/react";
@@ -446,6 +450,184 @@ describe("graded-group", () => {
         expect(
             screen.queryByText("This is not the correct answer."),
         ).not.toBeInTheDocument();
+    });
+    describe("when the answer can't be checked", () => {
+        const unreadableAnswer = "abc";
+        const unreadableAnswerErrorText =
+            "We could not understand your answer. Please check your answer " +
+            "for extra text or symbols.";
+
+        const unsimplifiedHalf = "2/4";
+
+        function generateGroupQuestion(
+            content: string,
+            widgets: PerseusWidgetsMap,
+        ): PerseusRenderer {
+            return generateTestPerseusRenderer({
+                content: "[[☃ graded-group 1]]",
+                widgets: {
+                    "graded-group 1": generateGradedGroupWidget({
+                        options: generateGradedGroupOptions({content, widgets}),
+                    }),
+                },
+            });
+        }
+
+        function generateNumericInputExpecting(
+            value: number,
+            simplify: PerseusNumericInputSimplify = "optional",
+        ) {
+            return generateNumericInputWidget({
+                options: generateNumericInputOptions({
+                    answers: [
+                        generateNumericInputAnswer({
+                            value,
+                            status: "correct",
+                            simplify,
+                        }),
+                    ],
+                }),
+            });
+        }
+
+        it("shows an 'unanswered' message when a widget is left empty", async () => {
+            // Arrange
+            const question = generateGroupQuestion("[[☃ numeric-input 1]]", {
+                "numeric-input 1": generateNumericInputExpecting(5),
+            });
+            renderQuestion(question);
+
+            // Act
+            await checkAnswer(userEvent);
+
+            // Assert
+            expect(screen.getByRole("status").textContent).toBe(
+                "The field was unanswered. Go to the field and answer it, " +
+                    "then try again.",
+            );
+        });
+
+        it("shows the error's text, then a follow-up sentence, when one widget has an invalid answer", async () => {
+            // Arrange
+            const question = generateGroupQuestion("[[☃ numeric-input 1]]", {
+                "numeric-input 1": generateNumericInputExpecting(5),
+            });
+            renderQuestion(question);
+            await userEvent.type(screen.getByRole("textbox"), unreadableAnswer);
+
+            // Act
+            await checkAnswer(userEvent);
+
+            // Assert
+            expect(screen.getByRole("status").textContent).toBe(
+                `We couldn't check your answer. ${unreadableAnswerErrorText} ` +
+                    "Go to the field and re-enter your answer, then try " +
+                    "again.",
+            );
+        });
+
+        it("shows the error's text, then a follow-up sentence, when two widgets have the same error", async () => {
+            // Arrange
+            const question = generateGroupQuestion(
+                "[[☃ numeric-input 1]] [[☃ numeric-input 2]]",
+                {
+                    "numeric-input 1": generateNumericInputExpecting(5),
+                    "numeric-input 2": generateNumericInputExpecting(5),
+                },
+            );
+            renderQuestion(question);
+            const [firstInput, secondInput] = screen.getAllByRole("textbox");
+            await userEvent.type(firstInput, unreadableAnswer);
+            await userEvent.type(secondInput, unreadableAnswer);
+
+            // Act
+            await checkAnswer(userEvent);
+
+            // Assert
+            expect(screen.getByRole("status").textContent).toBe(
+                `We couldn't check your answer. ${unreadableAnswerErrorText} ` +
+                    "Go to the first field and re-enter your answers, then " +
+                    "try again.",
+            );
+        });
+
+        it("shows an 'invalid' message, with NO error text, when two widgets have different errors", async () => {
+            // Arrange
+            const question = generateGroupQuestion(
+                "[[☃ numeric-input 1]] [[☃ numeric-input 2]]",
+                {
+                    "numeric-input 1": generateNumericInputExpecting(5),
+                    "numeric-input 2": generateNumericInputExpecting(
+                        0.5,
+                        "required",
+                    ),
+                },
+            );
+            renderQuestion(question);
+            const [firstInput, secondInput] = screen.getAllByRole("textbox");
+            await userEvent.type(firstInput, unreadableAnswer);
+            await userEvent.type(secondInput, unsimplifiedHalf);
+
+            // Act
+            await checkAnswer(userEvent);
+
+            // Assert
+            expect(screen.getByRole("status").textContent).toBe(
+                "All of the fields have invalid answers. Go to the first " +
+                    "field and re-enter your answers, then try again.",
+            );
+        });
+
+        it("moves focus to the widget that needs attention when the message's link is activated", async () => {
+            // Arrange
+            const question = generateGroupQuestion(
+                "[[☃ numeric-input 1]] [[☃ numeric-input 2]]",
+                {
+                    "numeric-input 1": generateNumericInputExpecting(5),
+                    "numeric-input 2": generateNumericInputExpecting(5),
+                },
+            );
+            renderQuestion(question);
+            // The second input is left empty.
+            const [firstInput, secondInput] = screen.getAllByRole("textbox");
+            await userEvent.type(firstInput, "5");
+            await checkAnswer(userEvent);
+
+            // Act
+            await userEvent.click(
+                screen.getByRole("button", {
+                    name: "Go to the unanswered field",
+                }),
+            );
+
+            // Assert
+            expect(secondInput).toHaveFocus();
+        });
+
+        it("moves focus to the first widget in the content's order, NOT the order of the widget definitions", async () => {
+            // Arrange
+            // The content shows "numeric-input 2" first. The widget
+            // definitions list "numeric-input 1" first.
+            const question = generateGroupQuestion(
+                "[[☃ numeric-input 2]] [[☃ numeric-input 1]]",
+                {
+                    "numeric-input 1": generateNumericInputExpecting(5),
+                    "numeric-input 2": generateNumericInputExpecting(5),
+                },
+            );
+            renderQuestion(question);
+            const firstInputInContent = screen.getAllByRole("textbox")[0];
+            // Both inputs are left empty.
+            await checkAnswer(userEvent);
+
+            // Act
+            await userEvent.click(
+                screen.getByRole("button", {name: "Go to the first field"}),
+            );
+
+            // Assert
+            expect(firstInputInContent).toHaveFocus();
+        });
     });
 
     /**
