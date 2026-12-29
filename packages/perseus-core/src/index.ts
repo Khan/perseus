@@ -226,9 +226,12 @@ export {getLabelImagePublicWidgetOptions} from "./widgets/label-image/label-imag
 export {
     getSorterPublicWidgetOptions,
     exceedsCardLimit,
+    getSorterMaxHorizontalCards,
     shuffleSorter,
-    SORTER_MAX_HORIZONTAL_CARDS,
     SORTER_MAX_CARDS,
+    SORTER_TIMELINE_MAX_CARDS,
+    SORTER_TIMELINE_MAX_SINGLE_ROW_CARDS,
+    SORTER_TIMELINE_MIN_CARDS,
 } from "./widgets/sorter/sorter-util";
 /** @hidden */
 export type {BlankPublicWidgetOptions} from "./widgets/blank/blank-util";

@@ -1,11 +1,17 @@
 import {
+    generateSorterLegend,
     generateSorterOptions,
     generateSorterWidget,
     generateTestPerseusItem,
     generateTestPerseusRenderer,
 } from "@khanacademy/perseus-core";
 
-import type {PerseusItem, PerseusRenderer} from "@khanacademy/perseus-core";
+import type {
+    PerseusItem,
+    PerseusRenderer,
+    PerseusSorterWidgetOptions,
+    SorterLegend,
+} from "@khanacademy/perseus-core";
 
 export const basicQuestion: PerseusRenderer = {
     content: "[[\u2603 sorter 1]]",
@@ -107,3 +113,42 @@ export const longTextWithTeX: PerseusItem = generateTestPerseusItem({
         },
     }),
 });
+
+const plantLifeStages = [
+    "Seed is planted",
+    "Roots grow",
+    "Shoot sprouts",
+    "Leaves unfold",
+    "Flower blooms",
+    "Fruit forms",
+    "Seeds scatter",
+];
+
+export function generateTimelineQuestion(
+    count: number,
+    overrides?: Partial<Omit<PerseusSorterWidgetOptions, "legend">> & {
+        legend?: Partial<SorterLegend>;
+    },
+): PerseusRenderer {
+    const {legend, ...rest} = overrides ?? {};
+    const options = generateSorterOptions({
+        variant: "timeline",
+        layout: "horizontal",
+        correct: plantLifeStages.slice(0, count),
+        legend: generateSorterLegend({
+            startCap: "bar",
+            endCap: "bar",
+            startLabel: "Spring",
+            endLabel: "Autumn",
+            ariaLabel: "Stages, from spring at the start to autumn at the end",
+            position: "below",
+            ...legend,
+        }),
+        ...rest,
+    });
+
+    return generateTestPerseusRenderer({
+        content: "Put the stages of a plant's life in order. [[☃ sorter 1]]",
+        widgets: {"sorter 1": generateSorterWidget({options})},
+    });
+}

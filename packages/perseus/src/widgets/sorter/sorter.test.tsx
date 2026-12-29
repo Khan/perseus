@@ -1,11 +1,12 @@
 import {SpeechRuleEngine} from "@khanacademy/mathjax-renderer";
 import {
     generateSorterOptions,
+    getSorterMaxHorizontalCards,
     generateSorterWidget,
     generateTestPerseusItem,
     generateTestPerseusRenderer,
     SORTER_MAX_CARDS,
-    SORTER_MAX_HORIZONTAL_CARDS,
+    SORTER_TIMELINE_MAX_CARDS,
     splitPerseusItem,
 } from "@khanacademy/perseus-core";
 import {scoreQuestion} from "@khanacademy/perseus-score";
@@ -13,6 +14,8 @@ import {isInaccessible, screen, within} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 
 import {renderQuestion} from "../../__testutils__/render-question";
+
+import {generateTimelineQuestion} from "./sorter.testdata";
 
 import type {PerseusRenderer, SorterLegend} from "@khanacademy/perseus-core";
 import type {UserEvent} from "@testing-library/user-event";
@@ -243,7 +246,7 @@ describe("new sorter widget", () => {
         it("keeps a horizontal sorter horizontal at exactly the maximum number of cards", () => {
             // Arrange
             const correct = Array.from(
-                {length: SORTER_MAX_HORIZONTAL_CARDS},
+                {length: getSorterMaxHorizontalCards("scale")},
                 (_, index) => `Card ${index}`,
             );
 
@@ -257,7 +260,7 @@ describe("new sorter widget", () => {
         it("lays out a horizontal sorter vertically when it has more cards than the maximum", () => {
             // Arrange
             const correct = Array.from(
-                {length: SORTER_MAX_HORIZONTAL_CARDS + 1},
+                {length: getSorterMaxHorizontalCards("scale") + 1},
                 (_, index) => `Card ${index}`,
             );
 
@@ -297,7 +300,7 @@ describe("new sorter widget", () => {
         it("renders a vertical legend bar when a horizontal sorter has more cards than the maximum", () => {
             // Arrange
             const correct = Array.from(
-                {length: SORTER_MAX_HORIZONTAL_CARDS + 1},
+                {length: getSorterMaxHorizontalCards("scale") + 1},
                 (_, index) => `Card ${index}`,
             );
 
@@ -489,6 +492,233 @@ describe("new sorter widget", () => {
             // Assert
             expect(screen.queryByTestId("legend-bar")).not.toBeInTheDocument();
             expect(screen.queryByText("Lowest")).not.toBeInTheDocument();
+        });
+    });
+
+    describe("timeline", () => {
+        it("names the list of blanks with the legend's aria label", () => {
+            // Arrange, Act
+            renderQuestion(
+                generateTimelineQuestion(3, {
+                    legend: {ariaLabel: "Stages, from spring to autumn"},
+                }),
+            );
+
+            // Assert
+            expect(
+                screen.getByRole("list", {
+                    name: "Stages, from spring to autumn",
+                }),
+            ).toBeInTheDocument();
+        });
+
+        it("renders the blanks in blank order", async () => {
+            // Arrange
+            renderQuestion(generateTimelineQuestion(3));
+
+            // Act
+            await moveTileToBlank(userEvent, "Shoot sprouts", 1);
+            await moveTileToBlank(userEvent, "Seed is planted", 3);
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            expect(items).toHaveLength(3);
+            expect(
+                within(items[0]).getByRole("button", {
+                    name: "Shoot sprouts",
+                }),
+            ).toBeVisible();
+            expect(
+                within(items[2]).getByRole("button", {
+                    name: "Seed is planted",
+                }),
+            ).toBeVisible();
+        });
+
+        it("places every blank above the line when the legend is below", () => {
+            // Arrange, Act
+            renderQuestion(
+                generateTimelineQuestion(4, {legend: {position: "below"}}),
+            );
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            items.forEach((item) => expect(item).toHaveClass("above"));
+        });
+
+        it("places every blank below the line when the legend is above", () => {
+            // Arrange, Act
+            renderQuestion(
+                generateTimelineQuestion(4, {legend: {position: "above"}}),
+            );
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            items.forEach((item) => expect(item).toHaveClass("below"));
+        });
+
+        it("renders the legend labels", () => {
+            // Arrange, Act
+            renderQuestion(
+                generateTimelineQuestion(3, {
+                    legend: {startLabel: "Spring", endLabel: "Autumn"},
+                }),
+            );
+
+            // Assert
+            expect(screen.getByText("Spring")).toBeInTheDocument();
+            expect(screen.getByText("Autumn")).toBeInTheDocument();
+        });
+
+        it("renders a horizontal legend bar", () => {
+            // Arrange, Act
+            renderQuestion(generateTimelineQuestion(3));
+
+            // Assert
+            expect(screen.getByTestId("legend-bar")).toHaveAttribute(
+                "data-orientation",
+                "horizontal",
+            );
+        });
+
+        it.each([5, 6, 7])(
+            "alternates %i staggered blanks above and below the line",
+            (count) => {
+                // Arrange, Act
+                renderQuestion(generateTimelineQuestion(count));
+
+                // Assert
+                const items = within(getBlankList()).getAllByRole("listitem");
+                items.forEach((item, index) => {
+                    const blankNumber = index + 1;
+                    expect(item).toHaveClass(
+                        blankNumber % 2 === 1 ? "above" : "below",
+                    );
+                });
+            },
+        );
+
+        it("renders staggered blanks in blank order", async () => {
+            // Arrange
+            renderQuestion(generateTimelineQuestion(5));
+
+            // Act
+            await moveTileToBlank(userEvent, "Flower blooms", 1);
+            await moveTileToBlank(userEvent, "Seed is planted", 2);
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            expect(items).toHaveLength(5);
+            expect(
+                within(items[0]).getByRole("button", {
+                    name: "Flower blooms",
+                }),
+            ).toBeVisible();
+            expect(
+                within(items[1]).getByRole("button", {
+                    name: "Seed is planted",
+                }),
+            ).toBeVisible();
+        });
+
+        it("ignores the legend position when the blanks are staggered", () => {
+            // Arrange, Act
+            renderQuestion(
+                generateTimelineQuestion(5, {legend: {position: "above"}}),
+            );
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            expect(items[0]).toHaveClass("above");
+            expect(items[1]).toHaveClass("below");
+        });
+
+        it("renders a vertical legend bar when the timeline layout is vertical", () => {
+            // Arrange, Act
+            renderQuestion(generateTimelineQuestion(3, {layout: "vertical"}));
+
+            // Assert
+            expect(screen.getByTestId("legend-bar")).toHaveAttribute(
+                "data-orientation",
+                "vertical",
+            );
+        });
+
+        it("renders a vertical legend bar when a horizontal timeline has more cards than the maximum", () => {
+            // Arrange
+            const correct = Array.from(
+                {length: SORTER_TIMELINE_MAX_CARDS + 1},
+                (_, index) => `Card ${index}`,
+            );
+
+            // Act
+            renderQuestion(generateTimelineQuestion(correct.length, {correct}));
+
+            // Assert
+            expect(screen.getByTestId("legend-bar")).toHaveAttribute(
+                "data-orientation",
+                "vertical",
+            );
+        });
+
+        it("renders the timeline layout, not the scale layout, when vertical", () => {
+            // Arrange, Act
+            renderQuestion(generateTimelineQuestion(3, {layout: "vertical"}));
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            items.forEach((item) => {
+                expect(item).toHaveClass("item");
+                expect(item).not.toHaveClass("blankItem");
+            });
+        });
+
+        it("renders vertical blanks in blank order", async () => {
+            // Arrange
+            renderQuestion(generateTimelineQuestion(3, {layout: "vertical"}));
+
+            // Act
+            await moveTileToBlank(userEvent, "Shoot sprouts", 1);
+            await moveTileToBlank(userEvent, "Seed is planted", 3);
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            expect(items).toHaveLength(3);
+            expect(
+                within(items[0]).getByRole("button", {
+                    name: "Shoot sprouts",
+                }),
+            ).toBeVisible();
+            expect(
+                within(items[2]).getByRole("button", {
+                    name: "Seed is planted",
+                }),
+            ).toBeVisible();
+        });
+
+        it("renders the scale layout when the timeline has no legend", () => {
+            // Arrange
+            const options = generateSorterOptions({
+                variant: "timeline",
+                layout: "horizontal",
+                correct: ["Apple", "Banana", "Cherry"],
+                legend: undefined,
+            });
+
+            // Act
+            renderQuestion(
+                generateTestPerseusRenderer({
+                    content: "[[☃ sorter 1]]",
+                    widgets: {"sorter 1": generateSorterWidget({options})},
+                }),
+            );
+
+            // Assert
+            const items = within(getBlankList()).getAllByRole("listitem");
+            items.forEach((item) => {
+                expect(item).not.toHaveClass("above");
+                expect(item).toHaveClass("blankItem");
+            });
         });
     });
 

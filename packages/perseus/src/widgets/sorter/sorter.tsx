@@ -1,9 +1,5 @@
-import {
-    exceedsCardLimit,
-    SORTER_MAX_HORIZONTAL_CARDS,
-} from "@khanacademy/perseus-core";
+import {exceedsCardLimit} from "@khanacademy/perseus-core";
 import {useOnMountEffect} from "@khanacademy/wonder-blocks-core";
-import classNames from "classnames";
 import * as React from "react";
 import {forwardRef, useImperativeHandle, useRef, useState} from "react";
 
@@ -19,9 +15,15 @@ import UnsupportedWidgetMessage from "../../components/unsupported-widget-messag
 import {useDependencies} from "../../dependencies";
 import {getPromptJSON as _getPromptJSON} from "../../widget-ai-utils/sorter/sorter-ai-utils";
 
-import {LegendBar} from "./legend/legend-bar/legend-bar";
-import {LegendLabel} from "./legend/legend-label/legend-label";
+import {ScaleAnswerZone} from "./scale/scale-answer-zone";
+import {
+    getScaleLayout,
+    getSingleRowMinWidth,
+    getStaggeredMinWidth,
+    getTimelineLayout,
+} from "./sorter-layout";
 import styles from "./sorter.module.css";
+import {TimelineAnswerZone} from "./timeline/timeline-answer-zone";
 import {useIsNarrow} from "./use-is-narrow";
 
 import type {MoveTarget} from "../../components/drag-and-drop/dnd-action-menu";
@@ -31,7 +33,6 @@ import type {SorterPromptJSON} from "../../widget-ai-utils/sorter/sorter-ai-util
 import type {
     PerseusSorterWidgetOptions,
     PerseusSorterUserInput,
-    SorterLegend,
 } from "@khanacademy/perseus-core";
 
 type Props = WidgetProps<PerseusSorterWidgetOptions, PerseusSorterUserInput>;
@@ -85,13 +86,27 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
     });
 
     const sorterRef = useRef<HTMLDivElement>(null);
+    const count = options.correct.length;
     const isNarrow = useIsNarrow(sorterRef, NARROW_SORTER_WIDTH);
+    const isNarrowerThanSingleRow = useIsNarrow(
+        sorterRef,
+        getSingleRowMinWidth(count),
+    );
+    const isNarrowerThanStaggered = useIsNarrow(
+        sorterRef,
+        getStaggeredMinWidth(count),
+    );
 
     const blankIds = options.correct.map((_, index) => getBlankId(index));
     const layout =
-        options.correct.length > SORTER_MAX_HORIZONTAL_CARDS || isNarrow
-            ? "vertical"
-            : options.layout;
+        options.variant === "timeline"
+            ? getTimelineLayout({
+                  layout: options.layout,
+                  count,
+                  fitsSingleRow: !isNarrowerThanSingleRow,
+                  fitsStaggered: !isNarrowerThanStaggered,
+              })
+            : getScaleLayout({layout: options.layout, count, isNarrow});
 
     const tileIds = bankOrder.map((_, index) => getTileId(index));
 
@@ -183,55 +198,49 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
         isTileInBank(placements, tileId, 1),
     );
 
-    const blankList = (
-        <ol
-            aria-label={legend?.ariaLabel}
-            className={classNames(
-                styles.blanks,
-                layout === "vertical" && styles.vertical,
-            )}
-        >
-            {blankIds.map((blankId) => {
-                const tileId = placements[blankId];
-                return (
-                    <li key={blankId} className={styles.blankItem}>
-                        <BlankComponent
-                            blankId={blankId}
-                            displayType="normal"
-                            className={styles.blank}
-                        >
-                            {tileId != null && (
-                                <AnswerTile
-                                    tileId={tileId}
-                                    fromBlankId={blankId}
-                                    content={getTileContent(tileId)}
-                                    label={getTileLabel(tileId)}
-                                    moveTargets={getMoveTargets(blankId)}
-                                    onMove={(targetId) =>
-                                        handleMove(
-                                            {tileId, fromBlankId: blankId},
-                                            targetId,
-                                        )
-                                    }
-                                    clearFromLabel={getBlankLabel(blankId)}
-                                    onClear={() => handleClear(blankId)}
-                                    menuRef={placedMenuRef(blankId)}
-                                    fillsBlank={true}
-                                />
-                            )}
-                        </BlankComponent>
-                    </li>
-                );
-            })}
-        </ol>
-    );
+    const blanks = blankIds.map((blankId) => {
+        const tileId = placements[blankId];
+        return (
+            <BlankComponent
+                key={blankId}
+                blankId={blankId}
+                displayType="normal"
+            >
+                {tileId != null && (
+                    <AnswerTile
+                        tileId={tileId}
+                        fromBlankId={blankId}
+                        content={getTileContent(tileId)}
+                        label={getTileLabel(tileId)}
+                        moveTargets={getMoveTargets(blankId)}
+                        onMove={(targetId) =>
+                            handleMove({tileId, fromBlankId: blankId}, targetId)
+                        }
+                        clearFromLabel={getBlankLabel(blankId)}
+                        onClear={() => handleClear(blankId)}
+                        menuRef={placedMenuRef(blankId)}
+                        fillsBlank={true}
+                    />
+                )}
+            </BlankComponent>
+        );
+    });
+
+    const answerZone =
+        options.variant === "timeline" && legend != null ? (
+            <TimelineAnswerZone
+                legend={legend}
+                layout={layout}
+                blanks={blanks}
+            />
+        ) : (
+            <ScaleAnswerZone legend={legend} layout={layout} blanks={blanks} />
+        );
 
     return (
         <PerseusDndProvider onDragEnd={handleDragEnd}>
             <div ref={sorterRef} className={styles.sorter}>
-                <AnswerZone legend={legend} layout={layout}>
-                    {blankList}
-                </AnswerZone>
+                {answerZone}
                 <ChoiceBank label={tempDndStrings.choices}>
                     {bankTiles.map((tileId, index) => (
                         <AnswerTile
@@ -251,86 +260,5 @@ const Sorter = forwardRef<Widget, Props>(function Sorter(props, ref) {
         </PerseusDndProvider>
     );
 });
-
-function AnswerZone(props: {
-    layout: PerseusSorterWidgetOptions["layout"];
-    children: React.ReactNode;
-    legend?: SorterLegend;
-}) {
-    const {legend, layout, children} = props;
-
-    if (legend == null) {
-        return <>{children}</>;
-    }
-
-    if (layout === "vertical") {
-        return (
-            <div className={classNames(styles.answerZone, styles.vertical)}>
-                <LegendBar
-                    orientation="vertical"
-                    startCap={legend.startCap}
-                    endCap={legend.endCap}
-                />
-                <div className={styles.verticalColumn}>
-                    {legend.startLabel && (
-                        <LegendLabel content={legend.startLabel} />
-                    )}
-                    {children}
-                    {legend.endLabel && (
-                        <LegendLabel content={legend.endLabel} />
-                    )}
-                </div>
-            </div>
-        );
-    }
-
-    return (
-        <div className={styles.answerZone}>
-            {legend.position === "above" && (
-                <HorizontalLegend legend={legend} position="above" />
-            )}
-            {children}
-            {legend.position === "below" && (
-                <HorizontalLegend legend={legend} position="below" />
-            )}
-        </div>
-    );
-}
-
-// The labels sit on the side of the bar away from the blanks.
-function HorizontalLegend(props: {
-    legend: SorterLegend;
-    position: "above" | "below";
-}) {
-    const {legend, position} = props;
-    const hasLabels = !!(legend.startLabel || legend.endLabel);
-
-    const labels = hasLabels && (
-        <div className={styles.horizontalLabels}>
-            {legend.startLabel && (
-                <div className={styles.startLabel}>
-                    <LegendLabel content={legend.startLabel} />
-                </div>
-            )}
-            {legend.endLabel && (
-                <div className={styles.endLabel}>
-                    <LegendLabel content={legend.endLabel} />
-                </div>
-            )}
-        </div>
-    );
-
-    return (
-        <div className={styles.horizontalLegend}>
-            {position === "above" && labels}
-            <LegendBar
-                orientation="horizontal"
-                startCap={legend.startCap}
-                endCap={legend.endCap}
-            />
-            {position === "below" && labels}
-        </div>
-    );
-}
 
 export default Sorter;

@@ -1,6 +1,10 @@
 import {range} from "../../utils/range.testutils";
 
-import {getSorterPublicWidgetOptions, shuffleSorter} from "./sorter-util";
+import {
+    getSorterMaxHorizontalCards,
+    getSorterPublicWidgetOptions,
+    shuffleSorter,
+} from "./sorter-util";
 
 import type {PerseusSorterWidgetOptions} from "../../data-schema";
 
@@ -91,5 +95,23 @@ describe("shuffleSorter", () => {
             const shuffled = shuffleSorter({correct}, problemNum);
             expect(new Set(shuffled)).toEqual(new Set(correct));
         });
+    });
+});
+
+describe("getSorterMaxHorizontalCards", () => {
+    it("returns 5 for a scale", () => {
+        // Arrange, Act
+        const max = getSorterMaxHorizontalCards("scale");
+
+        // Assert
+        expect(max).toBe(5);
+    });
+
+    it("returns 7 for a timeline", () => {
+        // Arrange, Act
+        const max = getSorterMaxHorizontalCards("timeline");
+
+        // Assert
+        expect(max).toBe(7);
     });
 });
