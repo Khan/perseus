@@ -26,6 +26,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NUM_0":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -41,6 +42,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NUM_1":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -56,6 +58,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NUM_2":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -71,6 +74,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NUM_3":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -86,6 +90,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NUM_4":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -101,6 +106,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NUM_5":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -116,6 +122,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NUM_6":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -131,6 +138,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NUM_7":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -146,6 +154,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NUM_8":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -161,6 +170,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NUM_9":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -181,6 +191,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
                 // comma decimal separator
                 return (
                     <svg
+                        aria-hidden="true"
                         width="40"
                         height="40"
                         viewBox="0 0 32 32"
@@ -198,6 +209,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
             // period / US decimal separator
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -214,6 +226,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "PLUS":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -237,6 +250,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "MINUS":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -254,6 +268,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "TIMES":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -277,6 +292,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "CDOT":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -302,6 +318,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
                 // colon divide symbol (:)
                 return (
                     <svg
+                        aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         width="40"
                         height="40"
@@ -318,6 +335,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
             // US divide symbol (÷)
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -335,6 +353,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "LEFT_PAREN":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -352,6 +371,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "RIGHT_PAREN":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -370,6 +390,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "BACKSPACE":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -387,6 +408,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "DISMISS":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="20"
                     height="20"
@@ -405,6 +427,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "FRAC":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -422,6 +445,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NEGATIVE":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -439,6 +463,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "RADICAL":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -456,6 +481,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "SQRT":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -473,6 +499,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "CUBE_ROOT":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -490,6 +517,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "EXP":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -507,6 +535,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "SUB":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -524,6 +553,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "EXP_2":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -541,6 +571,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "EXP_3":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -564,6 +595,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "EQUAL":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -581,6 +613,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "GT":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -598,6 +631,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "LT":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -615,6 +649,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "GEQ":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -632,6 +667,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "LEQ":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -649,6 +685,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "NEQ":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -672,6 +709,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "LN":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -687,6 +725,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "LOG":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -702,6 +741,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "LOG_N":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -723,6 +763,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "PERCENT":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -740,6 +781,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "PI":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -755,6 +797,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "THETA":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -771,6 +814,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "a":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -786,6 +830,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "b":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -801,6 +846,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "c":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -816,6 +862,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "d":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -831,6 +878,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "e":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -846,6 +894,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "f":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -861,6 +910,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "g":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -876,6 +926,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "h":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -891,6 +942,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "i":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -906,6 +958,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "j":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -921,6 +974,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "k":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -936,6 +990,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "l":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -951,6 +1006,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "m":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -966,6 +1022,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "n":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -981,6 +1038,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "o":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -996,6 +1054,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "p":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1011,6 +1070,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "q":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1026,6 +1086,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "r":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1041,6 +1102,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "s":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1056,6 +1118,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "t":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1071,6 +1134,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "u":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1086,6 +1150,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "v":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1101,6 +1166,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "w":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1116,6 +1182,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "x":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1131,6 +1198,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "y":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1146,6 +1214,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "z":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1161,6 +1230,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "A":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1176,6 +1246,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "B":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1191,6 +1262,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "C":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1206,6 +1278,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "D":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1221,6 +1294,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "E":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1236,6 +1310,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "F":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1251,6 +1326,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "G":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1266,6 +1342,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "H":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1281,6 +1358,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "I":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1296,6 +1374,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "J":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1311,6 +1390,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "K":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1326,6 +1406,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "L":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1341,6 +1422,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "M":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1356,6 +1438,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "N":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1371,6 +1454,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "O":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1386,6 +1470,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "P":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1401,6 +1486,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "Q":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1416,6 +1502,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "R":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1431,6 +1518,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "S":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1446,6 +1534,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "T":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1461,6 +1550,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "U":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1476,6 +1566,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "V":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1491,6 +1582,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "W":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1506,6 +1598,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "X":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1521,6 +1614,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "Y":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1536,6 +1630,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "Z":
             return (
                 <svg
+                    aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
@@ -1552,6 +1647,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "JUMP_OUT_PARENTHESES":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -1575,6 +1671,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "JUMP_OUT_EXPONENT":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -1598,6 +1695,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "JUMP_OUT_BASE":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -1622,6 +1720,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "JUMP_INTO_NUMERATOR":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -1667,6 +1766,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "JUMP_OUT_NUMERATOR":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -1707,6 +1807,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "JUMP_OUT_DENOMINATOR":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -1752,6 +1853,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "JUMP_OUT_SQUARE_ROOT":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -1773,6 +1875,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "JUMP_OUT_RADICAL_INDEX":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -1798,6 +1901,7 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
         case "JUMP_OUT_RADICAL":
             return (
                 <svg
+                    aria-hidden="true"
                     width="40"
                     height="40"
                     viewBox="0 0 40 40"
@@ -1825,7 +1929,12 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
 
         case "UP":
             return (
-                <svg width="48" height="48" viewBox="0 0 48 48">
+                <svg
+                    aria-hidden="true"
+                    width="48"
+                    height="48"
+                    viewBox="0 0 48 48"
+                >
                     <g
                         fill="none"
                         fillRule="evenodd"
@@ -1845,7 +1954,12 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
             );
         case "DOWN":
             return (
-                <svg width="48" height="48" viewBox="0 0 48 48">
+                <svg
+                    aria-hidden="true"
+                    width="48"
+                    height="48"
+                    viewBox="0 0 48 48"
+                >
                     <g
                         fill="none"
                         fillRule="evenodd"
@@ -1865,7 +1979,12 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
             );
         case "LEFT":
             return (
-                <svg width="48" height="48" viewBox="0 0 48 48">
+                <svg
+                    aria-hidden="true"
+                    width="48"
+                    height="48"
+                    viewBox="0 0 48 48"
+                >
                     <g fill="none" fillRule="evenodd">
                         <path fill="none" d="M0 0h48v48H0z" />
                         <path fill="none" d="M12 12h24v24H12z" />
@@ -1881,7 +2000,12 @@ export default function ButtonAsset({id}: Props): React.ReactNode {
             );
         case "RIGHT":
             return (
-                <svg width="48" height="48" viewBox="0 0 48 48">
+                <svg
+                    aria-hidden="true"
+                    width="48"
+                    height="48"
+                    viewBox="0 0 48 48"
+                >
                     <g
                         fill="none"
                         fillRule="evenodd"

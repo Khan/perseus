@@ -47,7 +47,7 @@ export const WARNINGS = {
             "If your math doesn't display correctly, these errors might help you troubleshoot. Message #content-kitchen for help.",
         help: "Learn more about TeX syntax",
         helpUrl: "https://khan.github.io/KaTeX/",
-        impact: "medium",
+        impact: "high",
         message: `Error in: ${math}\n\n${errorMessage}`,
     }),
 };
