@@ -106,6 +106,7 @@ const config: KnipConfig = {
             ],
             entry: [
                 "generator/generate-widget-references.ts",
+                "generator/**/*.test.ts",
                 "src/server.ts!",
                 "src/**/*.test.ts",
             ],
