@@ -61,7 +61,7 @@ describe("group widget", () => {
 
             // Assert
             expect(onFocusChange).toHaveBeenCalledWith(
-                ["group 2", "numeric-input 1"], // New focus
+                ["group 1", "radio 1"], // New focus
                 null, // Old focus
             );
         });
