@@ -2,11 +2,11 @@ import * as React from "react";
 
 import {AnswerTile} from "../../components/drag-and-drop/answer-tile";
 import {ChoiceBank} from "../../components/drag-and-drop/choice-bank";
-import {tempDndStrings as strings} from "../../components/drag-and-drop/temp-strings";
 import {
     isTileInBank,
     remainingUses,
 } from "../../components/drag-and-drop/tile-placements";
+import {usePerseusI18n} from "../../components/i18n-context";
 
 import type {
     MaxUses,
@@ -44,10 +44,11 @@ export function TileBank({
     onMove,
     firstMenuRef,
 }: TileBankProps): React.ReactElement {
+    const {strings} = usePerseusI18n();
     const moveTargets = blankIds.map((id) => ({id, label: blankLabels[id]}));
 
     return (
-        <ChoiceBank label={strings.choices}>
+        <ChoiceBank label={strings.dndChoices}>
             {tiles
                 .filter((tile) =>
                     isTileInBank(placements, tile.id, getMaxUses(tile)),

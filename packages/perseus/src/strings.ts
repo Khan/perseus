@@ -910,6 +910,22 @@ export type PerseusStrings = {
     gifPlayButtonLabel: string;
     gifPauseButtonLabel: string;
     definitionIdentifier: ({word}: {word: string}) => string;
+    dndMoveTo: string;
+    dndClear: string;
+    dndMoveToTarget: ({target}: {target: string}) => string;
+    dndClearFromTarget: ({target}: {target: string}) => string;
+    dndActionsMenu: string;
+    dndRemaining: ({num}: {num: number}) => string;
+    dndChoices: string;
+    dndBlankLabel: ({num}: {num: number}) => string;
+    dndMovedToTarget: ({
+        tile,
+        target,
+    }: {
+        tile: string;
+        target: string;
+    }) => string;
+    dndReturnedToChoices: ({tile}: {tile: string}) => string;
 };
 
 /**
@@ -1859,6 +1875,57 @@ export const strings = {
     gifPlayButtonLabel: "Play Animation",
     gifPauseButtonLabel: "Pause Animation",
     definitionIdentifier: "Definition of: %(word)s",
+    dndMoveTo: {
+        context:
+            "Heading in a drag-and-drop answer tile's actions menu, above the list of places the tile can be moved to.",
+        message: "Move to",
+    },
+    dndClear: {
+        context:
+            "Menu item in a drag-and-drop answer tile's actions menu that removes the tile from the blank it is in and returns it to the choices.",
+        message: "Clear",
+    },
+    dndMoveToTarget: {
+        context:
+            "Screen reader label for a menu item that moves a drag-and-drop answer tile to a blank or column. %(target)s is the blank's or column's label, for example 'Blank 1'.",
+        message: "Move to %(target)s",
+    },
+    dndClearFromTarget: {
+        context:
+            "Screen reader label for a menu item that removes a drag-and-drop answer tile from a blank or column. %(target)s is the blank's or column's label, for example 'Blank 1'.",
+        message: "Clear from %(target)s",
+    },
+    dndActionsMenu: {
+        context:
+            "Screen reader description of the button that opens a drag-and-drop answer tile's actions menu.",
+        message: "Actions menu",
+    },
+    dndRemaining: {
+        context:
+            "Screen reader text for how many more times a drag-and-drop answer tile can be placed.",
+        one: "%(num)s remaining.",
+        other: "%(num)s remaining.",
+    },
+    dndChoices: {
+        context:
+            "Label for the area that holds the drag-and-drop answer tiles that have not been placed yet.",
+        message: "Choices",
+    },
+    dndBlankLabel: {
+        context:
+            "Label for a blank that a drag-and-drop answer tile can be placed in. %(num)s is the blank's position, starting at 1.",
+        message: "Blank %(num)s",
+    },
+    dndMovedToTarget: {
+        context:
+            "Screen reader announcement after a drag-and-drop answer tile is moved. %(tile)s is the tile's content and %(target)s is the label of the blank or column it moved to, for example 'Blank 1'.",
+        message: "%(tile)s moved to %(target)s.",
+    },
+    dndReturnedToChoices: {
+        context:
+            "Screen reader announcement after a drag-and-drop answer tile is returned to the choices. %(tile)s is the tile's content.",
+        message: "%(tile)s returned to Choices.",
+    },
 } satisfies {
     [key in keyof PerseusStrings]:
         | string
@@ -2382,6 +2449,16 @@ export const mockStrings: PerseusStrings = {
     gifPlayButtonLabel: "Play Animation",
     gifPauseButtonLabel: "Pause Animation",
     definitionIdentifier: ({word}) => `Definition of: ${word}`,
+    dndMoveTo: "Move to",
+    dndClear: "Clear",
+    dndMoveToTarget: ({target}) => `Move to ${target}`,
+    dndClearFromTarget: ({target}) => `Clear from ${target}`,
+    dndActionsMenu: "Actions menu",
+    dndRemaining: ({num}) => `${num} remaining.`,
+    dndChoices: "Choices",
+    dndBlankLabel: ({num}) => `Blank ${num}`,
+    dndMovedToTarget: ({tile, target}) => `${tile} moved to ${target}.`,
+    dndReturnedToChoices: ({tile}) => `${tile} returned to Choices.`,
 };
 
 // This type helps us make sure all error codes are mapped to strings

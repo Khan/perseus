@@ -1,9 +1,10 @@
 import {announceMessage} from "@khanacademy/wonder-blocks-announcer";
 import * as React from "react";
 
+import {usePerseusI18n} from "../i18n-context";
+
 import {CHOICE_BANK_DROP_ID} from "./choice-bank";
 import {readTileDragData} from "./drag-ids";
-import {tempDndStrings as strings} from "./temp-strings";
 import {clearBlank, placeTile} from "./tile-placements";
 
 import type {TileDragData} from "./drag-ids";
@@ -57,6 +58,7 @@ export function useTileMoveActions(options: {
         getBlankLabel,
         blankIds,
     } = options;
+    const {strings} = usePerseusI18n();
 
     const bankMenuRef = React.useRef<HTMLButtonElement | null>(null);
     const placedMenuRefs = React.useRef(new Map<string, HTMLButtonElement>());
@@ -91,12 +93,12 @@ export function useTileMoveActions(options: {
             placeTile(placements, move, targetBlankId, getMaxUses(move.tileId)),
         );
 
-        let message = strings.movedToTarget({
+        let message = strings.dndMovedToTarget({
             tile: getTileLabel(move.tileId),
             target: getBlankLabel(targetBlankId),
         });
         if (evictedTileId != null && evictedTileId !== move.tileId) {
-            message += ` ${strings.returnedToChoices({
+            message += ` ${strings.dndReturnedToChoices({
                 tile: getTileLabel(evictedTileId),
             })}`;
         }
@@ -114,7 +116,7 @@ export function useTileMoveActions(options: {
         }
         onPlacementsChange(clearBlank(placements, blankId));
         announceMessage({
-            message: strings.returnedToChoices({tile: getTileLabel(tileId)}),
+            message: strings.dndReturnedToChoices({tile: getTileLabel(tileId)}),
         });
         return true;
     };

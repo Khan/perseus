@@ -10,7 +10,7 @@ import * as React from "react";
 import {useId} from "react";
 
 import a11yStyles from "../../../styles/a11y.module.css";
-import {tempDndStrings as strings} from "../temp-strings";
+import {usePerseusI18n} from "../../i18n-context";
 
 import styles from "./dnd-action-menu.module.css";
 import {MergedRefOpener} from "./merged-ref-opener";
@@ -66,13 +66,14 @@ export const DndActionMenu = React.forwardRef<
         clearFromLabel,
         onClear,
     } = props;
+    const {strings} = usePerseusI18n();
 
     const descriptionId = useId();
 
     const description =
         remainingUses != null
-            ? `${strings.menuRemaining({num: remainingUses})} ${strings.actionsMenu}`
-            : strings.actionsMenu;
+            ? `${strings.dndRemaining({num: remainingUses})} ${strings.dndActionsMenu}`
+            : strings.dndActionsMenu;
 
     const menuItems: React.ReactElement[] = [];
 
@@ -91,14 +92,14 @@ export const DndActionMenu = React.forwardRef<
                     aria-hidden="true"
                     onClick={(event) => event.stopPropagation()}
                 >
-                    {strings.moveTo}
+                    {strings.dndMoveTo}
                 </span>
             </span>,
             ...moveTargets.map((target) => (
                 <ActionItem
                     key={target.id}
                     label={target.label}
-                    aria-label={strings.moveToTarget({target: target.label})}
+                    aria-label={strings.dndMoveToTarget({target: target.label})}
                     onClick={() => onMove(target.id)}
                     style={menuItemStyle}
                 />
@@ -113,8 +114,10 @@ export const DndActionMenu = React.forwardRef<
         menuItems.push(
             <ActionItem
                 key="clear"
-                label={strings.clear}
-                aria-label={strings.clearTarget({target: clearFromLabel})}
+                label={strings.dndClear}
+                aria-label={strings.dndClearFromTarget({
+                    target: clearFromLabel,
+                })}
                 onClick={onClear}
                 style={menuItemStyle}
             />,

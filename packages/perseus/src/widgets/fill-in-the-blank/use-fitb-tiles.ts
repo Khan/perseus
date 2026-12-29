@@ -1,7 +1,7 @@
 import {getWidgetIdsFromContentByType} from "@khanacademy/perseus-core";
 import {useMemo} from "react";
 
-import {tempDndStrings as strings} from "../../components/drag-and-drop/temp-strings";
+import {usePerseusI18n} from "../../components/i18n-context";
 
 import type {TilePlacements} from "../../components/drag-and-drop/tile-placements";
 import type {
@@ -53,6 +53,7 @@ export function useFITBTiles({
     tiles,
     userInput,
 }: Args): Result {
+    const {strings} = usePerseusI18n();
     const blankIds = useMemo(
         // A blank can appear more than once in authored content.
         () => [
@@ -67,10 +68,10 @@ export function useFITBTiles({
             Object.fromEntries(
                 blankIds.map((blankId, index) => [
                     blankId,
-                    strings.blankLabel({num: index + 1}),
+                    strings.dndBlankLabel({num: index + 1}),
                 ]),
             ),
-        [blankIds],
+        [blankIds, strings],
     );
     const tilesById = useMemo(
         () => new Map(tiles.map((tile) => [tile.id, tile])),
