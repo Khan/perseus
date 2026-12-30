@@ -17,16 +17,9 @@
     padding-right: var(--wb-sizing-size_200);
     padding-top: var(--wb-sizing-size_080);
 }
-.framework-perseus.perseus-mobile > .perseus-renderer {
-    margin-bottom: var(--wb-sizing-size_320);
-}
 .framework-perseus .perseus-block-math {
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
     -webkit-touch-callout: none;
-}
-.framework-perseus.perseus-mobile .perseus-block-math {
-    padding-top: var(--wb-sizing-size_160);
-    padding-bottom: var(--wb-sizing-size_160);
 }
 .framework-perseus .perseus-titled-table-wrapper {
     /* Shrink-wraps the wrapper to the table's width so a narrow table isn't
