@@ -4,6 +4,7 @@ import ts from "typescript";
 
 import {generateCoreReference} from "./core-reference";
 import {DATA_SCHEMA_PATH} from "./data-schema-path";
+import {typeErrors} from "./testing/type-errors";
 
 /**
  * Generates the core reference from schema source text, as if it were
@@ -16,33 +17,6 @@ function coreReference(text: string): string {
         ts.ScriptTarget.Latest,
     );
     return generateCoreReference(sourceFile);
-}
-
-/**
- * Type-checks the source on its own, with no other project files, and returns
- * the messages of its type errors. An empty array means it type-checks.
- */
-function typeErrors(source: string): string[] {
-    const options: ts.CompilerOptions = {
-        strict: true,
-        noEmit: true,
-        skipLibCheck: true,
-        target: ts.ScriptTarget.ESNext,
-        types: [],
-    };
-    const host = ts.createCompilerHost(options);
-    const getSourceFile = host.getSourceFile.bind(host);
-    host.getSourceFile = (fileName, languageVersion, onError) =>
-        fileName === "index.ts"
-            ? ts.createSourceFile(fileName, source, languageVersion)
-            : getSourceFile(fileName, languageVersion, onError);
-    host.fileExists = (fileName) =>
-        fileName === "index.ts" || ts.sys.fileExists(fileName);
-
-    const program = ts.createProgram(["index.ts"], options, host);
-    return ts
-        .getPreEmitDiagnostics(program)
-        .map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n"));
 }
 
 /**
@@ -141,9 +115,11 @@ describe("generateCoreReference", () => {
 
     it("emits declarations that type-check on their own, from the real schema", () => {
         // Arrange, Act
-        const errors = typeErrors(
-            coreReference(fs.readFileSync(DATA_SCHEMA_PATH, "utf8")),
-        );
+        const errors = typeErrors({
+            "index.ts": coreReference(
+                fs.readFileSync(DATA_SCHEMA_PATH, "utf8"),
+            ),
+        });
 
         // Assert
         expect(errors).toEqual([]);

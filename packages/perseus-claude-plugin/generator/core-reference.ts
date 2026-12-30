@@ -23,6 +23,13 @@ const CORE_ROOTS = [
     "WidgetOptions",
 ];
 
+/**
+ * The comment that opens every generated reference file.
+ */
+export const GENERATED_HEADER =
+    "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not\n" +
+    "// edit.\n";
+
 const WIDGETS_MAP = "PerseusWidgetsMap";
 
 /**
@@ -47,10 +54,6 @@ export type ${WIDGETS_MAP} = {
     [widgetId: string]: WidgetOptions<string, Record<string, any>>;
 };`;
 
-const HEADER =
-    "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not\n" +
-    "// edit.\n";
-
 /**
  * Returns the source of the core reference: the declarations that the item,
  * article and renderer reach, in the order they appear in the schema.
@@ -70,5 +73,5 @@ export function generateCoreReference(sourceFile: ts.SourceFile): string {
             : sourceTextWithoutComments(sourceFile, statement),
     );
 
-    return HEADER + "\n" + declarations.join("\n\n") + "\n";
+    return GENERATED_HEADER + "\n" + declarations.join("\n\n") + "\n";
 }
