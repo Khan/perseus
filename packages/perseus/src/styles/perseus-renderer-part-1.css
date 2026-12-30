@@ -1,9 +1,6 @@
 .framework-perseus.perseus-mobile {
     margin-top: var(--wb-sizing-size_480);
 }
-.blank-background {
-    background-color: var(--wb-semanticColor-core-background-base-default);
-}
 .framework-perseus input[type="text"].perseus-input-right-align,
 .framework-perseus input[type="number"].perseus-input-right-align {
     text-align: right;

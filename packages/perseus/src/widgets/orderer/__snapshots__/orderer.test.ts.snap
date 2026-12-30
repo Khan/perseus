@@ -28,7 +28,7 @@ exports[`orderer widget > should snapshot > first render 1`] = `
           class="perseus-widget-container widget-block"
         >
           <div
-            class="draggy-boxy-thing orderer height-normal layout-horizontal blank-background perseus-clearfix "
+            class="draggy-boxy-thing orderer height-normal layout-horizontal perseus-clearfix "
           >
             <div
               class="bank perseus-clearfix"
@@ -148,7 +148,7 @@ exports[`orderer widget > should snapshot on mobile > first mobile render 1`] = 
           class="perseus-widget-container widget-block"
         >
           <div
-            class="draggy-boxy-thing orderer height-normal layout-horizontal blank-background perseus-clearfix "
+            class="draggy-boxy-thing orderer height-normal layout-horizontal perseus-clearfix "
           >
             <div
               class="bank perseus-clearfix"

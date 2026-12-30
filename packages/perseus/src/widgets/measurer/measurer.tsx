@@ -104,7 +104,7 @@ class Measurer extends React.Component<Props> implements Widget {
             <div
                 className={
                     "perseus-widget perseus-widget-measurer " +
-                    "graphie-container blank-background"
+                    "graphie-container"
                 }
                 style={{
                     width: this.props.options.box[0],

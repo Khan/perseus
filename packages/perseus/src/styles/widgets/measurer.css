@@ -1,5 +1,8 @@
 .perseus-widget-measurer {
     position: relative;
+    /* An opaque canvas for the absolutely-positioned background image and the
+     * ruler/protractor Graphie drawn on top of it. */
+    background-color: var(--wb-semanticColor-core-background-base-default);
 }
 .perseus-widget-measurer img {
     position: absolute;
