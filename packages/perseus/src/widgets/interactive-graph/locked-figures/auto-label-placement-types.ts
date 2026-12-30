@@ -24,11 +24,6 @@ export type Candidate = {
     rect: Rect;
 };
 
-/** A drawn ellipse in pixel space, ready to measure against. */
-export type EllipseObstacle = Ellipse & {
-    strokeWidth: number;
-};
-
 /**
  * A drawn ellipse from which labels have to stay clear.
  * This is the raw ellipse data, in graph units, that the placement algorithm
@@ -42,6 +37,11 @@ export type EllipseObstacleInput = {
     /** Rotation of the x-radius from horizontal, in radians. */
     angle: number;
     /** Stroke width in pixels; the stroke straddles the outline. */
+    strokeWidth: number;
+};
+
+/** A drawn ellipse in pixel space, ready to measure against. */
+export type EllipseObstacle = Ellipse & {
     strokeWidth: number;
 };
 
@@ -108,14 +108,6 @@ export type Obstacles = {
     polygons: ReadonlyArray<PolygonObstacle>;
 };
 
-/** A point that labels have to stay clear of, in pixel space. */
-export type PointObstacle = {
-    centerPx: [number, number];
-    radiusPx: number;
-    /** Which labels own this point, so each can skip its own. */
-    ownerKeys: Set<string>;
-};
-
 /**
  * A drawn point that labels have to stay clear of.
  * This is the raw point data, in graph units, that the placement algorithm uses
@@ -137,9 +129,12 @@ export type PointObstacleInput = {
     radiusPx?: number;
 };
 
-/** A drawn polygon in pixel space, ready to measure against. */
-export type PolygonObstacle = {
-    pointsPx: ReadonlyArray<[number, number]>;
+/** A point that labels have to stay clear of, in pixel space. */
+export type PointObstacle = {
+    centerPx: [number, number];
+    radiusPx: number;
+    /** Which labels own this point, so each can skip its own. */
+    ownerKeys: Set<string>;
 };
 
 /**
@@ -150,6 +145,11 @@ export type PolygonObstacle = {
 export type PolygonObstacleInput = {
     /** The polygon's vertices, in graph units. */
     points: ReadonlyArray<Coord>;
+};
+
+/** A drawn polygon in pixel space, ready to measure against. */
+export type PolygonObstacle = {
+    pointsPx: ReadonlyArray<[number, number]>;
 };
 
 /**
@@ -163,15 +163,6 @@ export type Rect = {
     bottom: number;
 };
 
-/** A drawn line in pixel space, ready to measure against. */
-export type SegmentObstacle = {
-    fromPx: [number, number];
-    toPx: [number, number];
-    strokeWidth: number;
-    /** The input this was built from, so a label can recognize its own line. */
-    source?: SegmentObstacleInput;
-};
-
 /** A drawn line from which labels should stay clear.
  * This is the raw line data, in graph units, that the placement algorithm uses
  * to build its pixel-space obstacles.
@@ -182,4 +173,13 @@ export type SegmentObstacleInput = {
     to: Coord;
     /** Stroke width in pixels. */
     strokeWidth: number;
+};
+
+/** A drawn line in pixel space, ready to measure against. */
+export type SegmentObstacle = {
+    fromPx: [number, number];
+    toPx: [number, number];
+    strokeWidth: number;
+    /** The input this was built from, so a label can recognize its own line. */
+    source?: SegmentObstacleInput;
 };
