@@ -12,7 +12,6 @@ import type {Focusable} from "../types";
 import type {PropsFor} from "@khanacademy/wonder-blocks-core";
 
 type KeypadInputProps = Omit<PropsFor<typeof KeypadInput>, "value"> & {
-    // Mapped to a string in render; KeypadInput only accepts strings.
     value?: string | number | null;
 };
 
