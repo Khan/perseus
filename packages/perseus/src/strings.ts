@@ -2,6 +2,18 @@
 import type {ErrorCodes} from "@khanacademy/perseus-core";
 
 /**
+ * A message that contains a link. The caller passes the two markers, and
+ * the text between them in the result is the link text.
+ */
+type LinkedMessage = ({
+    linkStart,
+    linkEnd,
+}: {
+    linkStart: string;
+    linkEnd: string;
+}) => string;
+
+/**
  * The translated strings that are used to render Perseus.
  */
 export type PerseusStrings = {
@@ -46,8 +58,38 @@ export type PerseusStrings = {
     hideExplanation: string;
     explain: string;
     INVALID_MESSAGE_PREFIX: string;
-    DEFAULT_INVALID_MESSAGE_1: string;
-    DEFAULT_INVALID_MESSAGE_2: string;
+    // Messages for a graded group whose answer couldn't be checked. The
+    // text between `linkStart` and `linkEnd` is rendered as a link.
+    unansweredFieldSole: LinkedMessage;
+    unansweredFieldOneOf: LinkedMessage;
+    unansweredFieldSome: LinkedMessage;
+    unansweredFieldAll: LinkedMessage;
+    unansweredChoiceSole: LinkedMessage;
+    unansweredChoiceOneOf: LinkedMessage;
+    unansweredChoiceSome: LinkedMessage;
+    unansweredChoiceAll: LinkedMessage;
+    unansweredGraphSole: LinkedMessage;
+    unansweredGraphOneOf: LinkedMessage;
+    unansweredGraphSome: LinkedMessage;
+    unansweredGraphAll: LinkedMessage;
+    unansweredItemSome: LinkedMessage;
+    unansweredItemAll: LinkedMessage;
+    invalidFieldSome: LinkedMessage;
+    invalidFieldAll: LinkedMessage;
+    invalidChoiceSome: LinkedMessage;
+    invalidChoiceAll: LinkedMessage;
+    invalidItemSome: LinkedMessage;
+    invalidItemAll: LinkedMessage;
+    followUpFieldSole: LinkedMessage;
+    followUpFieldOneOf: LinkedMessage;
+    followUpFieldSome: LinkedMessage;
+    followUpFieldAll: LinkedMessage;
+    followUpChoiceSole: LinkedMessage;
+    followUpChoiceOneOf: LinkedMessage;
+    followUpChoiceSome: LinkedMessage;
+    followUpChoiceAll: LinkedMessage;
+    followUpItemSome: LinkedMessage;
+    followUpItemAll: LinkedMessage;
     integerExample: string;
     properExample: string;
     simplifiedProperExample: string;
@@ -980,8 +1022,352 @@ export const strings = {
     hideExplanation: "Hide explanation",
     explain: "Explain",
     INVALID_MESSAGE_PREFIX: "We couldn't check your answer.",
-    DEFAULT_INVALID_MESSAGE_1: "It looks like you left something blank or ",
-    DEFAULT_INVALID_MESSAGE_2: "entered in an invalid answer.",
+    unansweredFieldSole: {
+        context:
+            "Shown when a learner checks their answer, the question has only " +
+            "one field, and it was left unanswered. A 'field' is any place " +
+            "to enter or pick an answer. The text between linkStart and " +
+            "linkEnd is a link that moves focus to that field.",
+        message:
+            "The field was unanswered. %(linkStart)s Go to the field " +
+            "%(linkEnd)s and answer it, then try again.",
+    },
+    unansweredFieldOneOf: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one field, and exactly one of them was left unanswered. A " +
+            "'field' is any place to enter or pick an answer. The text " +
+            "between linkStart and linkEnd is a link that moves focus to " +
+            "that field.",
+        message:
+            "One of the fields was unanswered. %(linkStart)s Go to the " +
+            "unanswered field %(linkEnd)s and answer it, then try again.",
+    },
+    unansweredFieldSome: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one field, and more than one of them, but not all, were " +
+            "left unanswered. A 'field' is any place to enter or pick an " +
+            "answer. The text between linkStart and linkEnd is a link that " +
+            "moves focus to the first of those fields.",
+        message:
+            "Some of the fields were unanswered. %(linkStart)s Go to the " +
+            "first unanswered field %(linkEnd)s and answer them, then try " +
+            "again.",
+    },
+    unansweredFieldAll: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one field, and every one of them was left unanswered. A " +
+            "'field' is any place to enter or pick an answer. The text " +
+            "between linkStart and linkEnd is a link that moves focus to the " +
+            "first field.",
+        message:
+            "All of the fields were unanswered. %(linkStart)s Go to the " +
+            "first field %(linkEnd)s and answer them, then try again.",
+    },
+    unansweredChoiceSole: {
+        context:
+            "Shown when a learner checks their answer, the question has only " +
+            "one multiple-choice question, and it was left unanswered. The " +
+            "text between linkStart and linkEnd is a link that moves focus " +
+            "to that multiple-choice question.",
+        message:
+            "The multiple-choice question was unanswered. %(linkStart)s Go " +
+            "to the multiple-choice question %(linkEnd)s and answer it, then " +
+            "try again.",
+    },
+    unansweredChoiceOneOf: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one multiple-choice question, and exactly one of them was " +
+            "left unanswered. The text between linkStart and linkEnd is a " +
+            "link that moves focus to that multiple-choice question.",
+        message:
+            "One of the multiple-choice questions was unanswered. " +
+            "%(linkStart)s Go to the unanswered multiple-choice question " +
+            "%(linkEnd)s and answer it, then try again.",
+    },
+    unansweredChoiceSome: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one multiple-choice question, and more than one of them, " +
+            "but not all, were left unanswered. The text between linkStart " +
+            "and linkEnd is a link that moves focus to the first of those " +
+            "multiple-choice questions.",
+        message:
+            "Some of the multiple-choice questions were unanswered. " +
+            "%(linkStart)s Go to the first unanswered multiple-choice " +
+            "question %(linkEnd)s and answer them, then try again.",
+    },
+    unansweredChoiceAll: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one multiple-choice question, and every one of them was " +
+            "left unanswered. The text between linkStart and linkEnd is a " +
+            "link that moves focus to the first multiple-choice question.",
+        message:
+            "All of the multiple-choice questions were unanswered. " +
+            "%(linkStart)s Go to the first multiple-choice question " +
+            "%(linkEnd)s and answer them, then try again.",
+    },
+    unansweredGraphSole: {
+        context:
+            "Shown when a learner checks their answer, the question has only " +
+            "one graph, and it was left unanswered. The text between " +
+            "linkStart and linkEnd is a link that moves focus to that graph.",
+        message:
+            "The graph was unanswered. %(linkStart)s Go to the graph " +
+            "%(linkEnd)s and answer it, then try again.",
+    },
+    unansweredGraphOneOf: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one graph, and exactly one of them was left unanswered. " +
+            "The text between linkStart and linkEnd is a link that moves " +
+            "focus to that graph.",
+        message:
+            "One of the graphs was unanswered. %(linkStart)s Go to the " +
+            "unanswered graph %(linkEnd)s and answer it, then try again.",
+    },
+    unansweredGraphSome: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one graph, and more than one of them, but not all, were " +
+            "left unanswered. The text between linkStart and linkEnd is a " +
+            "link that moves focus to the first of those graphs.",
+        message:
+            "Some of the graphs were unanswered. %(linkStart)s Go to the " +
+            "first unanswered graph %(linkEnd)s and answer them, then try " +
+            "again.",
+    },
+    unansweredGraphAll: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one graph, and every one of them was left unanswered. The " +
+            "text between linkStart and linkEnd is a link that moves focus " +
+            "to the first graph.",
+        message:
+            "All of the graphs were unanswered. %(linkStart)s Go to the " +
+            "first graph %(linkEnd)s and answer them, then try again.",
+    },
+    unansweredItemSome: {
+        context:
+            "Shown when a learner checks their answer, the question has " +
+            "items of different kinds, and more than one of them, but not " +
+            "all, were left unanswered. An 'item' is any part of the " +
+            "question that takes an answer, such as a field, a " +
+            "multiple-choice question or a graph. The text between linkStart " +
+            "and linkEnd is a link that moves focus to the first of those " +
+            "items.",
+        message:
+            "Some of the items were unanswered. %(linkStart)s Go to the " +
+            "first unanswered item %(linkEnd)s and answer them, then try " +
+            "again.",
+    },
+    unansweredItemAll: {
+        context:
+            "Shown when a learner checks their answer, the question has " +
+            "items of different kinds, and every one of them was left " +
+            "unanswered. An 'item' is any part of the question that takes an " +
+            "answer, such as a field, a multiple-choice question or a graph. " +
+            "The text between linkStart and linkEnd is a link that moves " +
+            "focus to the first item.",
+        message:
+            "All of the items were unanswered. %(linkStart)s Go to the first " +
+            "item %(linkEnd)s and answer them, then try again.",
+    },
+    invalidFieldSome: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one field, and more than one of them, but not all, have an " +
+            "answer that could not be understood. A 'field' is any place to " +
+            "enter or pick an answer. The text between linkStart and linkEnd " +
+            "is a link that moves focus to the first of those fields.",
+        message:
+            "Some of the fields have invalid answers. %(linkStart)s Go to " +
+            "the first invalid field %(linkEnd)s and re-enter your answers, " +
+            "then try again.",
+    },
+    invalidFieldAll: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one field, and every one of them has an answer that could " +
+            "not be understood. A 'field' is any place to enter or pick an " +
+            "answer. The text between linkStart and linkEnd is a link that " +
+            "moves focus to the first field.",
+        message:
+            "All of the fields have invalid answers. %(linkStart)s Go to the " +
+            "first field %(linkEnd)s and re-enter your answers, then try " +
+            "again.",
+    },
+    invalidChoiceSome: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one multiple-choice question, and more than one of them, " +
+            "but not all, have an answer that could not be understood. The " +
+            "text between linkStart and linkEnd is a link that moves focus " +
+            "to the first of those multiple-choice questions.",
+        message:
+            "Some of the multiple-choice questions have invalid answers. " +
+            "%(linkStart)s Go to the first invalid multiple-choice question " +
+            "%(linkEnd)s and change your answers, then try again.",
+    },
+    invalidChoiceAll: {
+        context:
+            "Shown when a learner checks their answer, the question has more " +
+            "than one multiple-choice question, and every one of them has an " +
+            "answer that could not be understood. The text between linkStart " +
+            "and linkEnd is a link that moves focus to the first " +
+            "multiple-choice question.",
+        message:
+            "All of the multiple-choice questions have invalid answers. " +
+            "%(linkStart)s Go to the first multiple-choice question " +
+            "%(linkEnd)s and change your answers, then try again.",
+    },
+    invalidItemSome: {
+        context:
+            "Shown when a learner checks their answer, the question has " +
+            "items of different kinds, and more than one of them, but not " +
+            "all, have an answer that could not be understood. An 'item' is " +
+            "any part of the question that takes an answer, such as a field, " +
+            "a multiple-choice question or a graph. The text between " +
+            "linkStart and linkEnd is a link that moves focus to the first " +
+            "of those items.",
+        message:
+            "Some of the items have invalid answers. %(linkStart)s Go to the " +
+            "first invalid item %(linkEnd)s and re-enter or change your " +
+            "answers, then try again.",
+    },
+    invalidItemAll: {
+        context:
+            "Shown when a learner checks their answer, the question has " +
+            "items of different kinds, and every one of them has an answer " +
+            "that could not be understood. An 'item' is any part of the " +
+            "question that takes an answer, such as a field, a " +
+            "multiple-choice question or a graph. The text between linkStart " +
+            "and linkEnd is a link that moves focus to the first item.",
+        message:
+            "All of the items have invalid answers. %(linkStart)s Go to the " +
+            "first item %(linkEnd)s and re-enter or change your answers, " +
+            "then try again.",
+    },
+    followUpFieldSole: {
+        context:
+            "Shown after a sentence that explains why a learner's answer " +
+            "could not be understood and the question has only one field. A " +
+            "'field' is any place to enter or pick an answer. The text " +
+            "between linkStart and linkEnd is a link that moves focus to that " +
+            "field.",
+        message:
+            "%(linkStart)s Go to the field %(linkEnd)s and re-enter your " +
+            "answer, then try again.",
+    },
+    followUpFieldOneOf: {
+        context:
+            "Shown after a sentence that explains why a learner's answer " +
+            "could not be understood, when the question has more than one " +
+            "field, and exactly one of them has that problem. A 'field' is " +
+            "any place to enter or pick an answer. The text between " +
+            "linkStart and linkEnd is a link that moves focus to that field.",
+        message:
+            "%(linkStart)s Go to the invalid field %(linkEnd)s and re-enter " +
+            "your answer, then try again.",
+    },
+    followUpFieldSome: {
+        context:
+            "Shown after a sentence that explains why a learner's answer " +
+            "could not be understood, when the question has more than one " +
+            "field, and more than one of them, but not all, have that " +
+            "problem. A 'field' is any place to enter or pick an answer. The " +
+            "text between linkStart and linkEnd is a link that moves focus " +
+            "to the first of those fields.",
+        message:
+            "%(linkStart)s Go to the first invalid field %(linkEnd)s and " +
+            "re-enter your answers, then try again.",
+    },
+    followUpFieldAll: {
+        context:
+            "Shown after a sentence that explains why a learner's answer " +
+            "could not be understood, when the question has more than one " +
+            "field, and every one of them has that problem. A 'field' is any " +
+            "place to enter or pick an answer. The text between linkStart " +
+            "and linkEnd is a link that moves focus to the first field.",
+        message:
+            "%(linkStart)s Go to the first field %(linkEnd)s and re-enter " +
+            "your answers, then try again.",
+    },
+    followUpChoiceSole: {
+        context:
+            "Shown after a sentence that explains why a learner's answer " +
+            "could not be understood, when the question has only one " +
+            "multiple-choice question, and it has that problem. The text " +
+            "between linkStart and linkEnd is a link that moves focus to " +
+            "that multiple-choice question.",
+        message:
+            "%(linkStart)s Go to the multiple-choice question %(linkEnd)s " +
+            "and change your answer, then try again.",
+    },
+    followUpChoiceOneOf: {
+        context:
+            "Shown after a sentence that explains why a learner's answer " +
+            "could not be understood, when the question has more than one " +
+            "multiple-choice question, and exactly one of them has that " +
+            "problem. The text between linkStart and linkEnd is a link that " +
+            "moves focus to that multiple-choice question.",
+        message:
+            "%(linkStart)s Go to the invalid multiple-choice question " +
+            "%(linkEnd)s and change your answer, then try again.",
+    },
+    followUpChoiceSome: {
+        context:
+            "Shown after a sentence that explains why a learner's answer " +
+            "could not be understood, when the question has more than one " +
+            "multiple-choice question, and more than one of them, but not " +
+            "all, have that problem. The text between linkStart and linkEnd " +
+            "is a link that moves focus to the first of those " +
+            "multiple-choice questions.",
+        message:
+            "%(linkStart)s Go to the first invalid multiple-choice question " +
+            "%(linkEnd)s and change your answers, then try again.",
+    },
+    followUpChoiceAll: {
+        context:
+            "Shown after a sentence that explains why a learner's answer " +
+            "could not be understood, when the question has more than one " +
+            "multiple-choice question, and every one of them has that " +
+            "problem. The text between linkStart and linkEnd is a link that " +
+            "moves focus to the first multiple-choice question.",
+        message:
+            "%(linkStart)s Go to the first multiple-choice question " +
+            "%(linkEnd)s and change your answers, then try again.",
+    },
+    followUpItemSome: {
+        context:
+            "Shown after a sentence that explains why a learner's answer " +
+            "could not be understood, when the question has items of " +
+            "different kinds, and more than one of them, but not all, have " +
+            "that problem. An 'item' is any part of the question that takes " +
+            "an answer, such as a field, a multiple-choice question or a " +
+            "graph. The text between linkStart and linkEnd is a link that " +
+            "moves focus to the first of those items.",
+        message:
+            "%(linkStart)s Go to the first invalid item %(linkEnd)s and " +
+            "re-enter or change your answers, then try again.",
+    },
+    followUpItemAll: {
+        context:
+            "Shown after a sentence that explains why a learner's answer " +
+            "could not be understood, when the question has items of " +
+            "different kinds, and every one of them has that problem. An " +
+            "'item' is any part of the question that takes an answer, such " +
+            "as a field, a multiple-choice question or a graph. The text " +
+            "between linkStart and linkEnd is a link that moves focus to the " +
+            "first item.",
+        message:
+            "%(linkStart)s Go to the first item %(linkEnd)s and re-enter or " +
+            "change your answers, then try again.",
+    },
     integerExample: "an integer (like $-3$ or $45$)",
     properExample: "a proper fraction (like $1/3$ or $12/13$)",
     simplifiedProperExample:
@@ -1930,8 +2316,104 @@ export const mockStrings: PerseusStrings = {
     hideExplanation: "Hide explanation",
     explain: "Explain",
     INVALID_MESSAGE_PREFIX: "We couldn't check your answer.",
-    DEFAULT_INVALID_MESSAGE_1: "It looks like you left something blank or ",
-    DEFAULT_INVALID_MESSAGE_2: "entered in an invalid answer.",
+    unansweredFieldSole: ({linkStart, linkEnd}) =>
+        `The field was unanswered. ${linkStart} Go to the field ${linkEnd} ` +
+        `and answer it, then try again.`,
+    unansweredFieldOneOf: ({linkStart, linkEnd}) =>
+        `One of the fields was unanswered. ${linkStart} Go to the unanswered ` +
+        `field ${linkEnd} and answer it, then try again.`,
+    unansweredFieldSome: ({linkStart, linkEnd}) =>
+        `Some of the fields were unanswered. ${linkStart} Go to the first ` +
+        `unanswered field ${linkEnd} and answer them, then try again.`,
+    unansweredFieldAll: ({linkStart, linkEnd}) =>
+        `All of the fields were unanswered. ${linkStart} Go to the first ` +
+        `field ${linkEnd} and answer them, then try again.`,
+    unansweredChoiceSole: ({linkStart, linkEnd}) =>
+        `The multiple-choice question was unanswered. ${linkStart} Go to the ` +
+        `multiple-choice question ${linkEnd} and answer it, then try again.`,
+    unansweredChoiceOneOf: ({linkStart, linkEnd}) =>
+        `One of the multiple-choice questions was unanswered. ${linkStart} ` +
+        `Go to the unanswered multiple-choice question ${linkEnd} and answer ` +
+        `it, then try again.`,
+    unansweredChoiceSome: ({linkStart, linkEnd}) =>
+        `Some of the multiple-choice questions were unanswered. ${linkStart} ` +
+        `Go to the first unanswered multiple-choice question ${linkEnd} and ` +
+        `answer them, then try again.`,
+    unansweredChoiceAll: ({linkStart, linkEnd}) =>
+        `All of the multiple-choice questions were unanswered. ${linkStart} ` +
+        `Go to the first multiple-choice question ${linkEnd} and answer ` +
+        `them, then try again.`,
+    unansweredGraphSole: ({linkStart, linkEnd}) =>
+        `The graph was unanswered. ${linkStart} Go to the graph ${linkEnd} ` +
+        `and answer it, then try again.`,
+    unansweredGraphOneOf: ({linkStart, linkEnd}) =>
+        `One of the graphs was unanswered. ${linkStart} Go to the unanswered ` +
+        `graph ${linkEnd} and answer it, then try again.`,
+    unansweredGraphSome: ({linkStart, linkEnd}) =>
+        `Some of the graphs were unanswered. ${linkStart} Go to the first ` +
+        `unanswered graph ${linkEnd} and answer them, then try again.`,
+    unansweredGraphAll: ({linkStart, linkEnd}) =>
+        `All of the graphs were unanswered. ${linkStart} Go to the first ` +
+        `graph ${linkEnd} and answer them, then try again.`,
+    unansweredItemSome: ({linkStart, linkEnd}) =>
+        `Some of the items were unanswered. ${linkStart} Go to the first ` +
+        `unanswered item ${linkEnd} and answer them, then try again.`,
+    unansweredItemAll: ({linkStart, linkEnd}) =>
+        `All of the items were unanswered. ${linkStart} Go to the first item ` +
+        `${linkEnd} and answer them, then try again.`,
+    invalidFieldSome: ({linkStart, linkEnd}) =>
+        `Some of the fields have invalid answers. ${linkStart} Go to the ` +
+        `first invalid field ${linkEnd} and re-enter your answers, then try ` +
+        `again.`,
+    invalidFieldAll: ({linkStart, linkEnd}) =>
+        `All of the fields have invalid answers. ${linkStart} Go to the ` +
+        `first field ${linkEnd} and re-enter your answers, then try again.`,
+    invalidChoiceSome: ({linkStart, linkEnd}) =>
+        `Some of the multiple-choice questions have invalid answers. ` +
+        `${linkStart} Go to the first invalid multiple-choice question ` +
+        `${linkEnd} and change your answers, then try again.`,
+    invalidChoiceAll: ({linkStart, linkEnd}) =>
+        `All of the multiple-choice questions have invalid answers. ` +
+        `${linkStart} Go to the first multiple-choice question ${linkEnd} ` +
+        `and change your answers, then try again.`,
+    invalidItemSome: ({linkStart, linkEnd}) =>
+        `Some of the items have invalid answers. ${linkStart} Go to the ` +
+        `first invalid item ${linkEnd} and re-enter or change your answers, ` +
+        `then try again.`,
+    invalidItemAll: ({linkStart, linkEnd}) =>
+        `All of the items have invalid answers. ${linkStart} Go to the first ` +
+        `item ${linkEnd} and re-enter or change your answers, then try ` +
+        `again.`,
+    followUpFieldSole: ({linkStart, linkEnd}) =>
+        `${linkStart} Go to the field ${linkEnd} and re-enter your answer, ` +
+        `then try again.`,
+    followUpFieldOneOf: ({linkStart, linkEnd}) =>
+        `${linkStart} Go to the invalid field ${linkEnd} and re-enter your ` +
+        `answer, then try again.`,
+    followUpFieldSome: ({linkStart, linkEnd}) =>
+        `${linkStart} Go to the first invalid field ${linkEnd} and re-enter ` +
+        `your answers, then try again.`,
+    followUpFieldAll: ({linkStart, linkEnd}) =>
+        `${linkStart} Go to the first field ${linkEnd} and re-enter your ` +
+        `answers, then try again.`,
+    followUpChoiceSole: ({linkStart, linkEnd}) =>
+        `${linkStart} Go to the multiple-choice question ${linkEnd} and ` +
+        `change your answer, then try again.`,
+    followUpChoiceOneOf: ({linkStart, linkEnd}) =>
+        `${linkStart} Go to the invalid multiple-choice question ${linkEnd} ` +
+        `and change your answer, then try again.`,
+    followUpChoiceSome: ({linkStart, linkEnd}) =>
+        `${linkStart} Go to the first invalid multiple-choice question ` +
+        `${linkEnd} and change your answers, then try again.`,
+    followUpChoiceAll: ({linkStart, linkEnd}) =>
+        `${linkStart} Go to the first multiple-choice question ${linkEnd} ` +
+        `and change your answers, then try again.`,
+    followUpItemSome: ({linkStart, linkEnd}) =>
+        `${linkStart} Go to the first invalid item ${linkEnd} and re-enter ` +
+        `or change your answers, then try again.`,
+    followUpItemAll: ({linkStart, linkEnd}) =>
+        `${linkStart} Go to the first item ${linkEnd} and re-enter or change ` +
+        `your answers, then try again.`,
     integerExample: "an integer (like $-3$ or $45$)",
     properExample: "a proper fraction (like $1/3$ or $12/13$)",
     simplifiedProperExample:

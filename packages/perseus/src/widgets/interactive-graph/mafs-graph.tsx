@@ -106,6 +106,7 @@ export type MafsGraphProps = {
     fullGraphAriaDescription?: PerseusInteractiveGraphWidgetOptions["fullGraphAriaDescription"];
     state: InteractiveGraphState;
     dispatch: React.Dispatch<InteractiveGraphAction>;
+    graphRef?: React.RefObject<HTMLElement>;
     readOnly: boolean;
     static: boolean | null | undefined;
     widgetId: string;
@@ -140,7 +141,6 @@ export const MafsGraph = (props: MafsGraphProps) => {
     const interactiveElementsDescriptionId = `interactive-graph-interactive-elements-description-${uniqueId}`;
     const unlimitedGraphKeyboardPromptId = `unlimited-graph-keyboard-prompt-${uniqueId}`;
     const instructionsId = `instructions-${uniqueId}`;
-    const graphRef = React.useRef<HTMLElement>(null);
     // HTML overlay that holds movable points' drag hitboxes. Populated via ref
     // callback after mount; movable points portal their hitbox into it. See
     // HitboxLayerContext for why the hitboxes are HTML rather than SVG.
@@ -312,7 +312,7 @@ export const MafsGraph = (props: MafsGraphProps) => {
                         isUnlimitedGraphState(state) &&
                             unlimitedGraphKeyboardPromptId,
                     )}
-                    ref={graphRef}
+                    ref={props.graphRef}
                     tabIndex={0}
                     onFocus={(event) => {
                         handleFocusEvent(event, state, dispatch);

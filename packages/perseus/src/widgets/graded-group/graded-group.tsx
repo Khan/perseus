@@ -18,8 +18,13 @@ import {getPromptJSON} from "../../widget-ai-utils/graded-group/graded-group-ai-
 
 import GradedGroupAnswerBar from "./graded-group-answer-bar";
 import cssModuleStyles from "./graded-group.module.css";
+import {getMessageKeyAndTarget} from "./invalid-state-message";
 
-import type {AnswerBarState, GradingStatus} from "./graded-group-answer-bar";
+import type {
+    AnswerBarState,
+    GradingStatus,
+    InvalidMessageContent,
+} from "./graded-group-answer-bar";
 import type {
     FocusPath,
     TrackingGradedGroupExtraArguments,
@@ -30,7 +35,6 @@ import type {GradedGroupPromptJSON} from "../../widget-ai-utils/graded-group/gra
 import type {
     PerseusGradedGroupWidgetOptions,
     PerseusRenderer,
-    PerseusScore,
     UserInputMap,
 } from "@khanacademy/perseus-core";
 
@@ -65,6 +69,8 @@ export const GradedGroup = forwardRef<GradedGroupHandle, Props>(
 
         const [showHint, setShowHint] = useState(false);
         const [message, setMessage] = useState("");
+        const [invalidMessageContent, setInvalidMessageContent] =
+            useState<InvalidMessageContent | null>(null);
 
         const [answerBarState, setAnswerBarState] =
             useState<AnswerBarState>("active");
@@ -121,6 +127,7 @@ export const GradedGroup = forwardRef<GradedGroupHandle, Props>(
             setUserInput(userInput);
             // Reset grading display when user changes answer
             setMessage("");
+            setInvalidMessageContent(null);
 
             setAnswerBarState((state) =>
                 state === "correct" ? state : "active",
@@ -128,36 +135,41 @@ export const GradedGroup = forwardRef<GradedGroupHandle, Props>(
         }
 
         function checkAnswer() {
-            const score: PerseusScore = scoreQuestion(
-                props.options,
-                userInput,
-                locale,
-            );
-            const {
-                INVALID_MESSAGE_PREFIX,
-                DEFAULT_INVALID_MESSAGE_1,
-                DEFAULT_INVALID_MESSAGE_2,
-            } = strings;
+            const score = scoreQuestion(props.options, userInput, locale);
 
-            const status: GradingStatus =
-                score.type === "points"
-                    ? score.total === score.earned
-                        ? "correct"
-                        : "incorrect"
-                    : "invalid";
-            const message =
-                score.type === "points"
-                    ? score.message || ""
-                    : score.message
-                      ? `${INVALID_MESSAGE_PREFIX} ${mapErrorToString(score.message, strings)}`
-                      : `${INVALID_MESSAGE_PREFIX} ${DEFAULT_INVALID_MESSAGE_1}${DEFAULT_INVALID_MESSAGE_2}`;
+            let status: GradingStatus;
+            if (score.type === "points") {
+                status = score.total === score.earned ? "correct" : "incorrect";
+                setMessage(score.message || "");
+                setInvalidMessageContent(null);
+            } else {
+                status = "invalid";
+                setMessage("");
+                setInvalidMessageContent({
+                    // The combined score has an error code when every
+                    // invalid widget has the same one.
+                    errorCodeText: score.message
+                        ? `${strings.INVALID_MESSAGE_PREFIX} ` +
+                          `${mapErrorToString(score.message, strings)}`
+                        : null,
+                    messageKeyAndTarget: getMessageKeyAndTarget(
+                        rendererRef.current?.getWidgetIds() ??
+                            Object.keys(props.options.widgets),
+                        props.options.widgets,
+                        score,
+                    ),
+                });
+            }
 
-            setMessage(message);
             setAnswerBarState(status);
 
             props.trackInteraction({
                 status: status,
             });
+        }
+
+        function focusTargetWidget(targetWidgetId: string) {
+            rendererRef.current?.getWidgetInstance(targetWidgetId)?.focus?.();
         }
 
         const apiOptions = _.extend({}, ApiOptions.defaults, props.apiOptions, {
@@ -302,9 +314,10 @@ export const GradedGroup = forwardRef<GradedGroupHandle, Props>(
                 )}
                 <GradedGroupAnswerBar
                     apiOptions={apiOptions}
-                    invalidMessage={message}
+                    invalidMessageContent={invalidMessageContent}
                     answerBarState={answerBarState}
                     onCheckAnswer={checkAnswer}
+                    onFocusWidget={focusTargetWidget}
                     onNextQuestion={props.onNextQuestion}
                 />
             </div>

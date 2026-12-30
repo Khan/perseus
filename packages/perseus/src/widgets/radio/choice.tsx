@@ -6,6 +6,7 @@ import styles from "./choice.module.css";
 import type {IndicatorContent} from "./choice-indicator";
 
 export interface IndicatorProps {
+    buttonRef?: React.RefObject<HTMLButtonElement>;
     checked: boolean;
     children: React.ReactNode | React.ReactNode[];
     indicatorContent: IndicatorContent;
@@ -24,7 +25,8 @@ export interface IndicatorProps {
 
 const Choice = (props: IndicatorProps) => {
     const showCorrectness = props.showCorrectness;
-    const buttonRef = useRef<HTMLButtonElement>(null);
+    const ownButtonRef = useRef<HTMLButtonElement>(null);
+    const buttonRef = props.buttonRef ?? ownButtonRef;
     const indicatorShape = props.isMultiSelect ? "square" : "circle";
     const clickHandler = showCorrectness
         ? undefined

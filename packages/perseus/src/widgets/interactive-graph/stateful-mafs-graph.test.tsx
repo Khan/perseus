@@ -1,6 +1,6 @@
 import {announceMessage} from "@khanacademy/wonder-blocks-announcer";
 import {rs} from "@rstest/core";
-import {render, screen} from "@testing-library/react";
+import {act, render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import React from "react";
 
@@ -13,7 +13,10 @@ import {MOVE_POINT_IN_FIGURE} from "./reducer/interactive-graph-action";
 import * as GraphReducer from "./reducer/interactive-graph-reducer";
 import {StatefulMafsGraph} from "./stateful-mafs-graph";
 
-import type {StatefulMafsGraphProps} from "./stateful-mafs-graph";
+import type {
+    StatefulMafsGraphProps,
+    StatefulMafsGraphType,
+} from "./stateful-mafs-graph";
 import type {UserEvent} from "@testing-library/user-event";
 
 rs.mock("@khanacademy/wonder-blocks-announcer", () => ({
@@ -442,5 +445,140 @@ describe("StatefulMafsGraph", () => {
         // Assert: there should be 4 movable points. If there are 3 points, it
         // means we are still rendering only 3 sides.
         expect(screen.getAllByTestId("movable-point").length).toBe(4);
+    });
+
+    describe("focus", () => {
+        it("moves focus to the graph element", () => {
+            // Arrange
+            const graphRef = React.createRef<StatefulMafsGraphType>();
+            render(
+                <StatefulMafsGraph
+                    {...getBaseStatefulMafsGraphProps()}
+                    ref={graphRef}
+                    fullGraphAriaLabel="Test graph"
+                />,
+            );
+            const graphElement = screen.getByRole("figure", {
+                name: "Test graph",
+            });
+
+            // Act
+            act(() => {
+                graphRef.current?.focus();
+            });
+
+            // Assert
+            expect(graphElement).toHaveFocus();
+        });
+
+        it("returns true when it successfully moves focus to the graph element", () => {
+            // Arrange
+            const graphRef = React.createRef<StatefulMafsGraphType>();
+            render(
+                <StatefulMafsGraph
+                    {...getBaseStatefulMafsGraphProps()}
+                    ref={graphRef}
+                />,
+            );
+
+            // Act
+            let didFocus: boolean | undefined;
+            act(() => {
+                didFocus = graphRef.current?.focus();
+            });
+
+            // Assert
+            expect(didFocus).toBe(true);
+        });
+
+        it("does NOT move focus when the graph is static", () => {
+            // Arrange
+            const graphRef = React.createRef<StatefulMafsGraphType>();
+            render(
+                <StatefulMafsGraph
+                    {...getBaseStatefulMafsGraphProps()}
+                    ref={graphRef}
+                    fullGraphAriaLabel="Test graph"
+                    static={true}
+                />,
+            );
+            const graphElement = screen.getByRole("figure", {
+                name: "Test graph",
+            });
+
+            // Act
+            act(() => {
+                graphRef.current?.focus();
+            });
+
+            // Assert
+            expect(graphElement).not.toHaveFocus();
+        });
+
+        it("returns false when the graph is static", () => {
+            // Arrange
+            const graphRef = React.createRef<StatefulMafsGraphType>();
+            render(
+                <StatefulMafsGraph
+                    {...getBaseStatefulMafsGraphProps()}
+                    ref={graphRef}
+                    static={true}
+                />,
+            );
+
+            // Act
+            let didFocus: boolean | undefined;
+            act(() => {
+                didFocus = graphRef.current?.focus();
+            });
+
+            // Assert
+            expect(didFocus).toBe(false);
+        });
+
+        it("does NOT move focus when the graph is read-only", () => {
+            // Arrange
+            const graphRef = React.createRef<StatefulMafsGraphType>();
+            render(
+                <StatefulMafsGraph
+                    {...getBaseStatefulMafsGraphProps()}
+                    ref={graphRef}
+                    fullGraphAriaLabel="Test graph"
+                    readOnly={true}
+                />,
+            );
+            const graphElement = screen.getByRole("figure", {
+                name: "Test graph",
+            });
+
+            // Act
+            act(() => {
+                graphRef.current?.focus();
+            });
+
+            // Assert
+            expect(graphElement).not.toHaveFocus();
+        });
+
+        it("returns false when the graph is read-only", () => {
+            // Arrange
+            const graphRef = React.createRef<StatefulMafsGraphType>();
+            render(
+                <StatefulMafsGraph
+                    {...getBaseStatefulMafsGraphProps()}
+                    ref={graphRef}
+                    readOnly={true}
+                />,
+            );
+
+            // Act
+            let didFocus: boolean | undefined;
+            act(() => {
+                didFocus = graphRef.current?.focus();
+            });
+
+            // Assert
+            expect(didFocus).toBe(false);
+        });
     });
 });

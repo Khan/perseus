@@ -3,7 +3,7 @@ import {
     generateRadioOptions,
 } from "@khanacademy/perseus-core";
 import {describe, expect, it, beforeEach, afterEach, rs} from "@rstest/core";
-import {render, screen} from "@testing-library/react";
+import {act, render, screen} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
@@ -220,5 +220,139 @@ describe("required state", () => {
 
         // Assert
         expect(screen.queryByRole("list", {name: /required/i})).toBeNull();
+    });
+});
+
+describe("focus", () => {
+    beforeEach(() => {
+        rs.spyOn(Dependencies, "getDependencies").mockReturnValue(
+            testDependencies,
+        );
+    });
+
+    it("moves focus to the first choice's button", () => {
+        // Arrange
+        const radioRef = React.createRef<Radio>();
+        render(<Radio ref={radioRef} {...getBaseProps()} />);
+        const [firstChoiceButton] = screen.getAllByRole("button");
+
+        // Act
+        act(() => {
+            radioRef.current?.focus();
+        });
+
+        // Assert
+        expect(firstChoiceButton).toHaveFocus();
+    });
+
+    it("returns true when it successfully moves focus to the first choice's button", () => {
+        // Arrange
+        const radioRef = React.createRef<Radio>();
+        render(<Radio ref={radioRef} {...getBaseProps()} />);
+
+        // Act
+        let didFocus: boolean | undefined;
+        act(() => {
+            didFocus = radioRef.current?.focus();
+        });
+
+        // Assert
+        expect(didFocus).toBe(true);
+    });
+
+    it("does NOT move focus when the widget is static", () => {
+        // Arrange
+        const radioRef = React.createRef<Radio>();
+        render(<Radio ref={radioRef} {...getBaseProps({static: true})} />);
+        const [firstChoiceButton] = screen.getAllByRole("button");
+
+        // Act
+        act(() => {
+            radioRef.current?.focus();
+        });
+
+        // Assert
+        expect(firstChoiceButton).not.toHaveFocus();
+    });
+
+    it("returns false when the widget is static", () => {
+        // Arrange
+        const radioRef = React.createRef<Radio>();
+        render(<Radio ref={radioRef} {...getBaseProps({static: true})} />);
+
+        // Act
+        let didFocus: boolean | undefined;
+        act(() => {
+            didFocus = radioRef.current?.focus();
+        });
+
+        // Assert
+        expect(didFocus).toBe(false);
+    });
+
+    it("does NOT move focus when the widget is read-only", () => {
+        // Arrange
+        const radioRef = React.createRef<Radio>();
+        const readOnlyApiOptions = {...ApiOptions.defaults, readOnly: true};
+        render(
+            <Radio
+                ref={radioRef}
+                {...getBaseProps({apiOptions: readOnlyApiOptions})}
+            />,
+        );
+        const [firstChoiceButton] = screen.getAllByRole("button");
+
+        // Act
+        act(() => {
+            radioRef.current?.focus();
+        });
+
+        // Assert
+        expect(firstChoiceButton).not.toHaveFocus();
+    });
+
+    it("returns false when the widget is read-only", () => {
+        // Arrange
+        const radioRef = React.createRef<Radio>();
+        const readOnlyApiOptions = {...ApiOptions.defaults, readOnly: true};
+        render(
+            <Radio
+                ref={radioRef}
+                {...getBaseProps({apiOptions: readOnlyApiOptions})}
+            />,
+        );
+
+        // Act
+        let didFocus: boolean | undefined;
+        act(() => {
+            didFocus = radioRef.current?.focus();
+        });
+
+        // Assert
+        expect(didFocus).toBe(false);
+    });
+
+    it("returns false when the widget has no choices", () => {
+        // Arrange
+        const radioRef = React.createRef<Radio>();
+        const optionsWithNoChoices = getBaseOptions({
+            choices: [],
+            choiceStates: [],
+        });
+        render(
+            <Radio
+                ref={radioRef}
+                {...getBaseProps({options: optionsWithNoChoices})}
+            />,
+        );
+
+        // Act
+        let didFocus: boolean | undefined;
+        act(() => {
+            didFocus = radioRef.current?.focus();
+        });
+
+        // Assert
+        expect(didFocus).toBe(false);
     });
 });

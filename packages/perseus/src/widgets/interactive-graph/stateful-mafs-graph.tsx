@@ -56,6 +56,7 @@ export type StatefulMafsGraphProps = {
 };
 
 export type StatefulMafsGraphType = {
+    focus: () => boolean;
     getUserInput: () => PerseusInteractiveGraphUserInput;
 };
 
@@ -72,7 +73,24 @@ export const StatefulMafsGraph = React.forwardRef<
         initializeGraphState,
     );
 
+    const graphRef = useRef<HTMLElement>(null);
+
     useImperativeHandle(ref, () => ({
+        /**
+         * Moves focus to the graph element.
+         *
+         * @returns whether focus is now on that element. It is not moved
+         * when the graph is read-only or static.
+         */
+        focus: (): boolean => {
+            const graphElement = graphRef.current;
+            if (graphElement == null || props.readOnly || props.static) {
+                return false;
+            }
+
+            graphElement.focus();
+            return document.activeElement === graphElement;
+        },
         getUserInput: () => getGradableGraph(state, graph),
     }));
 
@@ -128,9 +146,17 @@ export const StatefulMafsGraph = React.forwardRef<
                 {...props}
                 state={initializeGraphState({...props, graph: props.correct})}
                 dispatch={dispatch}
+                graphRef={graphRef}
             />
         );
     }
 
-    return <MafsGraph {...props} state={state} dispatch={dispatch} />;
+    return (
+        <MafsGraph
+            {...props}
+            state={state}
+            dispatch={dispatch}
+            graphRef={graphRef}
+        />
+    );
 });

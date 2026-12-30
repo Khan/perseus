@@ -1,7 +1,7 @@
 import {announceMessage} from "@khanacademy/wonder-blocks-announcer";
 import {useOnMountEffect} from "@khanacademy/wonder-blocks-core";
 import * as React from "react";
-import {forwardRef, useImperativeHandle, useMemo} from "react";
+import {forwardRef, useImperativeHandle, useMemo, useRef} from "react";
 
 import {usePerseusI18n} from "../../components/i18n-context";
 import {useDependencies} from "../../dependencies";
@@ -47,6 +47,7 @@ export type RadioProps = {
 };
 
 type RadioWidgetHandle = {
+    focus(): boolean;
     getSerializedState(): any;
     getPromptJSON(): RadioPromptJSON;
 };
@@ -93,6 +94,7 @@ const RadioWidget = forwardRef<RadioWidgetHandle, Props>(
 
         const {strings} = usePerseusI18n();
         const {analytics} = useDependencies();
+        const firstChoiceButtonRef = useRef<HTMLButtonElement>(null);
 
         const randomSeed = (props.problemNum ?? 0) + (props.widgetIndex ?? 0);
         const choices = useMemo(() => {
@@ -123,6 +125,21 @@ const RadioWidget = forwardRef<RadioWidgetHandle, Props>(
         useImperativeHandle(
             ref,
             () => ({
+                /**
+                 * Moves focus to the first choice's button.
+                 *
+                 * @returns whether focus is now on that button. It is not
+                 * moved when the widget is read-only or static.
+                 */
+                focus: (): boolean => {
+                    const button = firstChoiceButtonRef.current;
+                    if (button == null || apiOptions.readOnly || props.static) {
+                        return false;
+                    }
+
+                    button.focus();
+                    return document.activeElement === button;
+                },
                 /**
                  * Gets the JSON representation of the User Input for AI assistance.
                  *
@@ -174,7 +191,7 @@ const RadioWidget = forwardRef<RadioWidgetHandle, Props>(
                     };
                 },
             }),
-            [choices, props],
+            [apiOptions.readOnly, choices, props],
         );
 
         /**
@@ -386,6 +403,7 @@ const RadioWidget = forwardRef<RadioWidgetHandle, Props>(
                 countChoices={countChoices}
                 numCorrect={numCorrect}
                 choices={choicesProps}
+                firstChoiceButtonRef={firstChoiceButtonRef}
                 onChoiceChange={onChoiceChange}
             />
         );
@@ -406,6 +424,10 @@ class Radio extends React.Component<Props> implements Widget {
             );
         }
         return this.radioRef.current.getSerializedState();
+    }
+
+    focus(): boolean {
+        return this.radioRef.current?.focus() ?? false;
     }
 
     getPromptJSON(): RadioPromptJSON {

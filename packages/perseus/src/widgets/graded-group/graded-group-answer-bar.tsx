@@ -3,6 +3,7 @@
  */
 import Button from "@khanacademy/wonder-blocks-button";
 import {PhosphorIcon} from "@khanacademy/wonder-blocks-icon";
+import Link from "@khanacademy/wonder-blocks-link";
 import {semanticColor} from "@khanacademy/wonder-blocks-tokens";
 import arrowCounterIcon from "@phosphor-icons/core/bold/arrow-counter-clockwise-bold.svg";
 import warningIcon from "@phosphor-icons/core/bold/warning-bold.svg";
@@ -14,7 +15,9 @@ import {usePerseusI18n} from "../../components/i18n-context";
 import Renderer from "../../renderer";
 
 import styles from "./graded-group-answer-bar.module.css";
+import {getMessageParts} from "./invalid-state-message";
 
+import type {MessageKeyAndTarget} from "./invalid-state-message";
 import type {APIOptions, TrackingGradedGroupExtraArguments} from "../../types";
 
 // The result of clicking 'Check'. ("correct", "incorrect", "invalid")
@@ -29,23 +32,141 @@ export type AnswerBarState =
     // until the user changes their answer.
     | GradingStatus;
 
+/**
+ * What to show when the answer couldn't be checked.
+ */
+export type InvalidMessageContent = {
+    // The existing explanation for a specific error code, or null when the
+    // widgets don't share one.
+    errorCodeText: string | null;
+    // The message naming what needs attention, with its link target. Null
+    // when there is no such message for the widgets involved.
+    messageKeyAndTarget: MessageKeyAndTarget | null;
+};
+
 type Props = {
     answerBarState: AnswerBarState;
     apiOptions: APIOptions;
-    // A string explaining why the answer is invalid / couldn't be checked.
-    invalidMessage?: string;
+    // Why the answer couldn't be checked. Shown when `answerBarState` is
+    // "invalid".
+    invalidMessageContent?: InvalidMessageContent | null;
     onCheckAnswer: () => unknown;
+    // Called with a widget's ID when the invalid message's "Go to item"
+    // control is activated, to move focus to that widget.
+    onFocusWidget: (widgetId: string) => void;
     // The function to call when clicking "Next question" after correctly
     // answering one graded group out of a set. If this is null, the
     // "Next question" button will not appear.
     onNextQuestion?: () => unknown;
 };
 
+type InvalidMessageProps = {
+    apiOptions: APIOptions;
+    content: InvalidMessageContent;
+    onFocusWidget: (widgetId: string) => void;
+};
+
+/**
+ * The answer bar's content for an answer that couldn't be checked: the
+ * explanation for an error code, if there is one, then the message naming
+ * what needs attention.
+ */
+function InvalidMessage({
+    apiOptions,
+    content,
+    onFocusWidget,
+}: InvalidMessageProps) {
+    const {strings} = usePerseusI18n();
+    const {errorCodeText, messageKeyAndTarget} = content;
+
+    if (messageKeyAndTarget == null) {
+        return (
+            <Renderer
+                content={errorCodeText ?? strings.INVALID_MESSAGE_PREFIX}
+                strings={strings}
+                apiOptions={apiOptions}
+            />
+        );
+    }
+
+    const parts = getMessageParts(strings[messageKeyAndTarget.messageKey]);
+    // When the target widget can't take focus, the same sentence is shown
+    // as plain text, with no "Go to item" control.
+    const {before, linkText, after} = messageKeyAndTarget.canFocusTarget
+        ? parts
+        : {
+              before: parts.before + parts.linkText + parts.after,
+              linkText: "",
+              after: "",
+          };
+
+    const leadingSpace = errorCodeText == null ? "" : " ";
+
+    function focusTarget() {
+        if (messageKeyAndTarget != null) {
+            onFocusWidget(messageKeyAndTarget.targetWidgetId);
+        }
+    }
+
+    return (
+        <>
+            {errorCodeText != null && (
+                // The explanation can contain markup, so it goes through a
+                // Renderer.
+                <span className={styles.errorCodeText}>
+                    <Renderer
+                        inline
+                        content={errorCodeText}
+                        strings={strings}
+                        apiOptions={apiOptions}
+                    />
+                </span>
+            )}
+            <span>{leadingSpace + before}</span>
+            {linkText !== "" && (
+                <>
+                    {/* The control moves focus and no URL identifies
+                        the widget, so it has the button role. Link
+                        requires an `href`; preventing the click's default
+                        action stops Link from navigating to it. */}
+                    {/* eslint-disable-next-line jsx-a11y/anchor-is-valid --
+                        the anchor has the button role and its keyboard
+                        behavior. */}
+                    <Link
+                        href="#"
+                        role="button"
+                        inline={true}
+                        onClick={(e) => {
+                            e.preventDefault();
+                            focusTarget();
+                        }}
+                        // Adding space key support for button-like behavior.
+                        onKeyDown={(e) => {
+                            if (e.key === " ") {
+                                e.preventDefault();
+                            }
+                        }}
+                        onKeyUp={(e) => {
+                            if (e.key === " ") {
+                                focusTarget();
+                            }
+                        }}
+                    >
+                        {linkText}
+                    </Link>
+                    <span>{after}</span>
+                </>
+            )}
+        </>
+    );
+}
+
 function GradedGroupAnswerBar({
     apiOptions,
     answerBarState,
-    invalidMessage,
+    invalidMessageContent,
     onCheckAnswer,
+    onFocusWidget,
     onNextQuestion,
 }: Props) {
     const {strings} = usePerseusI18n();
@@ -83,9 +204,8 @@ function GradedGroupAnswerBar({
         invalid: {
             icon: warningIcon,
             iconColor: semanticColor.core.border.warning.strong,
-            text: invalidMessage,
-            // This one explains what went wrong rather than announcing a
-            // result, so it isn't emphasized like the other two.
+            // Invalid message text is derived within `InvalidMessage`.
+            text: null,
         },
         active: null,
     } as const;
@@ -136,11 +256,21 @@ function GradedGroupAnswerBar({
                                 tabIndex={-1}
                                 className={styles.result}
                             >
-                                <Renderer
-                                    content={stateInfo.text}
-                                    strings={strings}
-                                    apiOptions={apiOptions}
-                                />
+                                {stateInfo.text == null ? (
+                                    invalidMessageContent && (
+                                        <InvalidMessage
+                                            apiOptions={apiOptions}
+                                            content={invalidMessageContent}
+                                            onFocusWidget={onFocusWidget}
+                                        />
+                                    )
+                                ) : (
+                                    <Renderer
+                                        content={stateInfo.text}
+                                        strings={strings}
+                                        apiOptions={apiOptions}
+                                    />
+                                )}
                             </output>
                         </>
                     )}
