@@ -27,8 +27,8 @@ const CORE_ROOTS = [
  * The comment that opens every generated reference file.
  */
 export const GENERATED_HEADER =
-    "// Generated from data-schema.ts in @khanacademy/perseus-core. Do not\n" +
-    "// edit.\n";
+    "// Generated from data-schema.ts and validation.types.ts in\n" +
+    "// @khanacademy/perseus-core. Do not edit.\n";
 
 /**
  * The name of the type that maps widget IDs to widgets.
@@ -58,8 +58,37 @@ export type ${WIDGETS_MAP} = {
 };`;
 
 /**
+ * The names of the user input types that the core reference declares.
+ */
+export const CORE_USER_INPUT_TYPES: ReadonlyArray<string> = [
+    "UserInput",
+    "UserInputMap",
+];
+
+/**
+ * The core reference declares the top-level user input types itself, for the
+ * same reason as `PerseusWidgetsMap`: the real ones are built from the
+ * registry of every widget's user input type. Each widget's reference holds
+ * that widget's user input type.
+ */
+const USER_INPUT_DECLARATIONS = `/**
+ * What the learner has entered into one widget. Its shape depends on the
+ * widget's type; see the user input type in the reference for that widget.
+ * A widget that takes no input has no user input.
+ */
+export type UserInput = unknown;
+
+/**
+ * A map of widget IDs, such as \`radio 1\`, to each widget's user input.
+ */
+export type UserInputMap = {
+    [widgetId: string]: UserInput;
+};`;
+
+/**
  * Returns the source of the core reference: the declarations that the item,
- * article and renderer reach, in the order they appear in the schema.
+ * article and renderer reach, in the order they appear in the schema, then
+ * the top-level user input types.
  */
 export function generateCoreReference(sourceFile: ts.SourceFile): string {
     const index = indexDeclarations(sourceFile);
@@ -76,5 +105,10 @@ export function generateCoreReference(sourceFile: ts.SourceFile): string {
             : sourceTextWithoutComments(sourceFile, statement),
     );
 
-    return GENERATED_HEADER + "\n" + declarations.join("\n\n") + "\n";
+    return (
+        GENERATED_HEADER +
+        "\n" +
+        [...declarations, USER_INPUT_DECLARATIONS].join("\n\n") +
+        "\n"
+    );
 }
