@@ -81,6 +81,31 @@ describe("generateWidgetReferences", () => {
         `);
     });
 
+    it("preserves generic options and follows their type arguments", () => {
+        // Arrange
+        const schema = [
+            "interface PerseusWidgetTypes {radio: RadioWidget;}",
+            'type RadioWidget = WidgetOptions<"radio", Options<',
+            "    Choice, string",
+            ">>;",
+            "type Options<T, U> = {choices: T[]; label: U};",
+            "type Choice = {id: ChoiceId};",
+            "type ChoiceId = string;",
+        ].join("\n");
+
+        // Act
+        const result = generateWidgetReferences(parse(schema));
+
+        // Assert
+        const radio = result.get("radio");
+        expect(radio).toContain("// Options type: `Options<Choice, string>`");
+        expect(radio).toContain(
+            "type Options<T, U> = {choices: T[]; label: U};",
+        );
+        expect(radio).toContain("type Choice = {id: ChoiceId};");
+        expect(radio).toContain("type ChoiceId = string;");
+    });
+
     it("leaves out a widget whose options reach PerseusRenderer", () => {
         // Arrange
         const schema = [

@@ -3,30 +3,33 @@ import ts from "typescript";
 import {indexDeclarations} from "./declaration-index";
 import {readWidgetTypes} from "./widget-types";
 
-import type {WidgetType} from "./widget-types";
-
 /**
  * Reads the widget types from schema source text, as if it were
  * `data-schema.ts`.
  */
-function widgetTypes(text: string): WidgetType[] {
+function widgetTypes(text: string) {
     const sourceFile = ts.createSourceFile(
         "schema.ts",
         text,
         ts.ScriptTarget.Latest,
     );
-    return readWidgetTypes(sourceFile, indexDeclarations(sourceFile));
+    return readWidgetTypes(sourceFile, indexDeclarations(sourceFile)).map(
+        ({type, optionsType}) => ({
+            type,
+            optionsType: optionsType.getText(sourceFile),
+        }),
+    );
 }
 
 describe("readWidgetTypes", () => {
-    it("returns each widget type with the name of its options type, in order", () => {
+    it("returns each widget type with its options type in order", () => {
         // Arrange
         const schema = [
             "interface PerseusWidgetTypes {",
             "    radio: RadioWidget;",
             '    "number-line": NumberLineWidget;',
             "}",
-            'type RadioWidget = WidgetOptions<"radio", RadioOptions>;',
+            'type RadioWidget = WidgetOptions<"radio", Options<Choice>>;',
             "type NumberLineWidget =",
             "    WidgetOptions<'number-line', NumberLineOptions>;",
         ].join("\n");
@@ -36,7 +39,7 @@ describe("readWidgetTypes", () => {
 
         // Assert
         expect(result).toEqual([
-            {type: "radio", optionsType: "RadioOptions"},
+            {type: "radio", optionsType: "Options<Choice>"},
             {type: "number-line", optionsType: "NumberLineOptions"},
         ]);
     });

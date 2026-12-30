@@ -8,11 +8,11 @@ const WIDGET_TYPES = "PerseusWidgetTypes";
 const WIDGET_OPTIONS = "WidgetOptions";
 
 /**
- * A widget type, such as `radio`, and the name of the type of its options.
+ * A widget type, such as `radio`, and its full options type reference.
  */
 export type WidgetType = {
     type: string;
-    optionsType: string;
+    optionsType: ts.TypeReferenceNode;
 };
 
 /**
@@ -20,7 +20,8 @@ export type WidgetType = {
  * it lists them.
  *
  * Each member must be `<type>: <Alias>`, where the alias is declared as
- * `WidgetOptions<"<type>", <OptionsType>>` and `<OptionsType>` is a name.
+ * `WidgetOptions<"<type>", <OptionsType>>` and `<OptionsType>` is a named
+ * type, optionally with type arguments.
  * Throws when the interface is missing or a member has another shape.
  */
 export function readWidgetTypes(
@@ -73,14 +74,14 @@ function aliasOf(member: ts.TypeElement): {type: string; name: string} | null {
 }
 
 /**
- * The name of the options type in a declaration of the form
+ * The options type reference in a declaration of the form
  * `type Alias = WidgetOptions<"<widgetType>", <OptionsType>>`, or null when
  * the declaration has another shape or names another widget type.
  */
 function optionsTypeOf(
     declaration: ts.Node | undefined,
     widgetType: string,
-): string | null {
+): ts.TypeReferenceNode | null {
     if (
         declaration == null ||
         !ts.isTypeAliasDeclaration(declaration) ||
@@ -102,5 +103,5 @@ function optionsTypeOf(
     ) {
         return null;
     }
-    return options.typeName.text;
+    return options;
 }

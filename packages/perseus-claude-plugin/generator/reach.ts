@@ -17,7 +17,8 @@ const BUILT_IN_TYPES: ReadonlySet<string> = new Set([
 
 /**
  * Returns the names of the declarations that `roots` reach, roots included,
- * in the order they appear in the file.
+ * in the order they appear in the file. A type reference root contributes
+ * both the type name and any names in its type arguments.
  *
  * A declaration reaches the names it refers to through type references,
  * `typeof` queries, `extends` clauses and the types a `const` is cast to. A
@@ -31,13 +32,25 @@ const BUILT_IN_TYPES: ReadonlySet<string> = new Set([
 export function collectReach(
     sourceFile: ts.SourceFile,
     index: DeclarationIndex,
-    roots: ReadonlyArray<string>,
+    roots: ReadonlyArray<string | ts.TypeReferenceNode>,
     stopAt: ReadonlySet<string> = new Set(),
 ): string[] {
     const reached = new Set<string>();
-    const pending: Array<{name: string; from: ts.Node | null}> = roots.map(
-        (name) => ({name, from: null}),
-    );
+    const pending: Array<{name: string; from: ts.Node | null}> = [];
+
+    function enqueueReferences(node: ts.Node) {
+        for (const reference of referencesIn(sourceFile, node)) {
+            pending.push({name: reference.text, from: reference});
+        }
+    }
+
+    for (const root of roots) {
+        if (typeof root === "string") {
+            pending.push({name: root, from: null});
+        } else {
+            enqueueReferences(root);
+        }
+    }
 
     for (let next = pending.pop(); next != null; next = pending.pop()) {
         const {name, from} = next;
@@ -64,9 +77,7 @@ export function collectReach(
         if (stopAt.has(name)) {
             continue;
         }
-        for (const reference of referencesIn(sourceFile, declaration)) {
-            pending.push({name: reference.text, from: reference});
-        }
+        enqueueReferences(declaration);
     }
 
     return [...index.keys()].filter((name) => reached.has(name));

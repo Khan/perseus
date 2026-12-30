@@ -1,3 +1,5 @@
+import ts from "typescript";
+
 import {GENERATED_HEADER} from "./core-reference";
 import {indexDeclarations, statementsDeclaring} from "./declaration-index";
 import {collectReach} from "./reach";
@@ -5,7 +7,8 @@ import {sourceTextWithoutComments} from "./source-text";
 import {readWidgetTypes} from "./widget-types";
 
 import type {WidgetType} from "./widget-types";
-import type ts from "typescript";
+
+const printer = ts.createPrinter({removeComments: true});
 
 const RENDERER = "PerseusRenderer";
 
@@ -35,18 +38,25 @@ export function generateWidgetReferences(
         );
         references.set(
             widget.type,
-            header(widget) + "\n" + declarations.join("\n\n") + "\n",
+            header(sourceFile, widget) +
+                "\n" +
+                declarations.join("\n\n") +
+                "\n",
         );
     }
 
     return references;
 }
 
-function header(widget: WidgetType): string {
+function header(sourceFile: ts.SourceFile, widget: WidgetType): string {
+    // Keep multiline type arguments inside the header comment.
+    const optionsType = printer
+        .printNode(ts.EmitHint.Unspecified, widget.optionsType, sourceFile)
+        .replace(/\r?\n/g, "\n// ");
     return (
         GENERATED_HEADER +
         "//\n" +
         `// Widget type: \`${widget.type}\`\n` +
-        `// Options type: \`${widget.optionsType}\`\n`
+        `// Options type: \`${optionsType}\`\n`
     );
 }
