@@ -8,23 +8,6 @@ import type {
 import type {vec} from "mafs";
 
 /**
- * A rectangle in pixel space, used for the label's own box and for the
- * keep-out zones around the axis tick labels.
- */
-export type Rect = {
-    left: number;
-    top: number;
-    right: number;
-    bottom: number;
-};
-
-/** The rendered size of a label, in pixels. */
-export type LabelSize = {
-    width: number;
-    height: number;
-};
-
-/**
  * The graph information that label placement needs: its range and pixel size,
  * plus enough of the markings config to know whether axis tick labels are on
  * screen. The marking fields are optional so callers that only have a
@@ -34,6 +17,43 @@ export type AutoLabelGraphInfo = GraphDimensions & {
     markings?: MarkingsType;
     showAxisTicks?: ShowAxisTicks;
     tickStep?: vec.Vector2;
+};
+
+/** A position being considered for a label, with the box it would occupy. */
+export type Candidate = {
+    rect: Rect;
+};
+
+/** A drawn ellipse in pixel space, ready to measure against. */
+export type EllipseObstacle = Ellipse & {
+    strokeWidth: number;
+};
+
+/**
+ * A drawn ellipse from which labels have to stay clear.
+ * This is the raw ellipse data, in graph units, that the placement algorithm
+ * uses to build its pixel-space obstacles.
+ */
+export type EllipseObstacleInput = {
+    /** The center, in graph units. */
+    center: Coord;
+    /** Radii along the ellipse's own axes, in graph units. */
+    radius: [x: number, y: number];
+    /** Rotation of the x-radius from horizontal, in radians. */
+    angle: number;
+    /** Stroke width in pixels; the stroke straddles the outline. */
+    strokeWidth: number;
+};
+
+/** Where to draw a label: the top-left corner of its box, in pixels. */
+export type LabelPlacement = {
+    cornerPx: [number, number];
+};
+
+/** The rendered size of a label, in pixels. */
+export type LabelSize = {
+    width: number;
+    height: number;
 };
 
 /** A label to place, and the point to which it belongs. */
@@ -60,6 +80,43 @@ export type LabelToPlace = {
 };
 
 /**
+ * A `LabelToPlace` in pixel space: its anchor converted, and narrowed to the
+ * fields placement reads once the coordinate conversion is done.
+ */
+export type LabelToPlacePx = {
+    /** Identifies this label, so it can skip the point it names. */
+    key: string;
+    /** The rendered size, or an assumed one before measurement. */
+    size: LabelSize;
+    /**
+     * The line this label belongs to, if any. Matched by reference against a
+     * segment's `owner`, so this has to stay the caller's own object.
+     */
+    ownerSegment?: SegmentObstacleInput;
+    /** The point this label names, in pixels. */
+    anchorPx: [number, number];
+};
+
+/** Everything a candidate position has to avoid. */
+export type Obstacles = {
+    /** Labels already positioned, with the sizes that set their gaps. */
+    placedLabels: ReadonlyArray<{rect: Rect; size: LabelSize}>;
+    points: ReadonlyArray<PointObstacle>;
+    tickZones: ReadonlyArray<Rect>;
+    segments: ReadonlyArray<SegmentObstacle>;
+    ellipses: ReadonlyArray<EllipseObstacle>;
+    polygons: ReadonlyArray<PolygonObstacle>;
+};
+
+/** A point that labels have to stay clear of, in pixel space. */
+export type PointObstacle = {
+    centerPx: [number, number];
+    radiusPx: number;
+    /** Which labels own this point, so each can skip its own. */
+    ownerKeys: Set<string>;
+};
+
+/**
  * A drawn point that labels have to stay clear of.
  * This is the raw point data, in graph units, that the placement algorithm uses
  * to build its pixel-space obstacles.
@@ -80,54 +137,9 @@ export type PointObstacleInput = {
     radiusPx?: number;
 };
 
-/** A point that labels have to stay clear of, in pixel space. */
-export type PointObstacle = {
-    centerPx: [number, number];
-    radiusPx: number;
-    /** Which labels own this point, so each can skip its own. */
-    ownerKeys: Set<string>;
-};
-
-/** A drawn line from which labels should stay clear.
- * This is the raw line data, in graph units, that the placement algorithm uses
- * to build its pixel-space obstacles.
- */
-export type SegmentObstacleInput = {
-    /** The segment's ends, in graph units. */
-    from: Coord;
-    to: Coord;
-    /** Stroke width in pixels. */
-    strokeWidth: number;
-};
-
-/** A drawn line in pixel space, ready to measure against. */
-export type SegmentObstacle = {
-    fromPx: [number, number];
-    toPx: [number, number];
-    strokeWidth: number;
-    /** The input this was built from, so a label can recognize its own line. */
-    source?: SegmentObstacleInput;
-};
-
-/**
- * A drawn ellipse from which labels have to stay clear.
- * This is the raw ellipse data, in graph units, that the placement algorithm
- * uses to build its pixel-space obstacles.
- */
-export type EllipseObstacleInput = {
-    /** The center, in graph units. */
-    center: Coord;
-    /** Radii along the ellipse's own axes, in graph units. */
-    radius: [x: number, y: number];
-    /** Rotation of the x-radius from horizontal, in radians. */
-    angle: number;
-    /** Stroke width in pixels; the stroke straddles the outline. */
-    strokeWidth: number;
-};
-
-/** A drawn ellipse in pixel space, ready to measure against. */
-export type EllipseObstacle = Ellipse & {
-    strokeWidth: number;
+/** A drawn polygon in pixel space, ready to measure against. */
+export type PolygonObstacle = {
+    pointsPx: ReadonlyArray<[number, number]>;
 };
 
 /**
@@ -140,46 +152,34 @@ export type PolygonObstacleInput = {
     points: ReadonlyArray<Coord>;
 };
 
-/** A drawn polygon in pixel space, ready to measure against. */
-export type PolygonObstacle = {
-    pointsPx: ReadonlyArray<[number, number]>;
-};
-
-/** Everything a candidate position has to avoid. */
-export type Obstacles = {
-    /** Labels already positioned, with the sizes that set their gaps. */
-    placedLabels: ReadonlyArray<{rect: Rect; size: LabelSize}>;
-    points: ReadonlyArray<PointObstacle>;
-    tickZones: ReadonlyArray<Rect>;
-    segments: ReadonlyArray<SegmentObstacle>;
-    ellipses: ReadonlyArray<EllipseObstacle>;
-    polygons: ReadonlyArray<PolygonObstacle>;
-};
-
-/** Where to draw a label: the top-left corner of its box, in pixels. */
-export type LabelPlacement = {
-    cornerPx: [number, number];
-};
-
-/** A position being considered for a label, with the box it would occupy. */
-export type Candidate = {
-    rect: Rect;
-};
-
 /**
- * A `LabelToPlace` in pixel space: its anchor converted, and narrowed to the
- * fields placement reads once the coordinate conversion is done.
+ * A rectangle in pixel space, used for the label's own box and for the
+ * keep-out zones around the axis tick labels.
  */
-export type LabelToPlacePx = {
-    /** Identifies this label, so it can skip the point it names. */
-    key: string;
-    /** The rendered size, or an assumed one before measurement. */
-    size: LabelSize;
-    /**
-     * The line this label belongs to, if any. Matched by reference against a
-     * segment's `owner`, so this has to stay the caller's own object.
-     */
-    ownerSegment?: SegmentObstacleInput;
-    /** The point this label names, in pixels. */
-    anchorPx: [number, number];
+export type Rect = {
+    left: number;
+    top: number;
+    right: number;
+    bottom: number;
+};
+
+/** A drawn line in pixel space, ready to measure against. */
+export type SegmentObstacle = {
+    fromPx: [number, number];
+    toPx: [number, number];
+    strokeWidth: number;
+    /** The input this was built from, so a label can recognize its own line. */
+    source?: SegmentObstacleInput;
+};
+
+/** A drawn line from which labels should stay clear.
+ * This is the raw line data, in graph units, that the placement algorithm uses
+ * to build its pixel-space obstacles.
+ */
+export type SegmentObstacleInput = {
+    /** The segment's ends, in graph units. */
+    from: Coord;
+    to: Coord;
+    /** Stroke width in pixels. */
+    strokeWidth: number;
 };
