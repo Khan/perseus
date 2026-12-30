@@ -1,3 +1,8 @@
+.perseus-widget-grapher > .grapher-container {
+    /* An opaque canvas for the absolutely-positioned plot image and the
+     * Graphie overlay drawn on top of it. */
+    background-color: var(--wb-semanticColor-core-background-base-default);
+}
 .perseus-widget-grapher > .grapher-container > img,
 .perseus-widget-grapher > .grapher-container .svg-image {
     position: absolute;

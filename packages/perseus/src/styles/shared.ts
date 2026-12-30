@@ -10,10 +10,6 @@ const {circleSize, radioMarginWidth} = constants;
 
 // eslint-disable-next-line no-restricted-syntax
 export default StyleSheet.create({
-    blankBackground: {
-        backgroundColor: semanticColor.core.background.base.default,
-    },
-
     perseusSrOnly: {
         border: 0,
         clip: "rect(0,0,0,0)",

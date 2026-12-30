@@ -342,7 +342,7 @@ class FunctionGrapher extends React.Component<FunctionGrapherProps> {
                 }}
             >
                 <div
-                    className="grapher-container blank-background"
+                    className="grapher-container"
                     style={{
                         width: box[0],
                         height: box[1],

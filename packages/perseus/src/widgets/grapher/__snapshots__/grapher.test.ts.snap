@@ -1460,7 +1460,7 @@ exports[`grapher widget > should snapshot question with multiple graph types > i
               style="width: 400px; height: 400px; box-sizing: initial;"
             >
               <div
-                class="grapher-container blank-background"
+                class="grapher-container"
                 style="width: 400px; height: 400px;"
               >
                 <div
