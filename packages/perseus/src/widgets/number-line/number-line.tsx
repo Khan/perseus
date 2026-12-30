@@ -1,4 +1,5 @@
 import {KhanMath, number as knumber} from "@khanacademy/kmath";
+import {getDecimalSeparator} from "@khanacademy/perseus-core";
 import {useLatestRef, useOnMountEffect} from "@khanacademy/wonder-blocks-core";
 import {semanticColor, tokenValue} from "@khanacademy/wonder-blocks-tokens";
 import * as React from "react";
@@ -92,19 +93,26 @@ function formatNonReduced(n: number, d: number, base: number): string {
     return formatImproper(n * factor, base);
 }
 
+function formatDecimal(value: number, locale: string): string {
+    const separator = getDecimalSeparator(locale);
+    const text = "" + value;
+    return separator === "." ? text : text.replace(".", `{${separator}}`);
+}
+
 const _label = (
     graphie: any,
     labelStyle: any,
     pos: any,
     value: any,
     base: number,
+    locale: string,
 ): any => {
     value = value || pos;
 
     if (labelStyle === "decimal") {
         return graphie.label(
             [pos, -0.53],
-            Math.round(value * 100) / 100,
+            formatDecimal(Math.round(value * 100) / 100, locale),
             "center",
         );
     }
@@ -201,7 +209,9 @@ const TickMarks: any = (Graphie as any).createSimpleClass((graphie, props) => {
         });
         if (labelTicks || tickIsHighlighted) {
             graphie.style(textStyle, () => {
-                results.push(_label(graphie, labelStyle, tick, tick, base));
+                results.push(
+                    _label(graphie, labelStyle, tick, tick, base, props.locale),
+                );
             });
         }
     });
@@ -240,7 +250,7 @@ function isDisabled(props: Props): boolean {
 }
 
 const NumberLine = forwardRef<Widget, Props>(function NumberLine(props, ref) {
-    const {strings} = usePerseusI18n();
+    const {strings, locale} = usePerseusI18n();
     const dependencies = useDependencies();
     const propsRef = useLatestRef(props);
     const disabled = isDisabled(props);
@@ -624,6 +634,7 @@ const NumberLine = forwardRef<Widget, Props>(function NumberLine(props, ref) {
                     tickStep={tickStep}
                     numDivisions={props.userInput.numDivisions}
                     isMobile={props.apiOptions.isMobile}
+                    locale={locale}
                 />
                 {renderInequality()}
                 {renderNumberLinePoint()}
