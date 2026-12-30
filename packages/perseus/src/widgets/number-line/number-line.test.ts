@@ -12,6 +12,7 @@ import {
 import {inequality, question1, tickCtrl} from "./number-line.testdata";
 
 import type {APIOptions} from "../../types";
+import type {KeypadAPI} from "@khanacademy/math-input";
 import type {
     PerseusNumberLineWidgetOptions,
     PerseusRenderer,
@@ -377,6 +378,50 @@ describe("number-line widget", () => {
             expect(
                 renderer.getUserInputMap()["number-line 1"].numLinePosition,
             ).toBe(1.5);
+        });
+
+        describe("mobile keypad", () => {
+            test("shows the starting number of divisions", () => {
+                // Arrange, Act
+                renderQuestion(tickCtrl, {apiOptions: {customKeypad: true}});
+
+                // Assert
+                expect(screen.getByRole("textbox")).toHaveTextContent("1");
+            });
+
+            test("updates the number of divisions when typed", () => {
+                // Arrange
+                let pressKey:
+                    | Parameters<KeypadAPI["setKeyHandler"]>[0]
+                    | undefined;
+                const keypadElement: KeypadAPI = {
+                    activate: rs.fn(),
+                    dismiss: rs.fn(),
+                    configure: rs.fn(),
+                    setCursor: rs.fn(),
+                    // The input hands the keypad its key handler when focused.
+                    setKeyHandler: (handler) => {
+                        pressKey = handler;
+                    },
+                    getDOMNode: rs.fn(),
+                };
+                const {renderer} = renderQuestion(tickCtrl, {
+                    apiOptions: {customKeypad: true},
+                    extraProps: {keypadElement},
+                });
+                act(() => renderer.focus());
+
+                // Act
+                act(() => {
+                    pressKey?.("BACKSPACE");
+                    pressKey?.("NUM_5");
+                });
+
+                // Assert
+                expect(
+                    renderer.getUserInputMap()["number-line 1"].numDivisions,
+                ).toBe(5);
+            });
         });
     });
 

@@ -411,7 +411,7 @@ class Matrix extends React.Component<Props, State> implements Widget {
                                         MatrixInput = (
                                             <SimpleKeypadInput
                                                 ref={inputProps.ref}
-                                                value={inputProps.value}
+                                                value={inputProps.value ?? ""}
                                                 onFocus={inputProps.onFocus}
                                                 onBlur={inputProps.onBlur}
                                                 onChange={inputProps.onChange}

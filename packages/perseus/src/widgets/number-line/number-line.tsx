@@ -677,7 +677,11 @@ const NumberLine = forwardRef<Widget, Props>(function NumberLine(props, ref) {
                         ref={(input) => {
                             tickCtrlRef.current = input;
                         }}
-                        value={numDivisionsValue}
+                        value={
+                            numDivisionsValue == null
+                                ? ""
+                                : String(numDivisionsValue)
+                        }
                         onChange={(value, cb) =>
                             onNumDivisionsChange(Number(value), cb)
                         }
