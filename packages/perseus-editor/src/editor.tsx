@@ -6,7 +6,6 @@ import {
     Widgets,
 } from "@khanacademy/perseus";
 import {
-    CoreWidgetRegistry,
     Errors,
     getWidgetIdsFromContent,
     PerseusError,
@@ -18,11 +17,17 @@ import DragTarget from "./components/drag-target";
 import WidgetEditorContainer from "./components/widget-editor-container";
 import WidgetSelect from "./components/widget-select";
 import {
+    addWidgetToContent,
+    rWidgetSplit,
+    widgetRegExp,
+} from "./util/add-widget-to-content";
+import {
     getPerseusClipboardData,
     setPerseusClipboardData,
 } from "./util/clipboard";
-import {getEditor} from "./widget-editor-registry";
+import {ItemEditorContext} from "./util/item-editor-context";
 
+import type {InsertWidgetAtCursor} from "./util/item-editor-context";
 import type {APIOptions, ImageUploader} from "@khanacademy/perseus";
 import type {
     PerseusRenderer,
@@ -30,19 +35,7 @@ import type {
     PerseusWidgetsMap,
 } from "@khanacademy/perseus-core";
 
-// like [[snowman numeric-input 1]]
-const widgetPlaceholder = "[[\u2603 {id}]]";
-const widgetRegExp = "(\\[\\[\u2603 {id}\\]\\])";
-const rWidgetSplit = new RegExp(
-    widgetRegExp.replace("{id}", "[a-z-]+ [0-9]+"),
-    "g",
-);
-
 const shortcutRegexp = /^\[\[([a-z-]+)$/; // like [[nu, [[int, etc
-
-const ENDS_WITH_A_PARAGRAPH = /(?:\n{2,}|^\n*)$/;
-const TRAILING_NEWLINES = /(\n*)$/;
-const LEADING_NEWLINES = /^(\n*)/;
 
 const commafyInteger = (n: number) => {
     let str = n.toString();
@@ -50,24 +43,6 @@ const commafyInteger = (n: number) => {
         str = str.replace(/(\d)(?=(\d{3})+$)/g, "$1{,}");
     }
     return str;
-};
-const makeEndWithAParagraphIfNecessary = (content: string) => {
-    if (!ENDS_WITH_A_PARAGRAPH.test(content)) {
-        const match = TRAILING_NEWLINES.exec(content);
-        if (match) {
-            const newlines = match[1];
-            return content + "\n\n".slice(0, 2 - newlines.length);
-        }
-    }
-    return content;
-};
-const makeStartWithAParagraphAlways = (content) => {
-    const match = LEADING_NEWLINES.exec(content);
-    if (!match) {
-        return content;
-    }
-    const newlines = match[1];
-    return "\n\n".slice(0, 2 - newlines.length) + content;
 };
 
 // This is more general than the actual markdown image parsing regex,
@@ -166,15 +141,10 @@ type State = {
     rememberedWidgetsForUndo: PerseusWidgetsMap;
 };
 
-/**
- * Contextual information passed to a widget editor's optional static
- * `initializeWidgetOptions(defaults, params)` hook when a widget is inserted.
- */
-export type InitializeWidgetOptionsParams = {
-    selectedText: string;
-};
-
 class Editor extends React.Component<Props, State> {
+    static contextType = ItemEditorContext;
+    declare context: React.ContextType<typeof ItemEditorContext>;
+
     lastUserValue: string | null | undefined;
     // When set, componentDidUpdate will move the textarea cursor to this
     // position after the next render commits. Used by paste and widget-insert
@@ -259,6 +229,10 @@ class Editor extends React.Component<Props, State> {
         if (this.props.content !== prevProps.content) {
             this._sizeImages(this.props);
         }
+    }
+
+    componentWillUnmount() {
+        this.context.onEditorUnmount(this.insertWidgetAtCursor);
     }
 
     handleChange(changed: Partial<PerseusRenderer>) {
@@ -348,6 +322,9 @@ class Editor extends React.Component<Props, State> {
         });
     };
 
+    // TODO(PER-4812): Like the host app's "Add Image" button used to, this
+    // appends dropped images to the end of the content rather than inserting
+    // them at the drop point or cursor.
     handleDrop = (e: React.MouseEvent) => {
         const {imageUploader} = this.props;
         let content = this.state.textAreaValue || "";
@@ -608,88 +585,36 @@ class Editor extends React.Component<Props, State> {
         return safeWidgetMapping;
     };
 
-    // @ts-expect-error: Types of parameter 'widgetType' and 'widgetType' are incompatible. Type 'string' is not assignable to type '"cs-program" | "iframe" | "table" | "video" | "image" | "categorizer" | "definition" | "dropdown" | "explanation" | "expression" | "graded-group" | "graded-group-set" | ... 20 more ... | "radio"'.
-    _addWidgetToContent: (
+    _addWidgetToContent(
         oldContent: string,
-        cursorRange: ReadonlyArray<number>,
+        cursorRange: readonly [number, number],
         widgetType: string,
-    ) => void = (
-        oldContent: string,
-        cursorRange: ReadonlyArray<number>,
-        widgetType: PerseusWidget["type"],
-    ) => {
-        // Note: we have to use _.map here instead of Array::map
-        // because the results of a .match might be null if no
-        // widgets were found.
-        // @ts-expect-error - TS2345 - Argument of type 'RegExpMatchArray | null' is not assignable to parameter of type 'Collection<any>'.
-        const allWidgetIds = _.map(oldContent.match(rWidgetSplit), (syntax) => {
-            const match = Util.rWidgetParts.exec(syntax);
-            // @ts-expect-error - TS2531 - Object is possibly 'null'.
-            const type = match[2];
-            // @ts-expect-error - TS2531 - Object is possibly 'null'.
-            const num = +match[3];
-            return [type, num];
+        initialOptions?: Record<string, unknown>,
+    ): void {
+        const {content, widgets, cursorPos} = addWidgetToContent({
+            oldContent,
+            oldWidgets: this.props.widgets,
+            cursorRange,
+            widgetType,
+            initialOptions,
         });
-
-        const widgetNum = _.reduce(
-            allWidgetIds,
-            (currentNum, otherId) => {
-                const [otherType, otherNum] = otherId;
-                if (otherType === widgetType) {
-                    return Math.max(otherNum + 1, currentNum);
-                }
-                return currentNum;
-            },
-            1,
-        );
-
-        const id = widgetType + " " + widgetNum;
-        const widgetContent = widgetPlaceholder.replace("{id}", id);
-
-        // Add newlines before block-display widgets like graphs
-        const isBlock =
-            CoreWidgetRegistry.getDefaultAlignment(widgetType) === "block";
-
-        const selectedText = oldContent.slice(cursorRange[0], cursorRange[1]);
-        const prelude = oldContent.slice(0, cursorRange[0]);
-        const postlude = oldContent.slice(cursorRange[1]);
-
-        const newPrelude = isBlock
-            ? makeEndWithAParagraphIfNecessary(prelude)
-            : prelude;
-        const newPostlude = isBlock
-            ? makeStartWithAParagraphAlways(postlude)
-            : postlude;
-
-        const newContent = newPrelude + widgetContent + newPostlude;
-
-        const newWidgets = {...this.props.widgets};
-        const widgetEditor = getEditor(widgetType);
-        const defaultOptions =
-            CoreWidgetRegistry.getDefaultWidgetOptions(widgetType);
-        const params: InitializeWidgetOptionsParams = {selectedText};
-        newWidgets[id] = {
-            type: widgetType,
-            options:
-                widgetEditor?.initializeWidgetOptions?.(
-                    defaultOptions,
-                    params,
-                ) ?? defaultOptions,
-            // Track widget version on creation, so that a widget editor
-            // without a valid version prop can only possibly refer to a
-            // pre-versioning creation time.
-            version: CoreWidgetRegistry.getCurrentVersion(widgetType),
-        };
 
         // See componentDidUpdate() for how this flag is used
         this.lastUserValue = this.props.content;
         // After React commits the new content, place the cursor after the
         // newly-inserted widget syntax (and any added newlines).
-        this._pendingCursorPos = newContent.length - postlude.length;
-        this.handleChange({content: newContent, widgets: newWidgets});
-    };
+        this._pendingCursorPos = cursorPos;
+        this.handleChange({content, widgets});
+    }
 
-    _addWidget: (widgetType: string) => void = (widgetType: string) => {
+    // Inserts a widget at the textarea's cursor, replacing any selection. A
+    // blurred textarea keeps its selectionStart/End, so this still inserts
+    // where the user left off after focus moves elsewhere (e.g. to a modal
+    // opened by the host app).
+    insertWidgetAtCursor: InsertWidgetAtCursor = (
+        widgetType,
+        initialOptions,
+    ) => {
         const textarea = this.textarea.current;
         if (!textarea) {
             return;
@@ -699,8 +624,23 @@ class Editor extends React.Component<Props, State> {
             this.props.content,
             [textarea.selectionStart, textarea.selectionEnd],
             widgetType,
+            initialOptions,
         );
-        textarea.focus();
+    };
+
+    _addWidget: (widgetType: string) => void = (widgetType: string) => {
+        this.insertWidgetAtCursor(widgetType);
+        this.textarea.current?.focus();
+    };
+
+    // Tells the item editor (if any) that this is now the Editor to insert
+    // widgets into. Editors that limit which widgets can be added (via
+    // `renderWidgetControls`) or don't allow widgets at all opt out, so the
+    // host app can't insert arbitrary widgets into them.
+    handleTextareaFocus: () => void = () => {
+        if (this.props.widgetEnabled && !this.props.renderWidgetControls) {
+            this.context.onEditorFocus(this.insertWidgetAtCursor);
+        }
     };
 
     addTemplate: (e: React.SyntheticEvent<HTMLSelectElement>) => void = (
@@ -915,6 +855,7 @@ class Editor extends React.Component<Props, State> {
                 onCopy={this._maybeCopyWidgets}
                 onCut={this._maybeCopyWidgets}
                 onPaste={this._maybePasteWidgets}
+                onFocus={this.handleTextareaFocus}
                 placeholder={this.props.placeholder}
                 disabled={this.props.disabled}
                 value={this.state.textAreaValue}

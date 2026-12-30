@@ -3,7 +3,7 @@ import * as React from "react";
 
 import Editor from "../../editor";
 
-import type {InitializeWidgetOptionsParams} from "../../editor";
+import type {InitializeWidgetOptionsParams} from "../../util/add-widget-to-content";
 import type {WidgetEditorProps} from "../widget-editor-props";
 import type {PerseusDefinitionWidgetOptions} from "@khanacademy/perseus-core";
 
