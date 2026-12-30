@@ -39,7 +39,7 @@ class MathWrapper {
 
     constructor(
         mathFieldMount,
-        ariaLabel: string,
+        ariaLabel = "",
         strings: MathInputStrings,
         locale: string,
         callbacks = {},

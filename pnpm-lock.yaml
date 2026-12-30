@@ -260,9 +260,6 @@ catalogs:
     classnames:
       specifier: 1.1.4
       version: 1.1.4
-    prop-types:
-      specifier: 15.8.1
-      version: 15.8.1
     react:
       specifier: 18.2.0
       version: 18.2.0
@@ -722,9 +719,6 @@ importers:
       mathquill:
         specifier: github:Khan/mathquill#v1.0.3
         version: https://codeload.github.com/Khan/mathquill/tar.gz/c9e4329b0bc5d9b4c21d765b5768e4e7693515b3
-      prop-types:
-        specifier: catalog:devDeps
-        version: 15.8.1
       react:
         specifier: catalog:devDeps
         version: 18.2.0
@@ -876,9 +870,6 @@ importers:
       classnames:
         specifier: catalog:devDeps
         version: 1.1.4
-      prop-types:
-        specifier: catalog:devDeps
-        version: 15.8.1
       raphael:
         specifier: workspace:*
         version: link:../../vendor/raphael
@@ -1050,9 +1041,6 @@ importers:
       jsdiff:
         specifier: workspace:*
         version: link:../../vendor/jsdiff
-      prop-types:
-        specifier: catalog:devDeps
-        version: 15.8.1
       react:
         specifier: catalog:devDeps
         version: 18.2.0
@@ -5130,6 +5118,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}

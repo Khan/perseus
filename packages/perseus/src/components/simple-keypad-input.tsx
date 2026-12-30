@@ -5,14 +5,16 @@
  */
 
 import {KeypadContext} from "@khanacademy/keypad-context";
-import {KeypadInput, keypadElementPropType} from "@khanacademy/math-input";
-import PropTypes from "prop-types";
+import {KeypadInput} from "@khanacademy/math-input";
 import * as React from "react";
 
 import type {Focusable} from "../types";
+import type {PropsFor} from "@khanacademy/wonder-blocks-core";
+
+type KeypadInputProps = PropsFor<typeof KeypadInput>;
 
 export default class SimpleKeypadInput
-    extends React.Component<any>
+    extends React.Component<KeypadInputProps>
     implements Focusable
 {
     static contextType = KeypadContext;
@@ -40,7 +42,7 @@ export default class SimpleKeypadInput
         this.inputRef.current?.blur();
     }
 
-    getValue(): string | number {
+    getValue(): string | undefined {
         return this.props.value;
     }
 
@@ -48,12 +50,9 @@ export default class SimpleKeypadInput
         const _this = this;
         // Intercept the `onFocus` prop, as we need to configure the keypad
         // before continuing with the default focus logic for Perseus inputs.
-        // Intercept the `value` prop so as to map `null` to the empty string,
-        // as the `KeypadInput` does not support `null` values.
-        const {keypadElement, onFocus, value, ...rest} = _this.props;
+        const {keypadElement, onFocus, ...rest} = _this.props;
 
         return (
-            // @ts-expect-error - TS2769 - No overload matches this call.
             <KeypadInput
                 ref={this.inputRef}
                 keypadElement={keypadElement}
@@ -73,16 +72,8 @@ export default class SimpleKeypadInput
                         onFocus?.();
                     }
                 }}
-                value={value == null ? "" : "" + value}
                 {...rest}
             />
         );
     }
 }
-
-// @ts-expect-error - TS2339 - Property 'propTypes' does not exist on type 'typeof SimpleKeypadInput'.
-SimpleKeypadInput.propTypes = {
-    keypadElement: keypadElementPropType,
-    onFocus: PropTypes.func,
-    value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-};
