@@ -724,7 +724,6 @@ class Orderer
                     "layout-" +
                     this.props.options.layout +
                     " " +
-                    "blank-background " +
                     "perseus-clearfix "
                 }
                 ref="orderer"
