@@ -668,8 +668,7 @@ const NumberLine = forwardRef<Widget, Props>(function NumberLine(props, ref) {
         // keypad from opening.
         const numDivisionsValue = numDivisionsEmpty
             ? null
-            : // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-              props.userInput?.numDivisions || divisionRange[0];
+            : props.userInput?.numDivisions ?? divisionRange[0];
         tickCtrl = (
             <label>
                 <span>{`${strings.numDivisions} `}</span>

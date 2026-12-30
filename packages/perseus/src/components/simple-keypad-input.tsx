@@ -9,23 +9,15 @@ import {KeypadInput} from "@khanacademy/math-input";
 import * as React from "react";
 
 import type {Focusable} from "../types";
+import type {PropsFor} from "@khanacademy/wonder-blocks-core";
 
-// The props callers pass to KeypadInput, with its defaultProps optional.
-type KeypadInputProps = React.JSX.LibraryManagedAttributes<
-    typeof KeypadInput,
-    React.ComponentProps<typeof KeypadInput>
->;
-
-type Props = Omit<KeypadInputProps, "value" | "onFocus" | "onBlur"> & {
-    // KeypadInput only accepts strings, so we map numbers and null for
-    // callers.
+type KeypadInputProps = Omit<PropsFor<typeof KeypadInput>, "value"> & {
+    // Mapped to a string in render; KeypadInput only accepts strings.
     value?: string | number | null;
-    onFocus?: () => void;
-    onBlur?: () => void;
 };
 
 export default class SimpleKeypadInput
-    extends React.Component<Props>
+    extends React.Component<KeypadInputProps>
     implements Focusable
 {
     static contextType = KeypadContext;
