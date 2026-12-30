@@ -151,6 +151,8 @@ describe("IssuesPanel", () => {
                     }),
                     onEditorChange: () => {},
                     editingDisabled: true,
+                    onEditorFocus: () => {},
+                    onEditorUnmount: () => {},
                 }}
             >
                 <IssuesPanel

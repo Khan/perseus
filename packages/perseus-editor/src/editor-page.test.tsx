@@ -1,11 +1,15 @@
 import {Dependencies, Util} from "@khanacademy/perseus";
 import {
+    CoreWidgetRegistry,
     generateOrdererOption,
+    generateTestPerseusRenderer,
     getDefaultAnswerArea,
+    type Hint,
+    type PerseusItem,
     type PerseusOrdererWidgetOptions,
     type PerseusRenderer,
 } from "@khanacademy/perseus-core";
-import {render, screen, waitFor} from "@testing-library/react";
+import {act, render, screen, waitFor} from "@testing-library/react";
 import {userEvent as userEventLib} from "@testing-library/user-event";
 import * as React from "react";
 
@@ -444,6 +448,243 @@ describe("EditorPage", () => {
                 }),
             }),
         );
+    });
+
+    describe("insertWidgetAtCursor", () => {
+        function renderEditorPage({
+            question,
+            hints = [],
+            onChange = () => {},
+            editingDisabled = false,
+        }: {
+            question: PerseusRenderer;
+            hints?: Hint[];
+            onChange?: (item: PerseusItem) => void;
+            editingDisabled?: boolean;
+        }) {
+            const ref = React.createRef<EditorPage>();
+            const props = {
+                dependencies: testDependenciesV2,
+                question,
+                onChange,
+                apiOptions: {editingDisabled},
+                previewDevice: "desktop",
+                previewURL: "",
+                itemId: "itemId",
+                jsonMode: false,
+                widgetsAreOpen: true,
+            } as const;
+            const {rerender} = render(
+                <EditorPage ref={ref} {...props} hints={hints} />,
+            );
+            return {
+                insertWidgetAtCursor: (
+                    widgetType: string,
+                    options?: Record<string, unknown>,
+                ) => {
+                    let result: boolean | undefined;
+                    act(() => {
+                        result = ref.current!.insertWidgetAtCursor(
+                            widgetType,
+                            options,
+                        );
+                    });
+                    return result;
+                },
+                rerenderWithHints: (newHints: Hint[]) =>
+                    rerender(
+                        <EditorPage ref={ref} {...props} hints={newHints} />,
+                    ),
+            };
+        }
+
+        function getContentTextareas() {
+            return screen.getAllByRole<HTMLTextAreaElement>("textbox", {
+                name: "Markdown content",
+            });
+        }
+
+        // Puts the cursor (or selection) in a textarea, then moves focus
+        // away, like a host app opening a modal.
+        async function selectThenBlur(
+            textarea: HTMLTextAreaElement,
+            start: number,
+            end: number = start,
+        ) {
+            await userEvent.click(textarea);
+            textarea.setSelectionRange(start, end);
+            await userEvent.click(document.body);
+        }
+
+        it("inserts at the cursor of the question editor", async () => {
+            // Arrange
+            const onChange = rs.fn();
+            const {insertWidgetAtCursor} = renderEditorPage({
+                question: generateTestPerseusRenderer({
+                    content: "Hello world",
+                }),
+                onChange,
+            });
+            const [questionTextarea] = getContentTextareas();
+            await selectThenBlur(questionTextarea, 6);
+
+            // Act
+            const result = insertWidgetAtCursor("dropdown");
+
+            // Assert
+            expect(result).toBe(true);
+            expect(onChange.mock.lastCall?.[0].question.content).toBe(
+                "Hello [[☃ dropdown 1]]world",
+            );
+        });
+
+        it("inserts at the cursor of the last-focused hint", async () => {
+            // Arrange
+            const onChange = rs.fn();
+            const {insertWidgetAtCursor} = renderEditorPage({
+                question: generateTestPerseusRenderer({content: "Question"}),
+                hints: [generateTestPerseusRenderer({content: "Hint text"})],
+                onChange,
+            });
+            const [questionTextarea, hintTextarea] = getContentTextareas();
+            await selectThenBlur(questionTextarea, 0);
+            await selectThenBlur(hintTextarea, 4);
+
+            // Act
+            const result = insertWidgetAtCursor("dropdown");
+
+            // Assert
+            expect(result).toBe(true);
+            const item = onChange.mock.lastCall?.[0];
+            expect(item.hints[0].content).toBe("Hint[[☃ dropdown 1]] text");
+            expect(item.question.content).toBe("Question");
+        });
+
+        it("replaces the selected text", async () => {
+            // Arrange
+            const onChange = rs.fn();
+            const {insertWidgetAtCursor} = renderEditorPage({
+                question: generateTestPerseusRenderer({
+                    content: "Hello big world",
+                }),
+                onChange,
+            });
+            const [questionTextarea] = getContentTextareas();
+            await selectThenBlur(questionTextarea, 6, 10);
+
+            // Act
+            insertWidgetAtCursor("dropdown");
+
+            // Assert
+            expect(onChange.mock.lastCall?.[0].question.content).toBe(
+                "Hello [[☃ dropdown 1]]world",
+            );
+        });
+
+        it("pads a block widget into its own paragraph", async () => {
+            // Arrange
+            const onChange = rs.fn();
+            const {insertWidgetAtCursor} = renderEditorPage({
+                question: generateTestPerseusRenderer({
+                    content: "Hello world",
+                }),
+                onChange,
+            });
+            const [questionTextarea] = getContentTextareas();
+            await selectThenBlur(questionTextarea, 6);
+
+            // Act
+            insertWidgetAtCursor("image");
+
+            // Assert
+            expect(onChange.mock.lastCall?.[0].question.content).toBe(
+                "Hello \n\n[[☃ image 1]]\n\nworld",
+            );
+        });
+
+        it("merges the given options over the widget's default options", async () => {
+            // Arrange
+            const onChange = rs.fn();
+            const {insertWidgetAtCursor} = renderEditorPage({
+                question: generateTestPerseusRenderer({content: ""}),
+                onChange,
+            });
+            const [questionTextarea] = getContentTextareas();
+            await selectThenBlur(questionTextarea, 0);
+            const backgroundImage = {
+                url: "https://example.com/earth.png",
+                width: 200,
+                height: 100,
+            };
+
+            // Act
+            insertWidgetAtCursor("image", {backgroundImage});
+
+            // Assert
+            expect(
+                onChange.mock.lastCall?.[0].question.widgets["image 1"].options,
+            ).toEqual({
+                ...CoreWidgetRegistry.getDefaultWidgetOptions("image"),
+                backgroundImage,
+            });
+        });
+
+        it("appends to the end of the question when no editor has been focused", () => {
+            // Arrange
+            const onChange = rs.fn();
+            const {insertWidgetAtCursor} = renderEditorPage({
+                question: generateTestPerseusRenderer({content: "Hello"}),
+                onChange,
+            });
+
+            // Act
+            const result = insertWidgetAtCursor("dropdown");
+
+            // Assert
+            expect(result).toBe(false);
+            expect(onChange.mock.lastCall?.[0].question.content).toBe(
+                "Hello[[☃ dropdown 1]]",
+            );
+        });
+
+        it("appends to the end of the question when the last-focused hint was removed", async () => {
+            // Arrange
+            const onChange = rs.fn();
+            const {insertWidgetAtCursor, rerenderWithHints} = renderEditorPage({
+                question: generateTestPerseusRenderer({content: "Hello"}),
+                hints: [generateTestPerseusRenderer({content: "Hint"})],
+                onChange,
+            });
+            const [, hintTextarea] = getContentTextareas();
+            await selectThenBlur(hintTextarea, 0);
+            rerenderWithHints([]);
+
+            // Act
+            const result = insertWidgetAtCursor("dropdown");
+
+            // Assert
+            expect(result).toBe(false);
+            expect(onChange.mock.lastCall?.[0].question.content).toBe(
+                "Hello[[☃ dropdown 1]]",
+            );
+        });
+
+        it("does nothing when editing is disabled", () => {
+            // Arrange
+            const onChange = rs.fn();
+            const {insertWidgetAtCursor} = renderEditorPage({
+                question: generateTestPerseusRenderer({content: "Hello"}),
+                onChange,
+                editingDisabled: true,
+            });
+
+            // Act
+            const result = insertWidgetAtCursor("dropdown");
+
+            // Assert
+            expect(result).toBe(false);
+            expect(onChange).not.toHaveBeenCalled();
+        });
     });
 });
 

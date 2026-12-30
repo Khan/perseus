@@ -27,6 +27,8 @@ type Props = {
     apiOptions?: APIOptions;
     question?: PerseusRenderer;
     hints?: Hint[];
+    /** Lets a story call EditorPage's public methods, as a host app would. */
+    editorPageRef?: React.Ref<EditorPage>;
 };
 
 const testDependenciesV2: PerseusDependenciesV2 = {
@@ -92,6 +94,7 @@ function EditorPageWithStorybookPreview(props: Props) {
                 />
             </View>
             <EditorPage
+                ref={props.editorPageRef}
                 apiOptions={apiOptions}
                 previewDevice={previewDevice}
                 dependencies={testDependenciesV2}

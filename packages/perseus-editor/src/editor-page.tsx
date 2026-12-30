@@ -12,12 +12,14 @@ import IssuesPanel from "./components/issues-panel";
 import JsonEditor from "./components/json-editor";
 import styles from "./editor-page.module.css";
 import ItemEditor from "./item-editor";
+import {addWidgetToContent} from "./util/add-widget-to-content";
 import {createDeviceApiOptionsDeriver} from "./util/derive-device-api-options";
 import {gatherLinterIssues} from "./util/gather-linter-issues";
 import {ItemEditorContext} from "./util/item-editor-context";
 
 import type {A11yIssue, Issue} from "./components/issues-panel";
 import type {A11yReport} from "./preview/use-preview-controller";
+import type {InsertWidgetAtCursor} from "./util/item-editor-context";
 import type {
     APIOptions,
     DeviceType,
@@ -93,6 +95,11 @@ class EditorPage extends React.Component<Props, State> {
     // Derives the preview's device-adjusted apiOptions with a stable reference
     // across renders (see createDeviceApiOptionsDeriver for why that matters).
     deriveDeviceApiOptions = createDeviceApiOptionsDeriver();
+
+    // The insert function of the Editor (question or hint) whose textarea
+    // was focused most recently, or null if none has been, or it unmounted.
+    // Not state: nothing renders from it.
+    lastFocusedInsertWidget: InsertWidgetAtCursor | null = null;
 
     static defaultProps: DefaultProps = {
         answerArea: getDefaultAnswerArea(),
@@ -216,6 +223,56 @@ class EditorPage extends React.Component<Props, State> {
         });
     };
 
+    handleEditorFocus = (insertWidget: InsertWidgetAtCursor) => {
+        this.lastFocusedInsertWidget = insertWidget;
+    };
+
+    handleEditorUnmount = (insertWidget: InsertWidgetAtCursor) => {
+        if (this.lastFocusedInsertWidget === insertWidget) {
+            this.lastFocusedInsertWidget = null;
+        }
+    };
+
+    /**
+     * Inserts a widget of `widgetType` at the cursor of the Editor (question
+     * or hint) that the user was last in, replacing any selected text. This
+     * lets a host app's own controls, like an "Add Image" button, insert
+     * widgets where the user is editing.
+     *
+     * `options` are shallow-merged over the widget's default options.
+     *
+     * If no Editor has been focused yet, appends the widget to the end of the
+     * question content instead.
+     *
+     * Returns true if the widget was inserted at a cursor, false if it was
+     * appended to the question, or nothing was inserted because editing is
+     * disabled.
+     */
+    insertWidgetAtCursor(
+        widgetType: string,
+        options?: Record<string, unknown>,
+    ): boolean {
+        if (this.props.apiOptions?.editingDisabled) {
+            return false;
+        }
+
+        if (this.lastFocusedInsertWidget) {
+            this.lastFocusedInsertWidget(widgetType, options);
+            return true;
+        }
+
+        const oldContent = this.props.question.content ?? "";
+        const {content, widgets} = addWidgetToContent({
+            oldContent,
+            oldWidgets: this.props.question.widgets ?? {},
+            cursorRange: [oldContent.length, oldContent.length],
+            widgetType,
+            initialOptions: options,
+        });
+        this.handleEditorChange({content, widgets});
+        return false;
+    }
+
     changeJSON: (newJson: PerseusItem) => void = (newJson: PerseusItem) => {
         this.setState({
             json: newJson,
@@ -249,6 +306,8 @@ class EditorPage extends React.Component<Props, State> {
                         question: this.props.question,
                         onEditorChange: this.handleEditorChange,
                         editingDisabled: this.props.apiOptions?.editingDisabled,
+                        onEditorFocus: this.handleEditorFocus,
+                        onEditorUnmount: this.handleEditorUnmount,
                     }}
                 >
                     <div className={className}>
