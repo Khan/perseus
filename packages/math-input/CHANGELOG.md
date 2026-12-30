@@ -1,5 +1,19 @@
 # @khanacademy/math-input
 
+## 31.0.0
+
+### Major Changes
+
+-   [#4696](https://github.com/Khan/perseus/pull/4696) [`3a01521`](https://github.com/Khan/perseus/commit/3a01521c11a14fe4f222924c66c9a6220f9eaa11) Thanks [@catandthemachines](https://github.com/catandthemachines)! - Remove PropTypes: drop the deprecated `keypadElementPropType` export from math-input (use the `KeypadAPI` type instead), type `SimpleKeypadInput`'s props, and remove the `prop-types` dependency
+
+### Patch Changes
+
+-   [#4692](https://github.com/Khan/perseus/pull/4692) [`152eb06`](https://github.com/Khan/perseus/commit/152eb06c07f6f3f8de629aca21ff08638ca4bf2b) Thanks [@catandthemachines](https://github.com/catandthemachines)! - Hide decorative keypad button SVG icons from assistive technology with `aria-hidden="true"`
+
+-   Updated dependencies [[`77f765e`](https://github.com/Khan/perseus/commit/77f765e75ede3543c25fdc7cc502efe79fb65822), [`091a0a5`](https://github.com/Khan/perseus/commit/091a0a598898d27a49498c4693eb68f683b57edd), [`1fe6b04`](https://github.com/Khan/perseus/commit/1fe6b04f146eb4e7cf2694bcf020462709ded581)]:
+    -   @khanacademy/perseus-core@44.1.0
+    -   @khanacademy/keypad-context@6.0.22
+
 ## 30.2.11
 
 ### Patch Changes

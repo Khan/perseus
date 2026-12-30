@@ -1,5 +1,31 @@
 # @khanacademy/perseus
 
+## 96.0.2
+
+### Patch Changes
+
+-   [#4696](https://github.com/Khan/perseus/pull/4696) [`3a01521`](https://github.com/Khan/perseus/commit/3a01521c11a14fe4f222924c66c9a6220f9eaa11) Thanks [@catandthemachines](https://github.com/catandthemachines)! - Remove PropTypes: drop the deprecated `keypadElementPropType` export from math-input (use the `KeypadAPI` type instead), type `SimpleKeypadInput`'s props, and remove the `prop-types` dependency
+
+-   [#4685](https://github.com/Khan/perseus/pull/4685) [`3f34632`](https://github.com/Khan/perseus/commit/3f346329a5d716a0c3b393f813cebf3fb831dbff) Thanks [@anakaren-rojas](https://github.com/anakaren-rojas)! - Adds translation hook and calls it in IG
+
+-   [#4673](https://github.com/Khan/perseus/pull/4673) [`1401f34`](https://github.com/Khan/perseus/commit/1401f345d072b0fdc2438a2f24517a9f1d73f41e) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - [Radio] Improve accessibility of grouped elements, and fix rendering error involving Google translation
+
+-   [#4583](https://github.com/Khan/perseus/pull/4583) [`13ec09e`](https://github.com/Khan/perseus/commit/13ec09efc1bc97e0f97b7afd497a55dd897917fc) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Add transition animations to FITB widget
+
+-   [#4700](https://github.com/Khan/perseus/pull/4700) [`8f50519`](https://github.com/Khan/perseus/commit/8f505194cda9e553b1ab77b5782b5a448c4604da) Thanks [@mark-fitzgerald](https://github.com/mark-fitzgerald)! - [Styles] Remove unneeded blank-background style definition
+
+-   [#4565](https://github.com/Khan/perseus/pull/4565) [`cb93eb9`](https://github.com/Khan/perseus/commit/cb93eb9a09c9cba7c0ebe6226725da4b953e1129) Thanks [@nishasy](https://github.com/nishasy)! - [FITB] Make the blanks the size of the widest tile- [#4565](https://github.com/Khan/perseus/issues/4565)
+
+-   [#4655](https://github.com/Khan/perseus/pull/4655) [`629b72c`](https://github.com/Khan/perseus/commit/629b72cd4e57a9d1966a4328e00916cd24c1b6a2) Thanks [@handeyeco](https://github.com/handeyeco)! - Remove lint rule regarding duplicate Sorter cards
+
+-   Updated dependencies [[`3a01521`](https://github.com/Khan/perseus/commit/3a01521c11a14fe4f222924c66c9a6220f9eaa11), [`77f765e`](https://github.com/Khan/perseus/commit/77f765e75ede3543c25fdc7cc502efe79fb65822), [`152eb06`](https://github.com/Khan/perseus/commit/152eb06c07f6f3f8de629aca21ff08638ca4bf2b), [`091a0a5`](https://github.com/Khan/perseus/commit/091a0a598898d27a49498c4693eb68f683b57edd), [`629b72c`](https://github.com/Khan/perseus/commit/629b72cd4e57a9d1966a4328e00916cd24c1b6a2), [`1fe6b04`](https://github.com/Khan/perseus/commit/1fe6b04f146eb4e7cf2694bcf020462709ded581)]:
+    -   @khanacademy/math-input@31.0.0
+    -   @khanacademy/perseus-core@44.1.0
+    -   @khanacademy/perseus-linter@8.4.1
+    -   @khanacademy/keypad-context@6.0.22
+    -   @khanacademy/kmath@3.1.15
+    -   @khanacademy/perseus-score@10.0.7
+
 ## 96.0.1
 
 ### Patch Changes

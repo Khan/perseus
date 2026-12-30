@@ -1,5 +1,17 @@
 # @khanacademy/perseus-core
 
+## 44.1.0
+
+### Minor Changes
+
+-   [#4658](https://github.com/Khan/perseus/pull/4658) [`77f765e`](https://github.com/Khan/perseus/commit/77f765e75ede3543c25fdc7cc502efe79fb65822) Thanks [@jeremywiebe](https://github.com/jeremywiebe)! - Add `PerseusExpressionExtraKeys` to the data schema and restrict expression `extraKeys` to them; the parser now drops keypad-only keys from `extraKeys`
+
+### Patch Changes
+
+-   [#4662](https://github.com/Khan/perseus/pull/4662) [`091a0a5`](https://github.com/Khan/perseus/commit/091a0a598898d27a49498c4693eb68f683b57edd) Thanks [@handeyeco](https://github.com/handeyeco)! - Generator functions should use latest version for widgets
+
+-   [#4676](https://github.com/Khan/perseus/pull/4676) [`1fe6b04`](https://github.com/Khan/perseus/commit/1fe6b04f146eb4e7cf2694bcf020462709ded581) Thanks [@handeyeco](https://github.com/handeyeco)! - Fix incorrect describe block in test
+
 ## 44.0.0
 
 ### Major Changes

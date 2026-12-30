@@ -1,5 +1,12 @@
 # @khanacademy/kmath
 
+## 3.1.15
+
+### Patch Changes
+
+-   Updated dependencies [[`77f765e`](https://github.com/Khan/perseus/commit/77f765e75ede3543c25fdc7cc502efe79fb65822), [`091a0a5`](https://github.com/Khan/perseus/commit/091a0a598898d27a49498c4693eb68f683b57edd), [`1fe6b04`](https://github.com/Khan/perseus/commit/1fe6b04f146eb4e7cf2694bcf020462709ded581)]:
+    -   @khanacademy/perseus-core@44.1.0
+
 ## 3.1.14
 
 ### Patch Changes
