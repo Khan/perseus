@@ -20,7 +20,7 @@
 .framework-perseus.perseus-mobile > .perseus-renderer {
     margin-bottom: var(--wb-sizing-size_320);
 }
-.framework-perseus.perseus-mobile .perseus-block-math {
+.framework-perseus .perseus-block-math {
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
     -webkit-touch-callout: none;
 }
@@ -28,7 +28,10 @@
     padding-top: var(--wb-sizing-size_160);
     padding-bottom: var(--wb-sizing-size_160);
 }
-.framework-perseus.perseus-mobile .perseus-titled-table-wrapper {
+.framework-perseus .perseus-titled-table-wrapper {
+    /* Shrink-wraps the wrapper to the table's width so a narrow table isn't
+     * stretched to the full renderer width. Also helps with Zoomable to fit
+     * properly. */
     display: inline-block;
 }
 .perseus-widget-editor-content .perseus-editor-accordion h2 {
