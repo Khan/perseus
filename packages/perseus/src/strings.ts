@@ -907,7 +907,7 @@ export type PerseusStrings = {
     imageDescriptionLabel: string;
     imageZoomAriaLabel: string;
     imageResetZoomAriaLabel: string;
-    imageZoomedViewAriaLabel: string;
+    imageZoomedDialogAriaLabel: string;
     gifPlayButtonLabel: string;
     gifPauseButtonLabel: string;
     definitionIdentifier: ({word}: {word: string}) => string;
@@ -1857,7 +1857,7 @@ export const strings = {
     imageDescriptionLabel: "Description",
     imageZoomAriaLabel: "Make image bigger.",
     imageResetZoomAriaLabel: "Close image.",
-    imageZoomedViewAriaLabel: "Zoomed view",
+    imageZoomedDialogAriaLabel: "Zoomed view",
     gifPlayButtonLabel: "Play Animation",
     gifPauseButtonLabel: "Pause Animation",
     definitionIdentifier: "Definition of: %(word)s",
@@ -2381,7 +2381,7 @@ export const mockStrings: PerseusStrings = {
     imageDescriptionLabel: "Description",
     imageZoomAriaLabel: "Make image bigger.",
     imageResetZoomAriaLabel: "Close image.",
-    imageZoomedViewAriaLabel: "Zoomed view",
+    imageZoomedDialogAriaLabel: "Zoomed view",
     gifPlayButtonLabel: "Play Animation",
     gifPauseButtonLabel: "Pause Animation",
     definitionIdentifier: ({word}) => `Definition of: ${word}`,
