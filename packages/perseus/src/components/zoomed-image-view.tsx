@@ -69,6 +69,7 @@ export const ZoomedImageView = (props: Props) => {
             // is no title for the modal. Since there is no element within
             // this modal for it to be labeled by, we pass an empty string.
             aria-labelledby=""
+            aria-label={i18n.strings.imageZoomedDialogAriaLabel}
             style={wbStyles.dialog}
         >
             <ModalPanel
