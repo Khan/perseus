@@ -7,9 +7,24 @@ import {DATA_SCHEMA_PATH} from "./schema-paths";
 import {typeErrors} from "./testing/type-errors";
 import {readUserInputSources, readWidgetUserInputs} from "./user-input-types";
 import {generateWidgetReferences} from "./widget-references";
+import {readWidgetRegistration} from "./widget-registrations";
+
+import type {WidgetRegistration} from "./widget-registrations";
 
 function parse(text: string): ts.SourceFile {
     return ts.createSourceFile("schema.ts", text, ts.ScriptTarget.Latest);
+}
+
+/**
+ * Stands in for the widget registry: every widget type gets the same
+ * registration.
+ */
+function stubRegistration(): WidgetRegistration {
+    return {
+        version: {major: 0, minor: 0},
+        supportedAlignments: ["block"],
+        defaultAlignment: "block",
+    };
 }
 
 function realSchema(): ts.SourceFile {
@@ -44,41 +59,37 @@ describe("generateWidgetReferences", () => {
         ].join("\n");
 
         // Act
-        const result = generateWidgetReferences(parse(schema), new Map());
+        const result = generateWidgetReferences(
+            parse(schema),
+            new Map(),
+            stubRegistration,
+        );
 
         // Assert
-        expect(Object.fromEntries(result)).toMatchInlineSnapshot(`
-          {
-            "number-line": "// Generated from data-schema.ts and validation.types.ts in
-          // @khanacademy/perseus-core. Do not edit.
-          //
-          // Widget type: \`number-line\`
-          // Options type: \`NumberLineOptions\`
-
-          /** A point on a line. */
-          export type Tick = number;
-
-          export type NumberLineOptions = {
-              ticks: Tick[];
-          };
-          ",
-            "radio": "// Generated from data-schema.ts and validation.types.ts in
-          // @khanacademy/perseus-core. Do not edit.
-          //
-          // Widget type: \`radio\`
-          // Options type: \`RadioOptions\`
-
-          /** A point on a line. */
-          export type Tick = number;
-
-          export type RadioOptions = {
-              /** The choices, in order. */
-              choices: string[];
-              ticks: Tick[];
-          };
-          ",
-          }
-        `);
+        expect(result.get("number-line")).toContain(
+            [
+                "/** A point on a line. */",
+                "export type Tick = number;",
+                "",
+                "export type NumberLineOptions = {",
+                "    ticks: Tick[];",
+                "};",
+                "",
+            ].join("\n"),
+        );
+        expect(result.get("radio")).toContain(
+            [
+                "/** A point on a line. */",
+                "export type Tick = number;",
+                "",
+                "export type RadioOptions = {",
+                "    /** The choices, in order. */",
+                "    choices: string[];",
+                "    ticks: Tick[];",
+                "};",
+                "",
+            ].join("\n"),
+        );
     });
 
     it("imports the core types it reaches without declaring them", () => {
@@ -98,26 +109,20 @@ describe("generateWidgetReferences", () => {
         ].join("\n");
 
         // Act
-        const result = generateWidgetReferences(parse(schema), new Map());
+        const result = generateWidgetReferences(
+            parse(schema),
+            new Map(),
+            stubRegistration,
+        );
 
         // Assert
-        expect(result.get("explanation")).toBe(
-            [
-                "// Generated from data-schema.ts and validation.types.ts in",
-                "// @khanacademy/perseus-core. Do not edit.",
-                "//",
-                "// Widget type: `explanation`",
-                "// Options type: `ExplanationOptions`",
-                "",
-                'import type {PerseusRenderer, PerseusWidgetsMap} from "../index";',
-                "",
-                "type ExplanationOptions = {",
-                "    hint: PerseusRenderer;",
-                "    widgets: PerseusWidgetsMap;",
-                "};",
-                "",
-            ].join("\n"),
+        const reference = result.get("explanation");
+        expect(reference).toContain(
+            "import type {Alignment, PerseusRenderer, PerseusWidgetsMap, " +
+                'Version} from "../index";',
         );
+        expect(reference).not.toContain("type PerseusRenderer =");
+        expect(reference).not.toContain("type PerseusWidgetsMap =");
     });
 
     it("adds the widget's user input type after its options types", () => {
@@ -144,20 +149,22 @@ describe("generateWidgetReferences", () => {
         ]);
 
         // Act
-        const result = generateWidgetReferences(parse(schema), userInputs);
+        const result = generateWidgetReferences(
+            parse(schema),
+            userInputs,
+            stubRegistration,
+        );
 
         // Assert
-        expect(result.get("dropdown")).toBe(
+        const reference = result.get("dropdown");
+        expect(reference).toContain(
+            "// User input type: `DropdownUserInput`\n",
+        );
+        expect(reference).toContain(
+            'import type {Alignment, UserInputMap, Version} from "../index";',
+        );
+        expect(reference).toContain(
             [
-                "// Generated from data-schema.ts and validation.types.ts in",
-                "// @khanacademy/perseus-core. Do not edit.",
-                "//",
-                "// Widget type: `dropdown`",
-                "// Options type: `DropdownOptions`",
-                "// User input type: `DropdownUserInput`",
-                "",
-                'import type {UserInputMap} from "../index";',
-                "",
                 "type Choice = string;",
                 "",
                 "type DropdownOptions = {choices: string[]};",
@@ -165,6 +172,96 @@ describe("generateWidgetReferences", () => {
                 "type DropdownUserInput = {value: Choice};",
                 "",
             ].join("\n"),
+        );
+    });
+
+    it("declares the widget's version and alignments before its types", () => {
+        // Arrange
+        const schema = [
+            "interface PerseusWidgetTypes {",
+            "    example: ExampleWidget;",
+            "}",
+            'type ExampleWidget = WidgetOptions<"example", ExampleOptions>;',
+            "type ExampleOptions = {url: string};",
+        ].join("\n");
+        const readRegistration = (): WidgetRegistration => ({
+            version: {major: 3, minor: 1},
+            supportedAlignments: ["wrap-left", "block"],
+            defaultAlignment: "wrap-left",
+        });
+
+        // Act
+        const result = generateWidgetReferences(
+            parse(schema),
+            new Map(),
+            readRegistration,
+        );
+
+        // Assert
+        expect(result.get("example")).toMatchInlineSnapshot(`
+          "// Generated from data-schema.ts and validation.types.ts in
+          // @khanacademy/perseus-core. Do not edit.
+          //
+          // Widget type: \`example\`
+          // Options type: \`ExampleOptions\`
+
+          import type {Alignment, Version} from "../index";
+
+          /**
+           * The current version of this widget's options. Write it as the widget's
+           * \`version\`.
+           */
+          export const version: Version = {major: 3, minor: 1};
+
+          /**
+           * The alignments this widget supports. When a widget sets \`alignment\`, it
+           * must be one of these.
+           */
+          export const supportedAlignments: ReadonlyArray<Alignment> = [
+              "wrap-left",
+              "block",
+          ];
+
+          /**
+           * The alignment this widget gets when it doesn't set \`alignment\`.
+           */
+          export const defaultAlignment: Alignment = "wrap-left";
+
+          type ExampleOptions = {url: string};
+          "
+        `);
+    });
+
+    it("reads each widget's registration by its widget type", () => {
+        // Arrange
+        const schema = [
+            "interface PerseusWidgetTypes {",
+            "    radio: RadioWidget;",
+            "    video: VideoWidget;",
+            "}",
+            'type RadioWidget = WidgetOptions<"radio", RadioOptions>;',
+            'type VideoWidget = WidgetOptions<"video", VideoOptions>;',
+            "type RadioOptions = {};",
+            "type VideoOptions = {};",
+        ].join("\n");
+        const readRegistration = (widgetType: string): WidgetRegistration => ({
+            ...stubRegistration(),
+            version: {major: widgetType === "radio" ? 3 : 7, minor: 0},
+        });
+
+        // Act
+        const result = generateWidgetReferences(
+            parse(schema),
+            new Map(),
+            readRegistration,
+        );
+
+        // Assert
+        expect(result.get("radio")).toContain(
+            "export const version: Version = {major: 3, minor: 0};",
+        );
+        expect(result.get("video")).toContain(
+            "export const version: Version = {major: 7, minor: 0};",
         );
     });
 
@@ -185,7 +282,11 @@ describe("generateWidgetReferences", () => {
 
         // Act
         const underTest = () =>
-            generateWidgetReferences(parse(schema), userInputs);
+            generateWidgetReferences(
+                parse(schema),
+                userInputs,
+                stubRegistration,
+            );
 
         // Assert
         expect(underTest).toThrow(
@@ -206,6 +307,7 @@ describe("generateWidgetReferences", () => {
         for (const [type, source] of generateWidgetReferences(
             sourceFile,
             userInputs,
+            readWidgetRegistration,
         )) {
             files[`/schema/${type}/index.ts`] = source;
         }

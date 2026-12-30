@@ -99,13 +99,14 @@ const config: KnipConfig = {
         // need a bit of custom Knip config.
         "packages/perseus-claude-plugin": {
             project: [
-                "generator/**/*.ts",
+                "generator/**/*.ts!",
+                "!generator/testing/**!",
                 "src/**/*.ts!",
                 "src/**/*.test.ts",
                 "src/__testutils__/**/*.ts",
             ],
             entry: [
-                "generator/generate-widget-references.ts",
+                "generator/generate-widget-references.ts!",
                 "generator/**/*.test.ts",
                 "src/server.ts!",
                 "src/**/*.test.ts",

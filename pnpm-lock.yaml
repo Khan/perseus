@@ -900,6 +900,9 @@ importers:
 
   packages/perseus-claude-plugin:
     dependencies:
+      '@khanacademy/perseus-core':
+        specifier: workspace:*
+        version: link:../perseus-core
       '@modelcontextprotocol/server':
         specifier: ^2.5.0
         version: 2.5.0
