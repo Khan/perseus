@@ -12,6 +12,7 @@ const Status = {
 } as const;
 
 export type ImageProps = {
+    id?: string;
     alt: string;
     title?: string;
     ["aria-hidden"]?: boolean;

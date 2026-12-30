@@ -58,6 +58,10 @@ export type Props = {
     };
     height?: number;
     /**
+     * ID applied to the rendered image element, so other elements can reference it.
+     */
+    imageId?: string;
+    /**
      * When the DOM updates to replace the spinner with the image, or
      * vice-versa, we trigger this callback.
      */
@@ -426,6 +430,7 @@ class SvgImage extends React.Component<Props, State> {
 
         // Props to send to all images
         const imageProps: ImageProps = {
+            id: this.props.imageId,
             alt: this.props.alt,
             title: this.props.title,
         };
@@ -488,6 +493,10 @@ class SvgImage extends React.Component<Props, State> {
                             </>
                         )}
                         {isGifControlled && (
+                            // GIFs do not need the id set because it is only used for zoomable images
+                            // and gifs are disallowed from having a zoomed view because of
+                            // their pause/play behavior.
+                            // If this changes, update and pass an id to GifImage.
                             <GifImage
                                 alt={this.props.alt}
                                 width={this.props.width}

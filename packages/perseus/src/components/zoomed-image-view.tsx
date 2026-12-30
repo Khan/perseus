@@ -29,6 +29,8 @@ interface Props extends SvgImageProps {
 
 export const ZoomedImageView = (props: Props) => {
     const i18n = usePerseusI18n();
+    // ID of the rendered image, used to provide a label for the modal dialog.
+    const imageId = React.useId();
 
     const {initialFocusId, onClose, ...svgProps} = props;
     const width = props.width;
@@ -64,13 +66,7 @@ export const ZoomedImageView = (props: Props) => {
     const constrainedDisplayWidth = width * fitRatio * scale;
 
     return (
-        <ModalDialog
-            // aria-labelledby is a required prop for ModalDialog, but there
-            // is no title for the modal. Since there is no element within
-            // this modal for it to be labeled by, we pass an empty string.
-            aria-labelledby=""
-            style={wbStyles.dialog}
-        >
+        <ModalDialog aria-labelledby={imageId} style={wbStyles.dialog}>
             <ModalPanel
                 closeButtonVisible={false}
                 content={
@@ -104,6 +100,7 @@ export const ZoomedImageView = (props: Props) => {
                             >
                                 <SvgImage
                                     {...svgProps}
+                                    imageId={imageId}
                                     // Don't allow zooming inside the
                                     // zoom view.
                                     allowZoom={false}

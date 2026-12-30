@@ -179,6 +179,7 @@ exports[`image widget - isMobile(false) > scale > zoom view should equal to 1 wh
   <img
     alt="earth moon alt"
     class="image-loader-img"
+    id=":r36:"
     src="https://cdn.kastatic.org/ka-content-images/61831c1329dbc32036d7dd0d03e06e7e2c622718.jpg"
     style="display: block; width: 100%;"
   />
@@ -194,6 +195,7 @@ exports[`image widget - isMobile(false) > scale > zoom view should equal to 2 wh
   <img
     alt="graphie alt"
     class="image-loader-img"
+    id=":r3c:"
     src="https://ka-perseus-graphie.s3.amazonaws.com/2ac8f769a7323f55e41c12cfa39e774be08bc138.svg"
     style="display: block; width: 100%;"
   />
@@ -209,6 +211,7 @@ exports[`image widget - isMobile(false) > scale > zoom view should greater than 
   <img
     alt="earth moon alt"
     class="image-loader-img"
+    id=":r38:"
     src="https://cdn.kastatic.org/ka-content-images/61831c1329dbc32036d7dd0d03e06e7e2c622718.jpg"
     style="display: block; width: 100%;"
   />
@@ -224,6 +227,7 @@ exports[`image widget - isMobile(false) > scale > zoom view should greater than 
   <img
     alt="graphie alt"
     class="image-loader-img"
+    id=":r3e:"
     src="https://ka-perseus-graphie.s3.amazonaws.com/2ac8f769a7323f55e41c12cfa39e774be08bc138.svg"
     style="display: block; width: 100%;"
   />
@@ -239,6 +243,7 @@ exports[`image widget - isMobile(false) > scale > zoom view should less than 1 w
   <img
     alt="earth moon alt"
     class="image-loader-img"
+    id=":r34:"
     src="https://cdn.kastatic.org/ka-content-images/61831c1329dbc32036d7dd0d03e06e7e2c622718.jpg"
     style="display: block; width: 100%;"
   />
@@ -254,6 +259,7 @@ exports[`image widget - isMobile(false) > scale > zoom view should less than 2 w
   <img
     alt="graphie alt"
     class="image-loader-img"
+    id=":r3a:"
     src="https://ka-perseus-graphie.s3.amazonaws.com/2ac8f769a7323f55e41c12cfa39e774be08bc138.svg"
     style="display: block; width: 100%;"
   />
@@ -610,6 +616,7 @@ exports[`image widget - isMobile(true) > scale > zoom view should equal to 1 whe
   <img
     alt="earth moon alt"
     class="image-loader-img"
+    id=":r1c:"
     src="https://cdn.kastatic.org/ka-content-images/61831c1329dbc32036d7dd0d03e06e7e2c622718.jpg"
     style="display: block; width: 100%;"
   />
@@ -625,6 +632,7 @@ exports[`image widget - isMobile(true) > scale > zoom view should equal to 2 whe
   <img
     alt="graphie alt"
     class="image-loader-img"
+    id=":r1i:"
     src="https://ka-perseus-graphie.s3.amazonaws.com/2ac8f769a7323f55e41c12cfa39e774be08bc138.svg"
     style="display: block; width: 100%;"
   />
@@ -640,6 +648,7 @@ exports[`image widget - isMobile(true) > scale > zoom view should greater than 1
   <img
     alt="earth moon alt"
     class="image-loader-img"
+    id=":r1e:"
     src="https://cdn.kastatic.org/ka-content-images/61831c1329dbc32036d7dd0d03e06e7e2c622718.jpg"
     style="display: block; width: 100%;"
   />
@@ -655,6 +664,7 @@ exports[`image widget - isMobile(true) > scale > zoom view should greater than 2
   <img
     alt="graphie alt"
     class="image-loader-img"
+    id=":r1k:"
     src="https://ka-perseus-graphie.s3.amazonaws.com/2ac8f769a7323f55e41c12cfa39e774be08bc138.svg"
     style="display: block; width: 100%;"
   />
@@ -670,6 +680,7 @@ exports[`image widget - isMobile(true) > scale > zoom view should less than 1 wh
   <img
     alt="earth moon alt"
     class="image-loader-img"
+    id=":r1a:"
     src="https://cdn.kastatic.org/ka-content-images/61831c1329dbc32036d7dd0d03e06e7e2c622718.jpg"
     style="display: block; width: 100%;"
   />
@@ -685,6 +696,7 @@ exports[`image widget - isMobile(true) > scale > zoom view should less than 2 wh
   <img
     alt="graphie alt"
     class="image-loader-img"
+    id=":r1g:"
     src="https://ka-perseus-graphie.s3.amazonaws.com/2ac8f769a7323f55e41c12cfa39e774be08bc138.svg"
     style="display: block; width: 100%;"
   />
