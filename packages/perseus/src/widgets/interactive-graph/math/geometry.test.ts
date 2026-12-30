@@ -549,7 +549,9 @@ describe("boxToEllipseDistance", () => {
             center: [0, 0],
         } satisfies Record<string, vec.Vector2>;
 
-        /** A circle of radius 8, so moving it changes only which sample wins. */
+        /**
+         * A circle of radius 8, so moving it changes only which sample wins.
+         */
         function circleAt(center: vec.Vector2): Ellipse {
             return {center, xAxis: [8, 0], yAxis: [0, 8]};
         }

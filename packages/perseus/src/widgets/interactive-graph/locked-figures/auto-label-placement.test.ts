@@ -860,7 +860,8 @@ describe("getCandidateCost", () => {
                 points: [unrelatedPoint],
             };
 
-            // Act: equal distances from the ideal, one toward the unrelated point.
+            // Act: equal distances from the ideal, one toward the
+            // unrelated point.
             const towardPoint = cost(rectAt(207, 214), obstacles);
             const awayFromPoint = cost(rectAt(207, 134), obstacles);
 
