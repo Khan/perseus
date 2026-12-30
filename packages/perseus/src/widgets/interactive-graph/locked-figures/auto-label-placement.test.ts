@@ -746,6 +746,8 @@ describe("getCandidateCost", () => {
         points: [],
         tickZones: [],
         segments: [],
+        ellipses: [],
+        polygons: [],
     };
 
     /** A label box 24x19, with its top-left corner at the given pixel. */

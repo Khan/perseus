@@ -1,3 +1,4 @@
+import type {Ellipse} from "../math";
 import type {GraphDimensions} from "../types";
 import type {
     Coord,
@@ -108,6 +109,42 @@ export type SegmentObstacle = {
     source?: SegmentObstacleInput;
 };
 
+/**
+ * A drawn ellipse from which labels have to stay clear.
+ * This is the raw ellipse data, in graph units, that the placement algorithm
+ * uses to build its pixel-space obstacles.
+ */
+export type EllipseObstacleInput = {
+    /** The center, in graph units. */
+    center: Coord;
+    /** Radii along the ellipse's own axes, in graph units. */
+    radius: [x: number, y: number];
+    /** Rotation of the x-radius from horizontal, in radians. */
+    angle: number;
+    /** Stroke width in pixels; the stroke straddles the outline. */
+    strokeWidth: number;
+};
+
+/** A drawn ellipse in pixel space, ready to measure against. */
+export type EllipseObstacle = Ellipse & {
+    strokeWidth: number;
+};
+
+/**
+ * A drawn polygon that labels have to stay out of.
+ * This is the raw polygon data, in graph units, that the placement algorithm
+ * uses to build its pixel-space obstacles.
+ */
+export type PolygonObstacleInput = {
+    /** The polygon's vertices, in graph units. */
+    points: ReadonlyArray<Coord>;
+};
+
+/** A drawn polygon in pixel space, ready to measure against. */
+export type PolygonObstacle = {
+    pointsPx: ReadonlyArray<[number, number]>;
+};
+
 /** Everything a candidate position has to avoid. */
 export type Obstacles = {
     /** Labels already positioned, with the sizes that set their gaps. */
@@ -115,6 +152,8 @@ export type Obstacles = {
     points: ReadonlyArray<PointObstacle>;
     tickZones: ReadonlyArray<Rect>;
     segments: ReadonlyArray<SegmentObstacle>;
+    ellipses: ReadonlyArray<EllipseObstacle>;
+    polygons: ReadonlyArray<PolygonObstacle>;
 };
 
 /** Where to draw a label: the top-left corner of its box, in pixels. */

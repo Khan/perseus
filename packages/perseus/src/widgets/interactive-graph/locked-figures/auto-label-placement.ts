@@ -760,6 +760,8 @@ export function getAutoLabelPlacements(
             points: pointObstacles,
             tickZones,
             segments: segmentsPx,
+            ellipses: [],
+            polygons: [],
         };
 
         const candidateCosts = candidates.map((candidate) => ({
