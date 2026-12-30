@@ -39,7 +39,6 @@ class MathWrapper {
 
     constructor(
         mathFieldMount,
-        // MathQuill treats "" like a missing label.
         ariaLabel = "",
         strings: MathInputStrings,
         locale: string,
