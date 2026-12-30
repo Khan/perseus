@@ -12,10 +12,10 @@ PR.
 
 - The generator lives in `packages/perseus-claude-plugin/generator/`.
   `build.sh` runs it and writes its output into
-  `dist/perseus-claude-plugin/skills/perseus-widgets/`. Output is never
+  `dist/perseus-claude-plugin/skills/perseus-authoring/schema/`. Output is never
   committed.
 - Every PR is safe to land and release on its own. The hand-written
-  `skills/perseus-widgets/SKILL.md` only describes what the output contains
+  `skills/perseus-authoring/SKILL.md` only describes what the output contains
   at that point.
 - The widget coverage test lists the widgets that aren't covered yet. Each
   PR that adds coverage shrinks that list.
@@ -29,37 +29,39 @@ PR.
     - [x] PR CI runs `build.sh`
     - [x] knip checks `generator/`
     - [x] This plan file
-- [ ] **2. Declaration index and import guard**
-    - [ ] Parse `data-schema.ts` with `ts.createSourceFile` (no type checker)
-    - [ ] Map each name to its declaration: type alias, interface, `const`
-    - [ ] Fail on any import in `data-schema.ts`
-    - [ ] Fail on duplicate names
-    - [ ] Add `generator/**/*.test.ts` to knip's entries for the plugin
-    - [ ] Add `@khanacademy/perseus-core` to the plugin's dependencies once
-          the generator first depends on it, so Changesets bumps the plugin
-          when core changes
-- [ ] **3. Reach walk**
-    - [ ] Collect a root name's closure: type references, `typeof` queries,
+- [x] **2. Declaration index and import guard**
+    - [x] Parse `data-schema.ts` with `ts.createSourceFile` (no type checker)
+    - [x] Map each name to its declaration: type alias, interface, `const`
+    - [x] Fail on any import in `data-schema.ts`
+    - [x] Fail on duplicate names
+    - [x] Add `generator/**/*.test.ts` to knip's entries for the plugin
+    - [x] Add `typescript` to the plugin's devDependencies
+- [x] **3. Reach walk**
+    - [x] Collect a root name's closure: type references, `typeof` queries,
           `extends`
-    - [ ] Keep declarations in source order
-    - [ ] Fail on names that aren't a declaration, a type parameter or a
+    - [x] Keep declarations in source order
+    - [x] Fail on names that aren't a declaration, a type parameter or a
           TypeScript built-in
-    - [ ] Tests on small fixtures
-- [ ] **4. Core `index.ts`**
-    - [ ] Emit core types from `PerseusItem`, `PerseusArticle`,
+    - [x] Tests on small fixtures
+- [x] **4. Core `index.ts`**
+    - [x] Emit core types from `PerseusItem`, `PerseusArticle`,
           `PerseusRenderer`, `Hint`, `PerseusAnswerArea`, `WidgetOptions`
-    - [ ] Cut at `WidgetOptions.options`; describe `PerseusRenderer.widgets`
+    - [x] Cut at `WidgetOptions.options`; describe `PerseusRenderer.widgets`
           as widget ID → `WidgetOptions`
-    - [ ] Emit by slicing original source text
-    - [ ] Hand-written top-level `SKILL.md` points to `index.ts`
-    - [ ] Snapshot test of the core output
-- [ ] **5. Comments**
-    - [ ] Strip `//` comments
-    - [ ] Keep all JSDoc and every `@deprecated` field
+    - [x] Emit by slicing original source text
+    - [x] Hand-written `perseus-authoring` `SKILL.md` points to
+          `schema/index.ts`
+    - [x] Snapshot test of the core output
+- [x] **5. Comments**
+    - [x] Strip `//` comments
+    - [x] Keep all JSDoc and every `@deprecated` field
 - [ ] **6. Widget options types**
     - [ ] Read widget type → options type from `PerseusWidgetTypes`
     - [ ] Emit `<widget>/index.ts` for widgets with no nested renderer
     - [ ] Stub `<widget>/SKILL.md` pointing to its `index.ts`
+    - [ ] `perseus-authoring` SKILL.md: look up a widget's options in
+          `schema/<widget>/index.ts`, replacing the line that says to copy
+          options from an existing item
     - [ ] Coverage test, with the not-yet-covered widgets listed
 - [ ] **7. Stop at `PerseusRenderer`**
     - [ ] Leave any field typed as (or containing) `PerseusRenderer` as that
@@ -74,6 +76,9 @@ PR.
 - [ ] **9. Version and alignments**
     - [ ] Runtime pass: `registerCoreWidgets()`, then `getCurrentVersion`,
           `getSupportedAlignments`, `getDefaultAlignment` per widget
+    - [ ] Add `@khanacademy/perseus-core` to the plugin's dependencies once
+          the generator first depends on it, so Changesets bumps the plugin
+          when core changes
     - [ ] Write them into each widget's `SKILL.md`
     - [ ] `SKILL.md` tells agents to always write `version`, even
           `{major: 0, minor: 0}`
@@ -96,11 +101,9 @@ PR.
     - [ ] `input-number` is a one-line pointer to `numeric-input`
     - [ ] `PerseusBlankWidgetOptions` JSDoc says `blank` is only valid inside
           `fill-in-the-blank`
-    - [ ] Top-level `SKILL.md` tells agents never to write deprecated fields
-          in new items
+    - [ ] `perseus-authoring` SKILL.md tells agents never to write
+          deprecated fields in new items
 - [ ] **13. Docs and cleanup**
-    - [ ] `perseus-authoring` SKILL.md points to `perseus-widgets` and its
-          core `index.ts`
     - [ ] `packages/perseus-claude-plugin/README.md`: how references are
           generated and how to inspect them locally
     - [ ] `data-schema.ts` header notes that the plugin's references are
