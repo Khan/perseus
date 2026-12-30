@@ -17,12 +17,14 @@ import {
 
 import type {
     AutoLabelGraphInfo,
+    EllipseObstacle,
     LabelSize,
     LabelToPlace,
     LabelToPlacePx,
     Obstacles,
     PointObstacle,
     PointObstacleInput,
+    PolygonObstacle,
     Rect,
     SegmentObstacle,
     SegmentObstacleInput,
@@ -746,6 +748,8 @@ describe("getCandidateCost", () => {
         points: [],
         tickZones: [],
         segments: [],
+        ellipses: [],
+        polygons: [],
     };
 
     /** A label box 24x19, with its top-left corner at the given pixel. */
@@ -856,7 +860,8 @@ describe("getCandidateCost", () => {
                 points: [unrelatedPoint],
             };
 
-            // Act: equal distances from the ideal, one toward the unrelated point.
+            // Act: equal distances from the ideal, one toward the
+            // unrelated point.
             const towardPoint = cost(rectAt(207, 214), obstacles);
             const awayFromPoint = cost(rectAt(207, 134), obstacles);
 
@@ -1012,6 +1017,193 @@ describe("getCandidateCost", () => {
 
             // Assert
             expect(furtherOff).toBeGreaterThan(barelyOff);
+        });
+    });
+
+    describe("costs based upon overlapping a drawn ellipse", () => {
+        /** Below the label's anchor, 120 across and 80 tall. */
+        const drawnEllipse: EllipseObstacle = {
+            center: [200, 300],
+            xAxis: [60, 0],
+            yAxis: [0, 40],
+            strokeWidth: 2,
+        };
+        const obstacles: Obstacles = {
+            ...noObstacles,
+            ellipses: [drawnEllipse],
+        };
+
+        it("costs more for a position inside the ellipse than clear of it", () => {
+            // Arrange, Act: two candidates mirrored about the ideal position,
+            // so they sit the same distance from it and only one is inside.
+            const inside = cost(rectAt(207, 270), obstacles);
+            const clear = cost(rectAt(207, 78), obstacles);
+
+            // Assert
+            expect(inside).toBeGreaterThan(clear);
+        });
+
+        it("costs more the further inside the ellipse a position sits", () => {
+            // Arrange: wide enough that both candidates land inside it, at
+            // different depths.
+            const wideEllipse: EllipseObstacle = {
+                center: [180, 305],
+                xAxis: [150, 0],
+                yAxis: [0, 60],
+                strokeWidth: 2,
+            };
+            const wideObstacles: Obstacles = {
+                ...noObstacles,
+                ellipses: [wideEllipse],
+            };
+
+            // Act: mirrored about the ideal position, so deviation cancels
+            // and only the depth inside differs.
+            const deepInside = cost(rectAt(127, 290), wideObstacles);
+            const shallowInside = cost(rectAt(287, 290), wideObstacles);
+
+            // Assert
+            expect(deepInside).toBeGreaterThan(shallowInside);
+        });
+
+        it("costs more when clear, but too close, than when well clear", () => {
+            // Arrange, Act: mirrored about the ideal position, so deviation
+            // cancels. The nearer one sits outside the ellipse but closer to
+            // the outline than the label's own clearance allows.
+            const crowdingOutline = cost(rectAt(207, 234), obstacles);
+            const wellClear = cost(rectAt(207, 114), obstacles);
+
+            // Assert
+            expect(crowdingOutline).toBeGreaterThan(wellClear);
+        });
+
+        it("costs more to crowd a thickly drawn outline than a thin one", () => {
+            // Arrange: the same ellipse twice, differing only in how thickly
+            // its outline is drawn. The stroke straddles the outline, so half
+            // of it adds to the clearance a label has to keep.
+            const thicklyDrawn: Obstacles = {
+                ...noObstacles,
+                ellipses: [{...drawnEllipse, strokeWidth: 20}],
+            };
+
+            // Act
+            const candidateRect = rectAt(207, 234);
+            const nearThickOutline = cost(candidateRect, thicklyDrawn);
+            const nearThinOutline = cost(candidateRect, obstacles);
+
+            // Assert
+            expect(nearThickOutline).toBeGreaterThan(nearThinOutline);
+        });
+
+        it("costs nothing extra when the label's point is within the ellipse", () => {
+            // Arrange: the anchor sits inside the ellipse, so the label stays
+            // in with it rather than being stranded away from what it names.
+            const enclosedLabel: LabelToPlacePx = {
+                ...costedLabel,
+                anchorPx: [200, 300],
+            };
+            const candidateRect = rectAt(188, 290);
+            const enclosedIdealRect = rectAt(207, 274);
+
+            // Act
+            const withEllipse = getCandidateCost(
+                candidateRect,
+                enclosedLabel,
+                enclosedIdealRect,
+                obstacles,
+                graph,
+            );
+            const withoutEllipse = getCandidateCost(
+                candidateRect,
+                enclosedLabel,
+                enclosedIdealRect,
+                noObstacles,
+                graph,
+            );
+
+            // Assert: the same as if the ellipse were not there at all.
+            expect(withEllipse).toBe(withoutEllipse);
+        });
+    });
+
+    describe("costs based upon overlapping a drawn polygon", () => {
+        /** A 100-pixel square below the label's anchor. */
+        const drawnPolygon: PolygonObstacle = {
+            pointsPx: [
+                [150, 250],
+                [250, 250],
+                [250, 350],
+                [150, 350],
+            ],
+        };
+        const obstacles: Obstacles = {
+            ...noObstacles,
+            polygons: [drawnPolygon],
+        };
+
+        it("costs more for a position inside the polygon than clear of it", () => {
+            // Arrange, Act: two candidates mirrored about the ideal position,
+            // so they sit the same distance from it and only one is inside.
+            const inside = cost(rectAt(207, 270), obstacles);
+            const clear = cost(rectAt(207, 78), obstacles);
+
+            // Assert
+            expect(inside).toBeGreaterThan(clear);
+        });
+
+        it("costs more the further inside the polygon a position sits", () => {
+            // Arrange: wide enough that both candidates land inside it, at
+            // different depths.
+            const widePolygon: PolygonObstacle = {
+                pointsPx: [
+                    [60, 250],
+                    [330, 250],
+                    [330, 360],
+                    [60, 360],
+                ],
+            };
+            const wideObstacles: Obstacles = {
+                ...noObstacles,
+                polygons: [widePolygon],
+            };
+
+            // Act: mirrored about the ideal position, so deviation cancels
+            // and only the depth inside differs.
+            const deepInside = cost(rectAt(127, 290), wideObstacles);
+            const shallowInside = cost(rectAt(287, 290), wideObstacles);
+
+            // Assert
+            expect(deepInside).toBeGreaterThan(shallowInside);
+        });
+
+        it("costs nothing extra when the label's point is within the polygon", () => {
+            // Arrange: the anchor sits inside the polygon, so the label stays
+            // in with it rather than being stranded away from what it names.
+            const enclosedLabel: LabelToPlacePx = {
+                ...costedLabel,
+                anchorPx: [200, 300],
+            };
+            const candidateRect = rectAt(188, 290);
+            const enclosedIdealRect = rectAt(207, 274);
+
+            // Act
+            const withPolygon = getCandidateCost(
+                candidateRect,
+                enclosedLabel,
+                enclosedIdealRect,
+                obstacles,
+                graph,
+            );
+            const withoutPolygon = getCandidateCost(
+                candidateRect,
+                enclosedLabel,
+                enclosedIdealRect,
+                noObstacles,
+                graph,
+            );
+
+            // Assert: the same as if the polygon were not there at all.
+            expect(withPolygon).toBe(withoutPolygon);
         });
     });
 });

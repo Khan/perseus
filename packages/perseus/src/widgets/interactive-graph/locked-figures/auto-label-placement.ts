@@ -3,9 +3,13 @@ import {vec} from "mafs";
 import {pointToPixel} from "../graphs/use-transform";
 import {
     boxToCircleGap,
+    boxToEllipseDistance,
     boxToPointDistance,
+    boxToPolygonDepth,
     inset,
     overlapArea,
+    pointToEllipseDistance,
+    polygonContainsPoint,
     segmentToBoxDistance,
     X,
     Y,
@@ -491,6 +495,8 @@ export function getCandidateCost(
     const weightPointOverlap = 40;
     const weightTickOverlap = 25;
     const weightSegmentOverlap = 40;
+    const weightEllipseOverlap = 40;
+    const weightPolygonInterior = 40;
     const weightOutOfBounds = 100;
 
     const {anchorPx} = label;
@@ -591,6 +597,48 @@ export function getCandidateCost(
         return penalty + (requiredClearance - distance) / LABEL_OFFSET_PX;
     }, 0);
 
+    const ellipsePenalty = obstacles.ellipses.reduce((penalty, ellipse) => {
+        const distance = boxToEllipseDistance(candidateBox, ellipse);
+
+        // A label whose own point the ellipse encloses stays inside with it;
+        // pushing it out would strand it far from what it names. It still has
+        // to clear the outline, just from the inside.
+        const anchorIsEnclosed = pointToEllipseDistance(anchorPx, ellipse) < 0;
+
+        // Any other label inside the ellipse reads as naming the ellipse, so
+        // keep it out. Penalize by depth rather than a flat amount, so the
+        // scorer is pushed toward the nearest edge instead of reading every
+        // position inside as equally bad.
+        if (distance < 0 && !anchorIsEnclosed) {
+            return penalty - distance / LABEL_OFFSET_PX;
+        }
+
+        const gap = Math.abs(distance);
+        const requiredClearance = ownClearance + ellipse.strokeWidth / 2;
+        if (gap >= requiredClearance) {
+            return penalty;
+        }
+        return penalty + (requiredClearance - gap) / LABEL_OFFSET_PX;
+    }, 0);
+
+    const polygonPenalty = obstacles.polygons.reduce((penalty, polygon) => {
+        const {pointsPx} = polygon;
+
+        // A label whose own point the polygon encloses stays inside with it,
+        // for the same reason as the ellipse above.
+        if (polygonContainsPoint(pointsPx, anchorPx)) {
+            return penalty;
+        }
+
+        // Depth rather than a flat amount, so the scorer is pushed toward the
+        // nearest edge instead of reading every position inside as equally
+        // bad.
+        return (
+            penalty +
+            boxToPolygonDepth(candidateBox, pointsPx) / LABEL_OFFSET_PX
+        );
+    }, 0);
+
     // The graph's own bounds, in pixels. Both intervals run from 0 because the
     // origin of pixel space is the graph's top-left corner.
     const graphBox: Box = [
@@ -609,6 +657,8 @@ export function getCandidateCost(
         weightPointOverlap * pointPenalty +
         weightTickOverlap * tickPenalty +
         weightSegmentOverlap * segmentPenalty +
+        weightEllipseOverlap * ellipsePenalty +
+        weightPolygonInterior * polygonPenalty +
         weightOutOfBounds * outOfBounds
     );
 }
@@ -760,6 +810,8 @@ export function getAutoLabelPlacements(
             points: pointObstacles,
             tickZones,
             segments: segmentsPx,
+            ellipses: [],
+            polygons: [],
         };
 
         const candidateCosts = candidates.map((candidate) => ({
