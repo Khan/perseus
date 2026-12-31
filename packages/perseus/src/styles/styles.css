@@ -17,19 +17,20 @@
     padding-right: var(--wb-sizing-size_200);
     padding-top: var(--wb-sizing-size_080);
 }
-.framework-perseus.perseus-mobile > .perseus-renderer {
-    margin-bottom: var(--wb-sizing-size_320);
-}
-.framework-perseus.perseus-mobile .perseus-block-math {
+.framework-perseus .perseus-block-math {
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
     -webkit-touch-callout: none;
 }
-.framework-perseus.perseus-mobile .perseus-block-math {
-    padding-top: var(--wb-sizing-size_160);
-    padding-bottom: var(--wb-sizing-size_160);
-}
-.framework-perseus.perseus-mobile .perseus-titled-table-wrapper {
+.framework-perseus .perseus-titled-table-wrapper {
+    /* Shrink-wraps the wrapper to the table's width so a narrow table isn't
+     * stretched to the full renderer width. Also helps with Zoomable to fit
+     * properly. */
     display: inline-block;
+    /* When displayed as inline-block, the wrapper can no longer collapse its
+     * margins with sibling elements. Removing 16px from the default 24px to
+     * account for the minimum amount on paragraphs.
+     */
+    margin-block: var(--wb-sizing-size_080);
 }
 .perseus-widget-editor-content .perseus-editor-accordion h2 {
     padding-top: 0;

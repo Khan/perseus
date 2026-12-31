@@ -8,7 +8,7 @@
         > div.perseus-renderer-responsive {
         all: revert;
     }
-    .framework-perseus.perseus-mobile
+    .framework-perseus
         [id*="perseus-label-image-widget-answer-pill"]
         mjx-container {
         all: revert;
