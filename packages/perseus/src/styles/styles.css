@@ -26,6 +26,11 @@
      * stretched to the full renderer width. Also helps with Zoomable to fit
      * properly. */
     display: inline-block;
+    /* When displayed as inline-block, the wrapper can no longer collapse its
+     * margins with sibling elements. Removing 16px from the default 24px to
+     * account for the minimum amount on paragraphs.
+     */
+    margin-block: var(--wb-sizing-size_080);
 }
 .perseus-widget-editor-content .perseus-editor-accordion h2 {
     padding-top: 0;
