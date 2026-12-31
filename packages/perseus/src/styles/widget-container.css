@@ -11,42 +11,33 @@
     display: block;
 }
 
-/* Base float alignment classes (no float applied at base level) */
+/* Base float alignment: stacked at full width with no float. This is the
+   narrow-container case, and the safe default wherever the container query
+   below doesn't apply. */
 .perseus-widget-container.widget-wrap-left,
 .perseus-widget-container.widget-wrap-right {
     display: inline-block;
-}
-
-/* Desktop article context - spacing and constraints for wrap-left or wrap-right */
-.framework-perseus.perseus-article:not(.perseus-mobile)
-    .perseus-widget-container.widget-wrap-left,
-.framework-perseus.perseus-article:not(.perseus-mobile)
-    .perseus-widget-container.widget-wrap-right {
-    max-width: 50%;
-    padding-inline: var(--wb-sizing-size_320);
-    width: 100%;
-}
-
-.framework-perseus.perseus-article:not(.perseus-mobile)
-    .perseus-widget-container.widget-wrap-left {
-    float: inline-start;
-}
-
-.framework-perseus.perseus-article:not(.perseus-mobile)
-    .perseus-widget-container.widget-wrap-right {
-    float: inline-end;
-}
-
-/* Mobile context - block display, no float */
-.framework-perseus.perseus-article.perseus-mobile
-    .perseus-widget-container.widget-wrap-left,
-.framework-perseus.perseus-article.perseus-mobile
-    .perseus-widget-container.widget-wrap-right {
-    float: none;
-    display: inline-block;
     max-width: 100%;
     width: 100%;
-    padding-top: var(--wb-sizing-size_320);
-    padding-left: 0;
-    padding-right: 0;
+    padding-block-start: var(--wb-sizing-size_320);
+}
+
+/* Once the container reaches the width its content is capped at (the 68.8rem
+   in renderer.css), there's room for text to wrap beside the widget. */
+@container perseus-content (width >= 68.8rem) {
+    .perseus-widget-container.widget-wrap-left,
+    .perseus-widget-container.widget-wrap-right {
+        max-width: 50%;
+        width: 100%;
+        padding-block-start: 0;
+        padding-inline: var(--wb-sizing-size_320);
+    }
+
+    .perseus-widget-container.widget-wrap-left {
+        float: inline-start;
+    }
+
+    .perseus-widget-container.widget-wrap-right {
+        float: inline-end;
+    }
 }

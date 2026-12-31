@@ -9,6 +9,13 @@
         font-weight: var(--wb-font-weight-medium);
         line-height: var(--wb-font-body-lineHeight-medium);
 
+        /* Query container for the content column. Widgets can use this
+         * container to adjust their styling based upon the space available,
+         * not just the viewport. */
+        > .perseus-renderer {
+            container: perseus-content / inline-size;
+        }
+
         /* Vertical spacing for non-text elements
            (tables, widgets, etc.) */
         /* TODO: Remove the following selector once deprecated-perseus-container
